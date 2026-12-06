@@ -1,0 +1,12 @@
+# Between chapters: shown at the end of What Burned, after dusk on the first green (the_first_green).
+# The subtitle says Chapter Six (decided 26 Nov 2026).
+# (draft, 24 November 2026)
+
+[title]
+WHAT BURNED
+
+[subtitle]
+Chapter Six complete
+
+[neutral]
+In Hearth, somebody has put a pot of new grass on every sill, next to the green that was already there.

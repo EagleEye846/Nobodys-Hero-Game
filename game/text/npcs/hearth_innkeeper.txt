@@ -1,0 +1,25 @@
+# WETHER (behind the counter of the Banked Fire, hearth_inn): a broad old ram, curled horns, a
+# striped waistcoat, a cloth over his shoulder. Warm, unhurried, proud of his fire. The beds in the
+# nook are free for anybody who got in past the Hart. (draft, 22 November 2026)
+
+[first]
+In you come. Door shut, that's the rule. Ash in the door and the fire sulks.
+
+The Banked Fire. Banked every night for a hundred years and never once let go out. My gran's gran started it, and nobody in this family has ever been the one.
+
+Beds are in the nook. Lie down when you like. There's no charge for anybody the Hart let by. That's a rule too. I made it up just now.
+
+[first_bramble]
+{glee}A whole hundred years? Do you have to stay up with it?
+
+[repeat]
+You bank it with its own ash. Rake it over every night, and it keeps under there in the dark till morning. Rake it open, and there it is, still red. Every morning, there it is.
+
+[repeat_ves]
+{smile}Greta does that with the inn stove. {bored}She says I'm the same before breakfast. Grey on top, still hot underneath.
+
+[repeat 2]
+Soup? It's the same soup. It's always the same soup. Leek, mostly. Sallow grows the leeks.
+
+[repeat 3]
+That board's Nan's doing. She went round every house that was left and asked for the pictures. Said somebody had to remember it right.

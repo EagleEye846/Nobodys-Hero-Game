@@ -1,0 +1,245 @@
+# THE BREATHING HILLS (Chapter 6, area 12): the first breath, the shelter run, the shed skin, the wolf
+# hollow, the wallow, the blowholes, the drove road, the ember ridge, the tor, the listening rock, the
+# cracks, the last shelter and the bellows pass. Low black hills, cracked all over, between Slagside and
+# the wind bridge; every so often the whole land breathes out. Nobody ever says what's breathing.
+# A section with `_ves` or `_bramble` on the end is what they say after it (Bramble first).
+# Everything here is (draft), 24 November 2026.
+
+[save_point]
+The crystal sits in the hollow, out of the wind. It glows a little brighter each time the hills breathe out.
+Your progress is saved.
+
+[gold_pouch_empty]
+An empty purse, stiff with old heat.
+
+# --- The ground everywhere ---
+
+[bh_rock]
+Black rock, cracked across, warm right through. Every so often a breath of hot air comes out of the cracks in it.
+
+[bh_boulder]
+A boulder of black rock. It's warm on every side, not only the side facing the sun.
+
+[bh_ledge]
+A great block of the hill, about chest high. You could get up with a jump.
+
+[bh_crack]
+A long split in the ground, glowing far down. When the hills breathe out, the air comes up out of it hot enough to make your eyes water.
+
+[bh_hot]
+Ground like a crust on a pie, with fire showing in the joins. Hot like the inside of an oven.
+
+[bh_cool]
+A flat grey stone the heat never got into. Cool enough to stand on.
+
+[bh_drop]
+The hill just stops, and goes down a long, long way into a dim red haze.
+
+[bh_clinker]
+Cinders fused together in lumps. They crunch, and then they're quiet again.
+
+[bh_wall]
+A drystone wall, built without mortar, every stone chosen to sit on the ones below. Black now, but still standing.
+
+[bh_road]
+The old road, worn into the hill by a great many feet and hooves going the same way.
+
+# --- Things all over the hills ---
+
+[scale_standing]
+A black scale as tall as you, stuck upright in the ground like a gravestone. There's a sheen along its edge, not quite green, not quite blue.
+
+[scale_standing_bramble]
+{worried}Why are they all standing UP?
+
+[scale_marker]
+A black scale stuck upright in the slope. They stand in a line up the hill, one after the next, each one just in sight of the last.
+
+[scale_marker_ves]
+{smile}Like stones across a stream. Keep the next one in sight. {bored}And if you lose it, keep that to yourself. I'd rather not know.
+
+[scale_lying]
+An old black scale lying flat in the dust, as big as a cart wheel. It's warm on top.
+
+[scale_roof]
+Black scales propped one on another to make a roof, the big ones underneath and the smaller ones over the joins. Somebody took care over it.
+
+[shed_skin_small]
+A rag of something grey and papery caught on the rock, patterned with the shapes of scales. A scrap of a shed skin.
+
+[vent]
+A long split in the black ground, its lips glowing. Every few breaths a column of heat goes up out of it with a roar.
+
+[heap]
+A heap of soft grey ash, blown up against whatever stopped it.
+
+[windpost]
+A post by the old road with a long rag tied to the top. The rag streams out, telling anyone who looks which way the wind is going.
+
+[windpost_reset]
+The rag drops, flutters, and swings round. The wind changes, lifts every heap of ash in the place, and lays it all down again where it was.
+The cracks the ash had smothered breathe out and glow.
+
+[smoulder]
+A heap of clinker with fire still alive in it, glowing between the lumps.
+
+[smoulder_take]
+{plain}Bramble reaches into the heap and picks out a coal.
+
+{grin}Got one!
+
+# --- 1. THE FIRST BREATH ---
+
+[first_pouch]
+A purse tucked down beside the crack, where the warm air would keep it dry.
+
+# --- 2. THE SHELTER RUN ---
+
+[run_pouch]
+A purse in the lee of the scale, out of the wind. Somebody sheltered here once and left it.
+
+# --- 3. THE SHED SKIN ---
+
+[skin_tent]
+A shed skin hung right across the gap from one standing rock to the other, like a tent. It's thin as paper, and the light comes through it. All over it are the ghosts of scales, and none of them is smaller than your hand.
+
+[skin_tent_bramble]
+{worried}It moved. ...It did. When the hill breathed.
+
+[skin_tent_ves]
+{bored}It's a skin, Bramble. It's empty. That's the whole point of it.
+
+# --- 4. THE WOLF HOLLOW ---
+
+[den]
+A den dug into the bank, its mouth scorched black. The ash in front of it is trodden flat by a great many paws.
+
+[den_bramble]
+{scared}Don't go IN.
+
+[den_pouch]
+A purse by the den's mouth, chewed at one corner. Whatever chewed it didn't care for coins.
+
+# --- 5. THE WALLOW ---
+
+[wallow]
+The ground in the hollow is smooth as glass, black, polished in long curving sweeps. You can feel the warmth of it through your boots.
+
+[wallow_scale]
+One scale lies at the edge of the hollow, on its own, where it must have come loose. It's the biggest you've seen.
+
+# --- 6. THE BLOWHOLES ---
+
+[bay_pouch]
+A purse pushed back in a crevice at the top of the bay, out of reach of the heat.
+
+# --- 7. THE DROVE ROAD ---
+
+[tally_post]
+An oak post by the road, notched all the way down, four notches and a stroke across, over and over: a herd for every notch. Round its top somebody carved a ring of cows walking nose to tail, up the hill, to the summer grass.
+Under the carving, cut small: UP IN MAY. DOWN AT MICHAELMAS.
+
+[tally_post_bramble]
+{thinking}Four and a stroke, four and a stroke... That's a LOT of cows.
+
+[tally_post_ves]
+{thoughtful}The last notch never got its stroke.
+
+[drove_pouch]
+A purse wedged in the wall's top, where a drover might have left his dinner money.
+
+# --- 8. THE EMBER RIDGE ---
+
+[fire_basket]
+An iron basket on three legs, full of old grey ash. Fire-baskets like it stand here and there in the hills, one in sight of the next, for passing a fire along.
+
+[fire_basket_lit]
+The basket burns, crackling, and the warmth comes off it in waves. You can see the next one from here.
+
+[ridge_skin]
+Caught across the only way down off the ridge, a sheet of something grey and papery, patterned all over with the shapes of scales. A shed skin. It's dry as paper.
+
+[ridge_skin_ves]
+{bored}It'd go up in a second. If we had a second's worth of fire this end of the ridge.
+
+[ridge_skin_catches]
+Bramble holds the coal to the edge of it. It catches at once, and the fire runs across the whole sheet in a breath, and the way down is open, and the ash of it blows away over the hills.
+
+# --- 9. THE TOR ---
+
+[tor_pouch]
+A purse on top of the tor, held down by a stone. Whoever left it wanted it found by someone who'd made the climb.
+
+# --- 10. THE LISTENING ROCK ---
+
+[listening_rock]
+One great grey rock in the middle of the hollow. At head height on one side it's worn smooth and glossy, as if a great many people have leaned their cheeks against it.
+You put your ear to the smooth place. The stone is warm.
+For a while, nothing. Then, far down, so far down it's more something you feel than something you hear, a long slow breath in. It holds.
+And lets out.
+
+[listening_rock_bramble]
+{scared}...I'm not doing that.
+
+[listening_rock_ves]
+{bored}Good. Let's never do that again.
+
+# --- 11. THE CRACKS ---
+
+[cracks_skin]
+Caught across the gap at the bottom of the chamber, the only way down: a shed skin, grey and papery, patterned with scales. Dry as paper.
+
+[cracks_skin_catches]
+Bramble holds the coal to the edge of it. It catches with a soft rush and the fire runs over the whole sheet, and then it's only ash, blowing away down the hill.
+
+[chamber_pouch]
+A purse in the corner of the chamber, under a flat stone. The heat never reached it.
+
+# --- 12. THE LAST SHELTER ---
+
+[laid_fire]
+A fire laid and never lit: a ring of stones, old fence rails stacked in a cone, peat packed round the foot, and a twist of dry grass tucked underneath, ready. Somebody laid it for later.
+
+[laid_fire_bramble]
+{thinking}...It only wants a coal.
+
+# (draft, 26 Nov 2026) After the_last_shelter: Bramble lit it.
+[lit_fire]
+The fire somebody laid for later, burning low and steady, the way a well-laid fire does. The stones round it are warm to sit against.
+
+# (draft)
+[lit_fire_bramble]
+{grin}Still going! First go, that was.
+
+# --- 13. THE BELLOWS PASS ---
+
+[pass_pouch]
+A purse at the top of the pass, under a stone by the road.
+
+# --- The bell at the head of the bones (a secret, 27 Nov 2026) ---
+
+# (draft)
+[rock_mound]
+Soft ash, heaped a hand higher than the rest, at the head of the ox's bones. Somebody patted it flat with a spade, once.
+
+# (draft)
+[rock_mound_dug]
+A scuffed hollow at the head of the bones, dug out.
+
+# (draft)
+[rock_tin]
+A tin, dug up from the head of the bones, rusted shut along one side. The other side gives.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+On the top of the tor, three flat stones, one on another. Under the lowest, the corner of a sweet wrapper. They face the mountain.
+
+[boy_pile_bramble]
+{worried}He could see it from here. And he kept going.
+
+[boy_pile_ves]
+{bored}So are we. Don't make a thing of it.
+
+[boy_pile 2]
+The ground breathes out, and the top stone rocks, and settles. It has done that a great many times. It hasn't fallen.

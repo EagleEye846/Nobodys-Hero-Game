@@ -1,0 +1,362 @@
+# THE OLD CAMPS (Chapter 6, area 4): the knight's rise, the scholar's shelf, the two trees,
+# the goat's crag, the singing bowl and the last fire. Six old camps of the six who came up the
+# mountain before you (the heralds' Book of Arrivals). They NEVER met: each came alone, years apart,
+# down the same road because it's the only way through, and each camp is one hero's alone. The
+# oldest (the knight's) is nearly buried; the newest (the child's) has hardly any ash in it. Nobody
+# says they gathered, and no camp points at another. Hushed. Nobody takes anything but the tea,
+# which was left to be taken. (Reworked 23 November 2026: there was a shared cairn; it's gone.)
+# A section with `_ves` or `_bramble` on the end is what they say after it (Bramble first).
+# Everything here is (draft), 22 November 2026.
+
+[save_point]
+The crystal stands in the ring of white pebbles, where the fire was. It's the only warm thing for a long way.
+Your progress is saved.
+
+[gold_pouch_empty]
+An empty purse, stiff with ash.
+
+# --- The ground everywhere ---
+
+[lc_rock]
+Bare rock, the ash set hard on it like plaster. Up here the wind has had the rest.
+
+[lc_boulder]
+A boulder, scoured smooth on the side the wind comes from.
+
+[lc_tree]
+A tree burnt black. Out here they stand further apart, as if they'd all stepped back from something.
+
+[lc_ledge]
+A ledge of rock about as high as your chest. You could get up there with a jump.
+
+[lc_log]
+A fallen trunk, burnt to charcoal all the way through. It rings like a pot when you knock on it.
+
+[lc_stalks]
+Dead stalks of something tall, standing up out of the ash. Whatever they were, there was a field of them once.
+
+[lc_crack]
+A crack in the ground, glowing a dull red, breathing out warm air. Further east, they get closer together.
+
+# --- 1. THE KNIGHT'S RISE (the oldest camp) ---
+
+# (draft, 23 Nov 2026) The boy's: older than any camp. Off the road on the way out east. Nobody
+# says anything about the six here; it only says the boy came this way too, first.
+[wrapper_pile]
+A little pile of flat stones at the side of the road, three high, the ash set hard round the bottom one. Under the lowest, the corner of a sweet wrapper, faded nearly white.
+
+[wrapper_pile_bramble]
+{thinking}Somebody dropped their rubbish.
+
+[wrapper_pile_ves]
+{thoughtful}...Not dropped. Put. There were wrappers like that in the camp under the mountain. On every little pile of stones.
+
+[wrapper_pile 2]
+It's older than the helm, and older than anything else on the rise. Whoever left it didn't stop to camp. They put a stone on, and a sweet under it, and went on.
+
+[wrapper_pile_ves 2]
+{bored}Somebody with a lot of sweets.
+
+[helm_pot]
+A knight's great helm, tall and narrow, set upside down on three stones. The ash has come up nearly to its rim. The inside is black with soot: somebody used it as a cooking pot, a very long time ago.
+
+[helm_pot_bramble]
+{glee}He cooked in his HAT!
+
+[helm_pot_ves]
+{smile}"One. A knight. Very tall." That's the heralds' book. {laughing}It didn't say anything about soup.
+
+[helm_pot 2]
+The visor was taken off and kept for a lid, and the ash has buried it too, all but one corner. Very sensible, once. A knight has to eat like anybody else.
+
+# (draft, 28 Nov 2026) The helm once Ferris has been at it (the_oldest_camp): the same words, and his button.
+[helm_button]
+A knight's great helm, tall and narrow, set upside down on three stones. The inside is black with soot: somebody used it as a cooking pot, a very long time ago.
+
+Down in the soot, on top of the ash, sits one brass button, polished till it shines.
+
+[helm_button_bramble]
+{thinking}He came all the way up here to put a BUTTON back?
+
+[helm_button_ves]
+{thoughtful}...Leave it where it is.
+
+[helm_button 2]
+The visor was taken off and kept for a lid, and the ash has buried it too, all but one corner. The button sits right in the middle of the helm, where it won't roll.
+
+[long_hollow]
+A long, shallow dip in the hardened ash, where somebody slept for a good many nights. The ash has nearly filled it in since. It's longer than you and Bramble laid end to end.
+
+[long_hollow_bramble]
+{awed}He was SO tall.
+
+[long_hollow 2]
+At one end, two dents where his heels went. At the other, a hollow where he must have put his head down on his arm. He slept facing east, the way he was going.
+
+[long_hollow_ves 2]
+{thoughtful}"Left at the Shoulder. Said the air was thin." {bored}...Then he walked all the way here instead. Some people just don't like stairs.
+
+[pennant]
+A long stick pushed into the ash, with a strip of red cloth knotted at the top. It was a pennant once: there's a scrap of gold thread left in the hem. Now it's a rag, and it still flies.
+
+[pennant 2]
+Low on the stick there's a pale ring in the wood, where the ash stood when he pushed it in. The ash is a long way above it now.
+
+[pennant 3]
+The knot at the top has been tied and re-tied, a big hand's knot, done carefully. Somebody wanted it to be seen from a long way off.
+
+# --- 2. THE SCHOLAR'S SHELF ---
+
+[slab]
+A slab of rock laid across two stones, for a desk. On it, a notebook with a stone on top to keep the pages down, and a pencil worn to a stub.
+
+[slab 2]
+The notebook is full, in small careful writing, and every page has a number. The pages have gone brown at the edges.
+
+ASH: FOUR FEET DEEP ON THE ROAD. SIX IN THE HOLLOWS. STILL WARM, A HAND'S DEPTH DOWN.
+
+NOBODY ON THE ROAD. NOT ONE PERSON IN ELEVEN DAYS. I HAVE STARTED SAYING GOOD MORNING TO THE PENCIL.
+
+THE GOOD TEA IS UNDER THE STONE WITH THE CROSS. LEFT FOR WHOEVER COMES NEXT. DON'T DRINK IT ALL AT ONCE.
+
+The last page is a careful drawing of the land to the east, shaded darker and darker towards its far edge. Under it, one word, underlined twice: WHY?
+
+[slab_ves 2]
+{thoughtful}"Two. A scholar." Old Wick used to talk about him. The one who came back down from the top and kept on walking.
+
+{smile}He'd have liked you, Bramble. You both write things on everything.
+
+[slab 3]
+WHY? Underlined twice. Whatever the answer was, he didn't write it down here.
+
+[scholar_fire]
+A small fire ring, very neat, every stone the same size. Deep in the ash in the middle, when the wind gets in, one ember still glows. It's been glowing a long time.
+
+[survey_line]
+Two stakes with a string stretched between them, knotted every foot along. Beside one stake, a stick with notches cut in it. He was measuring how deep the ash was, and how fast it was coming down.
+
+[survey_line 2]
+The last notch is cut deeper than the others, and beside it, very small: STILL FALLING.
+
+It did. The ash has come up a good hand past his last notch since.
+
+# (draft, 23 Nov 2026) Highflyer's second bow.
+[scholar_strap]
+An old pack strap, worn through and left lying on the shelf. Tied to it in a bow: a little striped sock, a child's size. It's tied on with a knot you don't know: two turns, and the end tucked back under itself, like a bird with its head under its wing.
+
+[scholar_strap_bramble]
+{thinking}That's never HIS sock. It's tiny. ...Why would you keep a sock?
+
+# (draft, 28 Nov 2026) The kite's trail: this bow is one of its four clues (kite_clue_knot). The kite's own string is
+# tied to its sticks with the same knot (its Inspect in the fight).
+[scholar_strap_ves]
+{thinking}Funny knot. Like it's hiding its head.
+
+[scholar_strap_plain]
+An old pack strap, left lying on the shelf. Whoever owned it isn't coming back for it.
+
+[scholar_strap_bare]
+An old pack strap. The knot's still on it, two turns and tucked, with nothing in it now.
+
+[finds]
+A row of little things laid out on the rock, each with a scrap of paper weighted down beside it.
+
+CHARCOAL (APPLE?). GLASS (WAS SAND). A SEED (DEAD?). A NAIL (FROM WHAT?). A FEATHER (GREY. EVERYTHING IS GREY).
+
+[finds_bramble]
+{thinking}He labelled a feather. ...I'd have labelled a feather too.
+
+[finds 2]
+Beside A SEED (DEAD?), in a different pencil, written later: NOT DEAD. But the seed isn't there. He must have taken it with him.
+
+# (draft, 23 Nov 2026) Star lore: the back of the GLASS label.
+[finds 3]
+The label beside GLASS (WAS SAND) has more on the back, in smaller writing, added later:
+
+NOT THE FIRE'S. THE FIRE'S GLASS IS BROWN. THIS IS BLUE, AND CLEAR. WHAT BURNS HOTTER THAN ALL THIS?
+
+[flat_stone]
+A flat stone, set into the ash on purpose. He laid a path of them across the shelf to his desk, so he wouldn't tread ash on his pages.
+
+[flat_stone 2]
+Just a stone. A very carefully placed one.
+
+[cross_stone]
+A flat stone with a little cross scratched on it. Underneath, in a hollow scooped out of the ash: a tin, sealed round its lid with wax. On the lid, in small careful letters: FOR WHOEVER COMES NEXT.
+
+[cross_stone_bramble]
+{glee}TEA! ...Is tea still good after all that time?
+
+[cross_stone_ves]
+{smile}Sealed in wax. Of course it was.
+
+[cross_stone_empty]
+The stone with the cross, and the hollow under it, empty now. You set the stone back the way he left it.
+
+# (draft, 28 Nov 2026) The cross stone when Ferris got there first (after the_oldest_camp). The tin turns up at the goat's lookout.
+[cross_stone_robbed]
+A flat stone with a little cross scratched on it, pushed to one side. Under it, a hollow scooped out of the ash, with a square mark in the bottom where a tin stood. Small boot prints all round it.
+
+Scratched in the ash beside it with the point of a sword, in very large letters: TAKEN ON AHEAD. BY ORDER OF THE SEVENTH HERO.
+
+[cross_stone_robbed_bramble]
+{angry}That was for whoever comes NEXT! That's US!
+
+[cross_stone_robbed_ves]
+{bored}He did come next. {angry}...I hate that he's right.
+
+[cross_stone_robbed 2]
+The hollow under the cross, with nothing in it. You set the stone back the way the scholar left it.
+
+[shelf_purse]
+Wedged in a crack at the far end of the shelf, a purse. It isn't the scholar's. He'd have labelled it.
+
+# --- 3. THE TWO TREES ---
+
+[twin_trees]
+Two black trees, grown so close together their trunks have wound round each other. The fire took them both at once and left them standing.
+
+[twin_trees_bramble]
+{thinking}They're holding on to each other.
+
+[twin_trees 2]
+Down here between their roots is the most sheltered place in the hollow. Whoever camped here knew to choose it.
+
+[cups]
+Two tin cups on a flat stone, rusted to it. One stands the right way up. The other has been turned down, the way you leave a cup for somebody who isn't back yet.
+
+[cups_bramble]
+{thinking}Two cups. Where's the other person?
+
+[cups_ves]
+{thoughtful}"Three. Two sisters. Only one went on above the ice." ...She brought both cups anyway.
+
+[bedroll_laid]
+A bedroll, laid out and slept in, one corner turned back.
+
+[bedroll_tied]
+A second bedroll, rolled up tight and tied twice. The knots have never been undone. She carried it all this way and never once unrolled it.
+
+[bedroll_tied_ves]
+{sad}...
+
+{bored}I'd have unrolled it. Twice as soft.
+
+[sis_fire]
+A ring of stones round a small fire, long out. It was laid between the two bedrolls, so that it would have been warm on both sides.
+
+[sis_rag]
+A strip of blue cloth tied to a stick and pushed into the ash between the roots, where anyone coming over the rim of the hollow would see it first. A sign, for somebody to find the way.
+
+[sis_rag_bramble]
+{worried}...Did the other one ever see it?
+
+[sis_rag_ves]
+{sad}...
+
+# --- 4. THE GOAT'S CRAG ---
+
+[hoofprints]
+Small split hoofprints, pressed into the ash when it was soft and gone hard since. They go up the ledges ahead of you, one at a time.
+
+[hoofprints 2]
+They wander off along the ledge, come back, and go on up. Whoever made them stopped for a look on every ledge on the way.
+
+[goat_bell]
+A little brass bell on a frayed cord, hung over a snag of root. A goat's bell. When the wind gets in under it, it says tunk, very quietly.
+
+[goat_bell 2]
+Tunk.
+
+[goat_hollow]
+A round hollow in the ash under the lip of the rock, the size of something that slept curled up. A few white hairs are caught in it.
+
+[nibbled_shrub]
+A burnt shrub. Every twig has been bitten off at exactly the same height.
+
+[nibbled_shrub_bramble]
+{thinking}Something was hungry. ...Hungry enough to eat THAT.
+
+[crag_purse]
+A purse, up on the ledge where the hoofprints turned round. Somebody stopped here for the view too, and dropped this.
+
+[crag_view]
+From the top of the crag the grey goes on and on, and then, a long way off, along the very edge of everything, it turns red.
+
+[goat_stone]
+A pointed rock at the very edge of the crag. The tip of it has been worn smooth and pale by hooves. Something stood up here, a lot, and looked east.
+
+[goat_stone_bramble]
+{awed}It stood on THAT?
+
+# (draft, 28 Nov 2026) The scholar's tea, where Ferris dropped it (the_goats_lookout).
+[tea_tin]
+A tin, sealed round its lid with wax, lying in the ash where it landed. On the lid, in small careful letters: FOR WHOEVER COMES NEXT. He never opened it.
+
+[tea_tin_bramble]
+{glee}TEA! ...Is tea still good after all that time?
+
+[tea_tin_ves]
+{smile}Sealed in wax. Of course it was.
+
+# --- 5. THE SINGING BOWL ---
+
+[bowl_tier]
+A ledge of the bowl, worn round and smooth like a seat. There's a whole ring of them, going all the way round, each a step above the last.
+
+[singer_seat]
+A flat stone in the middle of the bowl, worn smooth, with a hollow in it from being sat on. On it, a shawl folded in a square, mended over and over in whatever wool there was: a brown patch, a plum one, a darn in pale yellow. Round the stone are faint rings in the ash, wide and even, like the rings round a stone dropped in a pond.
+
+[singer_seat 2]
+Every mend in the shawl is the same hand's stitching. The first ones aren't neat at all. The last ones are very neat. That's a lot of evenings, mending on your own.
+
+[singer_seat 3]
+There's only a little ash on the shawl. Less than on the cups by the two trees. Less than on the goat's bell.
+
+[fork_again]
+The fork's note goes up and round the ledges of the bowl, and comes home again, softer, a lot of voices at once.
+
+# --- 6. THE LAST FIRE ---
+
+[shelter]
+A blanket thrown over a stick and held down at its corners with stones, to make a shelter just big enough for someone small. It's patched in three colours: linen, tan and plum.
+
+Pinned to the stick with a twist of string, the list.
+
+THINGS A HERO NEEDS. A SWORD (A STICK FOR NOW). A CAPE (BLANKET). A ROPE (LEFT IT ON THE STAIR. THE NEXT ONE WILL NEED IT MORE). TO NOT BE SCARED.
+
+The last line is crossed out. Under it, smaller: TO GO ANYWAY.
+
+[shelter 2]
+A ROPE. LEFT IT ON THE STAIR.
+
+A long way behind you, at the foot of a cliff on the great stair, there was a small tent patched in three colours, and a pack propped against it on purpose, and in the pack a rope with a single tally mark scratched into its hook.
+
+[shelter 3]
+TO GO ANYWAY.
+
+[slab_face]
+The great slab leans out over the hollow like a roof, and keeps the wind off it. Low down on its face, where someone small could reach, there's a drawing in chalk.
+
+A row of little figures, holding hands. The first is very tall, with a pointy helmet. Two of them are the same size. One of them is a goat. The last one is the smallest, and it has a cape.
+
+[slab_face_bramble]
+{sad}...She drew all of them.
+
+[slab_face_ves]
+{thoughtful}Out of the heralds' book. They used to read it out. {sad}...The knight's helm was nearly buried. She never met any of them.
+
+[slab_face 2]
+The chalk is smudged where a small hand rested, drawing the last one. In the drawing, nobody is on their own.
+
+[warm_ground]
+The ground here is warm through your boots. East of the hollow the cracks start, and the air over them shakes.
+
+# (draft, 23 Nov 2026) A SECRET: the goat's own way up from the lookout (secret_goat_larder).
+[cleft_prints]
+Smaller hoofprints. They leave the lookout the other way, to the foot of the rock, and go straight up it.
+
+They don't come back down.
+
+[cleft_prints 2]
+Wherever it went, it went a lot.

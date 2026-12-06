@@ -1,0 +1,79 @@
+# KINDLE BEETLE (draft)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/kindle_beetle.js.
+
+[intro]
+A beetle comes out from behind a ball of cinders twice its size and puts a foot on it. The ball is warm. The ball is its. A KINDLE BEETLE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+KINDLE BEETLE pats its ball. The ball turns a little. KINDLE BEETLE pats it back.
+
+KINDLE BEETLE fans its feelers at you. They are orange, and it is proud of those too.
+
+KINDLE BEETLE has rolled that ball all the way from somewhere. It will not say where.
+
+KINDLE BEETLE glances up at the sky to check where it is, and then back at you.
+
+Smells of a fire laid ready, before the match.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+KINDLE BEETLE is leaning on its ball. The ball is holding it up now.
+
+[flavor: spareable]
+KINDLE BEETLE has both arms round its ball. It is looking at you as if you might like to see it.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Click.
+
+Mine.
+All mine.
+
+Tck tck.
+
+Rolled
+it myself.
+
+...bzzz.
+
+Hands
+off.
+
+# One section per TALK option.
+[talk: Inspect]
+KINDLE BEETLE - HP 11000
+A dor beetle with a ball of cinders. Sets the ball bouncing (it grows), shoves a big one across, flies with its friends, and buries the ball to burst up under you. Keep moving away from the mound.
+
+[talk: Admire the ball]
+You look at the ball for a long time and nod slowly, the way you would at a very good cake. KINDLE BEETLE's feelers go right out. Nobody has ever looked at the ball properly before.
+
+[talk: Help it push]
+You put one finger on the ball beside KINDLE BEETLE's feet and push, gently, the way it was going. It lets you. You get it over a stone together. It clicks, which may be thanks.
+
+[talk: Point at the stars]
+You point up at where the stars would be behind the smoke. KINDLE BEETLE climbs up on top of its ball and looks. It turns once round, finds its way, and seems much calmer for knowing.
+
+# How the fight ends.
+[victory]
+KINDLE BEETLE tips over on its back. Its legs go round a while, slower and slower. The ball rolls a little way off and goes dark. A smaller ball rolls out of it, sticky and many-coloured.
+
+[pacified]
+KINDLE BEETLE gets its shoulder to its ball and rolls it away into the ash, looking up now and then to be sure of its way.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} it is a very good ball, as balls go, and that she has seen a lot of balls. She hasn't. {foe} believes her completely.
+
+Ves turns {foe} the right way up when it trips over its own ball, and says nothing about it. {foe} pretends that was on purpose.
+
+Ves asks {foe} what it's for, the ball. {foe} doesn't understand the question. The ball is the whole point. Ves says, fair.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if he can have a go. {foe} considers this for a long, long time. Then it lets him touch the ball with one finger, once. Bramble will remember it all his life.
+
+Bramble tells {foe} he collects things too: buttons, a snail shell, a key that doesn't open anything. {foe} is impressed by the key.
+
+Bramble rolls a little ball of his own out of ash and holds it up next to {foe}'s. His falls apart. {foe} looks at him with what might be pity.

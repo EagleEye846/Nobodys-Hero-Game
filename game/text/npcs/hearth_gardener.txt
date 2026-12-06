@@ -1,0 +1,38 @@
+# MR SALLOW (the pot garden): an old toad, round and slow and kind, in a straw hat with a green
+# band, going round the pots with his watering can. Grows the only green in Hearth, in a glasshouse
+# made of a hundred windows. He and Bramble get on at once (bramble_and_sallow). His errand: a seed
+# from under the ash in the fields (`tortoise_seed`: the buried tortoise in area 3). (draft)
+
+[first]
+Mind where you... ah, there you go, you're fine. Everything in here's fine. Slow, but fine.
+
+[repeat]
+The trick with growing things in ash is not to tell them they're in ash. I don't. They don't ask.
+
+[repeat_bramble]
+{plain}You talk to them?
+
+[repeat 2]
+Every one of those windows came out of a house nobody lives in now. I went round with a ladder and asked each one nicely. They were glad of the work.
+
+[repeat 3]
+The tree's a hundred and four. Older than Nan. Don't tell Nan.
+
+# (draft) His errand: asked once, then waiting, then done.
+[errand_ask]
+Here, lad. Those fields, north of town, under the ash. There's green under there still, I'd bet my hat. The old roots don't give up.
+
+If you ever find something alive down there, a seed, anything, bring it. We'll put it in your pot. Your own pot, the one with your name on.
+
+[errand_waiting]
+Still looking? Good. Things worth growing take some looking for.
+
+[errand_done]
+What's that? Oh. Oh, lad. That's a real one. That's alive.
+
+Here. Thumb in, like that. Not too deep. Now tell it something.
+
+(Bramble pushes the seed into his pot with his thumb, and bends down to it, and tells it, very quietly, that it's in Hearth, and it's grey, but everybody's really nice.)
+
+[errand_after]
+It's coming up. Slow. Everything worth it is.

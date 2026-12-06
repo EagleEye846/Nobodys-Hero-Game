@@ -1,0 +1,23 @@
+# The conductor of the fanfare band: Maestro Brasso, with a baton (a knitting
+# needle of Marta's) and immense dignity.
+
+[first]
+Ah. An audience. At last. Sit, sit. No, not in that chair. Any chair but that chair.
+
+Brasso. Maestro Brasso. I conduct the Fanfare of Welcome, the Fanfare of Welcome (short) and, in the regrettable event, the Lament.
+
+We rehearse daily. We have rehearsed daily for one hundred years. We are, I say without pride, the most rehearsed three trumpets in the world.
+
+[repeat]
+The Lament is beautiful. Nobody has ever heard it but us. We'd all rather keep it that way.
+
+A conductor's secret: the baton is a needle of Marta's, the knitter. She wants it back. She's wanted it back for forty years.
+
+Ba-da-da-DAAA. Feel the DAAA. Don't rush the DAAA. You'd think it was hard.
+
+# (draft) 2026-11-23: the town reacts to the story.
+[first after bat_defeated]
+Ah. An audience. The band has composed in your honour. It is called "The Roost, Resolved". Four bars and a rest.
+The rest is the best bit. We practised it for an hour. We got it perfect.
+[repeat after bat_defeated]
+We've also written the Fanfare for a Quiet Night. It's the Lament without the middle. Marta wants her needle back. She'll have to wait.

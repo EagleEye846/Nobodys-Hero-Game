@@ -1,0 +1,216 @@
+# THE HEATH HART (draft, 22 November 2026): the Ash Road's mini-boss, in place
+# of the Lum. The old stag of the heath above Hearth: his herd burned with the
+# heath, he didn't, and he has lain across the road at the town gate ever
+# since, turning strangers back. The last stranger up the road carried a light.
+# Proud, very old, few words. Not wicked. The hero never speaks, so every TALK
+# is something he does. Numbers live in src/data/enemies/heath_hart.js.
+#
+# A section with ": kindled" after its name is used in his second phase (from
+# half his HP, when his antlers catch) instead of the plain one. [phase: kindled]
+# sections are what's said as that phase starts: plain ones in the battle panel,
+# "vesper" ones by Ves in her box, "foe" ones by him in speech bubbles.
+
+# Said in speech bubbles during his entrance, after his title card.
+[boss_intro]
+You carry
+a light.
+
+The last one
+up this road
+carried a light.
+
+Go back.
+
+[intro]
+The old stag plants his hooves across the road. Ash slides off his back. THE HEATH HART!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+THE HEATH HART breathes out. Ash lifts off his back, and settles again.
+
+Thin threads of smoke go up from the tips of his antlers, straight up. There is no wind on the heath.
+
+THE HEATH HART looks past you, down the road the way you came. Nobody else is coming. He looks anyway.
+
+There are hoofprints all round him in the ash, all his, going round and round the same patch of road.
+
+A sprig of heather is growing at his feet, the only green for miles. He hasn't stepped on it once.
+
+[flavor: kindled]
+THE HEATH HART's antlers have caught. He wears the fire like a crown and doesn't seem to feel it.
+
+The embers in his coat glow through the ash, the way the cracks in the road glow.
+
+The heather at his feet is still there. He's standing over it.
+
+THE HEATH HART bellows. Somewhere far up the heath, nothing answers.
+
+# Nearly beaten, then ready to be spared (MERCY full).
+[flavor: low]
+THE HEATH HART's legs are shaking. He locks them straight.
+
+[flavor: spareable]
+THE HEATH HART lowers his head, not to charge. His ears turn towards you.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Back.
+
+Not up
+this road.
+
+The heath
+is shut.
+
+I stood.
+When it
+burned.
+
+Off my
+heather.
+
+[taunts: kindled]
+NOT
+AGAIN.
+
+I SAID
+BACK.
+
+Let it
+BURN,
+then.
+
+The herd
+ran.
+I STOOD.
+
+# Said when he's low on HP, now and then, instead of a taunt.
+[low_hp]
+...Still
+standing.
+
+Hhh.
+
+[low_hp: kindled]
+Still...
+standing...
+
+# One section per TALK option. The names after "talk:" must match the TALK
+# options in src/data/enemies/heath_hart.js.
+[talk: Inspect]
+THE HEATH HART - HP 85000
+The old stag of the heath above the town. His herd burned; he didn't. Charges, shed tines, stamps, his rack; kindled, the heath fire and burning tines. Not wicked. Watching your light.
+
+[talk: Stand still]
+You stand quite still in the road, hands at your sides, and let him look. He looks for a long time. His nostrils work. You smell of the sea, not of fire.
+
+[talk: Cover your light]
+You put the Fallen Star behind your back, so its light doesn't show. THE HEATH HART's ears come forward. The embers in his antlers dim, a little.
+
+# (draft) Without the Fallen Star.
+[no sword: talk: Cover your light]
+You cup your hands round your light and hold it close, so it doesn't show. THE HEATH HART's ears come forward. The embers in his antlers dim, a little.
+
+[talk: Keep to the road]
+You step off the heather at the verge and back onto the old road. THE HEATH HART watches your feet. He snorts, and the ash puffs off the road in front of him.
+
+[talk: Bow your head]
+You bow your head to him, the way the young stags used to, when there were young stags. He lowers his own, slowly, all that burnt crown coming down.
+
+[talk: Brush off the ash]
+You reach up and brush the ash off his neck. It comes off in a soft grey slide, and under it his coat is still red. He stands and lets you, and his breath goes slow.
+
+# Said when you try to RUN.
+[no_escape]
+THE HEATH HART is standing across the whole road, and he has done it for a hundred years.
+
+# What's said as his second phase starts.
+[phase: kindled]
+THE HEATH HART throws his head back and bellows, and the embers in his antlers catch: the whole rack goes up in flame, a crown of it, and he doesn't flinch.
+
+[phase: kindled vesper]
+{scared}His antlers are on fire.
+
+{determined}...Fine. Mind the heather.
+
+[phase: kindled foe]
+NOT
+AGAIN.
+
+# His finale's line, said as the music cuts (hartStage.js).
+[finale foe]
+I STOOD WHEN IT BURNED.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+THE HEATH HART's knees fold, and he comes down in the ash, slow as a tree. The fire goes out of his antlers in thin threads of smoke. He is still breathing.
+
+[pacified]
+THE HEATH HART steps back off the road, onto the heather at the verge, and stands aside. He doesn't look at you. He looks up the road, at the town.
+
+# Ves's own TALK lines for him ({foe} is his name).
+[vesper_talk]
+Ves tells {foe} she isn't anybody's light, she's just very bright company. {foe} stares at her. Ves stares back. Neither of them blinks first.
+
+Ves holds out her umbrella to keep the ash off his head. {foe} snorts at it. He doesn't move out from under it, though.
+
+Ves tells {foe} she knows about waiting in one place for somebody who doesn't come. She did it in a chapel. It's overrated.
+
+# Bramble's own TALK lines for him.
+[bramble_talk]
+Bramble tells {foe} he's a very good stag, the best stag, and please don't. {foe} looks at him. Bramble hides behind Ves.
+
+Bramble offers {foe} a crust from his pocket. {foe} sniffs it. He doesn't take it, but he sniffs it twice.
+
+Bramble asks {foe} where all the other deer went. {foe} doesn't answer. He looks up the heath. Bramble says sorry, and means it.
+
+# (draft, 23 November 2026) More TALK options. Plain sections are for him
+# standing; ": kindled" is used instead when his antlers have caught. "Step
+# onto the heather" and "Raise your light high" backfire (they cost MERCY).
+[talk: Offer water]
+You unstop your flask, and tip some into your cupped hand, and hold it out. THE HEATH HART's nostrils flare. He hasn't had clean water since the burn.
+He drinks. His tongue is rough as a rasp. He doesn't take his eyes off you the whole time, and he finishes every drop.
+
+[talk: Offer water: kindled]
+You hold your cupped hand out to him, full, through the heat off his antlers. The water spits in your palm, but there's enough.
+He puts his burning face down to it. The steam rises round his eyes. For one breath, it's the only thing in the world he's thinking about.
+
+[talk: Look at the burnt tines]
+You look at his antlers: black to the middle, with cracks like a burnt log's, and at each tip a small dull ember that never goes out.
+Every year he'd have shed them, and grown a finer rack. Not since the fire. They don't fall off. They just keep burning.
+
+[talk: Look at the burnt tines: kindled]
+You look at the crown of fire he's wearing: the old black tines, caught fully alight now, burning from tip to base.
+It must hurt. He holds his head up anyway, as he did for the herd.
+
+[talk: Step onto the heather]
+You step off the road onto the dry heather at the verge, to look at it closer.
+THE HEATH HART lowers his head, and the ground thunders. "OFF," he says. "OFF MY HEATHER." The last time anyone stepped there, it burned.
+
+[talk: Raise your light high]
+You lift your light high, to see him better.
+He rears back, and every ember in his antlers flares at once. A light, held up, on the heath, at night: he has seen that before. His next charge is the worst yet.
+
+[talk: Let him smell your hand]
+You hold out the back of your hand, low, the way you would to a strange horse. THE HEATH HART lets it hang in front of him for a long, long breath.
+Then his whiskers brush it. He snuffs, once, and again. Sea. Salt. Cold stone. No smoke.
+
+[talk: Sit down on the road]
+You sit down in the middle of the road, with your knees up, like someone who has all the time there is. The stag stops where he stands.
+Nobody has ever sat in front of him. They come, they hurry, they leave. He watches you for a very long time, and his weight shifts.
+
+[talk: Pour water on his antlers]
+You put your flask to the burning crown and tip it, and the water goes up in a cloud of steam over his head. He tosses it, and the ash goes up round both of you.
+Where the water ran, a few tines are black and cool. He stands in the steam, shaking, and doesn't charge. It's the first time in years that anything has gone out.
+
+[talk: Wait out the fire]
+You stand and wait while his antlers burn and the heather catches round his feet, and you don't move from the road.
+You get singed. He sees it. The fire dies back, a little, from where you are, as though he's keeping it off you.
+
+[talk: Stamp out an ember]
+An ember drops from his crown into the heather. You run over and stamp it out, three times, before it can spread.
+THE HEATH HART's head turns. He watches you stamp. He has been trying to do that for years, and he's only got hooves.
+
+[talk: Look at the heather he trampled]
+You look at the heather: a wide ring of it flattened and trodden where he has been walking in circles, night after night. In the middle is a worn hollow, the size of a stag.
+It's where the herd used to lie. He's been guarding an empty bed.

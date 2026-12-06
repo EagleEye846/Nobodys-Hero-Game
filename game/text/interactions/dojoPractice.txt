@@ -1,0 +1,33 @@
+# THE DOJO'S PRACTICE (Chapter 7, Petalford): the dummy course's results (src/overworld/dojoPractice.js).
+# {bout} is the bout you were on, {best} the furthest you've ever got. Everything here is (draft), 7 Dec 2026.
+
+[course_hit]
+Hit on bout {bout}. The run's over. The dummies creak back to where they started.
+
+Your best so far: bout {best} of 5.
+
+[course_left]
+You step off the course on bout {bout}. The dummies creak back to where they started.
+
+[course_cleared]
+All five bouts, and not one hit. Somewhere up in the rafters, a rope goes slack, like it's given up.
+
+A red cord is hanging off the last dummy's arm, tied in a neat bow. There's a tag on it, in Sorrel's hand: "WELL DONE."
+
+[course_cleared_again]
+All five again, and not one hit. The dummies don't care. You do, a bit.
+
+# A clear that beats the board's best.
+[course_cleared_best]
+All five again, and faster than ever. Somebody will have to change the board.
+
+# THE BEST-RUN BOARD on the dojo's wall (`practice: 'board'`). {best} the furthest bout reached, {tries}
+# the runs so far, {clears} the clears, {rounds} the fewest rounds in a clear, {time} that clear's time.
+[board_empty]
+A wooden board on the wall: THE DUMMY COURSE. BEST RUN. Underneath, nothing yet. Somebody has drawn a very small dummy in the corner.
+
+[board_trying]
+THE DUMMY COURSE. BEST RUN: as far as bout {best} of 5. {tries} goes so far.
+
+[board_cleared]
+THE DUMMY COURSE. Clears: {clears}. BEST RUN: all five bouts in {rounds} rounds, {time} on the floor.

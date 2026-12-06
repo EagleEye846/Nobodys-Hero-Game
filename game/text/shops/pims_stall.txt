@@ -1,0 +1,79 @@
+# PIM'S (draft, 23 November 2026): Pim, a sand skink, in her hollow in the ember lands (el_pims_hollow).
+# She lives out here because it's warm. Old, unhurried, practical, and starved of company without
+# ever saying so: she talks to her tomato plant. She's seen people go by toward the cave over the
+# years and none come back by; she doesn't know what happened to them and doesn't guess. She has
+# never been in the cave. Each section is one line of hers, shown in the shop's text box. Sections
+# starting with "talk:" become topics under TALK.
+
+[greeting]
+Oh! Customers. Wipe your feet. Not that it matters. Everything's the same colour.
+
+[greeting 2]
+Back! Good. The tomato missed you. I didn't. A bit.
+
+[greeting 3]
+You again. Sit if you like. The rock's warm.
+
+[menu_prompt]
+Well?
+
+[buy_prompt]
+# (draft, 28 Nov 2026) gear as well now.
+Tomatoes, fresh and dried. And what folk have left with me over the years. Nobody else has tomatoes.
+
+[sell_prompt]
+What've you got? I'll take anything that isn't ash.
+
+[talk_prompt]
+Talk? Go on. It's been a while since anybody talked back.
+
+[bought]
+There you are. Mind it's hot.
+
+[bought_item]
+Eat it while it's warm. Everything here is, so that's easy.
+
+[sold]
+That'll do. It goes on the pile.
+
+[nothing_to_sell]
+Nothing? Then buy a tomato. They want eating.
+
+[cant_sell]
+You're wearing that. Take it off first, with C.
+
+[owned]
+You've got one of those already.
+
+[wont_fit]
+Not for you, that. Whose is it meant for?
+
+[too_poor]
+Short? Never mind. Come back when you're not.
+
+[bought_stored]
+Your bag's full, so I've sent it to your chest, the next one you come to.
+
+[bag_full]
+Bag's full, chest's full. Eat something. Right here. I'll watch.
+
+[farewell]
+Mind the vents. Mind the wind on the bridge. Mind yourselves.
+
+[talk: Who are you?]
+Pim. Skink. I like it warm, and nobody else does, so I've got the place to myself. I trade with whoever comes by. Most years that's nobody.
+
+[talk: The tomato]
+Seed came in somebody's pocket, years back. Grew like nothing I've ever seen. It's the heat. I tell it it's doing well. It is doing well.
+
+[talk: The scales]
+They're lying all over the field. Best roof there is: nothing gets through them, rain or heat. Don't ask me what they came off. I don't go asking.
+
+[talk: Who comes by?]
+Now and then, one on their own, going up towards the cave. Different years. Different faces. One was a goat. I gave it tea anyway. I give them all tea. They don't come back down this way.
+
+[talk: A fox?]
+And a fox, not long ago, in far too many coats. Bought nothing. Asked the way. I told him the way. He said thank you very formally and fell over my pots.
+
+[talk: The cave]
+I don't go up there. It's warm in there too, and I still don't go. That should tell you something.

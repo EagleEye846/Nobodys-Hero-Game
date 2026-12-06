@@ -1,0 +1,78 @@
+# SLAGHEAP (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/slagheap.js.
+
+[intro]
+The heap of slag you were about to walk round sits up. It has a face. It folds its arms. A SLAGHEAP!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+SLAGHEAP looks at you down what would be its nose.
+
+SLAGHEAP's arms are folded. It is waiting for something. An apology, probably.
+
+A drip of hot slag runs out at SLAGHEAP's foot. It pretends that didn't happen.
+
+SLAGHEAP was tipped out here a hundred years ago and nobody has said sorry yet.
+
+Smells of the smelter, and a grudge.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+SLAGHEAP has a lump knocked off it. It is more offended than hurt.
+
+[flavor: spareable]
+SLAGHEAP has unfolded its arms. That's the nearest it gets to a smile.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Hmph.
+
+Well!
+
+The NERVE.
+
+Excuse ME.
+
+I was here
+first.
+
+Tipped out.
+Like RUBBISH.
+
+# One section per TALK option.
+[talk: Inspect]
+SLAGHEAP - HP 52900
+A heap of old slag that sat up and took offence. Brings clinker down on you in a landslide, drips hot slag, rolls itself about, and throws balls of itself that crack.
+
+[talk: Apologise]
+You say sorry. You're not sure what for. SLAGHEAP doesn't care what for. It has waited a hundred years to hear it.
+
+[talk: Call it a hill]
+You look up at SLAGHEAP and call it a hill. It sits up a little taller. Nobody has ever called it a hill.
+
+[talk: Agree with it]
+You nod along to everything SLAGHEAP says. The smelter, the rivers, the NERVE of some people. SLAGHEAP feels very understood.
+
+# How the fight ends.
+[victory]
+SLAGHEAP slumps down flat. The glow goes out of its seams, and it's only a heap of slag again, the way it was tipped.
+
+[pacified]
+SLAGHEAP unfolds its arms, says "Well. That's more like it," and settles down, satisfied, to be a heap.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} that its glass bits catch the light beautifully. {foe} says it KNOWS. It turns so they catch it some more.
+
+Ves folds her arms too. {foe} and Ves stand there with their arms folded, getting on perfectly.
+
+Ves tells {foe} she was left behind somewhere once and it was very rude of them. {foe} agrees. VERY rude.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if he can climb it. {foe} is scandalised. Bramble says sorry. {foe} says he can, a bit.
+
+Bramble tells {foe} his mum says a good sulk does you the world of good. {foe} has been sulking for a hundred years. It is doing very well on it.
+
+Bramble finds a shiny bit of slag glass on {foe} and says it's the best one he's ever seen. {foe} goes a bit pink in the seams.

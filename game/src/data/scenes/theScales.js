@@ -1,0 +1,56 @@
+// THE SCALES (draft, 23 November 2026): the scale field (el_scale_field, the trigger at x 15, rows 6-13).
+// A door stands up out of the ground by the road, and Bramble knocks on it. It isn't a door. Then you
+// see the rest: the whole field is full of them, lying in a trail. Nobody knows what they came off,
+// and nobody says; Bramble remembers what Ferris said in Hearth. The great scale stands at (20-22, 7);
+// walks keep to x 15-21, rows 8-11. The gull is at row 4, the beetle at row 18, the charcur at x 34-38.
+export const THE_SCALES = {
+  id: 'the_scales',
+  room: 'el_scale_field',
+  once: true,
+
+  actors: [
+    { id: 'ves', look: 'prop:vesper_stand', x: 14, y: 9, portrait: 'vesper', plays: 'vesper' },
+    { id: 'bramble', look: 'prop:bramble_stand', x: 14, y: 11, portrait: 'bramble', plays: 'bramble' },
+  ],
+
+  steps: [
+    { do: 'walk', who: 'player', to: { x: 17, y: 10 }, pace: 44 },
+    { do: 'walk', who: 'ves', to: { x: 16, y: 9 }, wait: false },
+    { do: 'walk', who: 'bramble', to: { x: 16, y: 11 } },
+    { do: 'face', who: 'player', dir: 'right' },
+    { do: 'camera', to: { x: 20, y: 7 } },
+    { do: 'say', text: "Standing up out of the ground beside the road, taller than any of you, is a door." },
+    { do: 'emote', who: 'bramble', emote: '!' },
+    { do: 'say', who: 'bramble', text: "{glee}A DOOR! Out here!" },
+    { do: 'walk', who: 'bramble', to: { x: 21, y: 8 }, pace: 70 },
+    { do: 'face', who: 'bramble', dir: 'up' },
+    { do: 'act', who: 'bramble', act: 'hop' },
+    { do: 'sound', name: 'dong' },
+    { do: 'wait', seconds: 0.7 },
+    { do: 'say', text: "Bramble knocks. It rings: low and long, like a bell with a blanket over it." },
+    { do: 'say', who: 'bramble', text: "{grin}Hello? ...Anybody in?" },
+    { do: 'walk', who: 'ves', to: { x: 20, y: 8 }, pace: 44 },
+    { do: 'face', who: 'ves', dir: 'up' },
+    { do: 'wait', seconds: 0.8 },
+    { do: 'say', text: "Ves runs her hand down the edge of it. There are ridges across it like the grain of wood, and along its rim a sheen like oil on water. Not red. Not gold." },
+    { do: 'say', who: 'ves', text: "{surprised}...That's not a door." },
+    { do: 'say', who: 'ves', text: "{thoughtful}It's a scale." },
+    { do: 'face', who: 'bramble', at: 'ves' },
+    { do: 'say', who: 'bramble', text: "{thinking}Off a fish?" },
+    { do: 'face', who: 'ves', at: 'bramble' },
+    { do: 'say', who: 'ves', text: "{bored}A very big fish." },
+    { do: 'camera', to: { x: 30, y: 10 } },
+    { do: 'wait', seconds: 0.9 },
+    { do: 'say', text: "Once you've seen one, you see them all: black shapes lying in the dust right across the field, in one long curving line, as if something went through here once and they dropped off it as it went." },
+    { do: 'wait', seconds: 1 },
+    { do: 'camera' },
+    { do: 'act', who: 'bramble', act: 'shiver' },
+    { do: 'say', who: 'bramble', text: "{scared}...Ferris said dragon." },
+    { do: 'face', who: 'ves', at: 'bramble' },
+    { do: 'say', who: 'ves', text: "{bored}Ferris says a lot of things." },
+    { do: 'act', who: 'ves', act: 'look' },
+    { do: 'wait', seconds: 0.6 },
+    { do: 'say', who: 'ves', text: "{worried}...Stay close, though." },
+    { do: 'walk', who: 'bramble', to: { x: 20, y: 9 }, pace: 40 },
+  ],
+};

@@ -1,0 +1,132 @@
+# THE WATCH (draft, 24 November 2026): chapter 6, area 9a, the hub on the High Downs (rooms wt_*). The
+# fire-wardens' tower and its yard, the bunkhouse and the cloche garden. The Watch's log never shows a year:
+# its pages say only "Years later." Nobody here remembers or tells of anyone who passed this way before.
+# A section with _ves or _bramble after its name is that companion answering, after; a number after it
+# ([log_book 2]) is what it says the second time you look.
+
+# --- The yard ---
+[tower]
+The Watch: a round tower of knapped flint on the highest down, its door under a stone carved with a flame. There's been somebody up it every night for a hundred years.
+
+[bunkhouse_front]
+The west cottage, low under its thatch. The door's on the latch.
+
+[east_cottage]
+The east cottage. Washing on a line inside the window, out of the ash.
+
+[water_butt]
+A water butt, half full of rain. Grey rain. You wouldn't drink it.
+
+[yard_cloche]
+A glass bell over a lettuce. A lettuce! Green as anything.
+
+[yard_cloche_bramble]
+{glee}It's in a little HOUSE!
+
+[hurdles]
+Sheep hurdles, stacked by the wall. Kept mended, in case.
+
+# --- The tower ---
+[log_book]
+THE LOG BOOK of the Watch. It's huge, and the first pages are brown. Somebody has opened it at the beginning for you.
+
+"Fine and clear. Wind westerly. All quiet on the downs."
+
+"Afternoon. Smoke under the mountain, east, lit from under like a forge door: orange, gold. Lit Beacon Hill. Lit the Twins. It came faster than the beacons."
+
+"Night. The whole of the east is burning. Nobody came up the road."
+
+[log_book 2]
+The pages after that are all short. The same few words, in a different hand every so often.
+
+"Ash. Wind westerly." "Ash." "Orange again, over the mountain." "Ash. Orange again." "Orange again."
+
+Then a line ruled across the page, and in the margin: "Years later."
+
+[log_book 3]
+"Years later." "Orange again." "Washed the cloches." "Years later." "Nettle born. Orange again."
+
+The last pages are all in one small hand. "Orange again." "Orange again. Twice this week." "Orange again. Every week, now."
+
+You turn to the last page. The ink is still wet. "Visitors, out of the white. Three. Wiped their feet."
+
+[log_book_ves]
+{thoughtful}...There's no year on any of it. Not one.
+
+[log_book_bramble]
+{surprised}They wrote down the WEATHER. Every day.
+
+[then_board]
+A picture on the wall, old, the paint gone soft: the downs green under a blue sky, the beacons on the tops, and on the hill across the valley, galloping, a white horse.
+
+[then_board_bramble]
+{surprised}That's the hill across from here! There's a HORSE on it!
+
+[then_board_ves]
+{thoughtful}Was. Under all that, maybe.
+
+[telescope]
+A brass telescope on a wooden stand, pointed east out of the window. Through it: the red glow on the clouds, very close; and nearer, across the valley, a long grey hillside.
+
+[tower_wall]
+Whitewashed chalk. Somebody has marked the heights of children on it in pencil, a long way up, generations of them.
+
+# --- The bunkhouse ---
+[coats]
+The wardens' coats, on pegs along the wall, one for each who kept the Watch. The oldest has faded almost white. The newest is still dark blue, and it's small.
+
+[coats_ves]
+{thoughtful}...That last one's Nettle's. Somebody's already made it.
+
+[bunk_stove]
+The stove, kept in. It never goes out, the same as the beacon on the tower.
+
+[bunk]
+A bunk with a grey blanket, made up tight. Somebody sleeps in it in the day.
+
+[bunk_table]
+A table with a jigsaw on it, nearly done. A picture of the sea.
+
+[bunk_wall]
+Whitewashed chalk walls, and a window looking out at nothing but sky.
+
+# --- The cloche garden ---
+[cloche]
+A glass bell over something green. Every one of them is green. Somebody comes out here every day and lifts each one, and puts it back.
+
+[cloche_bramble]
+{glee}Ves. VES. It's green under ALL of them.
+
+[garden_butt]
+A water butt full of grey rain. Nettle says the cloches don't like it.
+
+# --- The tiles (the yard and the garden are out on the down) ---
+[dn_down]
+Short turf on the top of the down, blown pale, and the wind going over it.
+
+[dn_chalk]
+A face of white chalk with a row of black flints set in it, like a row of eyes.
+
+[dn_sarsen]
+A sarsen: a big grey stone lying on the down like a sleeping sheep.
+
+[dn_flints]
+A heap of fallen flints.
+
+[dn_wall]
+The Watch's wall is knapped flints set in chalk, mended and mended again.
+
+[dn_bank]
+A chalk bank, turfed over.
+
+[dn_deep]
+Deep drift.
+
+[dn_pond]
+Clean water.
+
+[dn_scarp]
+The edge.
+
+[dn_horse_line]
+The drift lies flat here.

@@ -1,0 +1,72 @@
+# GUSTLING (draft, 24 November 2026)
+# A little whirlwind of ash off the High Downs, knee high, two round eyes and a grin going round and
+# round with it. It giggles. Numbers live in src/data/enemies/gustling.js.
+
+[intro]
+A twist of ash comes skipping over the turf, giggling, and stops in front of you. It doesn't stop spinning. A GUSTLING!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+GUSTLING spins on the spot. Its eyes come round to the front every so often to check you're still there.
+
+GUSTLING giggles. It sounds like wind in a keyhole.
+
+GUSTLING has picked up a harebell from somewhere. It goes round and round with it.
+
+GUSTLING leans one way, then the other, the way a spinning top does just before it doesn't.
+
+Smells of dry chalk and somewhere far away.
+
+[flavor: low]
+GUSTLING is wobbling. It has gone a bit thin round the middle.
+
+[flavor: spareable]
+GUSTLING spins slowly now, in a friendly sort of way, and isn't throwing anything.
+
+# Said in a speech bubble before each attack.
+[taunts]
+hee hee
+
+wheee
+
+Round!
+
+hee!
+
+Catch me!
+
+Whoosh.
+
+[talk: Inspect]
+GUSTLING - HP 32300
+A little whirlwind of ash. Blows the whole box sideways, spins out arms of flakes, sends a dust devil after you, and flings flints on the wind. Lean into it.
+
+[talk: Spin round too]
+You turn round on the spot, once, twice, three times. GUSTLING is delighted. You are dizzy. It's a fair trade.
+
+[talk: Giggle back]
+You laugh at it. GUSTLING laughs back, louder. Neither of you is sure what's funny. It doesn't matter.
+
+[talk: Stand very still]
+You stand still and let it blow round you. GUSTLING goes round you twice, very carefully, and tidies the ash off your boots.
+
+[victory]
+GUSTLING unwinds, slower and slower, and falls down as a little heap of ash. Its eyes blink once on top of the heap and go out. A small corked bottle lies in it, whistling faintly.
+
+[pacified]
+GUSTLING spins away over the turf, giggling, and is a long way off before you hear the end of it.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella into the wind and lets {foe} spin it like a top. {foe} has never had a toy. It doesn't give it back for ages.
+
+Ves tells {foe} she used to be a lot like it, all wind and no manners. {foe} giggles. Ves says it isn't that funny.
+
+Ves holds her hat on. {foe} tries very hard to take it anyway. That's the game, apparently.
+
+[bramble_talk]
+Bramble spins round as fast as he can, falls over, and lies there laughing. {foe} goes round and round him like a dog.
+
+Bramble asks {foe} if it gets dizzy. {foe} stops, to think about it, and falls over.
+
+Bramble blows on {foe} as hard as he can. {foe} blows back. Bramble's hair stands straight up and stays there.

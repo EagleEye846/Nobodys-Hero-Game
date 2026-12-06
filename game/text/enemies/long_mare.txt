@@ -1,0 +1,151 @@
+# THE LONG MARE (draft, 24 November 2026): the High Downs' midboss. The great white horse cut into the
+# hillside facing the Watch, long before the town, and scoured clean every few years so she could be seen
+# for miles. The ash buried her and nobody came. Uncovered, she gets up out of the hill: only her lines.
+# Proud, lonely, angry at being forgotten, and furious that you uncovered her only to look. The hero never
+# speaks, so every TALK is something he does. Numbers live in src/data/enemies/long_mare.js.
+#
+# A section with ": whole_hill" after its name is used in her second phase (from half her HP) instead of
+# the plain one. [phase: whole_hill] sections are said as that phase starts: plain ones in the battle
+# panel, "vesper" ones by Ves in her box, "foe" ones by her in speech bubbles.
+
+# Said in speech bubbles during her entrance, after her title card.
+[boss_intro]
+A HUNDRED
+YEARS.
+
+And you came
+to LOOK.
+
+[intro]
+The lines of chalk lift off the hillside and stand up, and the turf comes up with them. THE LONG MARE!
+
+[flavor]
+THE LONG MARE gallops on the spot, and the hill gallops with her. She is only lines. She doesn't need anything else.
+
+There is still ash in the lines of her back. She shakes, and some of it comes away, and some of it doesn't.
+
+THE LONG MARE's one round eye is fixed on you. There's a tuft of grass growing in the middle of it.
+
+Far across the valley, the Watch's tower stands on the highest down. THE LONG MARE doesn't look at it. She knows where it is.
+
+Smells of cut turf, and chalk dust, and a summer.
+
+[flavor: whole_hill]
+The whole hillside is moving. THE LONG MARE is not on it any more. She is it.
+
+Ash pours off her lines like water off a horse come out of a river.
+
+THE LONG MARE's eye has gone white and hard as a stone.
+
+[flavor: low]
+THE LONG MARE's lines are blurring at the edges. She gallops anyway.
+
+[flavor: spareable]
+THE LONG MARE has slowed to a walk. Her lines are clean, and white, all the way along.
+
+# Said in a speech bubble before each attack.
+[taunts]
+LOOK, then.
+
+Is this
+the view?
+
+They came
+every seven
+years.
+
+With
+SPADES.
+
+Nobody
+came.
+
+[taunts: whole_hill]
+I am
+the HILL.
+
+GALLOP!
+
+You
+FORGOT.
+
+# Low on HP.
+[low_hp]
+Not
+yet.
+
+[low_hp: whole_hill]
+I will NOT
+be buried
+twice.
+
+[no_escape]
+The hill runs on under your feet, and there's nowhere off it.
+
+[phase: whole_hill]
+THE LONG MARE rears, and the hillside goes up with her: the turf, the drift, the whole hill, galloping.
+
+[phase: whole_hill vesper]
+{scared}She's taking the HILL with her!
+
+{determined}...Hold on to something. Anything green.
+
+[phase: whole_hill foe]
+THE WHOLE
+HILL.
+
+# Her finale's line, said as it begins.
+[finale foe]
+SEE ME FROM
+THE TOWER.
+
+[talk: Inspect]
+THE LONG MARE - HP 122000
+The white horse of the downs. Draws her lines across the box, gallops on the beat, strikes flint from her hooves, peels up the turf. Clean, she might lie down.
+
+[talk: Scour her lines]
+Ves gusts along the line of her back, and the last of the ash lifts off and goes away on the wind. The chalk under it is white as new.
+
+[talk: Scour her lines: whole_hill]
+Ves gusts at her through the storm of it, and a stretch of her line comes up white. THE LONG MARE stops, mid-stride, as if she's been touched.
+
+[talk: Look at her properly]
+You stop, and look at her: not at the hill, at her. The long sweep of her back, the beak of her head, the legs that don't join on. Nobody drew a horse like that before. THE LONG MARE holds still for you.
+
+[talk: Say her name]
+You say it out loud, to the hill: the Long Mare. It's what they call her at the Watch. She hasn't heard it said in a hundred years.
+
+[talk: Pull the weeds from her eye]
+You reach up and pull the tuft of grass out of the middle of her eye. She blinks. It's the first time she's blinked since the fire.
+
+[talk: Stand where the folk stood]
+You go and stand at the bottom of the hill, where the folk would have stood with their spades, and look up at her. That's where you're meant to see her from.
+
+[talk: Admire the view]
+You turn round and admire the view. THE LONG MARE is incensed. SHE is the view.
+
+[talk: Step on her line]
+You step on her line. THE LONG MARE screams like a kettle. Of all the things to do.
+
+[talk: Hold on to the turf]
+You get down and hold on to the turf while the hill gallops under you. She feels you holding on. She slows, a little.
+
+[victory]
+THE LONG MARE's legs fold under her, one stroke at a time, and she lies back down into the hill. Her lines are still white. She is still there.
+
+[pacified]
+THE LONG MARE stands on the hill, clean, white, every line of her. Then she lies down into it, the way she was drawn, facing the tower.
+
+[vesper_talk]
+Ves tells {foe} she has very good lines. {foe} says she KNOWS. Ves says it doesn't hurt to hear it. {foe} doesn't argue.
+
+Ves gives {foe}'s tail a gust, just to see it fly. It flies. {foe} looks round at it, pleased in spite of herself.
+
+Ves tells {foe} she knows about being left somewhere to wait. {foe} says that's not the same. Ves says no, it isn't. It's close, though.
+
+[bramble_talk]
+Bramble tells {foe} she's the biggest horse he has ever seen, and the flattest. {foe} decides to take that as a compliment.
+
+Bramble pats {foe}'s line where he can reach it, like you'd pat a horse's neck. It's chalk. His hand comes away white. He pats her again anyway.
+
+Bramble asks {foe} what she eats. {foe} says SKY. Bramble says that's fair, there's a lot of it up here.

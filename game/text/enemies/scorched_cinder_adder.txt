@@ -1,0 +1,80 @@
+# SCORCHED CINDER ADDER (draft, 25 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/cinder_adder.js.
+
+[intro]
+A zigzag of white-hot embers on the glowing ground lifts its head. It was basking. You are in its light. A SCORCHED CINDER ADDER!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+SCORCHED CINDER ADDER glows redder when it moves. The air around it ripples.
+
+SCORCHED CINDER ADDER tastes the air. The air tastes of you. It does not approve.
+
+SCORCHED CINDER ADDER's zigzag glows from the head down to the tail, and back.
+
+SCORCHED CINDER ADDER would very much like you to go away so it can lie down again.
+
+SCORCHED CINDER ADDER sways. Its eyes do not.
+
+Smells of a hearthstone at night, after the fire has gone down.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+SCORCHED CINDER ADDER's zigzag is down to a few embers. It is holding its head up anyway.
+
+[flavor: spareable]
+SCORCHED CINDER ADDER has put its chin down on its coils. Its eyes are half shut.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Ssss.
+
+Hsss.
+Shade.
+
+...sss.
+
+Move.
+
+Warm.
+Mine.
+
+Tsk.
+
+# One section per TALK option.
+[talk: Inspect]
+SCORCHED CINDER ADDER - HP 48600
+A heath adder lying on warm ash. Slithers across in zigzags, strikes where its tongue has tasted, rings you round with shed skin and warms the ground under you. Look for the split in the skin.
+
+[talk: Move out of its sun]
+You step to one side so your shadow is not on it. The light comes back over its coils. SCORCHED CINDER ADDER blinks, slowly, which in an adder is very nearly a thank you.
+
+[talk: Warm a stone]
+You pick up a flat stone, hold it in your hands until it is warm, and set it down by SCORCHED CINDER ADDER. It looks at the stone a long while. Then it lays its chin on it.
+
+[talk: Lie down too]
+You lie down on the warm ash a little way off and say nothing. SCORCHED CINDER ADDER watches you do it. You are both basking now. It seems to think this is only right.
+
+# How the fight ends.
+[victory]
+SCORCHED CINDER ADDER lays its head down on the ash. The zigzag goes out from the tail up, ember by ember. Where it lay, something curled and black is left behind.
+
+[pacified]
+SCORCHED CINDER ADDER uncoils, slides past your feet without a look, and settles down again somewhere further on, where the ash is warmer and nobody is standing in the way.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella and holds it so it casts no shadow at all on {foe}, which takes some doing. She doesn't mention how hard it is. {foe} notices anyway.
+
+Ves tells {foe} she also dislikes being woken up, and that most people who do it deserve what they get. {foe} looks at you.
+
+Ves sits on a stone near {foe} and says she'll keep a lookout while it naps. She means it. She looks very stern about it.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble tells {foe} he is not scared of snakes at all, from quite far behind you. {foe} flicks its tongue. Bramble says that was a nice wave.
+
+Bramble asks {foe} why it's called an adder. {foe} doesn't know. Bramble says maybe it's good at sums. He offers it a sum. It does not want a sum.
+
+Bramble scoops warm ash into a little nest for {foe}, very fast, and then gets right back behind you. {foe} slides into it. Bramble is speechless, which is a first.

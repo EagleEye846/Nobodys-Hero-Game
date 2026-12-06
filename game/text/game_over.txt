@@ -1,0 +1,68 @@
+# The line under GAME OVER when a boss or story fight beats you, by the
+# enemy's id (the name of its file in src/data/enemies/). A boss phase's own
+# `gameOver` line (in the enemy's text file) comes first; with neither, the
+# game says "Your light flickered out."
+# Short: two lines at most on the screen. The hero never speaks.
+
+# Chapter 1
+[taper]
+Taper's flame steadies. She goes back to her humming.
+
+# Chapter 2
+[great_bat]
+The roost goes quiet. A hundred small eyes close again.
+
+[usurper]
+He doesn't look back. The stolen blade goes on casting its shadow.
+
+# Chapter 3
+[tatterwight]
+The leaves settle over you, round and round, and still.
+
+[warden]
+The WARDEN lowers its sword and goes back to waiting.
+
+[the_hush]
+The wood goes quiet again. It is very good at that.
+
+# Chapter 4
+[rumbold]
+The curtain comes down. Nobody claps.
+
+# Chapter 5
+[dowager_crab]
+Ves: "Up. I'm not apologising to a crab for you."
+
+[old_gulper]
+Old Gulper rubs his jaw on the bell and goes back to sulking.
+
+[corrie]
+The tide doesn't wait. Get up.
+
+# Added overnight 2026-11-22 (draft)
+[tally]
+QUIRE ticks you off the Register. "Not present. Not present. Not present."
+
+[pudding]
+The OLM pours the tea, the cup goes cold, and nobody asks for more.
+
+[captain_tarry]
+"Hands to the pumps, lad. Oh. No hands."
+
+[fairweather]
+MADAM FAIRWEATHER laughs, gaily, until the umbrellas stop spinning.
+
+[the_lum]
+The LUM settles back onto its hearthstones. The road stays shut.
+
+# (draft) The Heath Hart, the Ash Road's mini-boss in place of the Lum.
+[heath_hart]
+The old stag lies back down across the road.
+
+# (draft) The Barrow Tortoise, the buried woods' midboss.
+[barrow_tortoise]
+The old tortoise settles back under the ash. Its garden goes on growing.
+
+# (draft) The Cinderwyrm, chapter 6's main boss.
+[cinderwyrm]
+The cave goes dark again, all but one green eye.

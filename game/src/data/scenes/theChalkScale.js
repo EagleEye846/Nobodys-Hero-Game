@@ -1,0 +1,53 @@
+// THE CHALK SCALE (draft, 23 November 2026): the last sign of the six (el_chalk_scale, the trigger at row 11,
+// x 13-16). A scale stood against the rock with the child's chalk on it: herself in front, the other five
+// behind her drawn faintly, and ahead of them all a great dark scribble with a mouth. Her chalk at the foot,
+// worn to nothing. Quiet. Nobody knows what happened to her and nobody guesses. Bramble's line answers her
+// list at the last fire. No monsters in the room. Walks keep to x 13-17, rows 5-11.
+export const THE_CHALK_SCALE = {
+  id: 'the_chalk_scale',
+  room: 'el_chalk_scale',
+  once: true,
+
+  actors: [
+    { id: 'ves', look: 'prop:vesper_stand', x: 13, y: 12, portrait: 'vesper', plays: 'vesper' },
+    { id: 'bramble', look: 'prop:bramble_stand', x: 16, y: 12, portrait: 'bramble', plays: 'bramble' },
+  ],
+
+  steps: [
+    { do: 'walk', who: 'player', to: { x: 15, y: 8 }, pace: 40 },
+    { do: 'walk', who: 'ves', to: { x: 14, y: 8 }, wait: false },
+    { do: 'walk', who: 'bramble', to: { x: 16, y: 8 } },
+    { do: 'face', who: 'player', dir: 'up' },
+    { do: 'face', who: 'ves', dir: 'up' },
+    { do: 'face', who: 'bramble', dir: 'up' },
+    { do: 'camera', to: { x: 15, y: 5 } },
+    { do: 'wait', seconds: 0.8 },
+    { do: 'say', text: "Against the rock at the back of the hollow, a scale stands on its edge. Somebody has drawn on it." },
+    { do: 'walk', who: 'bramble', to: { x: 16, y: 6 }, pace: 34 },
+    { do: 'wait', seconds: 0.8 },
+    { do: 'say', who: 'bramble', text: "{thinking}...It's her. The one with the list." },
+    { do: 'say', text: "Chalk. A small figure in a cape, at the front, one arm held out. Behind her, five more, drawn so lightly they're hardly there. And ahead of them all, a great dark shape, gone over and over until the chalk ran out, with a mouth." },
+    { do: 'wait', seconds: 1.2 },
+    { do: 'act', who: 'bramble', act: 'crouch' },
+    { do: 'say', text: "At the foot of the scale lies the chalk, worn down to nothing." },
+    { do: 'wait', seconds: 1.6 },
+    { do: 'act', who: 'bramble', act: 'stand' },
+    { do: 'say', who: 'bramble', text: "{sad}She got all the way here." },
+    { do: 'wait', seconds: 1.4 },
+    { do: 'walk', who: 'ves', to: { x: 15, y: 6 }, pace: 34 },
+    { do: 'face', who: 'ves', dir: 'up' },
+    { do: 'wait', seconds: 1 },
+    { do: 'say', who: 'ves', text: "{tender}...She drew the others in behind her. So she wouldn't be on her own." },
+    { do: 'wait', seconds: 2 },
+    { do: 'face', who: 'bramble', at: 'ves' },
+    { do: 'act', who: 'bramble', act: 'nod' },
+    { do: 'say', who: 'bramble', text: "{determined}We're not on our own either." },
+    { do: 'face', who: 'ves', at: 'bramble' },
+    { do: 'act', who: 'ves', act: 'sigh' },
+    { do: 'say', who: 'ves', text: "{smile}...No. We're practically a crowd." },
+    { do: 'camera', to: { x: 28, y: 7 } },
+    { do: 'wait', seconds: 0.8 },
+    { do: 'say', text: "The smoke is thick here. To the east the mountain goes up into it and doesn't come out, and there's no red left in the sky. There's hardly any sky." },
+    { do: 'camera' },
+  ],
+};

@@ -1,0 +1,72 @@
+# CHOKEDAMP (draft, 24 November 2026)
+# A creature of smoke that drifted down a shaft into the Flint Pits a hundred years ago and never found the
+# way out. Two embers for eyes. A cough. Numbers live in src/data/enemies/fug.js.
+
+[intro]
+The air goes thick and grey and something in it coughs. Two little embers open in the smoke. A CHOKEDAMP rolls out of the dark!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+CHOKEDAMP rolls over and over itself, slowly, like something with nowhere to go.
+
+CHOKEDAMP coughs. It goes on for a while.
+
+CHOKEDAMP's edges curl. Bits of it wander off and come back.
+
+CHOKEDAMP's eyes glow a little brighter when it breathes in. It breathes in a lot.
+
+Smells like a chimney nobody has swept since before your grandad.
+
+[flavor: low]
+CHOKEDAMP has gone thin and tattered. You can nearly see through it.
+
+[flavor: spareable]
+CHOKEDAMP drifts about, pale and calm. It hasn't coughed for nearly a minute.
+
+# Said in a speech bubble before each attack.
+[taunts]
+*hkk*
+
+hhhhhhh
+
+*cough*
+
+HKK-HKK
+
+...hhh...
+
+*wheeze*
+
+[talk: Inspect]
+CHOKEDAMP - HP 45500
+Smoke with a cough. Tightens rings of smoke round you, coughs soot across the box, fills it from the edges till there's only a pocket of air round you, and opens eyes in the smoke that spit sparks.
+
+[talk: Pat its back]
+You pat it on the back, or where its back would be. Your hand goes in. CHOKEDAMP coughs, hard, and something comes up. It seems to feel better.
+
+[talk: Point the way out]
+You point up, the way you came. CHOKEDAMP looks up. It looks at you. It looks up again for a long, long time.
+
+[talk: Hold your breath]
+You hold your breath and stand very still in it. CHOKEDAMP drifts round you and through you and doesn't find anything to cough at. It's pleased with you.
+
+[victory]
+CHOKEDAMP coughs once more, quietly, and thins away to nothing. The two embers are the last to go. On the floor where it was, a paper twist of white mints, smelling of smoke.
+
+[pacified]
+CHOKEDAMP drifts up and up and finds a crack in the roof that you'd never have seen, and goes up it, thin and pale and pleased, like smoke that's found a chimney.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella and fans {foe}, slowly, like airing a room. {foe} goes lighter and paler and very still. It has never been aired.
+
+Ves tells {foe} it needs to get out more. {foe} agrees completely. Neither of them knows how.
+
+Ves holds her nose. {foe} sees, and goes a bit smaller, and Ves feels bad about it and lets go of her nose.
+
+[bramble_talk]
+Bramble breathes in a big lungful of {foe} to see what it's like. He coughs for a long time. {foe} coughs with him, to keep him company.
+
+Bramble blows a smoke ring at {foe} with {foe}'s own smoke. {foe} is amazed. It has never seen itself from outside.
+
+Bramble asks {foe} if it was a fire once. {foe} thinks about it. Its eyes go a little brighter.

@@ -1,0 +1,12 @@
+# Between chapters: shown after the Chapter Three credits, once you've walked
+# through the Hero's Gate with Ves.
+
+[title]
+THE SEARCH
+
+[subtitle]
+Chapter Three complete
+
+# (draft)
+[neutral]
+Somewhere up the valley, a boy with a hatchet has made up his mind about going home.

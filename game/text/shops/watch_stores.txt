@@ -1,0 +1,76 @@
+# THE WATCH STORES (draft, 24 November 2026): Tor, a barn owl, Warden Mabb's son, behind a trestle under
+# the cottage eaves in the Watch's yard (wt_yard). Steady, a bit solemn, a dry way with him; he's on the
+# night watch and it's the middle of his day, so he's sleepy and polite about it. Each section is one line
+# of his, shown in the shop's text box. Sections starting with "talk:" become topics under TALK.
+
+[greeting]
+Visitors. Up here. Mother will want it written in the book. Wipe your feet.
+
+[greeting 2]
+Back again. Mind the cloches on the way through.
+
+[greeting 3]
+You. Good. Something to put in the book that isn't weather.
+
+[menu_prompt]
+What'll it be?
+
+[buy_prompt]
+Coats for the wind, pikes for the beacons, greens off the garden. Greens are dear. They're green.
+
+[sell_prompt]
+We'll take what's useful. Most things are, up here.
+
+[talk_prompt]
+Talk? I'm meant to be asleep. Go on, then.
+
+[bought]
+There. Look after it. It's looked after us.
+
+[bought_item]
+Eat it while you're stood still. The wind takes everything up here.
+
+[sold]
+That'll do for something. Everything does, eventually.
+
+[nothing_to_sell]
+Nothing? Then you're travelling light. Good. It's a long way down the other side.
+
+[cant_sell]
+You've got that on. Take it off first, with C.
+
+[owned]
+You've already got one. Nobody needs two up here.
+
+[wont_fit]
+That's not your size. Who's it for?
+
+[too_poor]
+Short. Come back when you're not. We'll still be here. We always are.
+
+[bought_stored]
+No room in your bag, so it's gone to your chest, the next one you come to.
+
+[bag_full]
+Bag's full and the chest's full. Eat something.
+
+[farewell]
+Go careful on the tops. Keep the beacons in sight.
+
+[talk: The Watch]
+The fire-wardens' tower. Somebody's been on it every night since before the fire. Mother, now. Me, after. Then Nettle. We sleep in the day and watch at night. That's the job.
+
+[talk: Watching for?]
+Fire, it used to be. Now mostly the sky. Some nights the clouds over the mountain go orange. Forge-orange. Mother counts them. It's in the book.
+
+[talk: Have you been east?]
+No. We watch. That's the job. Going is somebody else's.
+
+[talk: The greens]
+Under the glass in the garden. Lettuce, beans, a little apple. The downs were green once, so we keep some green, for when it's wanted again. Somebody's got to have the seed.
+
+[talk: Beacon Hill]
+Somebody lit Beacon Hill the other night. First time in a hundred years. Mother saw him through the glass: a little fox in a great many coats, stood by the fire with his arms up. A proper hero. She's put him in the book.
+
+[talk: The horse]
+There was a horse on the hill across the way. White. Folk used to go up every seven years and scour her, so she'd stay. Then the ash came. She's under there somewhere. Mother still looks.

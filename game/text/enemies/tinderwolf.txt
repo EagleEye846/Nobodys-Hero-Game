@@ -1,0 +1,76 @@
+# TINDERWOLF (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/tinderwolf.js.
+
+[intro]
+Ash shifts on the slope, and a wolf made of it stands up. Two embers open in its head. A TINDERWOLF!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+TINDERWOLF circles, low. Its paws don't make a sound on the ash.
+
+TINDERWOLF's cracks glow brighter when it breathes.
+
+Somewhere off in the hills, another one answers it.
+
+TINDERWOLF watches you with both embers.
+
+Smells of a fire that went out a long time ago.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+TINDERWOLF is shedding ash with every step. The glow in its cracks is going dull.
+
+[flavor: spareable]
+TINDERWOLF has stopped circling. It's sitting down, watching you, its ears up instead of back.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Grrrr.
+
+*sniff sniff*
+
+Ahrooo!
+
+*snap*
+
+...
+
+Hrrr.
+
+# One section per TALK option.
+[talk: Inspect]
+TINDERWOLF - HP 55900
+A wolf of packed ash with ember eyes. Hunts in packs: lunges and claws, howls in rings, runs trails of embers, and circles you.
+
+[talk: Stand your ground]
+You plant your feet and don't step back. TINDERWOLF stops circling. It looks at you a long time. Its ears come up.
+
+[talk: Show your hands]
+You hold your hands out, open, empty. TINDERWOLF sniffs them from as far off as it can. It smells nothing it needs to bite.
+
+[talk: Howl]
+You throw your head back and howl. It isn't a good howl. TINDERWOLF tilts its head, and after a moment, howls with you, to show you how.
+
+# How the fight ends.
+[victory]
+TINDERWOLF's legs give, and it slumps, and comes apart into a drift of ash. Two embers glow in it for a while, then go out. In the ash there's a fang.
+
+[pacified]
+TINDERWOLF sits, lowers its head to you, and then it's off up the slope, low and fast, back to the pack.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves holds her umbrella out flat and lets {foe} sniff the handle. It sneezes ash all over it. Ves says that's fair.
+
+Ves tells {foe} to sit. {foe} doesn't. Ves tells it again in exactly the same voice. It sits.
+
+Ves points out to {foe} that it's very thin and should eat more. {foe} looks at Bramble. Ves takes that back.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if it's a good boy. {foe} doesn't know. Bramble tells it it is. Its tail moves, once.
+
+Bramble howls. It's a much better howl than yours. {foe} looks round to see which wolf it was.
+
+Bramble holds out his bare hand to {foe}'s glowing nose. It's warm. Bramble says it's like a puppy that's a fireplace.

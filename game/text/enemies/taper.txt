@@ -1,0 +1,109 @@
+# MOTHER TAPER, blocking the way out of the Ruins.
+# Numbers (HP, damage, how much each TALK option calms her) live in
+# src/data/enemies/taper.js.
+
+# Said in speech bubbles during her entrance, after her title card. Lines written
+# together (no blank line between) share a bubble; a line starting with
+# ... waits for a bubble of its own, and words that won't fit run on into
+# the next.
+[boss_intro]
+Alright, sprout.
+I'll be as gentle as I can.
+
+But I won't make it easy.
+Not when it's you.
+
+[intro]
+TAPER stands before the door, her flame trembling.
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+Taper's flame leans toward you, then away.
+
+Taper is humming under her breath. It sounds like a lullaby.
+
+Wax runs down Taper's face. It might be tears.
+
+Smells like candle smoke and warm soup.
+
+Taper keeps glancing at your scraped knees.
+
+Taper's flame is the smallest you've seen it.
+
+# Said in a speech bubble before each attack, picked at random. Lines written
+# together (no blank line between) share a bubble; a line starting with
+# ... waits for a bubble of its own, and words that won't fit run on into
+# the next.
+[taunts]
+Please, sprout.
+Just come home.
+
+I've lost more than I can bear.
+Not you as well.
+
+Out there isn't a garden.
+Nobody will tend you out there.
+
+There's a light out there that calls.
+It called them all.
+
+I'm not angry, sprout.
+I'm frightened.
+
+Duck, sprout!
+...Sorry. Sorry. Habit.
+
+# One section per TALK option. The names after "talk:" must match the TALK
+# options in src/data/enemies/taper.js.
+[talk: Check]
+TAPER - HP 320
+The oldest candle in Candlehollow. She's burning herself down to keep you safe.
+
+[talk: Ask about the garden]
+You ask what she's planting next spring.
+Her flame brightens. "Moonbells... You could help me plant them..."
+
+[talk: Stand your ground]
+You don't step back. Not one inch.
+Taper's flame flickers. "...When did you get so tall?"
+
+[talk: Take her hand]
+You reach for her hand... but she's a candle. She hasn't got one.
+Her flame goes pink. "...Oh, sprout. Just stay close, then."
+
+# Said when you try to RUN.
+[no_escape]
+Taper is standing in front of the only door.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+Taper's flame gutters... and goes out.
+
+[pacified]
+Taper's flame settles. "...Alright, sprout. Alright. Go and grow."
+
+# (draft, 23 November 2026) More TALK options. Kind ones raise MERCY, the
+# last two backfire (they cost MERCY), and one only shows who she is.
+[talk: Show her your scraped knees]
+You pull up your trouser legs and show her the scrapes, one at a time, like a collection.
+Taper makes a small, horrified noise. "Oh, sprout. Who let you do that to yourself?" Her flame goes soft and orange. She can't stop herself fussing.
+
+[talk: Hum the lullaby]
+You hum the tune she's been humming. You get it wrong at first, and she corrects you, very quietly, and you try again.
+By the third time round, she is singing it with you. Her flame sways in time.
+
+[talk: Sit by a candle]
+You sit down on the floor beside one of the small flames, and warm your hands, as if you've nowhere else to be.
+"...They used to sit just like that," Taper says. "Before." She doesn't say before what.
+
+[talk: Look at the empty places]
+Along the wall, a row of little places is set out: a bowl, a spoon, a folded napkin, each with a stub of candle, each as tidy as the last.
+You count them. Taper watches you count. "I haven't cleared a single one," she says. "Not one."
+
+[talk: Take a step toward the door]
+You take one step toward the door she's guarding.
+Taper's flame leaps up the wall. "NO. Not that way, sprout, not that way." The whole room gets hotter, and she doesn't seem to notice she's shouting.
+
+[talk: Snuff a small flame]
+You pinch out one of the candles that's burning along the floor.
+It goes dark with a tiny hiss, and Taper's flame turns white. "That was somebody's. That was somebody's, and you PUT IT OUT." It will take her a while to forgive that.

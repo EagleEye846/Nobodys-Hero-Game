@@ -1,0 +1,72 @@
+# THE ASH ROAD STALL (draft): a peddler's wagon on the Ash Road, run by someone who sells to anyone still
+# walking. Dry, patient, unsurprised by anything. Each section is one line of the shopkeeper's, shown in the
+# shop's text box. Sections starting with "talk:" become topics under TALK.
+
+[greeting]
+Road's long. Stall's here. Take what you need and leave what you don't.
+
+[greeting 2]
+Back again. The road does that to people.
+
+[greeting 3]
+You know where everything is. So do the crows.
+
+[menu_prompt]
+Well?
+
+[buy_prompt]
+Bread, pie, ham. Blades and coats for the three of you. Nothing's cheap, but nothing's burnt, either.
+
+[sell_prompt]
+Selling? Show me. I buy anything that'll still be good tomorrow.
+
+[talk_prompt]
+I've got the time. The ash isn't going anywhere.
+
+[bought]
+There. That'll last you to the next stop.
+
+[bought_item]
+Eat it before it cools. It's the only warm thing for a mile.
+
+[bought_skill]
+Hm. Sold you a bit of sense, then. That's rare out here.
+
+[skill_sold_out]
+That's all the sense I've got. The rest blew away.
+
+[sold]
+Fair. It goes on the wagon.
+
+[nothing_to_sell]
+Nothing? Then buy something. Don't stand in the draught.
+
+[cant_sell]
+You're wearing that. Take it off first, with C.
+
+[owned]
+You've got one of those already. They don't come in pairs.
+
+[wont_fit]
+Not for you, that. Whose is it meant for?
+
+[too_poor]
+Short on coin. It happens. The road pays out eventually.
+
+[bought_stored]
+Your bag's full, so I've sent it to your chest, by the next lamp you find.
+
+[bag_full]
+Bag's full, chest's full. Eat something. Right here.
+
+[farewell]
+Mind the cracks. The hot ones.
+
+[talk: Who are you?]
+Someone with a wagon. There used to be more of us on the road. Now there's the wagon, and the road, and you.
+
+[talk: The road]
+It goes where it always went. It's just that nobody's at the other end now.
+
+[talk: The ash]
+Falls when it falls. I've given up asking why. You wipe the stock down.

@@ -1,0 +1,80 @@
+# BELL MOTH (draft)
+# A big moth from Cinderford's bell tower, its wings shaped like bells and
+# dusted with soot. It rings without a sound.
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/bell_moth.js.
+
+[intro]
+Soot comes down like snow. Above you, two bronze bells open and close on a body of grey fur. A BELL MOTH!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+BELL MOTH's wings swing down. You feel the toll in your teeth. You hear nothing.
+
+The clappers under its wings sway, and stop, and sway.
+
+BELL MOTH circles your head, the way it circles the empty belfry.
+
+Soot sifts off its wings and settles on your shoulders like a grey coat.
+
+Smells of cold bronze, old rope and a church after everyone has gone home.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+BELL MOTH's wings are flapping out of time. It keeps them going.
+
+[flavor: spareable]
+BELL MOTH has landed on your shoulder. Its wings are still, for once.
+
+# Said in a speech bubble before each attack.
+[taunts]
+...
+
+(dong)
+
+(dong)
+(dong)
+
+Ten to
+four.
+
+Hush.
+
+Listen.
+
+# One section per TALK option.
+[talk: Inspect]
+BELL MOTH - HP 14300
+A moth from the bell tower, its wings like bells. Drops scales like little bells, tolls silent chimes, spins soot and sends a curtain of moths. Every ring has a gap.
+
+[talk: Listen]
+You stand still and listen, very hard. BELL MOTH tolls, silently, right by your ear. You don't hear it. You nod anyway, as if you did. It tolls again, delighted.
+
+[talk: Hum a note]
+You hum a low note, about where a big bell would sit. BELL MOTH stops dead in the air. Then it flaps, slowly, in time with you.
+
+[talk: Hold up your light]
+You hold your light up in the soot. BELL MOTH comes round it in slow loops, bronze in the glow, the first light it has seen since the tower went dark.
+
+# How the fight ends.
+[victory]
+BELL MOTH folds its wings like two bells being let down, and drops into the soot. A little heap of grey dust is left, glittering faintly.
+
+[pacified]
+BELL MOTH rises up and away, back towards the tower, tolling as it goes. You still can't hear it. It doesn't seem to mind.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella under {foe} so the soot doesn't land on you. It lands on her umbrella instead. She says that's what it's for.
+
+Ves tells {foe} she grew up near a chapel bell, and it was always flat. {foe} tolls at her. Ves says that one was very nearly in tune.
+
+Ves holds very still and lets {foe} land on her umbrella. It sits there like a little brass ornament. She doesn't move. It's quite a long while.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble rings an imaginary bell for {foe}, very loudly: DONG. {foe} flutters round his head, thrilled. It's the first time anyone's rung back.
+
+Bramble asks {foe} what time it is. {foe} tolls four times, very nearly. Bramble says that's close enough.
+
+Bramble tries to count {foe}'s chimes on his fingers. He runs out of fingers. {foe} keeps going.

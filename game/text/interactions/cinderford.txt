@@ -1,0 +1,325 @@
+# CINDERFORD (chapter 6, area 7, rooms fd_*): the old market town on the ford, black, roofless, empty.
+# (draft, 25 November 2026) Everything here is a draft.
+
+[gold_pouch_empty]
+An empty purse, stiff with soot.
+
+[chest_empty]
+Nothing left in it but the smell of a hundred years.
+
+[heap]
+A heap of soft grey ash, blown in off the river and piled up against whatever stopped it.
+
+[windpost]
+A post with a long rag tied to the top. The rag streams out down the street, telling anyone who looks which way the wind is going.
+
+[windpost_reset]
+The rag drops, flutters, and swings round. The wind comes back up the street, lifts the ash, and lays it down again where it was.
+
+[house_front]
+A house front of black stone. The roof went a long time ago. The front stayed, out of habit.
+
+[window]
+An empty window. No glass, no frame. The soot has gone up the wall over it like a held breath.
+
+[wall_top]
+The tops of the walls. Inside them, where the rooms were, there's only ash and fallen beams.
+
+[shopfront]
+A shopfront, wide open. The painted board over it has faded to a colour and the ghost of a name.
+
+[masonry]
+Fallen stone, squared and dressed. It was part of somebody's house.
+
+# --- The water gate ---
+[portcullis]
+The portcullis is stuck half down, its iron teeth a foot off the road. Too low to get under. Too heavy to lift.
+
+[portcullis_open]
+The portcullis grinds up into the arch. Somewhere in the winch the chain is already starting to slip.
+
+[winch]
+A great winch, its chain wound round a drum. The handle's stiff, but it turns. Where the pawl should be, there's a stump of rust.
+
+[portcullis_drops]
+The chain runs out with a roar and the portcullis slams back down. Nothing on the winch holds it up. Whoever winds it had better be quick.
+
+[quay_boat]
+A rowing boat, still tied up, full of ash. Somebody was going to bail it out later.
+
+[pillar_box]
+A red pillar box, the paint blistered black on the side the fire came from. Somebody has been emptying it. Recently.
+
+# --- The market place ---
+[market_cross]
+The market cross. Its clock stopped at ten to four.
+
+Ten to four. Nearly time to pack the stalls away.
+
+[stall]
+An empty stall frame, iron. A strip of its awning still hangs off one corner.
+
+[stall_scales]
+A stall frame with its brass weights still lined up on the board, smallest to biggest.
+
+[skylight]
+A skylight in the bank's roof, its glass long gone. It's very dark down there. It's a long drop, but not too long.
+
+[keeper_fire_cold]
+A ring of stones at the foot of the market cross. The ash in it is cold right through, as if it went out a long time ago.
+
+[keeper_fire_cold_bramble]
+{worried}I was minding it. I was!
+
+[keeper_fire_cold_ves]
+{bored}You were, Bramble. It just didn't want minding.
+
+[market_pouch]
+A purse, dropped behind a stall. Nobody came back to look for it.
+
+# --- The post office ---
+[pigeonholes]
+A wall of pigeonholes, every one labelled with a street. There are letters in most of them, sorted and squared off neatly.
+
+[counter]
+The counter. A brass scale, a pot of string, and a stamp worn smooth with use.
+
+[undeliverable]
+A tray marked UNDELIVERABLE. In it, one letter in very big handwriting: TO WHOEVER WRITES THE SONGS.
+
+On the back: "Re: the Seventh. Please spell it right." No stamp.
+
+# --- The terraces ---
+[fallen_stair]
+The stair up to the next terrace fell in. There's an iron ring over the wall, where a sign hung once.
+
+[terrace_pouch]
+A purse in the back of a house, under the hearthstone.
+
+# --- The bell tower ---
+[bell_fallen]
+The great bell, fallen all the way from the top and split from the lip to the shoulder. It doesn't ring. It won't.
+
+[beams]
+The tower's beams, fallen across the bottom in a heap. You could climb them.
+
+[tower_wall]
+The inside of the tower, black to the top. The floors went, the walls didn't.
+
+[tower_window]
+A window in the tower, a long slit. The light comes in thin.
+
+[belfry_pouch]
+A purse up in the belfry, wedged behind a beam. Whoever hid it didn't want it found from below.
+
+[belfry_view]
+From the belfry you can see the whole town. Every street. Every roof that isn't there.
+
+Nothing moves anywhere.
+
+# --- The dyers' row ---
+[dyers_shop]
+A dyer's shop. Its board says the name of a colour.
+
+[vat_blue]
+A dyer's vat, crusted inside with blue. Real blue. You'd forgotten.
+
+[vat_red]
+A vat crusted with madder red, dark as old brick.
+
+[vat_yellow]
+A vat crusted with weld yellow. Even after a hundred years it's nearly gold.
+
+[cloth_rail]
+Lengths of dyed cloth on a rail, faded down to the ghosts of their colours. They're still the brightest things in town.
+
+[blue_strip]
+On a nail in the post, a strip torn from a bolt of blue cloth. It was torn off a long time ago. Not as long as the fire.
+
+[hoist_rope]
+The old hoist rope you came down, hanging from the bell tower's door.
+
+# --- The guildhall ---
+[hall_wall]
+The guildhall's wall. There are pale squares on it where portraits hung.
+
+[hall_window]
+A tall window. The tracery is still in it, black, like a drawing of a window.
+
+[guild_painting]
+A painting of the hall the way it was: a roof of beams, the long table, and at the far end the dais, with a little flight of steps up to it right in the middle.
+
+[feast_table]
+The long table, still laid. Plates, cups, a great pie dish. Everyone was coming back after.
+
+[dais_drift]
+Ash drifted deep against the front of the dais, in soft heaps.
+
+[dais_stair]
+The steps up to the dais, dug out. Bramble is very pleased.
+
+[dais_niche]
+A little niche in the front of the dais, dug out.
+
+[niche_pouch]
+A purse, tucked into the niche for safekeeping.
+
+[niche_tin]
+A soldier's ration tin, tucked into the niche.
+
+[chalk_measure]
+Chalk on the dais: a long line with a mark at each end, and a number in tiny careful writing. Somebody measured the dais. It was a long time ago. The chalk is nearly gone.
+
+# --- The backstreets ---
+[cellar_glow]
+A cellar grating with a red glow under it. Something down there never went out.
+
+[cellar_glow_take]
+{plain}Bramble reaches down through the grating and comes up with an ember in his cupped hands, glowing.
+
+[cellar_glow_warmed]
+{plain}Bramble holds the ember down to the grating till it glows again.
+
+[barricade_catches]
+Bramble pokes the ember in among the chair legs. The old wood catches at once, and the whole pile goes up, crackling, and falls in on itself.
+
+[barricade]
+Chairs, a door, a table, a bedstead, all piled up across the alley. The folk tried to keep something out. Or in.
+
+[washing_line]
+A washing line of clothes gone to ash. They still hold their shape: a shirt, a dress, two socks. A breath would take them.
+
+[school_door]
+A school door, a bell bracket over it.
+
+# --- The schoolhouse ---
+[blackboard]
+The board. A sum, and then in joined-up writing: WHAT I WANT TO BE. Write a sentence on your slate.
+
+[slate]
+A slate. WHAT I WANT TO BE. THE HERO.
+
+[slate 2]
+A slate. THE HERO.
+
+[slate 3]
+A slate. THE HERO, with a sword drawn under it.
+
+[slate 4]
+A slate. A BAKER. Then crossed out. THE HERO.
+
+[slate_odd]
+A slate. WHAT I WANT TO BE: A FIREMAN ON OLD NO. 2.
+
+[slate_small]
+A very small slate in very big letters. THE HERO. AND A DOG.
+
+# --- The wharf ---
+[warehouse]
+A warehouse, its great doors open. Sacks inside, gone to ash in the shape of sacks.
+
+[crane]
+The town crane. Its net is still hanging off the jib, full of apples burnt to coal.
+
+[river]
+The river, grey and slow. The Ashwater, still going somewhere.
+
+[warehouse_pouch]
+A purse on a shelf at the back of the warehouse.
+
+# --- The drift lane ---
+[drift_front]
+The ash has blown up the house fronts in waves, carved smooth by the wind.
+
+[lane_lever]
+A lever on the wall-walk, rusted, with a chain going down to the lane gate.
+
+[lane_gate]
+A gate across the end of the lane. Its chain goes up to the wall-walk.
+
+[lane_gate_open]
+The lane gate is up.
+
+# --- The engine house ---
+[engine_doors]
+The engine house's great doors, folded back. Nothing has come in or out of them for a hundred years.
+
+One thing has.
+
+[shed_wall]
+The engine house wall. Pegs for coats, empty. Pegs for helmets, empty.
+
+[ruts]
+Two wheel ruts worn into the floor, running out of the doors.
+
+[crew_board]
+The crew's board. In chalk: CALLED OUT 3.52. ALL HANDS.
+
+Under it, the crew's names. Every one has a tick beside it, going out.
+
+None have one coming back.
+
+[hose_reel]
+A hose reel, the hose still wound on it, cracked like an old boot.
+
+[hose_reel_empty]
+An empty hose reel. Its hose went out with the engine.
+
+# --- The fire square ---
+[engine_cold]
+The town's fire engine, standing in the middle of the square. Brass under the ash. Its hoses are still run out across the cobbles.
+
+# --- The mayor's garden ---
+[hedge]
+A box hedge, burnt black, clipped square by somebody very particular.
+
+[topiary]
+A topiary peacock, black now, its tail a fan of burnt twigs. It's still showing off.
+
+[fountain]
+A dry fountain. A stone fish on top with its mouth open. Nothing has come out of it in a hundred years.
+
+[fountain_pouch]
+A purse in the fountain's dry bowl, thrown in for a wish.
+
+[garden_wall]
+The garden wall, high and black.
+
+# --- The east gate ---
+[town_sign]
+The town's sign. CINDER... and then nothing. The wind took the rest of the name.
+
+[town_wall]
+The town wall, the outside of it. It kept nothing out.
+
+[south_road]
+The south road, choked with fallen stone a little way down.
+
+# --- The strongroom (secret) ---
+[pay_packets]
+The town's last pay packets, on shelves, each with a worker's name on it. Nobody came to collect.
+
+[next_mayor]
+A strongbox, unlocked. On top, an envelope: FOR THE NEXT MAYOR.
+
+Inside the box, a coat folded small.
+
+[next_mayor_taken]
+The strongbox, empty. The envelope's still there. You leave it.
+
+[strongroom_purse]
+The petty cash, in its bag, counted and tied.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+By the bottom step of the market cross, three flat stones, one on another. Under the lowest, the corner of a sweet wrapper.
+
+[boy_pile_bramble]
+{surprised}He came through HERE as well?
+
+[boy_pile_ves]
+{thoughtful}Everybody had gone by then. He'd have had the whole town to himself.
+
+[boy_pile 2]
+Nobody was left in Cinderford to move it. So nobody has.

@@ -1,0 +1,11 @@
+# SIENNA (on the bench on the far ledge, ss_far_ledge): one of the old salamanders, who says very little and
+# means all of it. (draft, 24 November 2026)
+
+[first]
+Don't go up there when it's breathing. Go between.
+
+[repeat]
+...
+
+[repeat 2]
+The fox didn't listen. He went up singing.

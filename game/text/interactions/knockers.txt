@@ -1,0 +1,31 @@
+# THE PADDY STEPS' WATER-KNOCKERS (Chapter 7, area 3): words for the knockers and the water they send about
+# (src/overworld/paddySteps.js), and the stones in the paddies (src/overworld/treeClimb.js, reveals onWater).
+# A room can give a knocker its own words instead (`dryText`, `text`, a section of the room's own file).
+# Everything here is (draft), 7 December 2026.
+
+# A knocker with no water reaching it yet, the first time it's knocked.
+[knock_dry]
+The bamboo is dry. It goes tok, and that's all it's got. No water is reaching it.
+
+# Still on the stones when they sank out of sight again (the first time).
+[stones_dunked]
+The stones sink back out of sight, and you go in after them. It's only up to your knees, and very, very cold. You wade back out to where you started.
+
+# The test room (src/data/rooms/testPaddySystems.js only).
+[test_sign]
+KNOCKERS. Stand at one and knock its tune. Tap Z for a short knock. Hold Z for a long one, till the bar goes gold.
+
+[test_second_dry]
+This one's dry. The channel to it is empty. Its stone has nothing carved on it.
+
+[test_lever]
+The paddy's sluice. It's moved.
+
+[test_gate]
+A sluice gate in the bank.
+
+[test_purse]
+A purse, left where nobody would look.
+
+[test_purse_empty]
+An empty purse, with a petal in it.

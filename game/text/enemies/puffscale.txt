@@ -1,0 +1,76 @@
+# PUFFSCALE (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/puffscale.js.
+
+[intro]
+A black lizard waddles out from a crack, takes one look at you, and fills its throat up like a bellows. A PUFFSCALE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+PUFFSCALE fills up. Empties. Fills up.
+
+PUFFSCALE is trying to look bigger than you. It is about the size of a loaf.
+
+PUFFSCALE lets out a long hiss of warm air. It smells of pepper.
+
+PUFFSCALE's throat-sac glows a little when it breathes in.
+
+Smells of hot stones and pepper.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+PUFFSCALE is wheezing. Its sac hangs loose under its chin like an empty purse.
+
+[flavor: spareable]
+PUFFSCALE has let all its air out. It looks much smaller, and much happier.
+
+# Said in a speech bubble before each attack.
+[taunts]
+*hfff*
+
+*HHHFFFFF*
+
+Bigger!
+
+Puff!
+
+*gulp*
+
+Hsss.
+
+# One section per TALK option.
+[talk: Inspect]
+PUFFSCALE - HP 55200
+A hill lizard with a bellows for a throat. Puffs out rings of hot air, shakes off its scales, rolls at you, and breathes IN.
+
+[talk: Puff back]
+You fill your cheeks and puff yourself up at it. PUFFSCALE stares, then puffs up more. You puff up more. It is a draw. It seems satisfied.
+
+[talk: Breathe slowly]
+You breathe in slowly, and out slowly. PUFFSCALE starts breathing in time with you without meaning to. Its spines go down.
+
+[talk: Scratch its chin]
+You scratch it under the chin, just above the sac. PUFFSCALE's eyes go half shut and a long, happy wheeze comes out of it.
+
+# How the fight ends.
+[victory]
+PUFFSCALE lets out every bit of air at once and whizzes off across the ground like a let-go balloon. Where it stopped is a little heap of loose scales, and a pepper.
+
+[pacified]
+PUFFSCALE lets the last of its air out, slowly, all the way, and waddles back into its crack looking very pleased.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella at {foe}, fast. It's the biggest thing it's ever seen puff up. {foe} lets its air out in respect.
+
+Ves tells {foe} it would be very good at blowing out birthday candles. {foe} has never had a birthday. It wants one now.
+
+Ves breathes in when {foe} breathes in, just to see what it does. It breathes in more. Ves gives up first. {foe} is delighted.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble puffs his cheeks out at {foe} and goes red. {foe} puffs out at Bramble. They both run out at the same time and wheeze.
+
+Bramble tells {foe} his mum uses a bellows on the fire just like it. {foe} looks around for the fire.
+
+Bramble asks {foe} if it can blow a ring. It blows a perfect ring of warm air right through Bramble's hair. He cheers.

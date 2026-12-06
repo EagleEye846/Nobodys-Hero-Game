@@ -1,0 +1,91 @@
+# STRAW DUMMY (draft, 7 Dec 2026): the Petalford dojo's practice dummies. Not alive: no face, no voice,
+# no feelings. Flavour only, plain and funny. Numbers live in src/data/enemies/straw_dummy.js; what the
+# practice rig throws is src/battle/attacks/strawDummy.js.
+
+[intro]
+A STRAW DUMMY creaks round on its post to face you. It's practice. Nothing that happens here counts.
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+The STRAW DUMMY stands there. It's very good at that.
+
+A pulley creaks somewhere up in the rafters. The practice rig is getting ready.
+
+The STRAW DUMMY has a hundred years of practice cuts in it, and room for a few more.
+
+Bramble whispers: "Is it me, or is your sword keeping an eye on that one?"
+
+A bit of straw drifts down off the STRAW DUMMY. It doesn't notice. It's straw.
+
+Smells of dry straw, old rope and floor polish.
+
+# The same, without the Fallen Star (the sword line needs the sword).
+[no sword: flavor]
+The STRAW DUMMY stands there. It's very good at that.
+
+A pulley creaks somewhere up in the rafters. The practice rig is getting ready.
+
+The STRAW DUMMY has a hundred years of practice cuts in it, and room for a few more.
+
+Bramble whispers: "Is it me, or is that one looking at me?" It isn't. It hasn't got a face.
+
+A bit of straw drifts down off the STRAW DUMMY. It doesn't notice. It's straw.
+
+Smells of dry straw, old rope and floor polish.
+
+[flavor: low]
+The STRAW DUMMY is mostly holes now. It stands there anyway.
+
+[talk: Inspect]
+STRAW DUMMY - for practice
+Straw and wood on a post, worked by a rig of ropes and pulleys. Its pegs come on a steady beat (PARRY them as they reach you), its sandbags can be punched back (REFLECT), and its arm can't be stopped: get out of the way. Nothing here sticks.
+
+# Calming it, or sparing it, does nothing: it's straw.
+[no_mercy]
+You try to make friends with the STRAW DUMMY. It's straw. It doesn't mind either way.
+
+[no_mercy_again]
+The STRAW DUMMY is still straw.
+
+# Ves's and Bramble's TALK on it.
+[vesper_talk]
+Ves tells {foe} its stance is sloppy. {foe} doesn't change its stance. Ves says that's the problem.
+
+Ves straightens {foe}'s red cord. Then she hits it.
+
+[bramble_talk]
+Bramble introduces himself to {foe}, just in case. {foe} creaks. Bramble decides that was a hello.
+
+Bramble checks behind {foe} for anybody working it. There's a rope. It goes up into the dark. He stops looking.
+
+# How a practice bout ends.
+[victory]
+The STRAW DUMMY sags on its post, mostly in pieces. Somebody will stuff it again in the morning.
+
+[pacified]
+The STRAW DUMMY stands there. Practice over.
+
+[practice_won]
+Practice over. No EXP, no gold. Everyone's as they were.
+
+[practice_ran]
+You step back off the practice floor. Everyone's as they were.
+
+[practice_hit]
+Hit! That's the end of the run.
+
+# The dummy course's five bouts (src/overworld/dojoPractice.js): the opening line of each.
+[course_1]
+THE DUMMY COURSE. Bout 1 of 5. One hit on anyone and the run's over.
+
+[course_2]
+Bout 2 of 5. Another STRAW DUMMY swings round on its post. Up in the rafters, a rope tightens.
+
+[course_3]
+Bout 3 of 5. This one has its arm untied.
+
+[course_4]
+Bout 4 of 5. The rig is going faster now. Somebody up there is enjoying this.
+
+[course_5]
+Bout 5 of 5. The last STRAW DUMMY. It has more cuts in it than the others put together.

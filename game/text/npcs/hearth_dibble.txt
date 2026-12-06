@@ -1,0 +1,25 @@
+# DIBBLE (the cellar row, after dig_lesson): a rabbit kid about Bramble's age, ears up, a long red
+# scarf, ash to the elbows. The best digger in Hearth and she knows it. (draft, 22 November 2026)
+
+[first]
+You'll get it open. I've got a feeling. Then tell me if there's a spider.
+
+[first_bramble]
+{worried}...You said there WAS a spider.
+
+[first after hundred_years]
+You dug up the linden box? The REAL one? Everybody's looked for that. I've looked for that!
+
+...What was in it? No, don't tell me. Yes, tell me. No.
+
+[repeat]
+I've dug a tunnel from my house to the square. Don't tell Mum. Don't tell Tamp. Don't tell anybody, actually.
+
+[repeat_bramble]
+{sly}Can I see it?
+
+[repeat 2]
+Mouth shut when you dig. That's the main thing. Everything else you can learn.
+
+[repeat 3]
+The kids are on the tray run, past the square. Poppy always wins. Poppy cheats.

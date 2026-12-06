@@ -1,0 +1,72 @@
+# KNAPPER (draft, 24 November 2026)
+# A stone beetle from the Flint Pits, the size of a cat. Its back is a great black flint with a white rind
+# round the rim. It chips flints with its jaws, all day. Numbers live in src/data/enemies/knapper.js.
+
+[intro]
+Tick. Tick. Tick. Something in the dark is chipping stone. A KNAPPER shuffles into the light, a flint in its jaws!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+KNAPPER chips a flake off its flint. It looks at the flint. It chips another.
+
+KNAPPER's jaws go tick, tick, tick, like a clock with nowhere to be.
+
+KNAPPER turns the flint over, very carefully, and finds the edge it wanted.
+
+KNAPPER's back gives your light back to you, black and shiny, like a puddle at night.
+
+Smells of struck sparks and chalk dust.
+
+[flavor: low]
+KNAPPER has dropped its flint. It is looking round for it, slightly frantic.
+
+[flavor: spareable]
+KNAPPER has stopped chipping. It's holding the flint out, a bit, in case you'd like to see.
+
+# Said in a speech bubble before each attack.
+[taunts]
+tick tick
+
+tik.
+
+TICK
+
+*chip*
+
+tk tk tk
+
+Edge.
+
+[talk: Inspect]
+KNAPPER - HP 45400
+A stone beetle that chips flints with its jaws. Sprays flakes in fans, strikes sparks that hang and fall, rolls in a nodule that splits, and brings the roof down in shards.
+
+[talk: Admire the flint]
+You lean in and look at the flint in its jaws. It's a good one. You make that clear. KNAPPER holds it a little higher.
+
+[talk: Tap two stones]
+You pick up two bits of chalk and tap them together. Tock. Tock. KNAPPER stops to listen, then taps back. Tick. You're having a conversation, sort of.
+
+[talk: Sit and watch]
+You sit down on the floor and watch it work. Nobody has watched it work for a hundred years. It does its very best flake for you.
+
+[victory]
+KNAPPER rolls over onto its back, legs in the air, and its shell splits along a seam with a sound like a cup cracking. The flint in its jaws rolls out, still sharp.
+
+[pacified]
+KNAPPER sets its flint down at your feet, shaped as nicely as it can make it, and shuffles off into the dark. Tick. Tick. Tick.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves holds her umbrella's handle out for {foe} to look at. It's carved. {foe} looks at it for a long time, as one craftsman to another.
+
+Ves tells {foe} its back is very shiny. {foe} turns round so she can see the rest.
+
+Ves taps the ferrule of her umbrella on the floor in time with {foe}'s ticking. Tick, tap. Tick, tap. It speeds up. So does she.
+
+[bramble_talk]
+Bramble lies on his front, nose to nose with {foe}, and asks what it's making. {foe} shows him. It's a flint. Bramble says it's the best flint he's ever seen. That's true; it's the only one he's looked at.
+
+Bramble tries to chip a stone with his teeth. {foe} watches, horrified, then gently takes it off him.
+
+Bramble asks {foe} if it gets lonely down here. {foe} goes tick. Bramble says that's what he thought.

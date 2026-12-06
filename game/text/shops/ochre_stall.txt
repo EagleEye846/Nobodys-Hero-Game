@@ -1,0 +1,70 @@
+# MOTHER OCHRE'S (draft, 24 November 2026): Mother Ochre, the oldest of Slagside's salamander potters, behind her
+# stall at the foot of the vent lane's steps. She glazed every roof in the village. Big, slow, warm, sharp; her
+# eyes aren't what they were and she'd rather you didn't mention it. Each section is one line of hers, shown in
+# the shop's text box. Sections starting with "talk:" become topics under TALK.
+
+[greeting]
+Well. Visitors. Come close where I can see you. Closer. ...That's close enough.
+
+[greeting 2]
+You again. I know you by the boots.
+
+[greeting 3]
+Back. Good. The pie's still warm. Everything's still warm.
+
+[menu_prompt]
+What'll it be?
+
+[buy_prompt]
+Fired it myself, most of it. What I didn't fire, I glazed.
+
+[sell_prompt]
+Let's see. Hold it up to the light.
+
+[talk_prompt]
+Talk? Sit, then. Not on that, that's drying.
+
+[bought]
+There. It'll see you right. It's been through the kiln, it can go through anything.
+
+[bought_item]
+Eat it hot. Everything here's hot. Eat it anyway.
+
+[sold]
+I'll find a use for it. I always do.
+
+[nothing_to_sell]
+Nothing? Travelling light. Good. The hills don't care for luggage.
+
+[cant_sell]
+You've got that on. Take it off first, with C.
+
+[owned]
+You've got one. Two's showing off.
+
+[wont_fit]
+That's not yours to wear. Who's it for?
+
+[too_poor]
+Short. I'd give it you, but then they'd all want one.
+
+[bought_stored]
+No room in your bag, so it's gone to your chest, the next one you come to.
+
+[bag_full]
+Bag's full and the chest's full. Have you thought about eating something?
+
+[farewell]
+Mind the pots on the way down. Mind them on the way up as well.
+
+[talk: Slagside]
+My great-great-gran's lot came up out of the slag and found the cliff warm. They stayed. We've always stayed. Best weather in a hundred years. Every year.
+
+[talk: The roofs]
+I did the roofs. All of them. ...Yes, all different. That was the idea. Nobody had any colour, so I gave them all of it.
+
+[talk: The hills]
+Don't go up when they breathe. Go between. The old ones on the far ledge will tell you the same, slower.
+
+[talk: The fox]
+A fox in too many coats. Bought a pot and paid me in a song about himself. I've had worse songs. Not many.

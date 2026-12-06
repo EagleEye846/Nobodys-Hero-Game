@@ -1,0 +1,169 @@
+# THE BARROW TORTOISE (draft, 22 November 2026): chapter 6's midboss in the
+# buried woods and fields. A very old tortoise that belonged to the buried
+# farm; the farm children planted a kitchen garden on its back a hundred years
+# ago, and it has been waiting under the ash for them to come back ever since.
+# Their name for it, PARSNIP, is painted on its water dish in the yard.
+# Slow, very few words, not wicked; frightened of fire and of strangers. The
+# hero never speaks, so every TALK is something he does. Numbers live in
+# src/data/enemies/barrow_tortoise.js.
+#
+# A section with ": flower" after its name is used in its second phase (from
+# half its HP, when it has shaken off the ash and its garden is in flower)
+# instead of the plain one. [phase: flower] sections are what's said as that
+# phase starts: plain ones in the battle panel, "vesper" and "bramble" ones in
+# their boxes, "foe" ones by it in speech bubbles.
+
+# Said in speech bubbles during its entrance, after its title card.
+[boss_intro]
+...Strangers.
+
+Last time...
+strangers.
+Then...
+fire.
+
+Go...
+away.
+
+[intro]
+The garden mound in the yard heaves up out of the ash on four grey legs. THE BARROW TORTOISE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+THE BARROW TORTOISE breathes out. Ash slides off its shell in a slow grey sheet, and the bean leaves shiver.
+
+There is a little apple tree on its back, bent right over, like somebody stooping to hear a child.
+
+Somebody tied the bean canes together at the top with a hair ribbon. It has gone grey. It was red once.
+
+Its eyes close, very slowly, and open again, very slowly. It is still watching you.
+
+It hasn't moved its feet. The ash round them is a hundred years deep.
+
+[flavor: flower]
+THE BARROW TORTOISE's garden is in flower: blossom and apples on the same little tree, though it's the season for neither.
+
+The sunflower on its back turns its face, slowly, towards your light.
+
+Its breathing is slower than yours. You find you've started breathing with it.
+
+Scarlet bean flowers all up the canes. Nobody has come to pick the beans for a hundred years. It grows them anyway.
+
+# Nearly beaten, then ready to be spared (MERCY full).
+[flavor: low]
+THE BARROW TORTOISE's legs tremble under the weight of its shell. It doesn't lie down.
+
+[flavor: spareable]
+THE BARROW TORTOISE's head comes out a little further than it has. It's looking at your hands, not your light.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Go...
+away.
+
+Not...
+the garden.
+
+Theirs.
+Not...
+yours.
+
+Slow.
+I know.
+
+...Hot?
+...No.
+Not hot.
+
+[taunts: flower]
+Not...
+AGAIN.
+
+Grow.
+
+Still...
+growing.
+
+They're...
+coming...
+back.
+
+# Said when it's low on HP, now and then, instead of a taunt.
+[low_hp]
+...Tired.
+
+Hhh.
+
+[low_hp: flower]
+Still...
+growing...
+
+# One section per TALK option. The names after "talk:" must match the TALK
+# options in src/data/enemies/barrow_tortoise.js.
+[talk: Inspect]
+THE BARROW TORTOISE - HP 90000
+The farm's old tortoise, a garden growing on its back. Seeds, beans, windfalls, ash shaken off its shell; in flower, sunflowers and seed clocks. A thick shell. Not wicked. Frightened.
+
+[talk: Stand still]
+You stand quite still in the farmyard and let it look at you. It takes a long time about it. The ash settles on your shoulders. It sniffs: no smoke on you.
+
+[talk: Water the garden]
+You tip the water from your flask over the cress on its back. The leaves drink it. THE BARROW TORTOISE shuts its eyes, as if it remembers this.
+
+[talk: Pick off the ash]
+You pick the ash off its shell, plate by plate, the way you'd pick burrs off a dog. Under the grey the plates are brown and mossy. It holds very still for you.
+
+[talk: Pick off the ash: flower]
+It has shaken most of the ash off, but you pick the last of it out of the seams of its shell, plate by plate. It holds very still for you.
+
+[talk: Sit with it]
+You sit down in the ash beside it, and wait. It's very good at waiting. So, it turns out, are you.
+
+[talk: Say its name]
+You say its name, the one the children painted on its dish: PARSNIP. Its head comes all the way out of its shell. It looks at you for a long, long time. Then, very slowly, it blinks.
+
+# Said when you try to RUN.
+[no_escape]
+You turn to go. THE BARROW TORTOISE has put itself across the farm gate. It's very slow, but it got there first.
+
+# What's said as its second phase starts.
+[phase: flower]
+THE BARROW TORTOISE shakes itself, side to side, and the ash comes off its shell in great grey sheets. Under it the garden opens all at once: blossom on the tree, the bean flowers, the sunflower's face.
+
+[phase: flower bramble]
+{surprised}Its whole back just flowered! Is that allowed?!
+
+[phase: flower vesper]
+{surprised}Huh.
+
+{smile}Show-off.
+
+[phase: flower foe]
+Grow.
+
+# Its finale's line, said as the music cuts (tortoiseStage.js).
+[finale foe]
+I KEPT IT GROWING.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+THE BARROW TORTOISE pulls its head in, and its legs, and lies down in the ash. The garden on its back stands over it, still in flower.
+
+[pacified]
+THE BARROW TORTOISE lets its head down onto the ash, slowly, and lets out a long breath. It isn't afraid of you any more.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} its beans want picking. {foe} looks at her for a long time. She picks one and eats it. It's good. She says so.
+
+Ves holds her umbrella over the apple tree so the ash stops landing on it. {foe} watches the umbrella. It doesn't move out from under it.
+
+Ves tells {foe} she's slow in the mornings too. Nobody could be as slow as {foe}. She says that as a compliment.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble tells {foe} it has the best garden he's ever seen, better than anybody's in town. {foe}'s sunflower turns to look at him.
+
+Bramble asks {foe} if it's very old. {foe} thinks about it for so long that Bramble says never mind.
+
+Bramble shows {foe} he hasn't got any matches. He turns all his pockets out to prove it. A lot of things come out of them. None of them are matches.

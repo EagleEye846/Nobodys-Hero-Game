@@ -1,0 +1,79 @@
+# SOOTY OTTERS (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms them) live in
+# src/data/enemies/smut_otter.js.
+
+[intro]
+Two black heads pop up out of a bank of ash, one after the other, sleek with soot. One is holding a pebble that glows. SOOTY OTTERS!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+SOOTY OTTERS toss the hot pebble back and forth. Neither of them has dropped it yet. Neither of them is going to.
+
+The near SOOTY OTTER stands up tall to look at you. The far one is lying on its back. It doesn't need to look. It has a pebble.
+
+SOOTY OTTERS chitter at each other. You have the feeling you're the joke.
+
+One SOOTY OTTER does a roll in the ash. The other one does a better roll, to show it.
+
+Smells of a chimney swept on a wet day.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+SOOTY OTTERS are leaning on each other. The pebble has gone dull.
+
+[flavor: spareable]
+SOOTY OTTERS have stopped playing. They're watching you with their heads on one side, like they'd let you join in.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Chk chk!
+
+Mine!
+No, MINE!
+
+Catch!
+
+Hee hee.
+
+Your
+go!
+
+Splish.
+
+# One section per TALK option.
+[talk: Inspect]
+# (draft, 28 Nov 2026)
+SOOTY OTTERS - HP 13200
+Two black otters, always together. Pass hot pebbles across you, play tag round you, slide down the bank in pairs, and pop their soot bubbles with a flick.
+
+[talk: Catch the pebble]
+The pebble comes over in a high arc and you catch it. It's hot. You don't drop it. You throw it back, and the far SOOTY OTTER catches it on its belly and looks at you with new respect.
+
+[talk: Skim a stone]
+You pick a flat one off the shingle and skim it across the grey. It goes four, five, six. Both SOOTY OTTERS stand up to watch it go, and then look at you as if you might be one of them.
+
+[talk: Clap]
+You clap. Both SOOTY OTTERS freeze, look at each other, and then do the trick again, slower and better, for you.
+
+# How the fight ends.
+[victory]
+SOOTY OTTERS slide off together across the ash, into a hole in the bank, and are gone. A flat stone is left behind on the shingle, as if they meant to leave it.
+
+[pacified]
+SOOTY OTTERS curl up together nose to tail, the pebble glowing between them. They don't mind you going past now.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves catches {foe}'s pebble on the end of her umbrella and balances it there. Both otters stop dead. She's ruined them for anybody else.
+
+Ves tells {foe} that two of you is cheating. {foe} agree completely, and keep doing it.
+
+Ves puts her umbrella up, and {foe} slide under it out of the soot, one each side of her feet. She leaves it up a while longer than she needs to.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble lies down on his back in the ash next to {foe} and tries to juggle a pebble on his tummy. It's harder than it looks. {foe} are kind about it.
+
+Bramble slides on his belly across the ash, just to see. {foe} give him a seven out of ten. He'll take it.
+
+Bramble asks {foe} which one's which. They swap places twice, fast. He still doesn't know. Neither, possibly, do they.

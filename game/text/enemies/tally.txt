@@ -1,0 +1,345 @@
+# QUIRE, the Welcome Register: the Dead City's secret guardian of the Fallen Star's shard.
+# Every line here is a (draft).
+# Numbers (HP, damage, its phases) live in src/data/enemies/tally.js.
+#
+# It was the city's list of everyone who promised to be present on the day the Hero came. It has
+# been counting them for a hundred years and the figures never come out. When the star went over, the
+# book made one wish on it: that the count would come out right, every name that promised present on
+# the Day, present. The star granted it to the letter, so it counts forever, and it will add you to
+# make the figures fit. It isn't mad and it isn't possessed: it is stuck inside a wish.
+# It speaks like a clerk who has stopped sleeping: precisely, a little too fast, losing its place,
+# starting again from the top. It isn't cruel. It wants the number to be right. It can be spared: let
+# it count you, until it can let the sum go. Beaten, the wish breaks.
+#
+# A section with ": roll_call", ": late_fees" or ": margins" after its name is used in that phase of
+# its fight instead of the plain one. [phase: ...] sections are what's said as a phase starts: plain
+# ones in the battle panel, "vesper" ones by Ves in her box, "foe" ones by it in speech bubbles.
+
+# Said in speech bubbles during its entrance, after its title card. Lines written together (no
+# blank line between) share a bubble; a line starting with ... waits for a bubble of its own.
+[boss_intro]
+Good morning. Good morning.
+Please keep to the line.
+
+I'll just
+take the numbers.
+
+One. Two.
+...
+
+You weren't on the list.
+
+That won't do.
+That won't do at all.
+
+[intro]
+QUIRE unfolds out of the stacks, page after page of it, counting.
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+QUIRE's pages riffle, all by themselves. A breeze nobody can feel.
+
+QUIRE is counting under its breath. It's very, very fast.
+
+A star-blue light flickers behind QUIRE's spectacles, like a candle in a window.
+
+Ink runs down QUIRE's chin. It dabs at it with a corner of a page.
+
+Ves leans on her crutch behind you. "It's counting us," she says. "Look at its lips."
+
+[flavor: late_fees]
+QUIRE's total has gone wrong. It's started again. It has started again several times.
+
+QUIRE's stamp is held so tightly its binding creaks.
+
+The splinter in QUIRE's chest is shining through the cracks like a lamp through a door.
+
+Pages are coming off QUIRE faster than it can pick them up.
+
+[flavor: margins]
+QUIRE has stopped starting again. It's started doing everything instead.
+
+Ink, paper and light are going round QUIRE in a ring, faster and faster.
+
+QUIRE has written on its own face. It doesn't seem to mind.
+
+The numbers are coming out of QUIRE's mouth in two voices at once. Neither is winning.
+
+# Said in a speech bubble before each attack, picked at random. Lines written together (no
+# blank line between) share a bubble; a line starting with ... waits for a bubble of its own.
+[taunts]
+One.
+Two.
+Two. Two. Two.
+
+Present?
+PRESENT?
+
+Seven thousand,
+four hundred and...
+
+...no.
+From the top.
+
+Mark them off,
+mark them off.
+
+All present
+and correct.
+Except one.
+
+Please don't
+fidget in the line.
+
+Names, names.
+Have you a name?
+
+[taunts: late_fees]
+Late. Late.
+Everyone is late.
+
+That's a fee.
+That's another fee.
+
+It's not adding up.
+It never adds up.
+
+Tick, tick, tick.
+
+Sit down!
+Sit! Down!
+
+I had them all.
+I HAD them all.
+
+[taunts: margins]
+ONE!
+TWO!
+EVERYONE!
+
+Write it down
+write it down
+write it down
+
+Present present
+present present
+present NOBODY
+
+I can fit you in
+in the margin
+
+Whose hand is that
+whose hand is that
+
+The Hero is
+the Hero is
+the Hero
+
+# What happens as each phase starts (see `beat` in tally.js).
+[phase: late_fees]
+Ink sheets down QUIRE's front. The bookmark ribbon in its mouth has gone stiff as a tongue.
+
+# (draft) companion voice pass 2026-11-23
+[phase: late_fees vesper]
+{scared}It's started the list again. ...It's meaner.
+
+{determined}Keep moving. Just keep moving!
+
+[phase: late_fees foe]
+Nine thousand
+and
+...
+
+No.
+
+I shall have to charge you.
+
+[phase: margins]
+The star in QUIRE's chest cracks it open. Pages go up like birds, and don't come down.
+
+# (draft) companion voice pass 2026-11-23
+[phase: margins vesper]
+{scared}It's coming to pieces! It's all coming at once!
+
+{determined}It's a BOOK. Books fall apart. Keep going!
+
+[phase: margins foe]
+Never
+mind
+the list
+
+WRITE
+IN
+THE MARGINS
+
+# One section per TALK option. The names after "talk:" must match the TALK options in
+# src/data/enemies/tally.js.
+[talk: Check]
+QUIRE - HP 17500
+The Welcome Register of the Dead City, with a splinter of star in its binding. It only ever asked for one thing: that the count come out right. It has been counting ever since. You would make the numbers fit.
+
+[talk: Check: late_fees]
+QUIRE - HP 17500
+It keeps losing its place. Each time it starts again, the sums come out angrier.
+
+[talk: Check: margins]
+QUIRE - HP 17500
+It's all coming off the page. There is no list any more, only counting.
+
+[talk: Stand in line]
+You stand very straight, at the end of an invisible queue. QUIRE stops. It looks along it, and finds you, and can't think why you weren't there before.
+
+[talk: Raise a hand]
+You raise your hand, the way you would for a register. QUIRE's quill hangs in the air. "...Present?" it whispers, as if it had been afraid to ask.
+
+[talk: Keep very quiet]
+You keep so quiet that the ink stops dripping. QUIRE holds its breath, which it doesn't have. For the first time in a hundred years it can hear itself think.
+
+[talk: Sign the book]
+QUIRE holds out its great pages, and a quill. You write one word. It takes a long time to read it out. "...No-bod-y. Nobody." A pause. "...Present."
+
+# Ves's own kind word (TALK): she does it for you.
+[vesper_talk]
+Ves says she'll sign the book too, if it likes. It writes her name down, and gets the spelling right, which makes it sob like a printing press.
+
+Ves tells QUIRE it can stop counting the ones who aren't here. The ones who are here are a nice number. It tries it out loud.
+
+Ves says the Hero was never going to come, and nobody put it on the list that they'd be sorry. QUIRE writes "sorry" in the margin and underlines it.
+
+# The rule of each of its clerk's games, said in the panel the first time it comes up (the name
+# after "deck_hint:" is the attack's, in src/battle/attacks/tally.js). (draft, 21 November 2026)
+[deck_hint: qRollCall]
+ROLL CALL! Stand on the name the star lands on. Every other name gets stamped ABSENT.
+
+[deck_hint: qCount]
+THE COUNT! Four strokes stand, and the fifth crosses them. Get above or below the fifth.
+
+[deck_hint: qError]
+SPOT THE ERROR! One sum is wrong. The stamp comes down on every sum but that one.
+
+[deck_hint: qLateFees]
+LATE FEES! Wherever you stand gets charged. Keep moving, and don't cross your own tracks.
+
+[deck_hint: qSign]
+SIGN HERE! Stay near the pen, off the wet ink. The blotter comes down on everything else.
+
+[deck_hint: qPageTurn]
+PAGE TURN! The wet page prints onto your side, mirrored across the spine. Be where it's clean.
+
+[deck_hint: qMargins]
+THE MARGINS! It writes the whole page full, but never past the red line. Mostly.
+
+[deck_hint: qAlpha]
+ALPHABETICAL! Catch the cards in order. The gold one is safe; the rest aren't.
+
+# Its finale, THE FINAL TALLY: the first is its last line, in its own voice, as it starts (said in
+# the panel); the rest are said by the attack itself as each part begins. (draft, 22 November 2026)
+[deck_hint: qFinalTally]
+"RECOUNT. RECOUNT! From the top, all of it, everyone, and this time it COMES OUT RIGHT."
+
+[deck_hint: qFinalTally count]
+THE FINAL TALLY! Every lane it counts gets struck out. Stand in the one it skips.
+
+[deck_hint: qFinalTally turn]
+It turns the page to start again! Each lane is struck as the page goes over. Outrun it.
+
+[deck_hint: qFinalTally ledger]
+ENTERED IN THE LEDGER! A square a step now, and your wet ink is a wall. Don't box yourself in.
+
+[deck_hint: qFinalTally right]
+One, two, three, four... and the fifth is you. Stay with the star.
+
+[deck_hint: qFinalTally last]
+It puts everything it has into the last stroke. Be where the star is.
+
+# Said when you try to RUN.
+[no_escape]
+The pages have closed round you like a door. The room is the book now.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+QUIRE goes up in a gust of loose pages, all its figures spilling out of it. Nobody on its list came to see it end.
+
+[pacified]
+QUIRE closes itself gently, like a book at the end of a long day. The splinter in its binding comes loose and drifts out into your hand. "...Everyone present," it says. "Everyone. Present."
+
+# (draft, 23 November 2026) More TALK options. Plain sections are for the roll
+# call; ": late_fees" and ": margins" are used instead in those phases. Tidy
+# ones help it; "Step out of the line", "Blot the page" and "Tear out a page"
+# backfire (they cost MERCY).
+[talk: Straighten a stroke]
+One of the strokes in the air has gone crooked. You reach out and nudge it back, so the four stand up straight.
+QUIRE lets out a long, creaking breath. It had been trying to get at that one for ages.
+
+[talk: Straighten a stroke: late_fees]
+Among the angry sums, one stroke has gone crooked. You straighten it. QUIRE stops mid-fee, to look at it.
+"...Thank you," it says. It sounds startled to have said it.
+
+[talk: Straighten a stroke: margins]
+Across the wild page, one tally stroke is leaning. You straighten it, and the writing round it goes a little neater.
+QUIRE hesitates. A whole line is blank for a moment. Then it goes on, a little quieter.
+
+[talk: Hand it a clean page]
+You tear a blank page from your pocket and hold it out, flat, the way you would to a clerk.
+QUIRE looks at it as if it were a feast. "...Unwritten," it says, "and it asks nothing." It keeps it very carefully.
+
+[talk: Hand it a clean page: late_fees]
+You hold out a clean page. QUIRE, in the middle of a fee, reads it, and stops. "...There is nothing owing on it," it says. "Why is there nothing owing?"
+
+[talk: Hand it a clean page: margins]
+You hold out a clean page through the storm of ink. A drop falls on it, and then, tentatively, a tiny neat letter.
+It's the first thing it has written in days that stays in the lines.
+
+[talk: Look for your name]
+You lean over the page and look down the long, long list for your name. It's not there. Between two others there's a gap, with a line waiting in it for somebody.
+QUIRE watches you find it. "That one is the Hero's," it says. It's very quiet. "He was always to come."
+
+[talk: Look for your name: late_fees]
+You look down the list for your name. The ink is blotted where the Hero's line should be. Everything else is written.
+"I cannot get it to come out," says QUIRE, almost to itself. "I have never got it to come out."
+
+[talk: Look for your name: margins]
+You search the crowded margins for your name, among all the names. It isn't there. There's only a blank, circled so many times that the page has worn through.
+QUIRE sees you looking. It doesn't say anything. It stops writing, for a moment.
+
+[talk: Step out of the line]
+You step out of the line, to see what it does.
+"OUT OF LINE." QUIRE's quill snaps across the page, and it marks you down in red. It takes a while to be properly civil again.
+
+[talk: Step out of the line: late_fees]
+You step out of the line. It is a very, very expensive thing to do. "LATE. ABSENT. LATE," says QUIRE, and the fees multiply down the page.
+
+[talk: Step out of the line: margins]
+You step out. The pages hiss. "OUT OF LINE. OUT OF LINE," it writes, on the walls, on the floor. You're in the margins now, and it knows exactly where to put you.
+
+[talk: Pay a fee]
+You turn out your pockets and set a single coin on the page. QUIRE stares at it.
+"...It is exact," it says, dazed. "Nobody has ever paid exactly." The fees round you thin out.
+
+[talk: Check a sum with it]
+You point to one of the sums hanging in the air, and count it through on your fingers, slowly, together with QUIRE. It comes out right.
+"...Right," says QUIRE. "RIGHT." It does the next one. It's very good at them, when nobody's shouting.
+
+[talk: Show an empty pocket]
+You turn out an empty pocket. There's lint, and nothing else.
+"No fee, then," says QUIRE. "Nothing owing." It sounds almost relieved to find nothing it can charge.
+
+[talk: Blot the page]
+You flick a blot of ink onto the page, to see what it does.
+It makes a very quiet, terrible sound. "THAT. IS. A. BLOT." The next sum comes down hard.
+
+[talk: Read a margin note]
+You read a note, small, in the margin of the page: "sorry."
+Further down, there are others. "Sorry." "Sorry." "Not my fault." They go all the way down.
+
+[talk: Rule a line under the list]
+You hold out a hand for the quill, and draw a single neat line under the last name on the list. Underneath it, there's nothing owed.
+QUIRE sees the line. A total, at last: finished, signed off. The writing in the margins slows down and stops.
+
+[talk: Hold up five fingers]
+You hold up five fingers, then fold one down. Four. Four strokes, and a fifth that crosses them.
+QUIRE watches your hand, and for a moment the count stops. It sounds as though it's been given a number it can finally work with.
+
+[talk: Tear out a page]
+You rip a page out of the book, clean across.
+QUIRE SHRIEKS. The whole register flaps. "THAT WAS A NAME! THAT WAS SOMEBODY'S NAME!" It writes frantically, for a long time, trying to put it back.

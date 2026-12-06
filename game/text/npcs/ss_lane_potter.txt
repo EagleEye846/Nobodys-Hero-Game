@@ -1,0 +1,13 @@
+# A POTTER on the upper lane (ss_vent_lane), carrying a stack of pots taller than she is. (draft, 24 November 2026)
+
+[first]
+Can't stop! Firing at the top of the hour. If you can't see my face it's because of the pots.
+
+[repeat]
+A fox came through, once. Too many coats. Bought a pot off us and paid in a song about himself. Not a very good song. Good pot.
+
+[repeat_ves]
+{bored}That sounds like him.
+
+[repeat 2]
+He took the pot up to the far ledge. To have a look at the hills with it, he said. We heard it go.

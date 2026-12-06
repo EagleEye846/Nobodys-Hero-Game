@@ -1,0 +1,55 @@
+// THE HILLS BREATHE (draft, 24 November 2026): the first breath (bh_first_breath, the trigger at x 5, rows
+// 3-16). Over the rise from Slagside into the black hills, and the whole valley breathes out at once.
+// Nobody says what's breathing. Walks keep to x 3-9, rows 8-11 (Bramble jumps to 6,10, tiptoes to 8,10) (the puffscale is at x 26-34, row 14).
+export const THE_HILLS_BREATHE = {
+  id: 'the_hills_breathe',
+  room: 'bh_first_breath',
+  once: true,
+
+  actors: [
+    { id: 'ves', look: 'prop:vesper_stand', x: 3, y: 8, portrait: 'vesper', plays: 'vesper' },
+    { id: 'bramble', look: 'prop:bramble_stand', x: 3, y: 11, portrait: 'bramble', plays: 'bramble' },
+  ],
+
+  steps: [
+    { do: 'walk', who: 'player', to: { x: 8, y: 9 }, pace: 44, wait: false },
+    { do: 'walk', who: 'ves', to: { x: 7, y: 8 }, wait: false },
+    { do: 'walk', who: 'bramble', to: { x: 7, y: 11 } },
+    { do: 'face', who: 'player', dir: 'right' },
+    { do: 'camera', to: { x: 20, y: 9 }, ease: 'both' },
+    { do: 'say', text: "Low black hills, folded one behind another, cracked all over like the crust of an old loaf. Nothing moves out there. Not even the ash." },
+    { do: 'wait', seconds: 1.2 },
+    { do: 'sound', name: 'hillBreath' },
+    { do: 'quake', amount: 0.6, seconds: 1.4 },
+    { do: 'act', who: 'bramble', act: 'startle', wait: false },
+    { do: 'act', who: 'ves', act: 'brace' },
+    { do: 'say', text: "Then every crack in the valley breathes out at once. A long, slow push of hot air comes up out of the ground, lifts the ash off it, and lets it settle again." },
+    { do: 'walk', who: 'bramble', to: { x: 6, y: 10 }, fast: true, ease: 'settle' },
+    { do: 'face', who: 'bramble', dir: 'right' },
+    { do: 'say', who: 'bramble', text: "{scared}Did the GROUND just..." },
+    { do: 'face', who: 'ves', at: 'bramble' },
+    { do: 'say', who: 'ves', text: "{surprised}...Yes." },
+    { do: 'act', who: 'bramble', act: 'shake' },
+    { do: 'say', who: 'bramble', text: "{scared}Ground doesn't DO that!" },
+    { do: 'act', who: 'ves', act: 'sigh' },
+    { do: 'say', who: 'ves', text: "{bored}This ground does, apparently." },
+    { do: 'wait', seconds: 1.4 },
+    { do: 'act', who: 'ves', act: 'look' },
+    { do: 'sound', name: 'hillBreath' },
+    { do: 'quake', amount: 0.4, seconds: 1.2 },
+    { do: 'say', text: "You wait. For a long time, nothing. Then it comes again: the same slow push, the same long settling." },
+    { do: 'face', who: 'bramble', at: 'ves' },
+    { do: 'say', who: 'bramble', text: "{worried}...It's like when Mum's asleep in the chair." },
+    { do: 'act', who: 'ves', act: 'nod' },
+    { do: 'say', who: 'ves', text: "{smile}Then we walk quietly. Come on." },
+    // He tiptoes, very slowly and very carefully, and stands on a cinder that goes off like a cracker.
+    { do: 'face', who: 'bramble', dir: 'right' },
+    { do: 'walk', who: 'bramble', to: { x: 8, y: 10 }, pace: 12 },
+    { do: 'sound', name: 'crumble' },
+    { do: 'act', who: 'bramble', act: 'startle' },
+    { do: 'face', who: 'bramble', at: 'ves' },
+    { do: 'say', who: 'bramble', text: "{grin}...I'm VERY quiet." },
+    { do: 'say', who: 'ves', text: "{bored}You're the loudest thing for fifty miles." },
+    { do: 'camera' },
+  ],
+};

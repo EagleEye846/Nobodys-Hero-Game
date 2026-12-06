@@ -1,0 +1,99 @@
+# THE CHAPTER SIX CREDITS: they roll after dusk on the first green, at home
+# on the old common (the_first_green), while the chapter's credits song plays
+# ("Ash on Our Boots", creditsAsh in src/data/music/; the cards spread
+# themselves over the song's length). Cards work just like text/credits.txt:
+# the first line is the heading, the lines after it are names, and a line
+# starting with @ shows a character beside the card.
+# (draft, 26 November 2026).
+
+# The procession along the bottom of the screen, one look per line, leader
+# first: 'hero', 'member:vesper', or any card look (@prop:, @enemy:).
+# Voice credits: none yet. If voices are ever added, put each actor's name
+# here, exactly as they want it written, in a card of its own, e.g.
+#   [voices]
+#   Voices
+#   (name, as they want it written)
+
+[walkers]
+hero
+member:vesper
+member:bramble
+prop:hd_tatter
+prop:hd_midge
+prop:hd_sallow
+prop:wt_nettle
+enemy:ashling
+
+[title]
+Chapter Six: What Burned
+NOBODY'S HERO
+
+[created]
+Created by
+EagleEye846
+
+[story]
+Story and Writing
+EagleEye846
+@prop:vesper_stand
+
+[characters]
+Characters
+EagleEye846
+@prop:bramble_stand
+
+[art]
+Art and Animation
+EagleEye846
+@prop:hd_midge
+
+[music]
+Music and Sound
+EagleEye846
+@enemy:wobblepot
+
+[programming]
+Programming
+EagleEye846
+@enemy:soot_gull
+
+[world]
+Level Design
+EagleEye846
+@enemy:puffscale
+
+[battles]
+Battle and Bullet Design
+EagleEye846
+@enemy:ashling
+
+[town]
+The People of Hearth
+Mr Sallow, Midge, Tamp, Haw,
+Hettie Flint, and everybody sweeping
+@prop:hd_sallow
+
+[along]
+Along the Way
+Mother Lugg, on the Ashwater
+Mr Penny, at the Cinderford post office
+@prop:rv_lugg
+
+[watch]
+The Watch
+Warden Mabb, Tor and Nettle,
+a hundred years of them
+@prop:wt_mabb
+
+[ferris]
+And
+Ferris, going north
+@prop:hd_tatter
+
+[thanks]
+Special Thanks
+Whoever laid the fire
+@prop:hd_haw
+
+[end]
+To be continued

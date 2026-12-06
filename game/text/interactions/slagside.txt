@@ -1,0 +1,129 @@
+# SLAGSIDE (Chapter 6, area 11a): the salamander potters' village up a warm cliff past the Slag Rivers. The vent
+# lane, the Glaze House (the inn), the kiln terrace, the cool cellar and the far ledge. Busy, bright, funny: the
+# heat simply suits them. A section with `_ves` or `_bramble` on the end is what they say after it.
+# Everything here is (draft), 24 November 2026.
+
+[save_point]
+The crystal sits by the warm vent, glowing like it's been glazed.
+Your progress is saved.
+
+[ss_rock]
+The cliff the village is built into, warm as a loaf.
+
+[ss_clinker]
+Clinker, swept into a heap by somebody tidy.
+
+[ss_lane]
+The lane, its steps worn into dips by a hundred years of potters carrying pots.
+
+[ss_wall]
+A wall of fired brick, every brick a slightly different colour.
+
+[sr_slag]
+Slag, slow and glowing, right under the terrace. The potters don't even look at it.
+
+# --- The vent lane ---
+
+[glaze_house_front]
+The Glaze House, the village's inn: a front of fired brick, a round window glowing, a roof of green and plum tiles.
+
+[potter_house]
+A potter's house, built into the cliff, its roof glazed in rows of colour. There's a pot on the step. There's a pot on every step.
+
+[cellar_front]
+A house at the end of the lane with a door that goes straight back into the rock. A painted board: CELLAR. COLD. COMPLAINTS INSIDE.
+
+[vent_pots]
+A vent in the lane with a ring of stones round it and pots set in the heat to fire. Every so often a potter comes by and turns them a quarter turn.
+
+[vent_pots_ves]
+{thinking}They cook their pots in the street. Like bread.
+
+[lane_pots]
+Glazed pots, stacked in a doorway: blue, ochre, plum, teal. Every colour you'd forgotten.
+
+[lane_pots_bramble]
+{glee}That one's the colour of a FROG.
+
+# --- The Glaze House ---
+
+[plates_west]
+Plates on the wall, painted with the land as it was: a green hill, a river, white sheep that are mostly round.
+
+[plates_west_ves]
+{thoughtful}They've never seen a sheep. You can tell.
+
+[plates_middle]
+More plates: an orchard in blossom, a mill, a road with a cart on it, all in glaze, all a bit too bright. Painted from the old ones' telling, and their grans' before them.
+
+[plates_east]
+A plate of the river, blue, with a boat on it, and a plate of the town on the ford with its market cross. Someone has painted the clock at ten to four.
+
+[plates_east_bramble]
+{thinking}Why's it always ten to four?
+
+[plate_yours]
+Your plate, fired and hung with the others. It came out how it came out.
+
+[inn_vent]
+The warm vent in the middle of the floor, a ring of stones round it and a kettle on it, always on, never quite boiling.
+
+[inn_table]
+A table of fired clay, glazed, with a crack mended with a darker glaze.
+
+[inn_chair]
+A clay stool. Warm to sit on. Everything here is warm to sit on.
+
+[inn_bed]
+A low bed in the nook, the blanket glazed... no, woven. It only looks glazed. Lie down?
+
+[inn_pots]
+Pots by the door, for whoever wants one. Nobody wants one: everybody's got hundreds.
+
+# --- The kiln terrace ---
+
+[big_kiln]
+The village kiln, a beehive of brick over the biggest vent in the cliff. Everybody's pots go in together. The door glows like an oven left open.
+
+[big_kiln_bramble]
+{glee}It's a house for FIRE.
+
+[terrace_wheel]
+A potter's wheel, the clay on it half a jug, still wet.
+
+[terrace_rack]
+A rack of pots drying before the kiln, every one with a thumbprint pressed in the foot.
+
+[terrace_saggars]
+Saggars, the clay boxes pots go into the kiln in. These have been fired so often they've gone black and shiny.
+
+[terrace_pots]
+Pots, just out of the kiln, still ticking as they cool.
+
+[glaze_table]
+A board on trestles with pots of glaze in every colour, brushes in a jar, and a plain plate waiting.
+
+# --- The cool cellar ---
+
+[cellar_barrel]
+A barrel, cold to the touch. Cold! You'd forgotten cold.
+
+[cellar_crates]
+Crates of food down where it keeps. Cheese, mostly. The cheese is very proud of itself.
+
+# --- The far ledge ---
+
+[elders_bench]
+A stone bench at the very edge, worn smooth by the old ones, facing east.
+
+[ferris_pot]
+A plum-glazed pot on the ledge, broken clean in two. Under it, a note in a big loopy hand: A MINOR SETBACK.
+
+[ferris_pot_ves]
+{bored}Of course he bought a pot.
+
+[ferris_pot_bramble]
+{thinking}How do you even break a pot on a ledge?
+
+[ledge_pots]
+Pots set out in a row on the ledge, facing the hills, like an audience.

@@ -1,0 +1,35 @@
+# TAMP (the gate trench, hearth_gate_trench): an old mole, velvet black, round specs, a canvas
+# smock, a shovel taller than he is. He digs Hearth's gate open every time the ash fills it, and it
+# always fills it. Gruff, practical, kind underneath. Few words. (draft, 22 November 2026)
+
+[first]
+Mind the edges, they're new. Everything's new in here. I dug it this morning and I'll dig it again tomorrow.
+
+The gate fills. Every night it fills, and every morning I dig it. That's the job. I'm not complaining. I'd complain if it stopped.
+
+[first_bramble]
+{glee}Every MORNING? For how long?
+
+[first_ves]
+{smile}He'd complain if it stopped. I like him.
+
+[repeat]
+Soup's at the Banked Fire, up the street. Tell Wether I sent you. He'll give you the good bowls.
+
+[repeat_bramble]
+{surprised}There are GOOD bowls?
+
+# (draft, 4 Dec 2026) It fills faster than it did.
+[repeat 2]
+It's coming down faster, this year. I used to have the gate clear by breakfast. Now it's dinner, and I'm still at it.
+
+[repeat 3]
+Seventy years on this gate. My dad before me. His mum before him. There's always somebody on the gate.
+
+[repeat 4]
+That tine. You keep it on you. Anybody in Hearth sees that, they'll know the Hart let you by. Nobody else he ever did.
+
+[first after hundred_years]
+Letters in the ground, under the linden? Kids. They used to bury all sorts.
+
+...Read me one, sometime. Not now. Sometime.

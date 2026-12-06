@@ -1,0 +1,34 @@
+# CLIMB AND SHAKE (Chapter 7): Bramble's words up and down the old trees (src/overworld/treeClimb.js).
+# A room can give a tree its own words instead (`text` on the tree, a section of the room's file).
+# Everything here is (draft), 7 December 2026.
+
+# The first time he's ever up one, at the top, before he shakes it. Scared of the height, says so, keeps going.
+[climb_first]
+{scared}Okay. OKAY. It's a lot higher up here than it looked from down there!
+
+{shout}I'm not looking down. I'm NOT looking down. ...I looked down.
+
+{determined}Right. Hold on to something, tree. I'm shaking you.
+
+# Something fell out of it.
+[climb_dropped]
+{proud}Something fell out! I shook it out! That was me!
+
+# Something loose came down.
+[climb_knocked]
+{surprised}...That was meant to happen. Probably.
+
+# A tree that's already given up what it had.
+[climb_nothing]
+{grin}Nothing else up there. Just a bird, and it's cross with me now.
+
+# The test room's purse (src/data/rooms/testTreeClimb.js only).
+[test_purse]
+A purse, shaken out of the tree. Somebody hid it up there a long time ago.
+
+[test_purse_empty]
+An empty purse, with a petal in it.
+
+# The test room's practice dummies, before the lesson.
+[test_dummy]
+A straw dummy on a post. It has seen a lot of practice.

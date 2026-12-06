@@ -1,0 +1,441 @@
+# THE KILNWORKS (Chapter 6, area 8): the clay road, the clay pits, the bottle kilns, the drying sheds,
+# the chimney field, the hot kiln, the pug mill, the great kiln, the potter's house and the spoil heaps,
+# and the last firing (a secret). Brick red under the grey; work stopped in the middle of the day.
+# The words for flues and hot air (src/overworld/kilnworks.js) are here too, and the rooms' own words for
+# the ember (a section here wins over text/interactions/embers.txt).
+# A section with `_ves` or `_bramble` on the end is what they say after it (Bramble first).
+# Everything here is (draft), 24 November 2026.
+
+[gold_pouch_empty]
+An empty purse, stiff with red dust.
+
+[save_point]
+The crystal stands in the potter's yard. Its light is the colour of a kiln just cooling.
+Your progress is saved.
+
+# --- The ground ---
+
+[kw_bank]
+A bank of red clay, cut back by a hundred years of spades. The ash lies on top of it like a grey blanket.
+
+[kw_wall]
+A brick wall, every brick from the works. They didn't buy bricks here. Why would you?
+
+[kw_clay]
+Red clay, scoured bare by the wind and dried into plates. It cracks under your boots like old toffee.
+
+[kw_crack]
+A crack in the ground, glowing deep down. The clay round it has been fired hard by its own heat.
+
+[kw_seam]
+A seam where the clay burnt hard and split. It's still glowing, a hundred years on. Too wide to step over.
+
+[kw_steps]
+Steps cut into the side of the pit, one spadeful at a time.
+
+[kw_yard]
+Bricks laid on edge in a herringbone, ash in every joint.
+
+[kw_shed_floor]
+The sheds' brick floor, swept once a day, a long time ago.
+
+[kw_footing]
+The square brick footing of a chimney.
+
+[kw_trench]
+An old flue trench, the brick lining gone, the bottom still smouldering.
+
+[kw_ledge]
+The loading ledge, built high so carts could be filled from above.
+
+[kw_track]
+The ring the mill horse wore into the ground, walking round and round and round.
+
+[kw_kiln_wall]
+The great kiln's wall, bricks fired black on the inside.
+
+[kw_kiln_floor]
+The kiln's floor, brick laid on brick, warm under your hand even now.
+
+[kw_spoil_bank]
+A bank of spoil: broken pots, kiln waste and red dust, packed hard, too steep to climb.
+
+[kw_spoil]
+Spoil, trodden flat into a terrace by a hundred years of barrows.
+
+# --- Flues and hot air (kilnworks.js) ---
+
+[flue_mouth_first]
+{plain}Ves crouches by the iron door, opens her umbrella an inch from it, and gives it one hard gust. The draught takes it, down and away under the ground.
+Somewhere, a long way along the flue, something bangs.
+
+[flue_mouth_first_ves]
+{glee}Ha! It goes somewhere. {bored}Something down there didn't like it, but it goes somewhere.
+
+[flue_first]
+The chimney coughs. Out of it comes Ves's gust, a hundred feet later and full of soot.
+
+[flue_first_bramble]
+{glee}It came out THERE! Ves, it came out THERE!
+
+[flue_first_ves]
+{laughing}I know. I was there when it went in.
+
+[flue_bramble]
+{plain}Bramble puts his mouth to the iron door and blows down it as hard as he can. He goes red. Somewhere far off, nothing happens at all.
+
+[flue_no_ves]
+A cold draught sighs down into the iron door. You'd need a lot more wind than you've got.
+
+[flue_ves_away]
+Ves would know what to do with this. Ves is somewhere else.
+
+[flue_far]
+Ves gusts down it. Nothing comes out of any chimney here. You wait.
+Then, a long way off to the west, back the way you came, something goes WHUMP.
+
+[flue_far_bramble]
+{surprised}...What was THAT?
+
+[flue_far_ves]
+{thinking}Something that's been waiting a long time for a draught.
+
+[flue_far_again]
+Ves gusts down it. Far off to the west, a little more ash falls out of something.
+
+[blaze]
+A drift of old packing straw, still burning after all this time. It doesn't burn up. It doesn't go out.
+
+[blaze_ves]
+{bored}I could blow on it. It would love that.
+
+# Lighting a kiln (embers.js looks here first).
+[brazier_catches]
+Bramble tips the ember in through the door. A thread of smoke, a lick of flame, and then the whole kiln catches with a deep, round WHUMP, like an oven door shutting.
+
+# --- 1. THE CLAY ROAD ---
+
+[brick_cart]
+A cart of bricks, stopped dead in the road. Its load is still stacked square. The horse was taken out of the shafts and led off, and that's all.
+
+[brick_cart_two]
+Another cart. One shaft has dropped into the ash. Whoever was walking beside it let go of it and went.
+
+[brick_stack]
+Bricks stacked crossways to dry, the old way. They're dry now.
+
+[works_sign]
+A painted sign on two posts. Most of the letters have flaked off. What's left says BRICK & POT... and, under it, smaller, NO CHILDREN IN THE KILN YARD.
+
+[works_sign_bramble]
+{grin}Good thing I'm not a child.
+
+[works_sign_ves]
+{bored}Bramble.
+
+[clay_road_pouch]
+A purse tucked in the notch in the bank, where somebody sat to eat their lunch out of the wind.
+
+# --- 2. THE CLAY PITS ---
+
+[pit_spoil]
+A heap of spoil and ash.
+
+[cairn]
+A cairn of the old works road, stones piled waist high, a rag on a stick at the top. The carters put them up so the road could be found in the ash. In a storm, the air behind one is the only still air in the pit.
+
+[windpost]
+A post by the road with a rag knotted round its top, blowing. The wind here comes round when it likes, and lays the ash back the way it was.
+
+[windpost_reset]
+The wind comes round. The ash goes back where it was, and the cracks open up again, glowing.
+
+[ladder_tower]
+A timber tower on the floor of the pit, a ladder up it, a pulley at the top. Clay came up out of here by the bucket, all day.
+
+[ladder_tower_bramble]
+{glee}I could get up that.
+
+[ladder_tower_ves]
+{plain}You could. And then you'd be up there, and I'd be down here listening to you not get down.
+
+[pits_pouch]
+A purse on the top step of the pit, where the diggers came up for air.
+
+# --- 3. THE BOTTLE KILNS ---
+
+[bottle_kiln]
+A bottle kiln: a great brick jar taller than a house, iron bands round its belly. Its door is open. Inside, it's black and cold.
+
+[kiln_five]
+Kiln number 5: the number is painted on its shoulder, flaking. Its door is buried to the lintel in ash packed hard as brick. A gust would only blow the top off it.
+Every kiln here has a flue. This one's flue must come out somewhere.
+
+[kiln_five_ves]
+{thinking}The ash is packed in from the outside. Something would have to push it out from the inside.
+
+[kiln_five_open]
+The ash has been blown out of kiln 5's door in a fan across the yard. The way in is open.
+
+[flue_mouth_yard]
+An iron ash-pit door, low in a stub of brick on the paving. A draught pulls at it. Its flue runs off under the yard towards the chimney standing on the wall over the gateway.
+
+[gate_chimney]
+A chimney standing on the yard wall right over the gateway. Its top is black. There's soot in its throat: you can see it caked round the rim.
+
+[heap]
+A heap of ash against the wall.
+
+[kilns_pouch]
+A purse, half buried by the wall where the ash had drifted over it.
+
+# --- 4. THE DRYING SHEDS ---
+
+[pot_rack]
+Racks of pots, shelf on shelf, grey and unfired: jugs, bowls, crocks, a row of chimney pots. Dried out a hundred years ago, waiting for the kiln.
+
+[pot_rack_ves]
+{smile}All that work. Nobody came back to fire them.
+
+[thumb_pot]
+A small lopsided pot at the end of the low shelf, set apart from the rest. On its side, pressed into the clay, a small thumbprint.
+
+[thumb_pot_bramble]
+{thoughtful}Somebody's first one. You always keep your first one.
+
+[sheds_pouch]
+A purse on a nail at the back of the shed, where somebody hung their coat.
+
+# --- 5. THE CHIMNEY FIELD ---
+
+[flue_mouth]
+An iron ash-pit door with a number painted over it, one of four in a row on a stub of brick. Each flue goes off somewhere different under the field.
+
+[flue_mouth_five]
+An iron door all on its own, low in the corner of the field, with a 5 painted over it. There's no fifth chimney anywhere here.
+
+[field_chimney]
+A brick chimney, standing up out of the field on its own, its top black with soot.
+
+[tall_chimney]
+The tallest chimney of the lot, cracked from top to bottom down one side. It still stands. It's too proud not to.
+
+[alcove_heap]
+A heap of ash wedged in at the back of a brick alcove. Ves's gust would only pack it in tighter. Behind it, the foot of a chimney.
+
+[alcove_heap_ves]
+{thinking}The wind would have to come from behind it.
+
+[field_pouch]
+A purse on a ledge at the foot of a chimney, behind a crack that glows.
+
+# --- 6. THE HOT KILN ---
+
+[small_kiln]
+A little brick kiln for test firings, its iron door open, cold inside. Beside it, an iron grate over its flue.
+It wants a fire. You haven't got a fire.
+
+[small_kiln_lit]
+The kiln roars. The heat stands up over the grate beside it, shimmering, strong enough to lean on.
+
+[grate]
+An iron grate over the kiln's flue, flat in the ground. Cold.
+
+[clinker]
+A heap of clinker from the last firing, raked out and left. It's still smouldering.
+
+[clinker_take]
+{plain}Bramble reaches into the clinker and picks out a coal.
+
+{grin}Still hot! A hundred years!
+
+[brick_cart_bay]
+A cart under the loading ledge, half filled from above. The rest of the load is still up on the ledge, waiting.
+
+# (draft, 27 Nov 2026)
+[ledge_bricks]
+The rest of the cart's load, stacked at the back of the ledge, waiting to go down. The bricks are warm right through from the kiln below.
+
+[ledge_pouch]
+A purse at the end of the loading ledge, on a nail in the wall, where the loader hung it.
+
+# --- 7. THE PUG MILL ---
+
+[pug_mill]
+A pug mill: an iron tub on a brick base, a shaft up its middle with blades inside. Clay went in at the top and came out at the bottom, mixed. A long sweep arm sticks out from the shaft. A horse pulled it round all day.
+A worm of clay is still squeezed out of the mouth at the bottom, dried grey.
+
+[harness]
+The mill horse's collar and harness, hung up on its post at the end of a shift. There's a brass on the brow-band, polished once.
+
+[harness_bramble]
+{sad}Where did the horse go?
+
+[harness_ves]
+{smile}Somebody unhitched it and walked it off, Bramble. {bored}That horse got out. It's doing better than us.
+
+[mill_board]
+A painted board by the track: the works as it was. Green round the kilns, a white horse at the mill, smoke going up straight out of every chimney. A blue sky.
+You look up from it. Grey. No smoke.
+
+[mill_board_ves]
+{surprised}It was green. Even here.
+
+[mill_pouch]
+A purse at the foot of the painted board, where the painter left it.
+
+# --- 8. THE GREAT KILN ---
+
+[firemouth]
+A fire-mouth in the kiln wall, iron bars across it, cold. A kiln this big was fired all round at once.
+
+[firemouth_lit]
+The fire-mouth roars behind its bars. The heat comes off it in waves.
+
+[niche_heap]
+Ash has fallen down the flue onto this fire-mouth and packed itself into the niche. Ves's gust would only pack it tighter. It wants pushing out from behind.
+
+[kiln_storm]
+The wind gets up over the kiln's broken crown and moans across it, and ash comes pouring down the north flues. It packs into the north fire-mouths again. Anything burning in them is smothered.
+(The south-west and west fire-mouths have no flue over them. The ash doesn't reach those.)
+
+[kiln_flue]
+An iron flue door, low by the kiln wall. A flue from here runs under the floor and comes up somewhere round the kiln.
+
+[great_grate]
+The great grate in the middle of the kiln's floor, over the main flue. Above it, a long way up, the round hole where the crown has fallen in, and the sky.
+
+[great_grate_ves]
+{thinking}All four at once. Then up the middle.
+
+[firebox_coal]
+The last of the firebox's coal, still smouldering by the arch.
+
+[firebox_coal_take]
+{plain}Bramble picks a coal out of the firebox and blows on it.
+
+{grin}Here we go, then.
+
+# --- 9. THE POTTER'S HOUSE ---
+
+[cottage]
+The potter's cottage: brick, a slate roof with one corner fallen in. The door is shut, but not locked. Inside, everything is put away tidy, the bed made, a cup upside down on the drainer. Nobody.
+
+[lean_to]
+The workshop's lean-to roof on its posts. Wire, ribs, a sponge on a stick, a jar of slip gone hard, all on the shelf where they're always kept.
+
+[wheel]
+The potter's wheel, with a pot still on it, half thrown, its lip only halfway up. It dried where it stood.
+
+[wheel_ves]
+{thinking}She stopped in the middle. Look at the marks of her fingers.
+
+[potters_kiln]
+The potter's own small kiln. Loaded, and its door bricked up for the firing. Cold.
+
+[firing_slate]
+A slate hung on a nail by the kiln door. In chalk, in a big careful hand:
+FIRED 2 O'CLOCK. LEAVE TILL MORNING.
+
+[firing_slate_bramble]
+{thinking}It's morning now. Isn't it?
+
+[firing_slate_ves]
+{smile}Somewhere. Give it a minute.
+
+[garden_gate]
+The garden gate into the lane. It's bolted on the potter's side.
+
+[garden_gate_open]
+You draw the bolt. The garden gate swings open onto the lane back to the pug mill.
+
+[garden_bolt]
+An iron bolt on the gatepost.
+
+# --- 10. THE SPOIL HEAPS ---
+
+[spoil_smoulder]
+A heap of spoil and raked-out clinker. Down inside it, a hundred years on, something is still smouldering.
+
+[spoil_smoulder_take]
+{plain}Bramble digs a coal out of the spoil.
+
+{grin}Got it. Up, up, up!
+
+[spoil_kiln]
+A rough little kiln up on the terrace, for burning off the works' rubbish. Cold. Beside it, a grate.
+It wants a fire. You haven't got a fire.
+
+[spoil_kiln_lit]
+The rubbish kiln roars. The heat goes up over its grate, straight up the face of the bank.
+
+[saggars]
+Saggars: the fireclay boxes the pots were fired in, stacked up like stepped towers. Most of them are cracked.
+
+[spoil_pouch]
+A purse on the terrace by the kiln, under a broken saggar.
+
+# (draft, 29 Nov 2026) The way back down: the tippers' rope ladder on the crest.
+# From the field, before it's down.
+[spoil_ladder]
+At the top of the spoil bank, out of reach, the end of a rope ladder hangs over the lip, rolled up tight.
+
+# Up on the crest: the stakes, once the ladder is down (the first Z on them kicks it down).
+[spoil_stakes]
+Two stakes at the top of the spoil bank. The tippers' ladder is tied off round them and hangs down to the field.
+
+# Kicked down.
+[spoil_ladder_down]
+A rope ladder is rolled up between two stakes at the edge, lashed with a slip knot. You pull the knot and kick the roll over. It unrolls down the spoil bank with a slap, all the way to the field.
+
+# --- THE LAST FIRING (secret) ---
+
+[cup_shelf]
+Shelf on shelf of glazed cups, sea-green and honey, every one of them perfect. The last firing. Nobody ever opened the kiln.
+
+[cup_shelf_ves]
+{surprised}They're beautiful.
+
+[cup_shelf_bramble]
+{glee}There's hundreds! Is one each allowed?
+
+[last_slate]
+A slate on its post by the wall, chalked in the same big careful hand as the potter's:
+KILN 5. LAST FIRING. LEAVE TILL MORNING. MIND THE CUPS.
+
+[tool_crate]
+A long crate by the door, its lid off. In it, put away for the morning, the kiln-hand's maul for knocking the clay seals off the door: a long haft and a head of saggar clay fired harder than stone.
+
+[tool_crate_empty]
+The kiln-hand's crate, empty. Bramble is holding the maul like it might go off.
+
+[firing_pouch]
+A purse on the lowest shelf, between two cups. The kiln-hand's wages, maybe, kept somewhere safe.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+Three flat stones in the corner of the pit, sunk a finger deep. The clay has dried round them and cracked. A corner of sweet wrapper is stuck fast under the lowest.
+
+[boy_pile_ves]
+{thoughtful}East again. He never once went round.
+
+[boy_pile 2]
+The clay was wet when the stones went down. Next to the bottom one there's a dent in it, the size of a small thumb.
+
+# (draft, 4 Dec 2026) Ferris, ahead of you: his boots across the scoured clay, and out east.
+[ferris_prints]
+Boot prints across the clay, fresh, and in a great hurry. They go east. One of them has skidded.
+
+[ferris_prints_bramble]
+{worried}He's WINNING.
+
+[ferris_prints_ves]
+{bored}He's in front. It's not the same thing.
+
+[ferris_prints 2]
+Fresh boot prints, going east. Every few steps, a round dent beside them, where somebody put a hat down to pull a boot back on.
+
+# (draft, 4 Dec 2026) The burning, worse: the tall chimney is smoking again, on its own.
+[tall_chimney 2]
+A thread of smoke is coming off the top of it. Nobody has lit anything under it in a hundred years.

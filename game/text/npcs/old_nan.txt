@@ -1,0 +1,27 @@
+# OLD NAN: a very old mountain goat in a knitted shawl, in the square. The
+# Craghorns are her great-great-grandkids. She knew the first heralds. She
+# bites, affectionately.
+
+[first]
+Mehhh. Come here. Closer. Closer.
+
+Old Nan nips your sleeve, thoughtfully, and lets go.
+
+Hm. You taste of Candlehollow. Candle smoke and old stone. You've come a long way up for something so small.
+
+I came up with the first heralds, when the stairs were new and I was a kid with my horns still in. I've watched this lot wait ever since. It's been very restful.
+
+[repeat]
+Mehh. The goats on the stairs, the ones who charge about? Great-great-grandkids. They mean well. They've been told to show the Hero up and they've got very bored.
+
+You know what nobody tells you about prophecies, small one? They don't say WHO. They just say someone. The heralds filled in the rest.
+
+Let me look at you... no. Too soon to say. Come back when you've been up past the Lookout, and I'll tell you what you taste of then.
+
+# (draft) 2026-11-23: the town reacts to the story.
+[first after bat_defeated]
+Mehhh. Closer. Closer. Nip.
+Ahh. I said come back after you'd been up past the Lookout, and you have. Ice. Old bone. Something sad you set down very carefully.
+And under it, wind. That's the girl's. It's been in you a while.
+[repeat after bat_defeated]
+Everything up here was somebody's pup once, small one. Even the Lookout. Mehhh.

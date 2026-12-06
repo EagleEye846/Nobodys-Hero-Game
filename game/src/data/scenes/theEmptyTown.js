@@ -1,0 +1,55 @@
+// THE EMPTY TOWN (draft, 25 November 2026): coming into Cinderford's market place (fd_market_cross, the trigger
+// at x 4). The town stands, black and roofless, and there's nobody in it. Bramble shouts HELLO and the town
+// shouts it back. The clock on the market cross: ten to four. The ration rats keep to the south-east, clear
+// of the walk (x 2-9, rows 9-11).
+export const THE_EMPTY_TOWN = {
+  id: 'the_empty_town',
+  room: 'fd_market_cross',
+  once: true,
+
+  actors: [
+    { id: 'ves', look: 'prop:vesper_stand', x: 2, y: 9, portrait: 'vesper', plays: 'vesper' },
+    { id: 'bramble', look: 'prop:bramble_stand', x: 2, y: 11, portrait: 'bramble', plays: 'bramble' },
+  ],
+
+  steps: [
+    { do: 'walk', who: 'player', to: { x: 7, y: 10 }, pace: 40 },
+    { do: 'walk', who: 'ves', to: { x: 6, y: 9 }, wait: false },
+    { do: 'walk', who: 'bramble', to: { x: 7, y: 11 } },
+    { do: 'face', who: 'player', dir: 'right' },
+    { do: 'camera', to: { x: 19, y: 10 } },
+    { do: 'wait', seconds: 1 },
+    { do: 'say', text: 'A market place, a big one, three sides of black stone. Every house still standing. Every roof gone. Not a sound anywhere.' },
+    { do: 'camera' },
+    { do: 'act', who: 'bramble', act: 'bounce' },
+    { do: 'say', who: 'bramble', text: "{surprised}It's a whole TOWN. Like Hearth, but... up." },
+    { do: 'act', who: 'ves', act: 'look' },
+    { do: 'say', who: 'ves', text: '{thinking}Like Hearth, but nobody dug.' },
+    { do: 'wait', seconds: 0.8 },
+    { do: 'walk', who: 'bramble', to: { x: 9, y: 11 }, pace: 44 },
+    { do: 'face', who: 'bramble', dir: 'right' },
+    { do: 'act', who: 'bramble', act: 'brace' },
+    { do: 'act', who: 'bramble', act: 'lunge' },
+    { do: 'say', who: 'bramble', text: '{shout}HELLO!' },
+    { do: 'wait', seconds: 0.7 },
+    { do: 'say', text: '...HELLO... hello... llo...' },
+    { do: 'wait', seconds: 1.2 },
+    { do: 'act', who: 'bramble', act: 'bounce' },
+    { do: 'say', who: 'bramble', text: '{glee}It said it BACK!' },
+    { do: 'face', who: 'ves', at: 'bramble' },
+    { do: 'say', who: 'ves', text: '{bored}That was you, Bramble.' },
+    { do: 'face', who: 'bramble', at: 'ves' },
+    { do: 'act', who: 'bramble', act: 'sigh' },
+    { do: 'say', who: 'bramble', text: '{thinking}...Oh.' },
+    { do: 'wait', seconds: 0.6 },
+    { do: 'camera', to: { x: 19, y: 11 } },
+    { do: 'say', text: 'In the middle of the square the market cross stands on its steps, with a clock on top. Its hands say ten to four.' },
+    { do: 'camera' },
+    { do: 'face', who: 'ves', dir: 'right' },
+    { do: 'say', who: 'ves', text: "{sad}Hearth's says ten past." },
+    { do: 'face', who: 'bramble', at: 'ves' },
+    { do: 'say', who: 'bramble', text: '{worried}...So it got here first.' },
+    { do: 'wait', seconds: 0.6 },
+    { do: 'music', song: 'cinderford' },
+  ],
+};

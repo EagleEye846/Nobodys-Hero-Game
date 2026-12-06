@@ -1,0 +1,236 @@
+# THE RUINS: signs and other things you can inspect, in every room of the Ruins.
+# Each entry (separated by a blank line) is one page of the textbox.
+# Section names match the `text` of each prop in src/data/rooms/.
+
+[welcome_sign]
+Welcome to Candlehollow.
+Use the arrow keys to walk.
+
+Hold X or Shift to run.
+Press Z to read signs, and C to open your menu.
+
+The old floor here is fragile. Careful where you jump.
+
+[east_sign]
+This is the east room.
+A rogue dummy haunts it. Touch it and it attacks!
+
+The doorway to the north leads to the Lantern Hall.
+
+[hall_plaque]
+LANTERN HALL
+The lanterns here were lit by the first Keeper, and were never to go out.
+
+# Shown at save points (the floating crystals).
+[save_point]
+The crystal's warm light washes over you.
+Your progress is saved.
+
+# Added after the save words when the crystal healed you.
+[save_healed]
+Your HP is fully restored.
+
+[save_failed]
+The crystal flickers, but nothing happens...
+(Your browser isn't letting the game save.)
+
+# Tiles you can press Z on (see `tileTexts` in the rooms).
+[flower_beds]
+Neat rows of flowers, freshly watered.
+Someone loves these very much.
+
+[ruins_water]
+Still, dark water.
+Your reflection looks unsure of itself.
+
+[ruins_pillars]
+An old stone pillar. Someone has scratched tally marks into it.
+
+They stop at one hundred.
+
+[ruins_statue]
+A statue of a hero, sword raised.
+The face has been worn smooth by a hundred years of waiting.
+
+# --- Lantern Hall puzzle: light the lanterns in the old order ---
+[hall_riddle]
+The lanterns of this hall were lit in the old way:
+First the east, where the sun wakes.
+Then the heart.
+And last of all, the west, where it goes to sleep.
+
+Scrawled underneath, in a different hand:
+...or something, I don't know.
+
+[hall_lantern]
+You light the lantern. Its flame is small, but steady.
+
+[hall_gate]
+An iron gate. Words are carved above it:
+LIGHT THE WAY.
+
+[hall_gate_open]
+The last flame catches... and with a long groan, the gate swings open.
+
+[hall_gate_reset]
+The flames gutter and go out, one by one.
+That wasn't the old way.
+
+# --- Pillar Room puzzle: two levers, one hidden ---
+[pillar_lever]
+You pull the lever. Stone grinds somewhere nearby.
+
+[pillar_gate]
+A wide iron gate. Two lever-shaped marks are carved into the stone beside it.
+
+One lever must be hiding somewhere. The other is up high, out of easy reach.
+
+[pillar_gate_open]
+Clunk. The gate rattles open.
+# --- Beyond the Ruins (the next region: still to be built) ---
+[beyond_sign]
+The air is different out here. Fresher.
+Candlehollow is behind you now.
+
+# What's left of Mother Taper by the way out, if you fought her until her flame went out.
+[taper_remains]
+A pool of cooled wax, with her shawl folded over it, as if she'd only sat down to rest.
+
+The wick is cold.
+
+# Pressing Z on something that's up on a raised block, from down on the floor.
+[out_of_reach]
+It's up out of reach. Maybe you could jump up there.
+
+# Raised stone blocks you can jump onto (Space). Shown when you press Z on one.
+[stone_block]
+A block of old stone, about knee-high. You could jump up onto it.
+
+[tall_block]
+A tall block of stone, too high to jump onto from the floor. Something lower might get you halfway.
+
+# ---- THE LIFE PASS (chapter 1, Ruins) BEGIN ----
+# Set dressing and small things in the Ruins (round 2 of the life pass, 15 Nov 2026). (draft)
+
+# ruins_entrance
+
+[r1_en_column]
+A fallen column, snapped in two. Someone has used it as a bench, and someone else as a bed for moss. The moss won.
+
+[r1_en_urn]
+A cracked urn with a fern in it. The fern is delighted about the crack.
+
+[r1_en_bench]
+A stone bench, worn into a hollow by a great many people sitting down to think about it.
+
+[r1_en_stash]
+A mouse's treasury behind a heap of rubble: bottle caps, shirt buttons, a bent spoon and one real coin, all sorted by size.
+
+You take only the coin. A very small voice, somewhere, says nothing, loudly.
+
+# lantern_hall
+
+[r1_lh_stump]
+The stump of a pillar, broken off at the knee. Ivy has moved into it as if it was always going to.
+
+[r1_lh_column]
+A fallen pillar, lying where it fell. Somebody has swept carefully round it, every day, for years.
+
+[r1_pi_hamper]
+A picnic hamper tied with a ribbon, tucked into the corner where the pillars throw their shadow. A card on the lid:
+
+OPEN ON ARRIVAL. (IT'S FINE. NOBODY MINDS.)
+
+You open it. The flask inside is still sealed.
+
+[r1_pi_column]
+A pillar that lay down for a rest a long time ago. The floor has grown round it, a little.
+
+[r1_pi_stump]
+Another broken pillar. They'll all be like this one day. The tall ones know it. You can tell by how they stand.
+
+[r1_pi_helm]
+An old helmet, a daisy growing out of it. Somebody has left it standing up straight, as if it might still be wanted.
+
+[r1_pi_candles]
+Candle stubs in a saucer, burning in the corner of a very empty room. Somebody likes to leave a light on for whoever's next.
+
+[r1_fl_can]
+A second watering can, left by the beds, nearly full. A bee is using it as a hot tub.
+
+[r1_fl_trug]
+A trug of gloves and a trowel. The gloves are so worn they've taken the shape of a hand holding a flower.
+
+[r1_fl_barrel]
+A barrel brim-full of rainwater, which is odd indoors. You let it be odd.
+
+[r1_fl_button]
+A small brass button, lying at the edge of the pool, shining like it wants to be found.
+
+# way_out
+
+[r1_wo_cups]
+Tin cups lined up on a ledge, three to a row. Each one has a dried ring of soup in the bottom.
+
+[r1_wo_bench]
+A stone bench halfway along, for people who needed to think about it. The seat is worn in two places.
+
+[r1_wo_stump]
+A pillar stub, broken off short. It keeps the corridor honest.
+
+[r1_en_stash_gone]
+The treasury, minus one coin. The rest is arranged with great dignity.
+
+[r1_pi_hamper_gone]
+The hamper, empty, with its card still on the lid. It looks pleased to have been opened.
+# ---- THE LIFE PASS (chapter 1, Ruins) END ----
+
+# (draft, 23 Nov 2026) The bolder life pass: the big new pieces you can look at (src/data/art/ch13Life.js).
+[c13_hero_stand]
+A stand made ready for the Hero: a helm on a post, a cloak folded over the crossbar.
+
+The helm has been polished so often that its dents shine.
+
+Nobody has dared to touch the cloak. It has gone grey with dust.
+
+[c13_roots_pillar]
+Roots have come in under the floor from somewhere outside and heaved two slabs up, like a book opening.
+
+A sapling stands in the gap, reaching for a light that isn't there.
+
+[c13_column_way]
+A column that came down long ago and broke in two.
+
+Ivy has climbed it, gone all along it, and is now looking for the next thing.
+
+# --- Two hidden things (27 Nov 2026) ---
+
+# (draft)
+[niche_stone]
+A squared block, standing out from the wall between the two rooms. It's cut from the same stone as the wall, and the wall behind it is one block short.
+
+Two pale lines are scored in the slabs under it. Walk into it to push it.
+
+# (draft)
+[niche_chest]
+In the gap where the block came out: a small chest, pushed well back. Whoever built this wall left one stone loose on purpose.
+
+# (draft)
+[niche_chest_empty]
+The chest in the wall, empty. It fits the gap exactly.
+
+# (draft)
+[hall_scratch]
+Letters scratched into the wall at about the height of your elbow, all leaning the same way.
+
+MY BEST THING IS IN THE LONG HALL PAST THE CANDLE HOUSE. BOTTOM ROW. THIRD PILLAR FROM HER DOOR. LOOK BEHIND IT. DO NOT TELL.
+
+# (draft)
+[pillar_hoard]
+Behind the pillar, where nobody walking the hall would see it: a knotted sock, heavy at the toe. The knot has gone hard with age.
+
+Somebody's best thing. They never came back for it.
+
+# (draft)
+[pillar_hoard_empty]
+A knotted sock, empty now. You put it back behind the pillar anyway.

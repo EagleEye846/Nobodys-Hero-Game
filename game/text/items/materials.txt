@@ -1,0 +1,48 @@
+# Candle materials (src/data/candles.js): what enemies leave behind for the CANDLES screen.
+# [got_<id>] is the first time you get one, [about_<id>] is the short line for a menu.
+# All (draft), 22 Nov 2026.
+
+# Waxlings, in the Ruins.
+[got_wax]
+You got some WAX!
+
+Soft, warm, and still a little runny at the edges. Two lumps and a thread make a plain candle.
+
+[about_wax]
+A lump of soft wax a Waxling left behind. Every candle starts with some.
+
+# Rogue Dummies, in the Ruins.
+[got_thread]
+You got some THREAD!
+
+A length of cotton pulled from a dummy's seams. It'll make a good wick.
+
+[about_thread]
+Cotton thread from a dummy's stuffing. Twisted up, it makes a wick.
+
+# Dust Bunnies, in the Ruins.
+[got_moonbell]
+You got a MOONBELL PETAL!
+
+It smells of a cool night. Pressed into wax, it makes a candle that calms things down.
+
+[about_moonbell]
+A pale petal a Dust Bunny was saving. It smells of a cool night and soothes whoever breathes it.
+
+# Moths. They come to the light, and leave a little of it behind.
+[got_glow_dust]
+You got a pinch of GLOW DUST!
+
+It shines faintly on your fingers. Mixed into wax, it makes a candle that burns bright.
+
+[about_glow_dust]
+Dust off a moth's wings. It still shines a little, and a candle made with it lights far.
+
+# Dusklings, and the worst of the shadows.
+[got_shadow_ash]
+You got some SHADOW ASH!
+
+Cold, black and very light. It smokes in wax, and the smoke is good for hiding in.
+
+[about_shadow_ash]
+Ash left where a shadow was. Cold to the touch. In a candle it makes more smoke than light.

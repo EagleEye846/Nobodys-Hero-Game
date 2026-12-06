@@ -1,0 +1,445 @@
+# CORRIE, THE TIDECALLER: chapter 5's last boss, at the top of the Last Light.
+# A boy of about eight in an oilskin far too big for him. He went out to stop
+# the sea with a spell, and the spell became the storm. He's still trying to
+# get it right ("WHEN I GET IT RIGHT HE WILL COME BACK", on the gallery wall),
+# and the bigger it got, the more he hoped somebody would see it and come.
+# Across the four phases: a proud, lonely boy showing off his spells; the
+# storm taking him over; dragged round in the whirl; then a tired child.
+# He speaks like the child he is, in short bits. The hero never speaks.
+# Ves and Bramble only say what they can see; they're frightened, and they
+# shout. (draft: every line here, rewritten 2026-11-15; the old ones are in
+# notes/text-backup-2026-11-15/corrie/)
+# Numbers (HP, damage, his four phases) live in src/data/enemies/corrie.js.
+# He can't be spared: the storm answers every kindness ([no_mercy]).
+#
+# A section with ": boy", ": storm", ": whirlpool" or ": lamp" after its name is
+# used in that phase of his fight instead of the plain one. [phase: ...]
+# sections are what's said as a phase starts: plain ones in the battle panel,
+# "vesper" and "bramble" ones in their boxes, "foe" ones by him in speech
+# bubbles. Lines written together (no blank line between) share a bubble.
+
+[boss_intro]
+You came up
+all the stairs.
+
+Nobody comes
+up the stairs.
+Not ever.
+
+...Is he
+with you?
+The Hero?
+
+...No.
+He never is.
+
+Then watch.
+I'm going to
+stop the sea.
+
+[intro]
+The boy lifts his driftwood staff, and the sea comes up the tower to meet it. CORRIE, THE TIDECALLER!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+CORRIE floats over nothing. His coat is far too big for him. The sleeves hang right past his hands.
+
+The glow in the fork of his staff flickers like a candle in a draught.
+
+Drops of sea go round and round him in a ring, and never fall.
+
+He holds the staff the way you'd hold something you were told not to touch.
+
+[flavor: storm]
+The storm pours out of him. Somewhere in the middle of it, a small boy is shouting.
+
+The tide is coming up. Every turn, a little higher.
+
+Rain lashes the lamp room's glass. The lightning finds the water first.
+
+TIP: Haddock's bell, rung by you and Bramble together, sends the water back down.
+
+[flavor: whirlpool]
+The water under him is turning. Planks and oars go round in it, and the bits of old boats.
+
+A ship's figurehead goes by, with salt in her hair. Round and round.
+
+Below the waist, CORRIE isn't there any more. Only the whirl.
+
+The pull's in your bones now. Don't let it take you to the middle.
+
+[flavor: lamp]
+The great lamp turns, slow. Each time the beam crosses him, he flinches.
+
+He's only a boy now, mostly. A tired one. The staff is too heavy for him.
+
+The water on his face might be the sea. It might not.
+
+Hide behind the pillars when the beam comes round.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Watch.
+I can do
+the boats.
+
+This coat's
+just like his.
+Nearly.
+
+Go away!
+I'm nearly
+getting it right.
+
+I learned this
+one myself.
+Mostly.
+
+When I get it
+right, he'll
+come back.
+
+I'm being
+brave.
+See?
+
+[taunts: storm]
+That's not
+the spell!
+That's NOT it!
+
+I said STOP.
+Why won't
+it stop?
+
+It's not
+listening.
+It never listens.
+
+BIGGER.
+Big enough
+that he SEES.
+
+Go AWAY!
+You're making
+it worse!
+
+[taunts: whirlpool]
+Round and round.
+I can't get
+out.
+
+If I let go,
+it all
+comes in.
+
+Hold on.
+Hold ON.
+
+It took the
+boat. It took
+Haddock's boat.
+
+Make it stop
+spinning.
+
+[taunts: lamp]
+It's too bright.
+I'm so
+tired.
+
+Is Haddock
+cross with me?
+
+I made it big
+so he'd see.
+So somebody'd come.
+
+Was I good?
+Was I like
+him?
+
+Nobody came.
+Not for ever
+so long.
+
+# Low on HP (below his phase's lowHp), often instead of a taunt.
+[low_hp]
+I can still
+do it.
+I CAN.
+
+[low_hp: lamp]
+I'm sorry.
+I'm sorry.
+I can't stop it.
+
+# One section per TALK option (the names must match corrie.js).
+[talk: Check]
+CORRIE - HP 120000
+A boy in a coat far too big for him, and the storm all round him. Darts, boats, a spell circle, a song. Words don't get through the storm to him.
+His bullets come too thick to feed on: grazing them gives little SP. Spend it well.
+
+[talk: Ring Haddock's bell]
+You and Bramble take Haddock's bell by its cord together and ring it, hard. Bramble yells over it: "HADDOCK! We're UP here!"
+The note goes out over the water. CORRIE looks round at it, and for a moment the storm holds its breath.
+The sea pulls back. The next attack will be gentler.
+
+[talk: Wave to him]
+You wave to him across the water, both arms, the way you'd wave a boat in.
+
+[talk: Hold out a hand]
+You hold out a hand.
+
+# Any kindness at all (a TALK, Pacify, a candle, a friend's kind word): the
+# storm answers, not him, in the panel. The first time, all of [no_mercy];
+# after that, one of [no_mercy_again] (each phase has its own).
+[no_mercy]
+You try to reach him. The wind gets there first, tears it up, and throws it into the sea.
+
+If he heard any of it, the storm didn't let him answer.
+
+[no_mercy_again]
+The rain on the glass is too loud. Nothing gets through to him.
+
+He looks your way for a moment. Then the wind turns him round again.
+
+[no_mercy_again: storm]
+The thunder answers instead. It doesn't sound like him.
+
+A wave comes over, and he's gone behind it.
+
+[no_mercy_again: whirlpool]
+The whirl takes it and turns it round and round until it's gone.
+
+The roar of the water swallows it.
+
+[no_mercy_again: lamp]
+He almost looks up. Then the storm pulls him back.
+
+The wind throws it straight back at you.
+
+# Said when you try to RUN.
+[no_escape]
+The stair behind you is under water. There's only up, and up is him.
+
+# What's said as each phase starts (see `beat` in corrie.js).
+[phase: storm]
+CORRIE screams, and the storm comes pouring out of him: black cloud and green lightning. The sea starts to climb the walls.
+
+[phase: storm foe]
+No. NO.
+That's not
+the spell!
+
+[phase: storm bramble]
+{scared}It's coming UP! Why's it coming UP? This is the TOP!
+
+[phase: storm vesper]
+{scared}Feet out of the water! Get UP, get up!
+
+[phase: whirlpool]
+The water under him starts to turn, faster and faster, and the whole room goes round with it. Wreckage comes round too: planks, oars, bits of boats.
+
+[phase: whirlpool foe]
+It won't
+let go
+of me!
+
+[phase: whirlpool bramble]
+{scared}That's a plughole. That's the biggest plughole there is. I'm NOT going down a plughole!
+
+[phase: whirlpool vesper]
+{furious}Grab something. ANYTHING!
+
+[phase: lamp]
+Lightning hits the great lamp. The old wick catches, and the lamp starts to turn, its beam sweeping the dark.
+
+CORRIE flinches from it. For a moment he's only a small boy in a big coat.
+
+[phase: lamp foe]
+...The light's
+on.
+
+Haddock always
+left it on.
+So I'd come home.
+
+[phase: lamp bramble]
+{worried}He's just a little kid. He's littler than ME.
+
+[phase: lamp vesper]
+{scared}Beam! Get DOWN behind something!
+
+# Ves's and Bramble's turns, in each part of the fight (instead of their usual
+# lines). What they shout is only what they can see.
+[vesper_turn: boy]
+Ves stares at the boy. "Corrie? ...It can't be." Her turn.
+
+Ves watches the paper boats go by. "He made those. Same as downstairs." Her turn.
+
+Ves grips her umbrella. "That's a CHILD. Floating." Her turn.
+
+Ves wipes the spray off her face. "Fine. Stop him first. Questions after." Her turn.
+
+[vesper_turn: storm]
+Ves shouts over the thunder. "Keep OUT of the water!" Her turn.
+
+Ves looks down. "No, no, no. It's still coming up." Her turn.
+
+Ves can't hear herself. "Did he DO that? On purpose?" Her turn.
+
+Ves wipes the rain out of her eyes. "I can't SEE!" Her turn.
+
+[vesper_turn: whirlpool]
+Ves digs her umbrella into the boards. "Hold ON!" Her turn.
+
+Ves, white in the face: "Don't let it pull you in. Don't you DARE." Her turn.
+
+Ves watches the boy go round with it. "He can't get out either." Her turn.
+
+[vesper_turn: lamp]
+Ves ducks behind a pillar as the beam goes by. "Down! DOWN!" Her turn.
+
+Ves looks at the boy, then away. "He's crying." Her turn.
+
+Ves keeps her voice low. "Nearly done. Nearly." Her turn.
+
+[bramble_turn: boy]
+Bramble waves his hatchet at the boy. "Are you Corrie? HADDOCK'S Corrie?" His turn.
+
+Bramble, to the boy: "Oi! Put the stick DOWN! You'll have somebody's eye out!" His turn.
+
+Bramble eyes the water on the floor and steps round it. His turn.
+
+Bramble, to the boy: "Your coat's too big! You'll TRIP!" His turn.
+
+[bramble_turn: storm]
+Bramble stands on tiptoe, out of the water. "I'm fine. I'm FINE." His turn.
+
+Bramble shouts down the stair. "HADDOCK! It's raining INSIDE!" His turn.
+
+Bramble yells at the storm. "Leave him ALONE!" His turn.
+
+Bramble's teeth are chattering. He grips his hatchet anyway. His turn.
+
+[bramble_turn: whirlpool]
+Bramble flattens himself on the boards. "I'm not scared. My LEGS are scared." His turn.
+
+Bramble, to the boy: "Corrie! Grab hold of something! ANYTHING!" His turn.
+
+Bramble yells at the water. "Let him GO, you stupid sea!" His turn.
+
+[bramble_turn: lamp]
+Bramble, to the boy: "We came up all the stairs, Corrie! Somebody CAME!" His turn.
+
+Bramble wipes his face. It's only rain. Probably. His turn.
+
+Bramble crouches behind a pillar. "Beam! BEAM!" His turn.
+
+# His finale (corrieLastSpell, src/battle/attacks/corrieFinale.js), once, near
+# the very end: what he says in the silence before it, in a bubble, and in the
+# silence after, when the storm's broken. (draft, 2026-11-22)
+[finale foe]
+I can still
+stop it.
+I CAN!
+
+[finale_spent foe]
+...Did anybody
+see?
+
+# His last words as he's beaten (before the panel says so).
+[beaten: lamp foe]
+I tried.
+I tried
+ever so hard.
+
+# How the fight ends. The rewards line is added automatically. He doesn't die
+# here: the scene after the battle does the rest.
+[victory]
+The storm goes quiet all at once. CORRIE sinks down over the water, small, the staff across his knees, and stays there.
+
+# Under GAME OVER, by the phase you fell in.
+[game_over: boy]
+The paper boats drift off over the water, one by one.
+
+[game_over: storm]
+The tide came up over everything.
+
+[game_over: whirlpool]
+Round and round, and down.
+
+[game_over: lamp]
+The light went out.
+
+# (draft, 23 November 2026) More TALK options, a few for each phase: the storm
+# answers every kindness, so they're what you notice and do, not what you say.
+# The last in each phase (the ones that cost HP) are what you shouldn't have.
+[talk: Look at his coat]
+You look at the coat he's wearing: a grown man's, much too big, sleeves rolled to the elbow and still down over his hands, the hem trailing in the water.
+Somebody gave it to him to keep him warm, and he's been wearing it as a sail.
+
+[talk: Watch the paper boats]
+You watch one of the paper boats go round the lamp room. It's folded very neatly, one fold wrong. Every one of them is the same boat, the same wrong fold.
+He's been trying to get that fold right for a very long time.
+
+[talk: Listen to the lullaby]
+You stand and listen to the tune the darts are keeping. It's an old hum, slow, going up at the end, as if asking. You've heard it somewhere else, on a quay, from somebody with a bell.
+It's a lullaby, and it's wrong in the last bar. He never learned how it ends.
+
+[talk: Reach for the staff]
+You step forward, and reach for the driftwood staff in his hands, to take it from him.
+A flat of water slaps you off your feet. The staff isn't a toy to him. It's the only thing he has that's his.
+
+[talk: Keep your feet out of the water]
+You back onto the nearest dry stair, and the tide slides in after you, sullen and green.
+It's coming up from below. It's not trying to hurt you. It's the room trying to get out.
+
+[talk: Cup your light]
+You cup your hand round your light as the wind comes tearing in. It gutters, and holds.
+Everything in the room is trying to put out a light. Yours, he's bound to see.
+
+[talk: Look at the sky in the room]
+You look up. There's no ceiling: only a green sky, in the lamp room, flickering with silent lightning.
+It isn't a storm that's come in. It's one that's gone out of him, and now there's nowhere for it to go.
+
+[talk: Stand in the rising tide]
+You stand your ground in the rising tide, to see how it feels.
+It's cold as a grave. It pulls at your knees, and then at the rest of you, and you have to fight to get your legs back under you.
+
+[talk: Hold on to a plank]
+You grab a plank as it comes round, and hold on, and let it drag you a few feet before you let go. It's an old ship's board, with a name half-burnt on it.
+The whirl is full of things that used to be somebody's.
+
+[talk: Look at the figurehead]
+A carved figurehead comes round on the current: a woman with her face worn smooth, one arm lost. It spins slowly past, and away.
+He's been collecting every wreck on the coast, and none of them can tell him what he wants.
+
+[talk: Look into the eye]
+You look down into the eye of the whirl: a dark, perfectly round hole in the sea, with the light of the lamp going down it like a drain.
+Everything lost on this coast ends up here. It's what he's been trying to turn back.
+
+[talk: Let the current take you]
+You let go of everything, and let the current take you.
+It's a fast, cold, dizzy ride, and it ends in a heap against the wall. You do not recommend it.
+
+[talk: Look up at the lamp]
+You look up at the great lamp, going round and round above him. The light sweeps across the whole room, and goes dark, and sweeps again.
+It's the Last Light. It's been going round for a hundred years without a keeper, for no one.
+
+[talk: Sit with your back to a pillar]
+You sit down on the cold floor with your back against a stone pillar, and rest. The lamp's beam passes over you.
+He's tired. He sees you sit. He doesn't stop what he's doing, but he stops for a moment to watch.
+
+[talk: Show him your empty hands]
+You hold your hands out to him, open, empty, with nothing in them: no weapon, no net, no trick.
+He looks at them for a long time. The wind carries off what he might have said, and the hands stay where they are.
+
+[talk: Look at his tired face]
+You look at his face, now the storm has gone from round it. He's a boy, thin, with shadows under his eyes. He might be ten.
+He has not slept in a hundred years. He hasn't been fed. He is trying so hard to be brave.
+
+[talk: Walk toward the light]
+You walk straight toward him, across the beam of the lamp.
+It catches you full in the eye. The light is too bright, and too hot, and the sweep of it throws you back. He didn't mean it. It's still the lamp.

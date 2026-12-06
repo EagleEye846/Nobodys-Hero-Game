@@ -1,0 +1,23 @@
+# THE POTTERS' CHILDREN (in the vent lane, ss_vent_lane): two small salamanders who think Bramble is the
+# best thing that ever happened. (draft, 24 November 2026)
+
+[first]
+Are you REALLY a hero? Have you got a sword? Is THAT a sword? Can he lift it?
+
+[first_bramble]
+{grin}I can lift ANYTHING.
+
+[first_ves]
+{smile}He really can. It's very annoying.
+
+[repeat]
+We're going to be heroes too. We're practising. We have to wait till we're tall.
+
+[repeat_bramble]
+{plain}You don't have to be tall. I'm not tall.
+
+[repeat 2]
+Bramble! Bramble! Do the face! Do the brave face!
+
+[repeat 3]
+We painted you on a plate. It's a good one. You've got a cape on it. You haven't got a cape but you should have.

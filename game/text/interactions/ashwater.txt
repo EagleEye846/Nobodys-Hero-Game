@@ -1,0 +1,456 @@
+# THE ASHWATER (Chapter 6, area 6): the falling road, the grey shallows, the wading place, the ferry steps,
+# the long reach, the weir, the drowned chapel, the willow banks, the lock cut, the gorge run, the viaduct,
+# the water meadows and the ford, and the eel house under the lock cottage (the secret).
+# The words for the sail raft, the surge, the cross-wind and the fallen willow (src/overworld/ashwater.js) are
+# here too. A section with `_ves` or `_bramble` on the end is what they say after it (Bramble first).
+# Everything here is (draft), 24 November 2026.
+
+[save_point]
+The crystal stands in the grey, faintly lit. The river goes past it and doesn't stop.
+Your progress is saved.
+
+[gold_pouch_empty]
+An empty purse, grey with dried slurry.
+
+# --- The river itself (tile words) ---
+
+[rv_rock]
+Grey rock climbs the valley side, with ash lying in every crack of it.
+
+[rv_slurry]
+The river. It isn't water any more, not really: grey, thick as porridge at the edges, moving slowly the way it's always gone. It still makes the sound of water.
+
+[rv_slurry_bramble]
+{thinking}It smells like a wet fireplace.
+
+[rv_shingle]
+River pebbles, grey and round, with ash packed in the gaps.
+
+[rv_stone]
+A flat stone in the river, worn into a cup by a thousand years of feet. Slurry slops up over it now and then and drains away again, as if the river were breathing.
+
+[rv_drop]
+Over the edge: a long way down, the gorge, and the grey river white over its rocks.
+
+[rv_boulder]
+A boulder the river rolled here, long ago, when it was a river.
+
+[rv_tree]
+A dead willow, burnt to a black stump.
+
+[rv_post]
+An old post sunk in the river bed, black and slimed grey to the water line.
+
+[rv_rubble]
+Fallen stone. The towpath used to go this way.
+
+[rv_ledge]
+A shelf of rock high up the side of the gorge.
+
+[rv_snag]
+A dead tree, every branch bare, ash along the top of each one like snow.
+
+[pike_bones]
+The bones of a big fish, picked clean, the long jaw still full of needle teeth.
+
+[pike_bones_bramble]
+{scared}...How big was it?
+
+[pike_bones_ves]
+{bored}Bigger than you. Keep away from the edge.
+
+[pollard]
+An old pollard willow, dead, its crown a fist of black stubs.
+
+[mooring_stone]
+A squat stone with an iron ring through it, for tying up a boat. There are no boats to tie up.
+
+# --- 1. THE FALLING ROAD ---
+
+[signpost]
+A signpost at the top of the slope. Three of its arms are burnt to stubs, the writing gone. The fourth points down the road, and still says, in old white paint: FORD.
+
+[signpost_bramble]
+{grin}FORD! That's a place! That's an actual place!
+
+[falling_pouch]
+A purse tucked into a nook in the rock, where somebody stopped to rest on the way down.
+
+# --- 2. THE GREY SHALLOWS ---
+
+[rowboat]
+A rowing boat sunk to its gunwales in the shingle and full to the brim with ash. One oar stands straight up out of it, as if whoever was rowing just stood it there and walked away.
+
+[rowboat_ves]
+{bored}...Somebody gave up rowing.
+
+[island_pouch]
+A purse on the island, half buried in shingle, the strings still tied.
+
+# The surge (ashwater.js): said the first time it washes you off a stone.
+[surge_first]
+The slurry comes up over the stone in a long grey swell, and you're off it and back on the shingle before it can take your feet.
+(The river swells up over the stones now and then, and drops back. Watch it, and cross in between.)
+
+[surge_first_bramble]
+{surprised}It BREATHED. The river breathed!
+
+[surge_first_ves]
+{smile}Rivers don't breathe. ...That one does.
+
+[surge_wash]
+The swell comes over, and you're back on dry ground.
+
+[surge_wash_again]
+Soaked to the knee. Back you go.
+
+[surge_wash_again_bramble]
+{laughing}Your boots are going squish!
+
+# --- 3. THE WADING PLACE ---
+
+[wading_pole]
+A tall pole standing in the river, grey and split with age, older than anything else in the valley. Rings of lichen go up it, and old notches cut into it, a long way apart. The next pole stands a long, long stride away across the slurry.
+
+[far_boat]
+Over on the far bank, out of reach, an old boat lies upside down on the shingle.
+
+# --- 4. THE FERRY STEPS ---
+
+[stilt_house]
+A little black-boarded house on stilts over the landing. A light in the window. A net drying on the rail. A pipe on the roof with no smoke in it.
+
+[ferry_bell]
+A bell on a post, for calling the ferry from the other side. The rope's been cut short, so nobody can ring it from here.
+
+[ferry_bell_bramble]
+{thinking}Who'd ring it? She's right THERE.
+
+[eel_traps]
+Wicker traps for eels, stacked against the wall. Empty. Mended, though.
+
+[haul_post]
+A haul post, the ferry's line wound on its drum.
+
+[haul_post_haul]
+You put your weight on the drum and wind. Out on the river the line comes up out of the slurry, dripping, and the ferry comes in to the landing behind it.
+
+[haul_post_home]
+The ferry's tied up right here. The line's slack on the drum.
+
+[haul]
+You haul the ferry in on its line.
+
+[haul_home]
+The ferry's already here.
+
+# The sail raft (ashwater.js).
+[raft_first]
+The ferry rocks under you, the three of you on its planks, the patched sail hanging slack from its yard. There's no wind on the river at all.
+(Face the way you want to go and press Z: Ves can fill the sail. Press the way of a bank to step off.)
+
+[raft_first_bramble]
+{glee}We're on a BOAT!
+
+[raft_first_ves]
+{smile}It's a raft. And it isn't going anywhere till I do something.
+
+[raft_together]
+Better to get everyone together first. Nobody's being left on the bank.
+
+[raft_no_ves]
+The sail hangs slack. There's no wind on the river, and nobody here can make any.
+
+[raft_against]
+Ves fills the sail, and the raft leans into the current, and the current leans back. You go nowhere, and then you go backwards.
+(Nobody sails straight up a current. Across it, though...)
+
+[raft_against_ves]
+{bored}Well, that was a lot of effort for nothing.
+
+[raft_again]
+Another of Lugg's ferries, tied up at the landing, its sail patched the same way.
+
+# --- 5. THE LONG REACH ---
+
+[reach_first]
+Out in the middle the river's moving: you can see it, grey skins sliding past, quicker than anything else in this valley. Along the banks it's hardly moving at all.
+
+[reach_first_bramble]
+{thinking}The middle's in a hurry.
+
+[shoal_pouch]
+A purse on the shoal, stuck in the shingle where the river left it.
+
+# --- 6. THE WEIR ---
+
+[sluice_gear]
+The winding gear of an old sluice gate, rusted into one solid lump. Whatever this used to open, it's staying shut.
+
+[weir_first]
+The slurry comes over the crest in a sheet and takes your feet out from under you, and you scramble back the way you came.
+(It comes over in pulses, running up the crest towards you. The piers stay dry.)
+
+[weir_first_bramble]
+{scared}It's coming UP the stones at us!
+
+[weir_first_ves]
+{determined}Then we wait on the dry bits. Like stepping-stones, only rude.
+
+[weir_pouch]
+A purse in the long grass on the bank below the weir, crusted grey with spray.
+
+# (draft, 29 Nov 2026) The weir's crossing: the drift on the crest, the snag, the sluice-keeper's fire baskets, the wrack.
+[crest_drift]
+A drift of ash the river has thrown up over the crest, packed against the stones.
+
+[weir_snag]
+A snag of old timber the river left high on the bank. It's black right through, and down in the heart of it something still glows red.
+
+[weir_snag_take]
+{plain}Bramble pulls an ember out of the snag's heart and cups it in his hands.
+
+[sluice_basket]
+An iron fire basket on the pier, where the sluice-keeper kept warm on the night watch. Full of cold grey ash.
+
+[sluice_basket_lit]
+The fire basket burns on the pier with the slurry roaring past underneath it.
+
+[wrack]
+Drift-timber, jammed waist-high right across the bank: branches, planks, half a door. The river has bleached it grey and dried it out like kindling.
+
+[wrack_ves]
+{bored}I'm not climbing that. It's mostly splinters.
+
+[wrack_catches]
+Bramble pushes the ember into the brushwood at the bottom. It catches with a crackle, and the fire runs up through the whole jam.
+
+[windpost]
+A post on the bank with a long rag tied to the top. The rag streams out, telling anyone who looks which way the wind is going.
+
+[windpost_reset]
+The rag drops, flutters, and swings round. A gust comes up the valley, lifts the ash off the stones, and lays it back where it was.
+
+# --- 7. THE DROWNED CHAPEL ---
+
+[chapel]
+A chapel, sunk in the river to its eaves, its tower leaning hard to one side. The door at the tower's foot is under slurry to the lintel. Inside, nothing moves.
+
+[chapel_ves]
+{bored}I'm not going in. I've done chapels.
+
+[pew]
+A pew, washed up on the shingle. Somebody carved two letters into the end of it, a long time ago.
+
+# --- 8. THE WILLOW BANKS ---
+
+[willow]
+A great dead willow leans out over the stream, so far over it looks as if it's trying to reach the other side and never quite could.
+
+[willow_bramble]
+{thinking}It nearly reaches.
+
+[willow_foot]
+The foot of the willow: hollow, burnt out, dry as old paper. The whole tree's weight is leaning on it. One good push of fire and it'd go.
+
+[willow_foot_ves]
+{thinking}That's all that's holding it up?
+
+[willow_foot_catches]
+Bramble pushes the ember into the split at the willow's foot. The dry wood catches at once, and the fire goes up inside the hollow with a sound like breathing in.
+
+[smoulder_stump]
+A stump up the bank, black and split. Deep in the split there's a red glow, breathing. It has been burning like that for a hundred years.
+
+[smoulder_stump_take]
+{plain}Bramble reaches into the split and picks out an ember, as easy as an apple.
+
+[willow_down]
+The fire eats through the foot of the willow. It groans, it leans, and then it goes all at once: the whole great trunk comes down across the stream with a crash that throws slurry up the far bank.
+
+[willow_down_bramble]
+{glee}TIMBER!
+
+[willow_down_ves]
+{smile}...A bridge. Fair enough.
+
+[holt]
+A hole in the bank, an otter's holt, half filled in with soft ash.
+
+[holt_dug]
+Bramble digs out the holt and backs out with a purse in his teeth, very proud.
+
+[holt_empty]
+Bramble digs the holt out. Nothing in it but a smell of otter.
+
+[holt_pouch]
+A purse the otters were keeping. They won't miss it. They might.
+
+# --- 9. THE LOCK CUT ---
+
+[lock_cottage]
+The lock-keeper's cottage, low and brick under the ash, its door shut. Under it, the cut goes in through a little arch.
+
+[culvert]
+A culvert: a low brick arch where the cut goes in under the cottage. It's black inside. The slurry goes in. It doesn't come out anywhere you can see.
+
+[culvert_bramble]
+{thinking}Where does it GO?
+
+[lock_gate]
+One of the lock's great gates, jammed half open for a hundred years, its balance beam sticking out over the bank. The paint on the beam says KEEP OFF.
+
+[lock_sign]
+A sign the keeper painted himself: the lock as it was, with a barge coming through heaped with red apples, green banks, blue water. By the gate he's painted something small going into the bank: a little box, with a cross on it.
+
+[lock_sign_bramble]
+{thinking}Why would you paint where you hid your box?
+
+[lock_sign_ves]
+{smile}So you don't forget. {bored}I'd forget. I'd paint it, and then forget I'd painted it.
+
+[lock_mound]
+Soft ash heaped against the bank by the gate's balance beam, just where the sign says.
+
+[lock_mound_dug]
+Bramble digs into the bank by the beam and finds an iron box, small, rusted, the lid still shut.
+
+[strongbox]
+An iron box, the keeper's, rusted at the edges. There's money in it, in little stacks, counted.
+
+[strongbox_empty]
+The keeper's box, empty now.
+
+[strip_pouch]
+A purse on the strip of bank across the cut, where only a boat would put in.
+
+# --- 10. THE GORGE RUN ---
+
+[gorge_first]
+The ferry swings in the head pool. Past it, the whole river goes into the gorge and turns white.
+(Gust east and the rapids will take you. Hold up or down and Ves gusts that side, to steer between the rocks.)
+
+[gorge_first_bramble]
+{scared}We're going DOWN that?
+
+[gorge_first_ves]
+{determined}Hold on to something.
+
+[rapids_crash]
+The raft hits the rock side on. There's a bang, spray everywhere, and the river picks you up and puts you back, more or less, in the pool at the head of the gorge.
+
+[rapids_crash_bramble]
+{laughing}AGAIN!
+
+[rapids_crash_again]
+Another rock. Back to the top.
+
+[gorge_done]
+And then you're out of it: the gorge lets go and the raft spins slowly in a still pool. It's very quiet.
+
+[gorge_done_bramble]
+{glee}AGAIN! Can we go AGAIN?
+
+[gorge_done_ves]
+{smile}...No. Get off the boat.
+
+# --- 11. THE VIADUCT ---
+
+[parapet]
+The viaduct's parapet, chest high, cold stone. On the other side of it, nothing for a long way down.
+
+[parapet_stub]
+A stub of parapet, all that's left of it here. Something to get behind when the wind comes.
+
+[gull_leavings]
+Fish bones. The gulls bring them up here to eat in peace.
+
+[wind_first]
+The wind comes down the gorge in a howl and hits you side on, and you stagger back from the edge and grab the stone.
+(It comes in bursts. When you hear it rising, get behind the parapet.)
+
+[wind_first_bramble]
+{scared}There's nothing to HOLD!
+
+[wind_first_ves]
+{determined}There's the wall. Stand behind the wall.
+
+[wind_stagger]
+The wind shoves you at the edge, and you stagger back to cover.
+
+[wind_stagger_again]
+Too close to the edge. Back behind the stone.
+
+# --- 12. THE WATER MEADOWS ---
+
+# (draft, 27 Nov 2026) The reeds at the lip of the gorge's head ledge (rv_gorge_run).
+[gorge_reeds]
+A clump of reeds at the lip of the ledge, all leaning away from the gorge. Below, the river goes white, and the noise of it fills your head.
+
+[skyline]
+Across the meadows, a town: spires and gables, black against the grey sky. None of them has a roof.
+
+[meadow_pouch]
+A purse caught in the reeds by a channel, as if it floated here.
+
+# --- 13. THE FORD ---
+
+[water_gate]
+The town's water gate: a squat stone gatehouse, its portcullis stuck half down. The road goes in under it.
+
+[ford_stone]
+A worn stone marker at the end of the ford, cut with lines for how deep the water was. The top line is very high.
+
+[ford_first]
+The swell comes along the ford and over the stones one after another, and you're back on dry ground.
+(It comes down the river, stone by stone. Go after it, not into it.)
+
+[ford_first_bramble]
+{thinking}It's like a wave doing a walk.
+
+[ford_split]
+The shingle of the hummock has split open, and down in the split it glows. Even out here under the river, the old fire is still going.
+
+[ford_split_bramble]
+{surprised}The river's on FIRE underneath. How is the river on fire?
+
+[ford_split_ves]
+{thinking}Badly. Don't stand in it.
+
+[ford_pouch]
+A purse on the hummock in the middle of the ford, where you'd stop for breath.
+
+# --- THE EEL HOUSE (the secret) ---
+
+[oilskins]
+On a peg in the brick: the lock-keeper's oilskins, and his sou'wester on top. A card is pinned to the front: FOR WHOEVER KEEPS THE LOCK. Hung beside them, rolled tight, a huge green umbrella with a brass boat hook screwed into its handle.
+
+[oilskins_taken]
+The keeper's oilskins on their peg. FOR WHOEVER KEEPS THE LOCK. The umbrella's gone with you.
+
+[eel_bones]
+Eel bones, a heap of them, very old. Somebody ate well down here once.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+Three flat river stones by the mooring stone, one on another. Under the lowest, the corner of a sweet wrapper, gone nearly white.
+
+[boy_pile_bramble]
+{surprised}Another one! He came down to the river as well.
+
+[boy_pile_ves]
+{thoughtful}And over it. I'd like to know how.
+
+[boy_pile 2]
+The river has been up over this bank a good many times. The pile is still three high. Somebody chose the stones well.
+
+# (draft, 4 Dec 2026) The burn marks on the valley sides: the fire came up the river, out of the east.
+[scorch_lines]
+Grey rock climbs the valley side, with ash lying in every crack of it. Long black streaks are burnt into the face. Every one of them leans the same way, like grass in a wind.
+
+[scorch_lines_ves]
+{thoughtful}It came up the river. From where we're going.
+
+[scorch_lines 2]
+Grey rock, streaked black, all the streaks leaning west. Whatever burned this valley came from the east, and it came fast.

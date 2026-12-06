@@ -1,0 +1,82 @@
+# CULLET (draft, 29 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/cullet.js.
+
+[intro]
+A heap of broken glass you'd taken for a heap of broken glass picks itself up on a dozen little slivers and comes at you sideways. A CULLET!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+CULLET takes a piece off its back, tries it on its side, and puts it back where it was.
+
+CULLET clinks as it shifts. Every edge on it catches the light at once.
+
+CULLET is nearly a whole something. It isn't sure what. It is working on it.
+
+One of CULLET's pieces falls off. It goes and gets it, slowly, not looking at you.
+
+CULLET has swept a little patch of glass very clean around itself.
+
+Smells of a hot oven door.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+CULLET has stopped fitting the pieces back. It is holding them, in a pile, which is nearly the same.
+
+[flavor: spareable]
+CULLET has pulled itself into one neat little pile. It glints at you, satisfied.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Clink.
+
+Hold
+still.
+
+Tsk.
+
+Nearly...
+nearly...
+
+Chink
+chink.
+
+That one
+goes HERE.
+
+# One section per TALK option.
+[talk: Inspect]
+CULLET - HP 57200
+A heap of broken glass, always mending itself. Pieces fly together where it glints, it rolls about shedding shards that leap back, and its long edges glint end to end before they cut. Don't stand where it means to mend.
+
+[talk: Hand it a piece]
+You pick up a shard it dropped and hold it out. CULLET takes it, tries it in three places, and settles it on top. It fits. Nobody is more surprised than CULLET.
+
+[talk: Say it all fits]
+You look the heap up and down and nod, as if it all fits together perfectly. CULLET stops shifting. It has never been told that before. It glints all over.
+
+[talk: Tiptoe round it]
+You walk all the way round CULLET on tiptoe so as not to knock anything loose. It turns slowly to watch you do it. It appreciates the care.
+
+# How the fight ends.
+[victory]
+CULLET slumps down flat into a spill of glass and the glints go out of it one by one. Under the last piece there's a slab of toffee, broken up very neatly.
+
+[pacified]
+CULLET gathers up every last piece, checks it twice, and creeps off sideways across the glass, clinking quietly, to try again somewhere with better light.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves points out a piece on {foe} that's upside down. {foe} turns it over. It's better. Ves says she has an eye for this sort of thing. She does not.
+
+Ves taps {foe} with the tip of her umbrella, listening, like you'd tap a melon. Sound, she says. {foe} rings faintly, flattered.
+
+Ves tells {foe} it can't be a vase if it won't sit still. {foe} sits still for a whole second. Ves says, there you are, vase.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble finds a green piece and an amber piece and gives {foe} both. {foe} keeps the amber one. Bramble keeps the green one. It's a deal.
+
+Bramble asks {foe} if it hurts, being broken. {foe} thinks about it, clinks, and goes on mending. Bramble decides that means no.
+
+Bramble holds a piece of {foe} up to the light and sees everything green. He tells {foe} it's like being in a pond. {foe} goes very slightly greener.

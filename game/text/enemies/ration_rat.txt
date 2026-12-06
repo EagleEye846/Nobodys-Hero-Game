@@ -1,0 +1,84 @@
+# RATION RAT (draft)
+# A big rat in Cinderford wearing an army ration tin for a helmet. It guards
+# the town's stores for a town that is never coming back to eat them.
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/ration_rat.js.
+
+[intro]
+Something clanks behind a crate. A rat the size of a dog steps out, in a tin helmet, holding a fork like a pike. A RATION RAT!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+RATION RAT stands to attention. Its tin slips over one eye. It stays at attention.
+
+RATION RAT counts the crates behind it under its breath. It gets to four and starts again.
+
+RATION RAT's nose goes like a clock that's been wound too tight.
+
+The tin on its head says BEANS, ARMY, ONE MAN ONE DAY. It has been one rat a hundred years.
+
+Smells of old cheese and very firm ideas about who gets any.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+RATION RAT's fork is drooping. It props it up with its tail.
+
+[flavor: spareable]
+RATION RAT has sat down on a crate. It looks as if nobody has asked it to sit down in a very long time.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Halt.
+
+Who goes
+there?
+
+Rations
+are for
+the town.
+
+No tasting.
+
+Squeak.
+(Halt.)
+
+The town
+is coming
+back.
+
+# One section per TALK option.
+[talk: Inspect]
+RATION RAT - HP 14000
+A rat in a ration tin, guarding the town's stores. Lobs tins of beans, sends its cousins running in rows, rolls old cheese and drops crumbs. The cheese hops highest near you.
+
+[talk: Salute]
+You salute it, smartly. RATION RAT goes stiff all over, then salutes back with the wrong paw. Nobody has saluted it before. It looks like it might cry, and then remembers it's on duty.
+
+[talk: Show your empty pockets]
+You turn out your pockets: nothing in them but fluff. RATION RAT inspects the fluff very closely. It lets you keep it.
+
+[talk: Ask what is for tea]
+You ask it what's for tea. RATION RAT's whiskers droop. It has been saving it all for when everyone comes home. It tells you: beans. It is always beans.
+
+# How the fight ends.
+[victory]
+RATION RAT sits down hard. Its tin falls off and rolls away across the cobbles, and it watches it go. Something is left behind on the crate it was guarding.
+
+[pacified]
+RATION RAT stands aside from its crates and waves you past with its fork. Then it straightens its tin and goes back to counting. One, two, three, four.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} its helmet is very smart. {foe} adjusts it. It slips over its eyes again. Ves says it's very smart anyway.
+
+Ves asks {foe} how many beans there are. {foe} tells her, to the bean. It takes a while. She listens to all of it, which is more than most would.
+
+Ves tells {foe} the people aren't coming back for the stores. {foe} says they might. Ves doesn't argue. She says it's a good job it's here, then.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if he can have one bean. Just one. {foe} thinks very hard about it. It says no, but it says it kindly.
+
+Bramble salutes {foe} with a stick. {foe} salutes back with its fork. They keep it up much longer than they need to.
+
+Bramble asks {foe} if it ever gets lonely guarding the stores. {foe} says it has the beans. Bramble goes quiet, then gives it a pat on the tin.

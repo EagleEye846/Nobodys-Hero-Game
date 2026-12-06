@@ -1,0 +1,40 @@
+# MIDGE (the top of the tray run): a small mouse girl in a yellow coat, sat on her tray and not
+# sliding, looking up, holding a wooden reel with no string on it. A hook for the star guardian
+# (notes/docs/ch6-star-guardian-draft-2026-11-22.md). Decided 23 Nov 2026: Highflyer, Linnet and Midge.
+# Her lines only say she's looking for something up there. (draft, 22 November 2026)
+# (draft, 28 Nov 2026) The first time you talk to her, her scene plays instead (midges_kite, src/data/scenes/kiteTrail.js):
+# she tells you about the kite and gives you Gran-gran's reel (kite_reel). Then her lines after midges_kite; once
+# the kite is home (kite_comes_home), her lines after that. [first] and [repeat] are only heard if the scene is skipped.
+
+[first]
+Shh. I'm looking.
+
+...Up. You only see it when the smoke goes thin.
+
+[first_bramble]
+{thinking}See what?
+
+[repeat]
+This is Gran-gran's reel. For when it comes back. It's been gone a long time, so it'll be ready to.
+
+[repeat 2]
+Everybody else slides. I look. Somebody's got to look.
+
+[repeat_ves]
+{smile}She's right. Somebody has.
+
+# (draft, 28 Nov 2026) After she's given you the reel (midges_kite).
+[first after midges_kite]
+If you see it, you shout. Really loud. I'll hear.
+
+[repeat after midges_kite]
+Everybody else slides. I look. Somebody's got to look.
+
+[repeat_ves after midges_kite]
+{smile}She's right. Somebody has.
+
+[first after kite_comes_home]
+Shh. It's resting. It's been up a long time.
+
+[repeat after kite_comes_home]
+When the green comes, we'll fly it. Not before. It wants to see green.

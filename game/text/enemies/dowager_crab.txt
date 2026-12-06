@@ -1,0 +1,247 @@
+# THE DOWAGER CRAB: Wrack Shore's midboss, a huge, very old, very polite
+# hermit crab who lives in a bathtub with a ship's bell on it, and who is
+# angry about trespass in a way that stays exactly correct. She asks for your
+# feet to be wiped. The hero never speaks, so every TALK is something he does.
+# Numbers (HP, damage, her two phases) live in src/data/enemies/dowager_crab.js.
+#
+# A section with ": riled" after its name is used in her second phase (from half
+# her HP) instead of the plain one. [phase: riled] sections are what's said as
+# that phase starts: plain ones in the battle panel, "vesper" ones by Ves in her
+# box, "foe" ones by her in speech bubbles.
+
+# Said in speech bubbles during her entrance, after her title card. Lines written
+# together (no blank line between) share a bubble; a line starting with
+# ... waits for a bubble of its own, and words that won't fit run on into
+# the next.
+[boss_intro]
+Good
+afternoon.
+
+You have
+walked on
+my beach.
+
+...In
+those.
+
+Do wipe
+your feet.
+
+[intro]
+A crab the size of a cart pulls herself out of a bathtub on the shingle, bell clanging, pearls swinging. DOWAGER CRAB!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+DOWAGER CRAB sets her monocle straight with one claw and looks you up and down.
+
+The bell on her tub gives a small, disapproving ting.
+
+Somewhere inside the bathtub, a tap drips. It is, somehow, also disapproving.
+
+DOWAGER CRAB would like it noted that she was in the middle of her afternoon.
+
+Smells of soap, brine and good silver polish.
+
+[flavor: riled]
+Steam rises off DOWAGER CRAB. It may be the bath. It may not.
+
+Bath water slops over the rim of the tub and down the side. She does not look down.
+
+The bell clangs without anyone touching it.
+
+DOWAGER CRAB is still, technically, being polite. It is costing her.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full): shown in the
+# flavour box instead of [flavor] (wornFlavor in battleScene.js).
+[flavor: low]
+DOWAGER CRAB's monocle has fogged. She wipes it with great dignity, for rather longer than it needs.
+
+[flavor: spareable]
+DOWAGER CRAB inclines her head, very slightly. You have been found, on balance, acceptable.
+
+# Said in a speech bubble before each attack, picked at random. Lines written
+# together (no blank line between) share a bubble; a line starting with
+# ... waits for a bubble of its own, and words that won't fit run on into
+# the next.
+[taunts]
+Your feet,
+if you
+please.
+
+I did not
+receive a
+card.
+
+Mind the
+mat.
+
+How very
+forward.
+
+This is a
+private
+bath.
+
+One does
+not simply
+walk in.
+
+I shall
+have to
+insist.
+
+[taunts: riled]
+THE
+IMPUDENCE!
+
+I SAID
+PLEASE!
+
+OUT OF
+MY BATH!
+
+Forty
+years I
+have kept
+this shore.
+
+THERE
+IS A MAT.
+
+...I WAS
+BEING
+KIND.
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/dowager_crab.js.
+[talk: Inspect]
+DOWAGER CRAB - HP 30500
+A hermit crab in a bathtub, in pearls. Inspects your feet (stay on the mat), dances a minuet with her claws, and her pearls come back the way they rolled. When she loses patience the bath water comes out too. Manners work on her.
+
+[talk: Wipe your feet]
+You drag one boot across the shingle, then the other, and then both again, slowly, where she can see. DOWAGER CRAB leans out of the tub to check. "Thank you," she says, as if it hurt. The monocle drops a little.
+
+[talk: Admire the tub]
+You walk round the bathtub once and nod at the taps, the blue band, the iron feet. DOWAGER CRAB goes pink under the pearls. "Clawfoot," she says. "Admiralty issue. They don't make the enamel any more."
+
+[talk: Point at the bell]
+You point at the ship's bell on her tub and raise your eyebrows. "That," says DOWAGER CRAB, "is my doorbell. The sea sent it in, one winter. Nobody has used it in years." She seems to be waiting for you to ring it. You don't. She approves.
+
+[talk: Curtsey]
+You bow as low as you can without falling over. DOWAGER CRAB, after a moment, dips the whole tub back at you, and the bell rings once. It is the first time in a long time someone has done it properly.
+
+[talk: Apologise for the sand]
+You hold up one boot and let a little sand trickle out of it onto the shingle. You say sorry with your face. DOWAGER CRAB stares at the sand, and at you. "It is a beach," she says slowly. "Sand is, I suppose, to be expected."
+
+# Said when you try to RUN.
+[no_escape]
+DOWAGER CRAB is standing in the only gap in the rocks, and she does not look as if she moves for anyone.
+
+# What's said as her second phase starts.
+[phase: riled]
+The ship's bell gives a flat, cracked clang. Bath water slops over the rim of the tub and down onto the shingle. DOWAGER CRAB has stopped counting to three.
+
+[phase: riled vesper]
+{determined}She's dropped the "please." That's worse.
+
+[phase: riled foe]
+THAT
+IS A
+MAT.
+
+IT HAS
+BEEN A
+MAT FOR
+FORTY
+YEARS.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+DOWAGER CRAB folds into her tub with a long, offended "Well!". The bell on top gives one short clang, to say it is not sorry either.
+
+[pacified]
+DOWAGER CRAB looks at your feet for a long moment. Then she dips her whole tub to you, and the bell rings a thin, polite note. "You may go through," she says. "Take the bell, dear. It was only ever a doorbell. And do shut the gate."
+
+# Ves's own TALK lines for her ({foe} is her name).
+[vesper_talk]
+Ves takes off her boots, holds them upside down, and shakes them out onto the mat. {foe} says that is not what she meant, but it is a start.
+
+Ves tells {foe} the tub is the finest thing she has seen all week. {foe} says she has seen the week. Ves says it's still the finest.
+
+Ves lowers her umbrella, closes it, and wipes the ferrule on the mat. {foe} watches the whole thing without blinking, and then puts her monocle back in.
+
+[bramble_talk]
+Bramble asks {foe} if she lives in the bath. {foe} says she lives in the bath, the bath is not a bath, it is a residence. Bramble says sorry for the residence.
+
+Bramble hides behind Ves, which is as far as he goes. He peeks round her and asks if the pearls are real. {foe} says they are, and that she thanks him for noticing.
+
+Bramble says his mum has a bath, but it is not nearly as big. {foe} says that is a shame. She offers to lend him the taps.
+
+# Her finale, THE LAST BATH: what she says as she loses her composure at
+# last, in a speech bubble, as it starts. (draft)
+[deck_finale foe]
+That is QUITE ENOUGH!
+
+# (draft, 23 November 2026) More TALK options. Plain sections are for her
+# receiving you; ": riled" is for when she has lost patience. "Step off the
+# mat", "Ring the bell", "Pull the plug" and "Splash her back" backfire (they
+# cost MERCY).
+[talk: Present a card]
+You fish out a rumpled scrap and hold it up, like a calling card. It says nothing, but it's held out with great ceremony.
+DOWAGER CRAB reads it, upside down, at length. "...It is not engraved," she says. "But it was presented properly." She puts it in her bath. It floats.
+
+[talk: Present a card: riled]
+You hold out the scrap through the splashing, like a card. DOWAGER CRAB stares at it, dripping.
+"A card. NOW. After all of this." She takes it anyway, with a pincer, and her temper wavers.
+
+[talk: Pick up a pearl]
+You pick up one of the pearls that's rolled to your boots and hold it out on your flat palm, so she can have it back.
+"One of the good ones," says DOWAGER CRAB, taking it. "My late husband's." It's the first thing she's said to you that wasn't an instruction.
+
+[talk: Pick up a pearl: riled]
+You pick up a pearl from the sloshing shingle, and hold it out, ignoring the water round your ankles.
+"...You are picking up my PEARLS." She looks at it, and at you. "In THIS?"
+
+[talk: Offer a towel]
+You hold out your scarf, folded over your arm, like a footman's towel. She eyes it, and the water on her claws.
+"Well. There is a damp patch." She takes it, grudgingly, and dabs at one claw. She doesn't give it back.
+
+[talk: Offer a towel: riled]
+You hold out the scarf towards the tub, where the water's slopping over the rim, and she's all dripping.
+"A TOWEL," says DOWAGER CRAB, with feeling. "At LAST, somebody understands what a bath is for."
+
+[talk: Look at her monocle]
+You look at her monocle. It's cracked, and has been mended with a bit of fishing line, and it still sits in her eye like a crest.
+She sees you looking. "It was my grandmother's," she says. "One keeps up appearances."
+
+[talk: Look at her monocle: riled]
+You look at her monocle, dangling off its string, with the lens knocked out.
+She snatches it up with a claw and puts it back, crooked. "Do not look at me," she says, very quietly. "I am not receiving."
+
+[talk: Step off the mat]
+You step off the doormat, on to the bare shingle, and look at her.
+"OFF the MAT," says DOWAGER CRAB. The whole bath rocks. A string of pearls comes round like a whip. It was a very cross way of being told.
+
+[talk: Ring the bell]
+You stretch up, and ring the bell on her tub.
+"WITHOUT A CARD?" She goes white. She goes red. "I did not SAY you might ring it." She does not speak to you civilly for a good while.
+
+[talk: Wait to be announced]
+You stand on the mat and don't speak, or step, or knock, as if waiting for a butler.
+A long pause. "...Well," says DOWAGER CRAB, with an effort. "At least one of you has been brought up properly."
+
+[talk: Mop up the bath water]
+You take off your coat, and use it to mop the shingle where the bath has slopped over, and wring it out, and mop again.
+DOWAGER CRAB peers over the rim. "You are doing it with a COAT." She sounds torn between horror and gratitude. The bath settles a little.
+
+[talk: Hold the mat up as a shield]
+You pick up the doormat, and hold it up between you and the next wave. It is soaked through, and it works.
+"My MAT," says DOWAGER CRAB, with a catch in her voice. It's the first time she has seen it used.
+
+[talk: Pull the plug]
+You reach over the rim to the plug on its chain, to see what happens.
+"NOT THE PLUG!" The whole bath goes sideways in a roar of water. It's worse than anything she's done so far. She will remember it.
+
+[talk: Splash her back]
+You scoop a handful of bath water, and flick it at her.
+For one second, there is dead silence. Then she goes off like a kettle. She has been sprayed in her own bath, in her own pearls, and it is a thing she will not forgive for a while.

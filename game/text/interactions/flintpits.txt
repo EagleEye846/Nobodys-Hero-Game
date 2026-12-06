@@ -1,0 +1,342 @@
+# THE FLINT PITS (Chapter 6, area 10): the shaft head, the knapping floor, the prop gallery, the smoke sump,
+# the miners' rest, the echo galleries, the deep shaft, the flint cathedral, the bad air, the collapsed drift,
+# the lost level, the adit, and the singing chamber (the secret). Old flint mines under the High Downs, dark,
+# lit by Bramble's ember. The words for the dark, the smoke and the bad air (src/overworld/flintPits.js) are
+# here too, and the pits' own words for the ember (a section here wins over text/interactions/embers.txt).
+# A section with `_ves` or `_bramble` on the end is what they say after it (Bramble first).
+# Everything here is (draft), 24 November 2026.
+
+[gold_pouch_empty]
+An empty purse, stiff with chalk dust.
+
+# --- The smoke and the bad air (flintPits.js) ---
+
+[smoke_choke]
+You take one breath of it and you're straight back out, coughing, eyes streaming. It's old smoke, heavy, lying there like water.
+(It needs blowing out of the way. Face it and press Z.)
+
+[smoke_choke_again]
+Back out of the smoke, coughing.
+
+# (draft, 30 Nov 2026) The deep of the smoke sump: a lane there closes almost as soon as it's blown (flintPits.js).
+[smoke_choke_deep]
+Down in the deep of the sump the smoke is thicker, and it rolls back in almost as soon as it's blown. It closes over you and you come up at the edge, coughing, where you went in.
+
+[smoke_first_gust]
+{surprised}Huh. It moves. ...Go on, then. It won't stay moved.
+
+[gust_bramble]
+{thinking}I can blow on it if you want. ...It's a lot of smoke.
+
+[gust_no_ves]
+Smoke, lying thick. You'd need a good strong wind to shift it.
+
+[gust_ves_away]
+Ves is off on her own. Her umbrella's with her.
+
+[chase_start]
+Behind you, down in the deep workings, something shifts with a long sigh. The smoke that's lain there a hundred years is coming up the gallery. Fast.
+(Run! Turn and gust it back if it gets close.)
+
+[chase_caught]
+It rolls over you, and you're coughing on your knees at the bottom of the gallery. It sinks back down to wait.
+
+[chase_done]
+You come up out of the gallery into cleaner air. Below you the smoke slows, and sinks, and lies down again.
+
+[chase_done_bramble]
+{glee}We BEAT it! Ves, we beat SMOKE!
+
+[chase_done_ves]
+{laughing}Don't tell anyone. They'll think we're mad.
+
+# --- The bad air, the long way (29 Nov 2026) ---
+
+[bad_air_sigh]
+Somewhere ahead, under the floor, something lets out a long, slow breath. The ember in Bramble's hands leans away from it.
+
+[bad_air_stir]
+Down in the sump the old smoke lies flat and grey, a hundred years deep. As you watch, the top of it lifts, very slowly, and settles again. Like a sleeper turning over.
+
+[bad_air_stir_bramble]
+{scared}...Is it BREATHING? Smoke doesn't breathe.
+
+[bad_air_stir_ves]
+{thinking}Keep walking. Don't run. ...Not yet.
+
+[bad_air_wakes]
+Behind you the whole sump heaves up at once, like something sitting up in bed, and comes pouring out after you.
+(Run! Keep ahead of it. Turn and gust it back if it gets close.)
+
+[bad_air_false_end]
+Daylight, a long way up, falling in a grey column. And the shaft it falls down, packed solid with fallen chalk.
+
+[bad_air_false_end_bramble]
+{scared}DOWN? The only way's DOWN? That's where the SMOKE is!
+
+[bad_air_false_end_ves]
+{plain}Then we'd better be quick about it.
+
+[bad_air_done]
+You come up out of the last gallery into cold, clean air. Below you the smoke slows, and sinks, and lies down again.
+
+[bad_air_done_bramble]
+{glee}We BEAT it! Ves, we beat SMOKE!
+
+[bad_air_done_ves]
+{laughing}Don't tell anyone. They'll think we're mad.
+
+[bad_air_rubble]
+Chalk fallen from the roof, packed tight. Daylight leaks through it somewhere, but you couldn't get a finger in.
+
+[fall_landed]
+The floor gives, and you come down hard in a slither of chalk on the level below. It hurts. Everyone loses some HP.
+
+# --- The shaft head (out on the downs) ---
+
+[windlass]
+A windlass over the shaft: a drum of oak wound with rope, a crank on one side worn bright by hands. It still turns. It squeaks.
+
+[shaft_mouth]
+A round black hole in the chalk, no bottom you can see. Cold air comes up out of it, and the smell of struck flint.
+
+[shaft_mouth_bramble]
+{grin}HELLO! ...It said hello back. It said it a lot of times.
+
+[basket]
+The miners' basket, hanging at the lip of the shaft on its rope. Big enough for three if nobody breathes in.
+
+[head_pouch]
+A purse half buried in the fallen flints, as if somebody sat down here for a rest and forgot it.
+
+[antler_pick]
+A pick made of a red deer's antler, the tines worn down short. The miners dug the chalk with these.
+
+[flake_heap]
+A heap of flint flakes, black and sharp, where somebody sat and knapped all afternoon.
+
+[scarp_view]
+The land just stops. Far below, the red country lies laid out to the end of the world, glowing in threads.
+
+[sarsen]
+A great grey stone lying in the turf, warm on the side that faces east.
+
+[fallen_flints]
+Flints fallen out of the face, black with white rinds, in a heap.
+
+[downs_face]
+The last break of the downs, white chalk with black flints in a band.
+
+# --- The pits ---
+
+[basket_bottom]
+The basket, come down on its rope out of the light. Pull the rope and the windlass up top winds you back.
+
+[smoulder_prop]
+An old timber prop holding the roof up. It's been smouldering inside for a hundred years. A red seam breathes in its heart.
+
+[smoulder_prop_take]
+{plain}Bramble picks a coal out of the prop's heart with his bare fingers. The dark backs off a step.
+
+[smoulder_prop_warmed]
+{plain}Bramble holds the coal up to the prop till it's bright again.
+
+[glowing_prop]
+A prop glowing from inside, the only light in the gallery. The wood round the glow has gone to charcoal.
+
+[glowing_prop_take]
+{plain}Bramble takes a coal out of it.
+
+{grin}Got one!
+
+[shaft_ash]
+Ash that fell down the shaft and settled in the neck, soft and deep. It's in the way.
+
+[floor_pouch]
+A purse in the dark bay, where nobody would ever have found it without a light.
+
+[pit_prop]
+A timber prop, the roof's weight on its cap. It creaks now and then, to let you know it's still working.
+
+[cracked_prop]
+A prop split right through, holding up the roof out of habit.
+
+[chalk_face]
+White chalk, cut by hand, with flints in it in a band like a row of eyes.
+
+[flakes_floor]
+Black flakes of flint all over the floor, crunching underfoot, glinting when the light finds them.
+
+[dry_prop]
+A prop at the very edge of the gap, dry and grey as paper. Over it the roof is cracked right across, and a great slab of it rests on this one prop's cap.
+
+[dry_prop_ves]
+{thinking}That's the only thing holding that slab up.
+
+[dry_prop_catches]
+The dry prop catches at once and goes up like a torch. It sags, it cracks, and the slab of roof comes down with a boom right across the gap.
+The old boards that were wedged up under the slab come clattering down too, and land flat across the sagging floor behind you.
+
+[dry_prop_catches_bramble]
+{glee}A BRIDGE! I made a BRIDGE!
+
+[dry_prop_lost]
+A dry prop at the lip of the old sump, holding up a slab of the roof that's cracked loose. One spark and it'd be gone.
+
+[dry_prop_lost_catches]
+It goes up in a rush. The slab tips, slides, and drops across the sump with a crash that rolls round the whole working.
+
+[gallery_basket]
+An iron fire-basket on a spike, driven into the chalk at the side of the gallery. The miners kept a fire in it here, halfway along. It's cold, and full of old ash.
+
+[gallery_basket_lit]
+The basket's burning again, the first fire in this gallery for a hundred years. The props throw long shadows down the gallery.
+
+[gallery_ash]
+Ash that came down a crack in the roof and piled up on the old fire-basket, right over its rim.
+
+[slab]
+A slab of roof lying across the gap. It feels solid. It's very solid. It used to be the ceiling.
+
+[gallery_pouch]
+A purse in the little bay, on a ledge of chalk, out of the way of the baskets.
+
+[sump_gap]
+The floor drops away into the dark. Somewhere far down, water drips.
+
+# --- The miners' rest ---
+
+[shift_board]
+A slate on two legs, chalked in big letters: DOWN AT 6. UP AT 4.
+Two rows of tally pegs under it. The morning shift's pegs have all been moved across. The afternoon's are one short. Nobody moved the last one.
+
+[shift_board_ves]
+{thoughtful}...Up at four. They didn't come up.
+
+[chalk_bench]
+A bench cut in the chalk, worn hollow where people sat to eat.
+
+[singer_marks]
+Little marks scratched on the stone, strokes on a line like notes. When you breathe near them, the whole chamber hums the same note back, softly.
+
+[singer_marks_b]
+More of the marks, going up the line. Somebody sat here and sang, and scratched down what the walls sang back. The scratches are old: the chalk has skinned over them.
+
+[singer_marks_b_bramble]
+{thinking}It's a song. Somebody wrote a song on a rock.
+
+# --- The echo galleries ---
+
+[carved_hand]
+A hand carved in a pillar of chalk, its finger pointing up.
+
+# (draft, 30 Nov 2026) The singer's whole tune, on one stone in the cave by the way in (the Echo Galleries).
+[singers_tune]
+Her marks, a whole line of them, scratched deep: seven notes. The first at the bottom of the line, then the middle, then the top, the middle, the bottom, the middle, and the top again. Hum along with them and the galleries hum it back from far off, each note from a little further in.
+
+[marks_fork]
+The singer's marks again, scratched by this way, going up the line. Hum at it and the gallery hums back, the same note, clear.
+
+[marks_wrong]
+Marks on this stone too, but they go DOWN the line. Hum at it and the gallery hums back a note that's just a little wrong, like a sigh.
+
+[marks_wrong_ves]
+{thinking}That one's different.
+
+# --- The deep shaft ---
+
+[shaft_pouch]
+A purse wedged in a crack in the ledge, as if somebody hid it for the climb back down.
+
+[old_basket]
+An old basket, fallen down the shaft long ago and broken on the floor.
+
+[chalk_step]
+A step of chalk, cut for a foot, worn smooth.
+
+# --- The flint cathedral ---
+
+[flint_eyes]
+Flints in the white wall in their hundreds, black and glassy. Wherever the light moves, they all seem to look at it.
+
+[flint_eyes_bramble]
+{scared}They're looking at us.
+
+[flint_eyes_ves]
+{bored}They're stones, Bramble.
+
+[cathedral_wall]
+The wall goes up into the dark further than your light can follow.
+
+[nodule]
+A great flint nodule the miners left standing, too big to move. It shines like a wet stone.
+
+[shelf_pouch]
+A purse up on the chalk shelf, where the miners kept their dinners out of the dust.
+
+# --- The collapsed drift ---
+
+[sagging_floor]
+The floor sags here, cracked across. There's nothing much under it but the old gallery below.
+
+# --- The lost level ---
+
+[tool_bench]
+The miners' bench, their tools set down tidy at the end of a shift: antler picks in a row, a mallet, a basket, a flint half knapped. Ready for tomorrow.
+
+[tool_bench_ves]
+{thoughtful}...They meant to come back.
+
+[flint_mirror]
+A wall of knapped flint, the faces black and glassy. Your light looks back at you out of every one.
+
+[wedge]
+A baulk of timber jammed slantwise against the seam door, a hundred years dry. Somebody wedged the door shut and went the other way.
+
+[wedge_catches]
+The old timber catches with a crackle and burns fast and bright. It slumps to ash, and the seam door, with nothing holding it, creaks.
+
+[seam_door]
+A heavy door of planks in a timber frame, iron-strapped. Behind it, faintly, air moving.
+
+[seam_door_open]
+The seam door, swung back. A warm breath comes through it, out of the dark.
+
+[lost_pouch]
+A purse in the corner under the last pillar.
+
+# --- The adit ---
+
+[adit_light]
+A square of red light at the end of the tunnel. Not daylight. The other thing.
+
+[adit_light_bramble]
+{worried}It's RED out there.
+
+[adit_light_ves]
+{determined}Then that's where we're going.
+
+# --- The singing chamber (the secret) ---
+
+[shawl]
+On the ledge, a shawl of soft grey wool, folded small. A note is pinned under a flint on top of it, in careful letters: FOR THE COLD ONE AFTER ME.
+
+[shawl_ledge]
+The ledge where the shawl was. The chalk is a shade cleaner in a square where it lay.
+
+[chamber_marks]
+The singer's marks all over the stones in here, going down the line. Every one of them hums a little wrong, all together, like a lullaby.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+Against the wall, away from the benches, three flat flints, one on another. Chalk dust lies thick on them. Under the lowest, the corner of a sweet wrapper.
+
+[boy_pile_bramble]
+{scared}He came down HERE? On his own?
+
+[boy_pile_ves]
+{bored}And out the other side. So can you.
+
+[boy_pile 2]
+Nobody has sat on these benches since the afternoon shift. Somebody small walked through afterwards, and stopped here, and went on.

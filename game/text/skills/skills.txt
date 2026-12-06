@@ -1,0 +1,2026 @@
+# Skill descriptions for the SKILLS menu (C in the overworld).
+# One section per skill id in src/data/skills.js.
+
+[sharpened]
+FIGHT does 15% more damage.
+
+[keen_eye]
+The FIGHT bar's notch is wider, so PERFECT hits come easier.
+
+[rend]
+Learn the spell Rend: 40% SP for a hit that never misses, harder than a good FIGHT.
+
+[flurry]
+FIGHT gets a fourth slash to hit.
+
+[focus]
+Grazing builds 25% more SP.
+
+[lull]
+Learn the spell Lull: 24% SP to raise an enemy's MERCY by 35%.
+
+[wide_graze]
+Your graze area grows, so near misses are easier to catch.
+
+[starfall]
+The Fallen Star's own spell: 70% SP for a hit half again as hard as a good FIGHT.
+
+[tough]
+Your skin's toughened up. Every hit does 1 less damage.
+
+[steady_soul]
+Stay invincible a little longer after you're hit.
+
+[guard_up]
+DEFEND also heals 8 HP.
+
+[last_stand]
+Once per battle, survive a hit that would knock you out, with 1 HP.
+
+[sprinter]
+Hold X to run 25% faster through the halls.
+
+[acrobat]
+Jump a whole step higher: straight up onto tall blocks, no low step needed.
+
+[sure_foot]
+You land lightly. The floor only cracks on every other landing.
+
+# Chapter 2: Mount Vigil.
+[ember]
+Learn the spell Ember Flare: 36% SP to burn every enemy at once.
+
+[heavy_hand]
+FIGHT does another 25% more damage.
+
+[comet]
+Learn the spell Comet: 90% SP for over twice a good FIGHT, all at once.
+
+[kindling]
+Every battle starts with 20% SP already in the gauge.
+
+[thrift]
+Every spell costs 20% less SP.
+
+[mending_light]
+Learn the spell Mend (18% SP, heals 20 HP), and Heal Pulse and Mend heal 50% more.
+
+[bright_ward]
+Learn the spell Bright Ward: 30% SP to halve the damage you take for two enemy turns.
+
+[warm_heart]
+TALK, Lull and Hush raise MERCY 20% more. Warm hands, kind words.
+
+[iron_will]
+Every hit does another 1 less damage.
+
+[strong_arms]
+On the rope, your swing builds 50% faster.
+
+[mountain_legs]
+Run another 25% faster. The mountain's been good for you.
+
+[lucky_pockets]
+Fights pay 25% more gold.
+
+[kind_word]
+TALK raises MERCY 25% more; calming spells, half that.
+
+[hush]
+Learn the spell Hush: 45% SP to raise every enemy's MERCY by 30%.
+
+[gentle_hands]
+Pacify costs half as much SP.
+
+[haggler]
+Shops charge you 15% less.
+
+# --- VES's branch (UMBRELLA), paid for with her own points ---
+
+[ves_drift]
+Ves's FLURRY raises every enemy's MERCY 5% more.
+
+[ves_hail]
+Ves's SLEET does 4 more damage to every enemy.
+
+[ves_warm]
+Ves's ZEPHYR heals 6 more HP and gives 5% more SP.
+
+[ves_brim]
+Ves keeps her umbrella tilted your way: every hit does 1 less damage.
+
+# --- ARCANA (the hero's spells) ---
+
+[spark]
+Learn the spell Spark: 22% SP for a quick bolt that beats a perfect FIGHT.
+
+[arcane_focus]
+Every attack spell hits 20% harder.
+
+[siphon]
+Learn the spell Siphon: 48% SP to hit one enemy hard and drink back half of it as HP.
+
+[chain_bolt]
+Learn the spell Chain Bolt: 60% SP for lightning through every enemy, each as hard as a good FIGHT.
+
+[nova]
+Wakes at the end of chapter 5. Dodge to fill its star, then all your SP for a huge hit on everyone. You lose your next turn.
+
+# --- Chapter 3: the Hushwood, Lasthome and the Dead City ---
+
+[follow_through]
+FIGHT gets a fifth slash to hit.
+
+[sunder]
+Learn the spell Sunder: 75% SP for a blow half again as hard as a good FIGHT.
+
+[deep_breath]
+Every battle starts with 10% more SP, and grazing builds 25% more.
+
+[balm]
+Learn the spell Balm: 48% SP to heal everyone in the party at once.
+
+[set_jaw]
+DEFEND heals 10 HP more, and every hit does another 1 less.
+
+[stubborn]
+Stay invincible a little longer still after you're hit.
+
+[light_step]
+Run another 20% faster. The road to Lasthome is long.
+
+[pathfinder]
+Fights pay 15% more gold, and shops charge 5% less.
+
+[soft_voice]
+TALK raises MERCY another 25% more; calming spells, half that.
+
+[patience]
+Pacify costs a quarter less, and calming works 10% better.
+
+[lance]
+Learn the spell Light Lance: 65% SP for a thrown bolt, a quarter harder than a good FIGHT.
+
+[second_focus]
+Every attack spell hits another 20% harder.
+
+# --- Chapter 4: past the Hero's Gate ---
+
+[heros_hand]
+FIGHT does another 30% more damage. Your hand's steady now.
+
+[sunburst]
+Learn the spell Sunburst: 85% SP to burn every enemy, each harder than a good FIGHT.
+
+[overflow]
+Grazing builds 50% more SP.
+
+[renew]
+Learn the spell Renew: 55% SP to heal one person a great deal.
+
+[aegis]
+Learn the spell Aegis: 50% SP to halve the damage you take for three enemy turns.
+
+[unbroken]
+Every hit does another 2 less damage.
+
+[wayfarer]
+Run another 25% faster, and swing on ropes 50% faster.
+
+[packed_lunch]
+Everyone gets a little HP back as you walk. Something to nibble on the way.
+
+[serenade]
+Learn the spell Serenade: 65% SP to raise every enemy's MERCY by 40%.
+
+[open_hand]
+Shops charge 15% less, and calming works 15% better.
+
+[spellthrift]
+Every spell costs another 15% less SP.
+
+[tempest]
+Learn the spell Tempest: 95% SP for more than twice a good FIGHT, on one enemy.
+
+# --- Ves: GALE ---
+
+[ves_squall]
+Ves's attack spells do 5 more damage.
+
+[ves_downdraft]
+Ves learns DOWNDRAFT: 80% SP to slam the wind down on one enemy, harder than her best FIGHT.
+
+[ves_tailwind]
+Ves's SHELTER also whips up a gust, slowing the next attack's bullets for 2 seconds.
+
+[ves_whiteout]
+Ves learns WHITEOUT: 60% SP for a blizzard that hits every enemy harder than her best FIGHT.
+
+# --- Ves: HEARTH ---
+
+[ves_cocoa]
+Ves's healing spells give back 6 more HP.
+
+[ves_canopy]
+A second canopy under the first: while Ves's SHELTER is up, every hit does 1 less.
+
+[ves_aurora]
+Ves learns AURORA: 40% SP to pour the northern lights down on you, healing a lot of HP.
+
+[ves_steadfast]
+Ves's ZEPHYR fills 10% more SP.
+
+# --- Ves, chapter 3: her mother's umbrella, back in her hands ---
+
+[ves_mothers]
+Her mother's umbrella. Ves's attacks, healing and calming all do a little more.
+
+[ves_ribs]
+Steel ribs in the canopy. Ves's FIGHT hits 20% harder.
+
+[ves_updraft]
+Ves learns UPDRAFT: a gust that knocks everyone back, cutting the next attack short.
+
+[ves_headwind]
+Ves learns HEADWIND: the next attack's bullets fight the wind, slowed for 3 seconds.
+
+[ves_thunderclap]
+Ves learns THUNDERCLAP: one hard hit, and the crack makes the next attack shorter.
+
+[ves_rain_dance]
+Ves learns RAIN DANCE: warm rain that heals someone after each of the next 3 enemy turns.
+
+[ves_brace]
+Ves learns BRACE: she braces the umbrella, and the next hit on you does nothing.
+
+[ves_hot_water]
+Ves's healing spells give back 8 more HP. She warms the bottle on the campfire.
+
+[ves_after_rain]
+Ves's spells that calm or fill SP do a little more. The air's clear after rain.
+
+[ves_parasol_spin]
+Ves learns PARASOL SPIN: the next hit is thrown straight back at whoever sent it.
+
+[ves_hailstorm]
+Ves learns HAILSTORM: the sky throws hail at every enemy, nearly her best FIGHT each.
+
+[ves_eye]
+Ves's SHELTER whips up a gust a second longer, and every hit under it does 1 less.
+
+[ves_oilcloth]
+Waxed cloth over the canopy. Ves's calming does more, and her healing a little.
+
+[ves_ferrule]
+A brass tip on the umbrella. Ves's attack spells do 5 more damage, and her FIGHT hits 15% harder.
+
+[ves_tidy_fold]
+Furled properly, every time. Ves's spells give back a little SP and calm a little more.
+
+[ves_gale_warning]
+Ves's SHELTER whips up a gust a second longer. She did say it was coming.
+
+[ves_sidewind]
+Ves's attack spells do 6 more damage. The wind comes in from the side.
+
+[ves_rolling_thunder]
+Ves's attack spells do 5 more damage, and SHELTER's gust lasts a second longer.
+
+[ves_wool_socks]
+Ves's healing spells give back 6 more HP. Dry feet fix most things.
+
+[ves_tea_cosy]
+Every hit under Ves's SHELTER does 1 less. Keeps the heat in.
+
+[ves_spare_scarf]
+Ves's spells fill 8 more SP and heal 4 more HP. She always brings a spare.
+
+[ves_petrichor]
+Ves's spells that calm or fill SP do more. That smell, just after the rain starts.
+
+[ves_dew_point]
+Ves's attack spells do 4 more damage.
+
+[ves_black_cloud]
+Ves's attack spells do 7 more damage, and SHELTER's gust lasts a second longer.
+
+# --- Ves, chapter 4 ---
+
+[ves_silver]
+Ves's healing gives 10 more HP, and her ZEPHYR fills 8% more SP.
+
+[ves_full_canopy]
+The whole canopy over you: every hit does 1 less, and 1 less again under SHELTER.
+
+[ves_crosswind]
+Ves's attack spells do 10 more damage.
+
+[ves_cyclone]
+Ves learns CYCLONE: the wind picks up the whole room. Hits everyone, and cuts the next attack short.
+
+[ves_kettle]
+Ves's healing spells give back 12 more HP. The kettle's always on.
+
+[ves_daybreak]
+Ves learns DAYBREAK: morning light through the canopy heals everyone in the party.
+
+[ves_lightning_rod]
+Ves's attack spells do 6 more damage, and SHELTER's gust lasts a second longer.
+
+[ves_monsoon]
+Ves learns MONSOON: rain in sheets. Heals someone after each of the next 4 enemy turns, and fills SP.
+
+[ves_folded_away]
+Ves's healing spells give back 8 more HP. Tucked under her arm, out of the wet.
+
+[ves_dry_humour]
+Ves's FIGHT hits 20% harder. She says it is not a joke.
+
+[ves_trade_winds]
+Ves's attack spells do 8 more damage. Steady, and from a long way off.
+
+[ves_gale_force]
+Ves's attack spells do 8 more damage, and SHELTER's gust lasts a second longer.
+
+[ves_banked_embers]
+Ves's spells give back 10 more SP. Still warm in the morning.
+
+[ves_hearthstone]
+Ves's healing gives 10 more HP, and every hit under SHELTER does 1 less.
+
+[ves_static]
+Ves's attack spells do 8 more damage. The air prickles first.
+
+[ves_rainbow]
+Ves's healing, calming and SP spells all do more. The sky clears, and she pretends not to look.
+
+# Bramble's branches (chapter 3).
+[bram_edge]
+Bramble sharpens his hatchet on a rock. His CHOP and TIMBER! hit harder.
+
+[bram_swing]
+Bramble learns to swing from his boots. His FIGHT hits 20% harder.
+
+[bram_timber]
+Bramble learns TIMBER!: he chops a tree down on every enemy at once.
+
+[bram_woodsman]
+Bramble chops like a grown-up. His FIGHT, CHOP and TIMBER! all hit harder.
+
+[bram_loud]
+Bramble's HOLLER raises every enemy's MERCY 4% more.
+
+[bram_flinch]
+Bramble's HOLLER makes the next attack stop even sooner.
+
+[bram_war_cry]
+Bramble learns WAR CRY: a woodcutters' song, yelled. Builds SP and calms.
+
+[bram_echo]
+Bramble's WAR CRY gives more SP, and his voice calms enemies more.
+
+[bram_pockets]
+Bramble learns BISCUIT: he finds a biscuit in a pocket and shares it.
+
+[bram_sneak]
+Bramble's sneak attack, after he HIDES, hits 50% harder.
+
+[bram_slingshot]
+Bramble learns SLINGSHOT: a cheap shot with an acorn that gets SP back.
+
+[bram_crumbs]
+Bramble's BISCUIT heals 12 HP more. He's been saving the good ones.
+
+[bram_scavenger]
+Bramble picks pockets, politely. Every fight pays 15% more gold.
+
+# Bramble, chapter 4 (for when he's back).
+[bram_two_hands]
+Bramble's grown into the hatchet. His FIGHT hits 25% harder.
+
+[bram_fell]
+Bramble learns FELL: he winds up like he's felling an oak. Twice his best FIGHT.
+
+[bram_bellow]
+Bramble's HOLLER calms 5% more, and stops the next attack a little sooner.
+
+[bram_whistle]
+Bramble learns WHISTLE: two fingers, very loud. Fills SP, and the next attack stops short.
+
+[bram_marbles]
+Bramble learns MARBLES: a pocketful across the floor. Every enemy goes over.
+
+[bram_lucky_stone]
+Bramble's sneak attack hits 50% harder, and fights pay 10% more gold.
+
+# --- Chapter 5: the drowned coast ---
+[salt_edge]
+FIGHT does 30% more damage.
+
+[wave_break]
+One more slash in every FIGHT.
+
+[open_water]
+Start every battle with 10% more SP, and graze for 50% more SP.
+
+[slack_tide]
+Spells cost 15% less SP. Big spells stop at 25% off; full-bar ones never get cheaper.
+
+[oilskin_skin]
+Every hit does another 1 less damage.
+
+[sea_legs]
+A little longer before you can be hit again.
+
+[swift_tide]
+Run another 20% faster.
+
+[ships_biscuit]
+DEFEND and you heal 6 more HP. A bite of something while you brace.
+
+[calm_waters]
+TALK raises MERCY 30% more; calming spells, half that.
+
+[fair_trade]
+Shops charge 10% less, and MERCY rises 10% more.
+
+[spring_tide]
+Attack spells hit harder, by another 25%.
+
+[neap_tide]
+Attack spells hit harder, by another 15%.
+
+# (draft) Nova needs its star now, and costs a turn (novaStar.js).
+[nova]
+Wakes at the end of chapter 5. Dodge to fill its star, then all your SP for a huge hit on everyone. You lose your next turn.
+
+[tide_brine]
+Learn the spell Scald: 50% SP for a little damage now, and a burn after each of the next 3 enemy turns.
+
+[tide_undertow]
+Learn the spell Shove: 60% SP for a hard hit on one enemy that drags it back. Its next attack is shorter.
+
+[tide_low_water]
+Learn the spell Lay Bare: 45% SP. One enemy's weak spots show, and every hit on it does 40% more for 3 turns.
+
+[tide_ebb_flow]
+Learn Turnabout: 40% SP. Your hits land 1.5x as hard, and so do theirs, for 2 turns.
+
+# --- Ves, chapter 5 ---
+[ves_tarred_seams]
+Ves's spells hit 8 harder and calm 4 more. Every seam patched.
+
+[ves_sailcloth]
+Ves's healing spells give back 10 more HP, and her ZEPHYR fills 8 more SP.
+
+[ves_sea_gale]
+Ves's attack spells do 10 more damage.
+
+[ves_squall_line]
+Ves's attack spells do 12 more damage.
+
+[ves_chowder_flask]
+Ves's healing spells give back 14 more HP. It's from the Cockle Stall.
+
+[ves_oil_lamp]
+Ves's ZEPHYR fills 10 more SP, and SHELTER takes 1 more off every hit.
+
+[ves_ball_lightning]
+Ves's attack spells do 10 more damage, and SHELTER's gust lasts 1 second longer.
+
+[ves_sea_fog]
+Ves's FLURRY calms 6 more, and her ZEPHYR fills 8 more SP.
+
+[ves_sea_breeze]
+Ves learns COOL CHANGE: a cool wind that heals one friend a lot.
+
+[ves_sail]
+Ves learns BILLOW: she opens her umbrella like a sail, and nobody can be hit for the first few seconds of the next attack.
+
+[ves_salt_spray]
+Ves's attack spells do 6 more damage, and her FLURRY calms 6 more.
+
+[ves_downpour]
+Ves learns DOWNPOUR: the sea comes down on every enemy, hard, and the next attack stops short.
+
+[ves_rip_current]
+Ves learns WHIRL: she drags every enemy into a heap. The more of them there are, the harder it hits.
+
+[ves_storm_umbrella]
+SHELTER takes 2 more off every hit, and its gust lasts 1 second longer.
+
+# --- Bramble, chapter 5 ---
+[bram_boathook]
+Bramble's attack spells do 10 more damage.
+
+[bram_wide_swing]
+Bramble's FIGHT hits 25% harder.
+
+[bram_foghorn]
+Bramble's HOLLER calms 6% more, and stops the next attack a little sooner.
+
+[bram_shanty]
+Bramble's WAR CRY fills 10 more SP, and his HOLLER calms 4% more.
+
+[bram_pocket_crab]
+Bramble's BISCUIT gives back 14 more HP. Only a bit squashed.
+
+[bram_shell_collector]
+Bramble's sneak attack hits 50% harder, and fights pay 10% more gold.
+
+[bram_deep_breath]
+Bramble learns COUNT TO TEN: a big slow breath. Calms every enemy and fills SP.
+
+[bram_cannonball]
+Bramble learns CANNONBALL: he jumps, tucked up, and soaks everything. A big hit, and the next attack stops short.
+
+[bram_lifeline]
+Bramble learns HAND UP: a rope, hand over hand. Heals a friend a lot, even one who's down.
+
+[bram_chillin]
+Nobody in the party is frightened any more, and his HOLLER calms 4% more. (Frights take SP.)
+
+[bram_wade_in]
+Bramble learns STAND FIRM: for one enemy turn, hits meant for his friends land on him instead, halved.
+
+# --- Chapter 5, the second half of the tree ---
+[steady_aim]
+The FIGHT bar's notch is wider again, so PERFECT hits come easier.
+
+[cleave]
+Learn the spell Cleave: 85% SP for one stroke on one enemy, well over twice as hard as a good FIGHT.
+
+[strong_grip]
+FIGHT does 20% more damage.
+
+[masterstroke]
+FIGHT does 35% more damage, and the notch is a little wider.
+
+[second_wind]
+Heal Pulse and Mend heal 30% more.
+
+[restore]
+Learn the spell Restore: 70% SP, and the whole party recovers a lot of HP.
+
+[wellspring]
+Start every battle with 10% more SP, and graze for 50% more SP. A well that doesn't run dry.
+
+[catch_breath]
+DEFEND heals another 15 HP.
+
+[bastion]
+Learn the spell Bastion: 70% SP. Damage is halved for the next 4 enemy turns.
+
+[immovable]
+Every hit does 2 less damage, and you're safe a little longer after one. You're a wall now.
+
+[rope_hands]
+Pump a rope swing up 50% faster.
+
+[old_hand]
+You run 15% faster, and shops charge 5% less. You've done a lot of walking, and a lot of haggling.
+
+[soothe]
+Learn the spell Soothe: 75% SP. Every enemy's MERCY rises by 50%.
+
+[peacemaker]
+TALK raises MERCY 40% more; calming spells, half that. Most fights don't need to be fights.
+
+[starstorm]
+Learn the spell Starstorm: 100% SP. Stars come down on every enemy, harder than a good FIGHT on each.
+
+[mastery]
+Attack spells hit harder, by another 30%.
+
+[tide_undercut]
+Learn the spell Undercut: 75% SP for a hard hit that knocks one enemy back and stings after each of the next 3 enemy turns.
+
+[tide_overwhelm]
+Learn the spell Overwhelm: 100% SP. Everything you have on one enemy, and its next attack is shorter.
+
+# --- Ves, the second half ---
+[ves_sturdy_handle]
+SHELTER takes 1 more off every hit, and Ves's FLURRY calms 4 more.
+
+[ves_brass_tip]
+Ves's attack spells do 8 more damage.
+
+[ves_hold_fast]
+Ves learns HOLD FAST: the next attack does half the damage, and the first hit on you does nothing at all.
+
+[ves_quick_jab]
+Ves's FIGHT gets one more slash to hit.
+
+[ves_old_friend]
+Ves's spells do 12 more damage, heal 12 more HP and calm 6 more. It's been through a lot.
+
+[ves_sharp_gusts]
+Ves's attack spells do 10 more damage.
+
+[ves_windshear]
+Ves learns WINDSHEAR: a wind that cuts one enemy like a blade. The next attack stops short.
+
+[ves_hurricane]
+Ves learns HURRICANE: the whole storm, on every enemy, and the next attack is cut well short.
+
+[ves_warm_hands]
+Ves's healing spells give back 12 more HP.
+
+[ves_spare_blanket]
+SHELTER takes 1 more off every hit, and Ves's healing gives back 6 more HP.
+
+[ves_fireside]
+Ves learns FIRESIDE: everyone in the party recovers a lot of HP at once.
+
+[ves_home_fires]
+Ves's healing gives back 16 more HP, her FLURRY calms 6 more, and SHELTER takes 1 more off.
+
+[ves_charged_air]
+Ves's attack spells do 10 more damage.
+
+[ves_sheet_lightning]
+Ves learns SHEET LIGHTNING: lightning jumps through every enemy. The more of them, the harder it hits.
+
+[ves_supercell]
+Ves learns SUPERCELL: the biggest storm cloud there is, over one enemy. The next attack stops short.
+
+[ves_fair_wind]
+Ves's attack spells do 8 more damage, and her healing gives back 8 more HP.
+
+[ves_light_rain]
+Ves's FLURRY calms 6 more, and her healing gives back 8 more HP.
+
+[ves_still_air]
+Ves learns STILL AIR: the wind stops dead. Every enemy calms down, and the next attack stops short.
+
+[ves_clear_skies]
+Ves learns CLEAR SKIES: everyone recovers, the next attack is cut short, and the first hit on you does nothing.
+
+# --- Bramble, the second half ---
+[bram_keen_edge]
+Bramble's attack spells do 10 more damage.
+
+[bram_notched_handle]
+Bramble's attack spells do 10 more damage. He's been counting.
+
+[bram_splinters]
+Bramble learns SPLINTERS: he hacks at everything in reach, and chips fly into every enemy.
+
+[bram_woodpile]
+Bramble's attack spells do 12 more damage.
+
+[bram_backswing]
+Bramble's FIGHT gets one more slash to hit.
+
+[bram_big_one]
+Bramble learns THE BIG ONE: the longest wind-up in history, on one enemy. The next attack is cut well short.
+
+[bram_loud_proud]
+Bramble's HOLLER calms 6% more, and his WAR CRY fills 6 more SP.
+
+[bram_good_lungs]
+Bramble's WAR CRY fills 8 more SP, and his HOLLER calms 4% more.
+
+[bram_cheer]
+Bramble learns THREE CHEERS: everyone in the party recovers some HP, and every enemy calms a little.
+
+[bram_bottomless]
+Bramble's WAR CRY fills 6 more SP, and his HOLLER calms 6% more. He never runs out.
+
+[bram_sing_along]
+Bramble learns SING-ALONG: everyone recovers HP, every enemy calms down, and SP fills a bit.
+
+[bram_quiet_feet]
+Bramble's sneak attack hits 25% harder.
+
+[bram_snack_stash]
+Bramble's BISCUIT gives back 12 more HP.
+
+[bram_hand_me_downs]
+Bramble's BISCUIT gives back 10 more HP, and his attack spells do 4 more damage.
+
+[bram_conkers]
+Bramble learns CONKERS: cheap, and every enemy gets one.
+
+[bram_not_there]
+Bramble's sneak attack hits 50% harder, and his attack spells do 8 more damage. Was he ever there?
+
+[bram_brave_face]
+Bramble's HOLLER calms 6% more, and his BISCUIT gives back 6 more HP.
+
+[bram_feet_down]
+Bramble's BISCUIT gives back 10 more HP. His feet can touch the bottom.
+
+[bram_keep_calm]
+Bramble's HOLLER calms 8% more, and his BISCUIT gives back 8 more HP.
+
+[bram_got_you]
+Bramble learns I'VE GOT YOU: everyone recovers HP, and for one enemy turn hits meant for his friends land on him, halved.
+
+# --- Chapter 5, the third wave ---
+[steady_hand]
+The FIGHT bar's hit window is 20% wider again.
+
+[counter]
+Learn COUNTER: the next hit on you does nothing, and goes straight back at an attacker.
+
+[calm_mind]
+DEFEND gives you about 3% more SP.
+
+[close_shave]
+Your graze area grows a little, so near misses are easier to catch.
+
+[hold_ground]
+While you DEFEND, every hit on you does 3 less.
+
+[sidestep]
+Learn SIDESTEP: cheap, and the next hit on you does nothing at all.
+
+[walk_it_off]
+Out of battle, everyone gets 1 HP back every few steps.
+
+[square_meal]
+Everyone gets a little more HP back as you walk.
+
+[good_listener]
+TALK raises MERCY 20% more; calming spells, half that.
+
+[truce]
+Learn TRUCE: one enemy calms down, and its next attack is cut short.
+
+[weaken]
+Learn WEAKEN: every enemy takes 25% more from every hit for 2 enemy turns.
+
+[tide_stall]
+Learn STALL: no damage, but the next attack is cut well short.
+
+[tide_duck]
+Learn DUCK UNDER: nothing can touch you for the first 2 seconds of the next attack.
+
+# --- Ves, the third wave ---
+[ves_good_grip]
+Ves's ZEPHYR gives back 8 more HP, and her FLURRY calms 4% more.
+
+[ves_twirl]
+Ves learns TWIRL: every enemy calms a little, and the next attack's bullets start out slow.
+
+[ves_steady_wind]
+Ves's ZEPHYR fills 6 more SP, and her FLURRY calms 4% more.
+
+[ves_lift]
+Ves learns LIFT: the wind takes the next attack right off you (it's cut well short), and SP fills a bit.
+
+[ves_kind_heart]
+Ves's ZEPHYR gives back 10 more HP.
+
+[ves_hot_soup]
+Ves learns HOT SOUP: everyone in the party gets HP back after each of the next 2 enemy turns.
+
+[ves_calm_before]
+Ves's FLURRY calms 6% more, and her ZEPHYR fills 6 more SP.
+
+[ves_charge]
+Ves learns CHARGE: one enemy takes 30% more from every hit, anyone's, for 2 enemy turns.
+
+[ves_easy_going]
+Ves's ZEPHYR fills 8 more SP and gives back 6 more HP.
+
+[ves_windbreak]
+Ves learns WINDBREAK: her SHELTER, and nothing can touch you at the start of the next attack.
+
+# --- Bramble, the third wave ---
+[bram_whetstone]
+Bramble's attack spells do 6 more damage.
+
+[bram_notch]
+Bramble learns MARK IT: a small chop, and that enemy takes 30% more from every hit for 2 turns.
+
+[bram_deep_lungs]
+Bramble's WAR CRY fills 8 more SP.
+
+[bram_clear_voice]
+Bramble's HOLLER calms 6% more, and his WAR CRY fills 4 more SP.
+
+[bram_rally]
+Bramble learns RALLY: everyone in the party gets some HP back, and SP fills a bit.
+
+[bram_pocket_sand]
+Bramble learns POCKET SAND: cheap, and the next attack's bullets start out slow.
+
+[bram_duck_cover]
+Bramble's BISCUIT gives back 8 more HP, and his sneak attack hits 25% harder.
+
+[bram_look_out]
+Bramble learns LOOK OUT!: he shouts what's coming, it starts out slow, and the first hit on you does nothing.
+
+[bram_steady_breath]
+Bramble's HOLLER calms 6% more, and his WAR CRY fills 6 more SP.
+
+[bram_shake_off]
+Bramble learns SHAKE IT OFF: a friend gets HP back, even one who's down, and the next attack is shorter.
+
+# Sharpenings: an old attack spell catches up with how strong you've got.
+# (draft)
+
+[rend_2]
+Rend catches up with how strong you've got. It hits harder than a good FIGHT again.
+
+[ember_2]
+Ember Flare catches up with how strong you've got. Every enemy burns about as hard as a good FIGHT.
+
+[comet_2]
+Comet catches up with how strong you've got. Well over a good FIGHT, on one enemy.
+
+[starfall_2]
+Starfall burns brighter: a little more power, on one enemy.
+
+[spark_2]
+Spark catches up with how strong you've got. Still cheap, and a little harder than a good FIGHT.
+
+[siphon_2]
+Siphon catches up with how strong you've got. Harder than a good FIGHT, and half of it comes back to you.
+
+[chain_bolt_2]
+Chain Bolt catches up with how strong you've got. Every enemy takes about a good FIGHT.
+
+[rend_3]
+Rend catches up again. Harder than a good FIGHT, even now.
+
+[ember_3]
+Ember Flare catches up again. Every enemy still burns about as hard as a good FIGHT.
+
+[comet_3]
+Comet catches up again. Well over a good FIGHT, even now.
+
+[starfall_3]
+Starfall burns brighter again: a little more power, on one enemy.
+
+[spark_3]
+Spark catches up again. Still cheap, and still a little harder than a good FIGHT.
+
+[siphon_3]
+Siphon catches up again. Harder than a good FIGHT, and half of it comes back to you.
+
+[chain_bolt_3]
+Chain Bolt catches up again. Every enemy still takes about a good FIGHT.
+
+[sunder_2]
+Sunder catches up with how strong you've got. Well over a good FIGHT, on one enemy.
+
+[lance_2]
+Light Lance catches up with how strong you've got. Harder than a good FIGHT again.
+
+# --- Chapter 5, the fourth wave ---
+
+[sunburst_2]
+Sunburst catches up with how strong you've got. Every enemy takes well over a good FIGHT.
+
+[tempest_2]
+Tempest catches up with how strong you've got. About two good FIGHTs, on one enemy.
+
+[not_yet]
+Last Stand holds twice: survive a second knockout in the same battle, with 1 HP.
+
+[ves_fine_silk]
+Ves's attack spells hit 6% harder, and her FLURRY calms 4% more.
+
+[ves_heirloom]
+Ves's attack spells hit 6% harder, her ZEPHYR gives back 10 more HP, and FLURRY calms 6% more.
+
+[ves_keen_wind]
+Ves's attack spells do 10 more damage.
+
+[ves_bluster]
+Ves's attack spells hit 6% harder, and do 8 more damage.
+
+[ves_second_pot]
+Ves's ZEPHYR gives back 12 more HP and fills 4 more SP.
+
+[ves_tuck_in]
+Whenever Ves holds her umbrella over you (SHELTER and the like), everyone under it gets some HP back.
+
+[ves_heavy_air]
+Ves's attack spells do 8 more damage, and her FLURRY calms 4% more.
+
+[ves_thunderhead]
+Ves's attack spells hit 6% harder, and do 10 more damage.
+
+[ves_fresh_air]
+Ves's ZEPHYR fills 8 more SP, and her FLURRY calms 6% more.
+
+[ves_high_spirits]
+Ves's ZEPHYR gives back 10 more HP and fills 8 more SP, and her FLURRY calms 6% more.
+
+# --- Bramble, the fourth wave ---
+
+[bram_heavy_head]
+Bramble's attack spells do 10 more damage.
+
+[bram_lumberjack]
+Bramble's attack spells do 14 more damage, and his HOLLER calms 4% more.
+
+[bram_pipe_up]
+Bramble's HOLLER calms 6% more, and stops the next attack a little sooner.
+
+[bram_town_crier]
+Bramble's WAR CRY fills 10 more SP, and his HOLLER calms 8% more.
+
+[bram_sly]
+Bramble's sneak attack hits 25% harder, and his attack spells do 4 more damage.
+
+[bram_hiding_spot]
+When Bramble HIDES, he has a snack down there too, and gets some HP back.
+
+[bram_cool_head]
+Bramble's HOLLER calms 6% more, and his BISCUIT gives back 8 more HP.
+
+[bram_nerves]
+Bramble's BISCUIT gives back 12 more HP, and his WAR CRY fills 8 more SP.
+
+# --- Chapter 6 (draft) ---
+[clean_cut]
+FIGHT does 30% more damage.
+
+[sure_hand]
+The FIGHT bar's hit window is 16% wider again.
+
+[hew]
+Learn HEW: one great swing on one enemy, harder even than Cleave.
+
+[weight_behind]
+FIGHT does 25% more damage.
+
+[press_on]
+FIGHT gets one more slash.
+
+[battle_worn]
+FIGHT does 30% more damage, and the hit window is 14% wider.
+
+[cleave_2]
+Cleave catches up with how strong you've got. Still well over two good FIGHTs.
+
+[counter_2]
+Counter catches up: the hit you throw back lands harder than a good FIGHT again.
+
+[sunder_3]
+Sunder catches up again. Well over a good FIGHT, even now.
+
+[sunburst_3]
+Sunburst catches up again. Every enemy takes well over a good FIGHT.
+
+[rend_4]
+Rend catches up once more. Still harder than a good FIGHT.
+
+[ember_4]
+Ember Flare catches up once more. Every enemy still burns about as hard as a good FIGHT.
+
+[comet_4]
+Comet catches up once more. Well over a good FIGHT, still.
+
+[long_breath]
+Grazing gives 20% more SP.
+
+[good_hands]
+Heal Pulse, Mend and the other healing spells heal 20% more.
+
+[light_touch]
+You can graze bullets from a little further away.
+
+[quiet_mind]
+DEFEND gives you about 2% more SP.
+
+[near_miss]
+After a hit, you're out of reach a moment longer.
+
+[leather_skin]
+Every hit on you does 1 less damage.
+
+[grit_teeth]
+DEFEND heals 16 more HP.
+
+[stand_fast]
+While you DEFEND, every hit on you does 3 less again.
+
+[rampart]
+Learn RAMPART: a shell of light that halves the damage you take for 5 enemy turns.
+
+[weathered]
+Every hit on you does 2 less damage.
+
+[full_pack]
+Shops charge 5% less, and fights give 10% more gold. You know what's worth carrying.
+
+[mile_after_mile]
+Out of battle, everyone gets 2 more HP back every few steps.
+
+[hearty_eater]
+Everyone gets HP back faster as you walk.
+
+[gentle_word]
+TALK raises MERCY 25% more; calming spells, half that.
+
+[kindly]
+TALK raises MERCY 20% more; calming spells, half that.
+
+[stillness]
+Learn STILLNESS: every enemy calms down, more than with Soothe.
+
+[patient_ear]
+TALK raises MERCY 15% more; calming spells, half that.
+
+[open_heart]
+TALK raises MERCY 40% more; calming spells, half that.
+
+[spell_sense]
+Grazing gives 15% more SP.
+
+[pierce]
+Learn PIERCE: a bolt of light straight through one enemy. Cheaper than Hew, nearly as hard.
+
+[burst]
+Learn BURST: light breaks out over every enemy at once, harder than Starstorm. Takes the whole bar.
+
+[grand_focus]
+Attack spells hit 30% harder.
+
+[starstorm_2]
+Starstorm hits a little harder. Every enemy takes well over a good FIGHT.
+
+[lance_3]
+Light Lance catches up again. Harder than a good FIGHT, even now.
+
+[tempest_3]
+Tempest catches up again. About two good FIGHTs, on one enemy.
+
+[spark_4]
+Spark catches up once more. Still cheap, and a little harder than a good FIGHT.
+
+[siphon_4]
+Siphon catches up once more. Harder than a good FIGHT, and half of it comes back to you.
+
+[chain_bolt_4]
+Chain Bolt catches up once more. Every enemy still takes about a good FIGHT.
+
+[tide_drag]
+Learn DRAG DOWN: a real hit on one enemy, and its next attack is cut well short.
+
+[tide_brine_2]
+Scald catches up with how strong you've got: the splash and the sting after it.
+
+[tide_undertow_2]
+Shove catches up with how strong you've got. About a good FIGHT, and a shove back.
+
+[tide_undercut_2]
+Undercut catches up with how strong you've got: a hit, a shove, and a sting after.
+
+[tide_overwhelm_2]
+Overwhelm hits a little harder. Still the whole bar, on one enemy.
+
+[cinder_sear]
+Learn SEAR: a small hit on one enemy that keeps burning for 3 turns after.
+
+[cinder_warm_up]
+Grazing gives 15% more SP.
+
+[cinder_smother]
+Learn SMOTHER: a hit on every enemy, and their next attack is cut short.
+
+[cinder_keep_at_it]
+DEFEND gives you about 2% more SP, and grazing 10% more.
+
+[cinder_hardened]
+Every hit on you does 1 less, and 2 less again while you DEFEND.
+
+[cinder_wind_up]
+FIGHT does 15% more damage.
+
+[cinder_all_in]
+Learn ALL OR NOTHING: the whole bar on one enemy, the hardest hit this branch has.
+
+# --- Ves, chapter 6 (draft) ---
+[ves_new_spokes]
+Ves's ZEPHYR gives back 10 more HP, and her SHELTER takes 1 more off each hit.
+
+[ves_waxed_silk]
+Ves's FLURRY calms 6% more, and her ZEPHYR fills 6 more SP.
+
+[ves_good_handle]
+Ves's attack spells do 10 more damage, and her FLURRY calms 5% more.
+
+[ves_open_wide]
+Ves learns OPEN WIDE: her SHELTER over everyone, and everyone gets some HP back.
+
+[ves_steady_arm]
+Ves's SHELTER takes 2 more off each hit, and her ZEPHYR gives back 14 more HP.
+
+[ves_family_crest]
+Ves's attack spells hit 10% harder, and her ZEPHYR gives back 19 more HP.
+
+[ves_razor_wind]
+Ves's attack spells do 16 more damage.
+
+[ves_strong_wind]
+Ves's attack spells do 10 more damage, and her FLURRY calms 5% more.
+
+[ves_knife_wind]
+Ves learns KNIFE WIND: a cutting wind on one enemy, harder than Windshear.
+
+[ves_bite]
+Ves's attack spells do 16 more damage.
+
+[ves_scour]
+Ves learns SCOUR: the wind takes every enemy, harder than Hurricane. Takes the whole bar.
+
+[ves_big_mug]
+Ves's ZEPHYR gives back 16 more HP.
+
+[ves_spare_coat]
+Ves learns SPARE COAT: one friend gets a lot of HP back.
+
+[ves_hearth_rug]
+Ves's ZEPHYR fills 10 more SP, and her SHELTER takes 1 more off each hit.
+
+[ves_kettle_song]
+Ves's ZEPHYR gives back 10 more HP, and her FLURRY calms 5% more.
+
+[ves_warm_through]
+Ves learns WARM THROUGH: everyone gets HP back after each of the next 3 enemy turns.
+
+[ves_pick_up]
+Ves learns PICK UP: a friend who's down is back up with full HP; one still up gets half their HP back.
+
+[ves_second_kettle]
+Ves's ZEPHYR gives back 19 more HP and fills 12 more SP.
+
+[ves_pressure_drop]
+Ves's attack spells do 10 more damage, and her FLURRY calms 5% more.
+
+[ves_long_thunder]
+Ves's attack spells do 16 more damage.
+
+[ves_low_pressure]
+Ves learns LOW PRESSURE: one enemy takes 35% more from every hit for 2 turns, and calms a little.
+
+[ves_static_hair]
+Ves's attack spells do 10 more damage, and her ZEPHYR fills 6 more SP.
+
+[ves_dry_lightning]
+Ves learns DRY LIGHTNING: one enemy, harder than Supercell. Takes the whole bar.
+
+[ves_clear_the_air]
+Ves learns CLEAR THE AIR: every enemy calms down, and SP fills a bit.
+
+[ves_light_wind]
+Ves's ZEPHYR fills 8 more SP and gives back 10 more HP.
+
+[ves_fresh_start]
+Ves's ZEPHYR fills 8 more SP, and her FLURRY calms 5% more.
+
+[ves_slipstream]
+Ves learns SLIPSTREAM: nothing can touch you at the start of the next attack, and it starts out slow.
+
+[ves_kite_weather]
+Ves's ZEPHYR gives back 19 more HP and fills 12 more SP.
+
+[ves_good_weather]
+Ves's ZEPHYR gives back 19 more HP and fills 12 more SP, and her FLURRY calms 10% more.
+
+[ves_haze_blow]
+Ves learns BLOW AWAY: every enemy gets blown over, harder the more of them there are.
+
+[ves_haze_grit]
+Ves's attack spells do 8 more damage, and her FLURRY calms 4% more.
+
+[ves_haze_blind]
+Ves learns BLIND: the next attack starts out slow, and its first hit on you does nothing.
+
+[ves_haze_settle]
+Ves learns LET IT SETTLE: everyone gets HP back, and every enemy calms a little.
+
+[ves_haze_thick_air]
+Ves's attack spells hit 5% harder, and do 10 more damage.
+
+[ves_haze_whirlwind]
+Ves learns WHIRLWIND: every enemy, and the next attack is cut well short.
+
+[ves_haze_clean_sweep]
+Ves's ZEPHYR gives back 14 more HP and fills 9 more SP.
+
+[ves_haze_grey_sky]
+Ves's attack spells hit 12% harder and do 24 more damage, and her FLURRY calms 12% more.
+
+# --- Bramble, chapter 6 (draft) ---
+[bram_fresh_edge]
+Bramble's attack spells do 24 more damage.
+
+[bram_hardwood]
+Bramble's attack spells do 24 more damage.
+
+[bram_hack_away]
+Bramble learns HACK AWAY: every enemy gets a chop, harder than Splinters.
+
+[bram_full_weight]
+Bramble's FIGHT hits 20% harder.
+
+[bram_clean_split]
+Bramble learns CLEAN SPLIT: his biggest swing yet, on one enemy. Takes the whole bar.
+
+[bram_big_breath]
+Bramble's WAR CRY fills 9 more SP, and his HOLLER calms 7% more.
+
+[bram_never_hoarse]
+Bramble's HOLLER calms 7% more, and his WAR CRY fills 9 more SP.
+
+[bram_top_voice]
+Bramble's HOLLER calms 8% more, and his WAR CRY fills 9 more SP.
+
+[bram_loud_enough]
+Bramble's HOLLER calms 10% more, and stops the next attack a little sooner.
+
+[bram_encore]
+Bramble learns ENCORE: everyone gets HP back, every enemy calms, and SP fills a bit.
+
+[bram_stones]
+Bramble learns STONES: cheap, a stone for every enemy, and the next attack is shorter.
+
+[bram_full_pockets]
+Bramble's BISCUIT gives back 24 more HP.
+
+[bram_squeeze]
+Bramble's sneak attack hits 25% harder, and his BISCUIT gives back 14 more HP.
+
+[bram_sneakier]
+Bramble's sneak attack hits 25% harder, and his attack spells do 14 more damage.
+
+[bram_snack_break]
+Bramble learns SNACK BREAK: everyone in the party gets some HP back.
+
+[bram_steady_now]
+Bramble learns STEADY NOW: every enemy calms, and the first hit on you does nothing.
+
+[bram_slow_breaths]
+Bramble's HOLLER calms 7% more, and his BISCUIT gives back 14 more HP.
+
+[bram_brave_enough]
+Bramble's HOLLER calms 7% more, and his BISCUIT gives back 14 more HP.
+
+[bram_hardly_scared]
+Bramble's BISCUIT gives back 19 more HP, and his WAR CRY fills 12 more SP.
+
+[bram_burrow]
+Bramble learns BURROW: he digs down out of sight like HIDE, and SP fills a bit.
+
+[bram_dig_up]
+Bramble learns DIG UP: a friend gets HP back, and SP fills a bit.
+
+[bram_spade_hands]
+Bramble's attack spells do 14 more damage, and his sneak attack hits 25% harder.
+
+[bram_shovelful]
+Bramble learns SHOVELFUL: every enemy gets a faceful, and the next attack starts out slow.
+
+[bram_deep_down]
+When Bramble HIDES or BURROWS he gets more HP back, and his BISCUIT gives back 10 more.
+
+[bram_trench]
+Bramble learns DIG A TRENCH: the next attack does half, and nothing touches you at its start.
+
+[bram_tunneller]
+Bramble's attack spells do 14 more damage, and his sneak attack hits 25% harder.
+
+[bram_cave_in]
+Bramble learns CAVE IN: the floor gives way under every enemy, and the next attack is cut well short.
+
+# Chapter 6, the doubled tree (draft).
+
+[good_stance]
+The FIGHT bar's hit window is 8% wider.
+
+[follow_up]
+FIGHT does 10% more damage.
+
+[quick_wrists]
+The FIGHT bar's hit window is 8% wider again.
+
+[edge_work]
+FIGHT does 10% more damage.
+
+[full_swing]
+FIGHT does 10% more damage.
+
+[eye_on_blade]
+The FIGHT bar's hit window is 8% wider.
+
+[shoulder_in]
+FIGHT does 10% more damage.
+
+[second_nature]
+The FIGHT bar's hit window is 8% wider.
+
+[no_wasted_swing]
+FIGHT does 10% more damage.
+
+[old_habits]
+The FIGHT bar's hit window is 8% wider.
+
+[practised]
+FIGHT does 10% more damage.
+
+[blade_sense]
+FIGHT does 12% more damage, and the hit window is 10% wider.
+
+[slow_exhale]
+Grazing gives 8% more SP.
+
+[easy_breathing]
+DEFEND gives about 1 more SP.
+
+[close_call]
+Every hit does 2 less damage.
+
+[settled]
+Grazing gives 8% more SP.
+
+[fine_margins]
+Your graze area grows a little more.
+
+[clear_thoughts]
+DEFEND gives about 1 more SP.
+
+[inner_calm]
+Grazing gives 8% more SP.
+
+[brush_past]
+Grazing gives 8% more SP.
+
+[steady_pulse]
+DEFEND gives about 1 more SP.
+
+[second_breath]
+Grazing gives 8% more SP.
+
+[mindful]
+DEFEND gives about 1 more SP, and grazing 9% more.
+
+[full_spirit]
+Grazing gives 10% more SP, and DEFEND about 1 more.
+
+[not_broken]
+A little longer to get clear after a hit.
+
+[shrug_it_off]
+DEFEND heals 8 more HP.
+
+[brace_yourself]
+Each hit while you DEFEND does 1 less damage.
+
+[thick_coat]
+Every hit does 1 less damage.
+
+[heels_in]
+DEFEND heals 8 more HP.
+
+[hard_knocks]
+A little longer to get clear after a hit.
+
+[tough_going]
+Each hit while you DEFEND does 1 less damage.
+
+[keep_standing]
+DEFEND heals 8 more HP.
+
+[scar_tissue]
+Every hit does 1 less damage.
+
+[stout_heart]
+A little longer to get clear after a hit.
+
+[hold_the_line]
+While you DEFEND, hits do 1 less, and DEFEND heals 10 more HP.
+
+[unshaken]
+A little longer to get clear after a hit, and DEFEND heals 10 more HP.
+
+[sturdy_boots]
+Pump a rope swing up a quarter faster.
+
+[long_road]
+Walking gives everyone 1 more HP back every few steps.
+
+[firm_grip]
+Pump a rope swing up a quarter faster.
+
+[good_legs]
+Pump a rope swing up a quarter faster.
+
+[seasoned_traveller]
+Walking gives everyone 1 more HP back, and rope swings pump up faster.
+
+[fair_hearing]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[easy_manner]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[warm_smile]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[no_hard_feelings]
+MERCY rises 6% more, and DEFEND gives a touch more SP.
+
+[soft_step]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[benefit_doubt]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[common_ground]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[good_company]
+MERCY rises 6% more, and DEFEND gives a touch more SP.
+
+[second_chances]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[mild]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[peaceable]
+TALK raises MERCY 10% more; calming spells, half that.
+
+[gentle_soul]
+MERCY rises 8% more, and DEFEND gives a touch more SP.
+
+[attuned]
+Grazing gives 8% more SP.
+
+[spell_memory]
+DEFEND gives about 1 more SP.
+
+[sharp_mind]
+Grazing gives 8% more SP.
+
+[studied]
+DEFEND gives about 1 more SP.
+
+[deep_well]
+DEFEND gives about 1 more SP.
+
+[calm_casting]
+Grazing gives 8% more SP.
+
+[quick_study]
+Grazing gives 8% more SP.
+
+[steady_focus]
+DEFEND gives about 1 more SP.
+
+[true_aim]
+DEFEND gives about 1 more SP, and grazing 5% more.
+
+[patient_mind]
+Grazing gives 5% more SP, and DEFEND a touch more.
+
+[well_read]
+Grazing gives 8% more SP.
+
+[learned]
+DEFEND gives about 1 more SP, and grazing 5% more.
+
+[tide_pull_back]
+DEFEND gives about 1 more SP.
+
+[tide_roll_with_it]
+A little longer to get clear after a hit.
+
+[tide_go_with_it]
+Grazing gives 8% more SP.
+
+[tide_ride_it_out]
+Each hit while you DEFEND does 1 less damage.
+
+[tide_give_way]
+DEFEND heals 8 more HP.
+
+[tide_turn_aside]
+Your graze area grows a little more.
+
+[tide_wait_it_out]
+DEFEND gives about 1 more SP.
+
+[tide_steady_footing]
+Longer to get clear after a hit, and hits while you DEFEND do 1 less.
+
+[cinder_pace_yourself]
+Grazing gives 8% more SP.
+
+[cinder_elbow_grease]
+FIGHT does 10% more damage.
+
+[cinder_sweat_it_out]
+DEFEND heals 8 more HP.
+
+[cinder_toughen_up]
+Each hit while you DEFEND does 1 less damage.
+
+[cinder_hammer_away]
+FIGHT does 10% more damage.
+
+[cinder_long_day]
+DEFEND gives about 1 more SP.
+
+[cinder_thick_gloves]
+A little longer to get clear after a hit.
+
+[cinder_work_hard]
+Grazing gives 8% more SP.
+
+[cinder_strike_true]
+The FIGHT bar's hit window is 8% wider.
+
+[cinder_full_strength]
+FIGHT does 10% more damage.
+
+[cinder_never_out]
+DEFEND gives about 1 more SP and heals 5 more HP.
+
+[ves_clean_cloth]
+Ves's healing spells heal 8 more HP.
+
+[ves_tight_stitches]
+Ves's FLURRY calms 8% more.
+
+[ves_ribbon_tie]
+Ves's ZEPHYR gives 5 more SP.
+
+[ves_crook]
+Ves learns CROOK: she hooks one enemy with the handle, hits it, and leaves it open.
+
+[ves_worn_grip]
+Ves's attack spells do 16 more damage.
+
+[ves_rain_or_shine]
+Ves's healing spells heal 10 more HP, and her FLURRY calms 5% more.
+
+[ves_own_way]
+Ves's attack spells do 10 more damage, and her ZEPHYR gives 6 more SP.
+
+[ves_well_kept]
+Under Ves's SHELTER, each hit does 2 less damage.
+
+[ves_never_without]
+Ves's attack spells hit 5% harder, and her healing heals 10 more HP.
+
+[ves_crisp_air]
+Ves's attack spells do 8 more damage.
+
+[ves_whip_crack]
+Ves's attack spells do 16 more damage.
+
+[ves_cross_gust]
+Ves learns CROSS GUST: wind from both sides at once, on every enemy. It drags them together.
+
+[ves_hard_blow]
+Ves's attack spells do 16 more damage.
+
+[ves_wind_chill]
+Ves's attack spells do 10 more damage, and her FLURRY calms 5% more.
+
+[ves_fast_air]
+Ves's ZEPHYR gives 10 more SP.
+
+[ves_cold_snap]
+Ves's attack spells do 16 more damage.
+
+[ves_blow_hard]
+Ves's attack spells do 16 more damage.
+
+[ves_wind_sense]
+Ves's attack spells hit 5% harder, and do 10 more damage.
+
+[ves_biscuit_tin]
+Ves's healing spells heal 8 more HP.
+
+[ves_extra_sugar]
+Ves's ZEPHYR gives 10 more SP.
+
+[ves_darned_socks]
+Ves's healing spells heal 16 more HP.
+
+[ves_round_of_tea]
+Ves learns ROUND OF TEA: a cup for everyone. It heals the whole party, with a little SP.
+
+[ves_toast]
+Ves's healing spells heal 5 more HP, and her ZEPHYR gives 3 more SP.
+
+[ves_mind_how_you_go]
+Ves's FLURRY calms 3% more, and her healing heals 5 more HP.
+
+[ves_warm_bed]
+Under Ves's SHELTER, each hit does 1 less damage.
+
+[ves_leftovers]
+Ves's healing spells heal 8 more HP.
+
+[ves_look_after_you]
+Ves's healing spells heal 5 more HP, and her FLURRY calms 2% more.
+
+[ves_always_a_spare]
+SHELTER heals everyone a little more, and her healing heals 10 more HP.
+
+[ves_far_thunder]
+Ves's attack spells do 8 more damage.
+
+[ves_close_air]
+Ves's FLURRY calms 3% more, and her ZEPHYR gives 3 more SP.
+
+[ves_forked]
+Ves learns FORKED LIGHTNING: a bolt that splits and hits every enemy, dragging them together.
+
+[ves_heavy_sky]
+Ves's attack spells do 8 more damage.
+
+[ves_storm_warning]
+Ves's attack spells do 5 more damage, and her FLURRY calms 2% more.
+
+[ves_crackle]
+Ves's attack spells do 8 more damage.
+
+[ves_bolt_blue]
+Ves's attack spells do 5 more damage, and her ZEPHYR gives 3 more SP.
+
+[ves_storm_front]
+Ves's attack spells do 8 more damage.
+
+[ves_weather_eye]
+Ves's attack spells hit 5% harder, and do 10 more damage.
+
+[ves_open_window]
+Ves's ZEPHYR gives 5 more SP.
+
+[ves_washing_line]
+Ves's healing spells heal 5 more HP, and her FLURRY calms 2% more.
+
+[ves_wind_behind]
+Ves learns WIND BEHIND: SP for you, and the next attack's bullets start out slow.
+
+[ves_spring_clean]
+Ves's ZEPHYR gives 4 more SP, and her FLURRY calms 2% more.
+
+[ves_easy_breeze]
+Ves's healing spells heal 8 more HP.
+
+[ves_lift_the_mood]
+Ves's FLURRY calms 4% more.
+
+[ves_blue_sky]
+Ves's healing spells heal 5 more HP, and her ZEPHYR gives 3 more SP.
+
+[ves_bright_spells]
+Ves's ZEPHYR gives 4 more SP, and her healing heals 5 more HP.
+
+[ves_fine_day]
+Ves's healing spells heal 10 more HP, and her FLURRY calms 5% more.
+
+[ves_haze_puff]
+Ves's attack spells do 8 more damage.
+
+[ves_haze_dust_off]
+Ves's healing spells heal 8 more HP.
+
+[ves_haze_sting]
+Ves's attack spells do 5 more damage, and her FLURRY calms 2% more.
+
+[ves_haze_dust_devil]
+Ves learns DUST DEVIL: a spinning wind on every enemy, and their next attack starts out slow.
+
+[ves_haze_still_day]
+Ves's FLURRY calms 3% more, and her ZEPHYR gives 3 more SP.
+
+[ves_haze_murk]
+Ves's attack spells do 8 more damage.
+
+[ves_haze_dry_spell]
+Ves's ZEPHYR gives 5 more SP.
+
+[ves_haze_spin_out]
+Ves's attack spells do 8 more damage.
+
+[ves_haze_swept_up]
+Ves's healing spells heal 8 more HP.
+
+[ves_haze_low_sun]
+Ves's attack spells do 5 more damage, and her healing heals 5 more HP.
+
+[ves_haze_clear_eyes]
+Ves's attack spells hit 5% harder, and her FLURRY calms 5% more.
+
+[bram_oiled_head]
+Bramble's attack spells do 8 more damage.
+
+[bram_good_swing]
+Bramble's FIGHT hits 10% harder.
+
+[bram_chip_away]
+Bramble learns CHIP AWAY: chop after chop at one enemy, for a lot less SP than his big swings.
+
+[bram_wedge]
+Bramble's attack spells do 16 more damage.
+
+[bram_two_goes]
+Bramble's attack spells do 16 more damage.
+
+[bram_grown_into_it]
+Bramble's FIGHT hits 10% harder.
+
+[bram_thwack]
+Bramble's attack spells do 16 more damage.
+
+[bram_proper_axeman]
+Bramble's attack spells do 14 more damage, and his FIGHT hits 9% harder.
+
+[bram_log_pile]
+Bramble's attack spells do 16 more damage.
+
+[bram_hum_along]
+Bramble's HOLLER calms 4% more.
+
+[bram_lullaby]
+Bramble learns LULLABY: it calms every enemy, and their next attack starts out slow.
+
+[bram_shout_out]
+Bramble's WAR CRY gives 10 more SP.
+
+[bram_whoop]
+Bramble's HOLLER calms 5% more, and his WAR CRY gives 6 more SP.
+
+[bram_big_mouth]
+Bramble's HOLLER calms 8% more.
+
+[bram_second_verse]
+Bramble's WAR CRY gives 6 more SP, and his HOLLER calms 5% more.
+
+[bram_chorus]
+Bramble's healing heals 10 more HP, and his HOLLER calms 5% more.
+
+[bram_last_word]
+Bramble's WAR CRY gives 9 more SP, and his HOLLER calms 7% more.
+
+[bram_good_arm]
+Bramble's attack spells do 8 more damage.
+
+[bram_trip_wire]
+Bramble learns TRIP WIRE: every enemy goes over, and their next attack is cut short.
+
+[bram_spare_biscuit]
+Bramble's healing heals 16 more HP.
+
+[bram_small_enough]
+Bramble's sneak attack, after HIDE, hits 20% harder.
+
+[bram_creep_up]
+His sneak attack hits 12% harder, and his attack spells do 10 more damage.
+
+[bram_nobody_saw]
+HIDE heals Bramble a little more.
+
+[bram_crumbs_everywhere]
+Bramble's healing heals 16 more HP.
+
+[bram_up_to_something]
+His sneak attack hits 18% harder, and his attack spells do 14 more damage.
+
+[bram_breathe_out]
+Bramble's HOLLER calms 4% more.
+
+[bram_back_to_back]
+Bramble learns BACK TO BACK: the next attack does half the damage, and everyone heals a little.
+
+[bram_chin_up]
+Bramble's healing heals 16 more HP.
+
+[bram_not_scared]
+Bramble's HOLLER calms 5% more, and his healing heals 10 more HP.
+
+[bram_stand_tall]
+Bramble's healing heals 16 more HP.
+
+[bram_keep_going]
+Bramble's WAR CRY gives 10 more SP.
+
+[bram_steady_hands]
+Bramble's healing heals 14 more HP, and his HOLLER calms 7% more.
+
+[bram_loose_soil]
+Bramble's attack spells do 8 more damage.
+
+[bram_dirty_hands]
+Bramble's healing heals 16 more HP.
+
+[bram_head_first]
+Bramble's sneak attack, after HIDE, hits 20% harder.
+
+[bram_sinkhole]
+Bramble learns SINKHOLE: one enemy drops into a hole, hard, and its next attack is cut short.
+
+[bram_strong_back]
+Bramble's attack spells do 16 more damage.
+
+[bram_snug]
+HIDE heals Bramble a little more.
+
+[bram_bury_it]
+Bramble's attack spells do 16 more damage.
+
+[bram_mole]
+His sneak attack hits 12% harder, and his healing heals 10 more HP.
+
+[bram_dig_deep]
+Bramble's attack spells do 16 more damage.
+
+[bram_know_the_ground]
+Bramble's attack spells do 10 more damage, and his HOLLER calms 5% more.
+
+[bram_never_lost]
+Bramble's WAR CRY gives 10 more SP.
+
+[bram_double_chop]
+Bramble's FIGHT gets one more slash to hit.
+
+[bram_chop_chop]
+Bramble's FIGHT gets one more slash to hit.
+
+[ves_quick_flick]
+Ves's FIGHT gets one more slash to hit.
+
+# --- Chapter 7 (draft): the hero ---
+[long_practice]
+FIGHT does 25% more damage.
+
+[good_timing]
+The FIGHT bar's hit window is 16% wider.
+
+[firm_wrist]
+FIGHT does 25% more damage.
+
+[back_to_wall]
+While you're under half HP, FIGHT does 30% more damage.
+
+[extra_cut]
+FIGHT gets one more slash.
+
+[all_out]
+FIGHT does 40% more damage, but every hit on you lands 15% harder.
+
+[hew_2]
+Hew catches up with how strong you've got.
+
+[cleave_3]
+Cleave catches up again. Still well over a good FIGHT.
+
+[april_shower]
+Learn APRIL SHOWER: soft rain over everyone, healing a little after each of the next 3 enemy turns.
+
+[hardy]
+Every hit on you does 1 less damage.
+
+[patch_up]
+DEFEND heals 16 more HP.
+
+[hunker_down]
+Each hit while you DEFEND does 2 less damage.
+
+[rawhide]
+Every hit on you does 1 less damage.
+
+[fresh_legs]
+Out of battle, everyone gets 2 more HP back every few steps.
+
+[swing_high]
+Pump a rope swing up a quarter faster.
+
+[warm_welcome]
+Learn WARM WELCOME: a hit on one enemy that lands harder the more MERCY it has.
+
+[insight]
+Attack spells hit 20% harder.
+
+[long_echo]
+Learn LONG ECHO: a hit on one enemy that goes on ringing on every enemy for 2 turns after.
+
+[pierce_2]
+Pierce catches up with how strong you've got.
+
+[burst_2]
+Burst hits a little harder.
+
+[tide_drag_2]
+Drag Down catches up with how strong you've got.
+
+[cinder_sear_2]
+Sear catches up with how strong you've got: the touch and the burn after it.
+
+[cinder_smother_2]
+Smother catches up with how strong you've got.
+
+[cinder_all_in_2]
+All or Nothing hits a little harder.
+
+[bloom_late]
+Learn LATE BLOOM: a bud on one enemy that opens after 2 enemy turns, very hard.
+
+[bloom_early_riser]
+Your first FIGHT of every battle does 50% more damage.
+
+[bloom_rising_sap]
+Learn RISING SAP: a small hit, then a burn after each of 3 enemy turns, half again as big each time.
+
+[bloom_slow_steady]
+Each FIGHT in a row without being hit does 8% more, up to 32%.
+
+[bloom_rise_shine]
+Learn RISE AND SHINE: every friend who's down gets back up.
+
+[bloom_spring_fever]
+Learn SPRING FEVER: a big hit on one enemy, cheap in SP, paid for with a quarter of your HP.
+
+# --- Ves, chapter 7 (draft) ---
+[ves_silk_lining]
+Ves's attack spells hit 6% harder.
+
+[ves_snap_shut]
+Ves's attack spells do 16 more damage.
+
+[ves_wide_open]
+Under Ves's SHELTER, each hit does 1 less damage.
+
+[ves_stiff_breeze]
+Ves's attack spells do 16 more damage.
+
+[ves_read_wind]
+Ves's attack spells hit 5% harder.
+
+[ves_peppermints]
+Ves's healing heals 12 more HP.
+
+[ves_distant_rumble]
+Ves's attack spells do 16 more damage.
+
+[ves_perfect_storm]
+Ves's attack spells hit 6% harder and do 10 more damage.
+
+[ves_morning_air]
+Ves's first attack spell of every battle hits 40% harder.
+
+[ves_fine_dust]
+Ves's attack spells do 16 more damage.
+
+[ves_flutter_pressed]
+Ves learns PRESSED PETAL: the next hit on one enemy, anyone's, lands twice as hard.
+
+[ves_flutter_featherweight]
+Ves's attack spells do 16 more damage.
+
+[ves_flutter_scrapbook]
+PRESSED PETAL's hit lands a quarter harder again.
+
+[ves_flutter_gust]
+Ves learns ONE MORE GUST: blossom on every enemy, bigger every time she does it.
+
+[ves_flutter_poise]
+Ves's attack spells hit 5% harder.
+
+[ves_flutter_and_another]
+ONE MORE GUST grows a little more each time.
+
+# --- Bramble, chapter 7 (draft) ---
+[bram_big_arms]
+Bramble's FIGHT hits 10% harder.
+
+[bram_split_kindling]
+Bramble's attack spells do 16 more damage.
+
+[bram_catapult]
+Bramble's attack spells do 16 more damage.
+
+[bram_hands_off]
+After a friend's been hit, Bramble's next FIGHT or spell lands 35% harder.
+
+[bram_spadework]
+Bramble's attack spells do 12 more damage.
+
+[bram_bark_spit]
+Bramble learns SPIT ON HANDS: his next FIGHT or attack spell lands twice as hard.
+
+[bram_bark_fingers]
+Bramble's FIGHT hits 10% harder.
+
+[bram_bark_shake]
+Bramble learns SHAKE THE TREE: one to three things fall on every enemy.
+
+[bram_bark_limb]
+Bramble's FIGHT hits 25% harder, but hits on him land 20% harder.
+
+[bram_bark_top]
+Bramble's attack spells do 16 more damage.

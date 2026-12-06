@@ -1,0 +1,564 @@
+# HEARTH, the buried town (Chapter 6, area 2): the gate trench, the swept street, the Banked Fire,
+# Hettie's forge, the pot garden, the cellar row, the old square, the tray run and the north trench.
+# The ash came up to the eaves and never went away, so the folk dug their streets out like trenches
+# and live in them. Every doorstep swept every morning; a pot of green on every sill.
+# A section with `_ves` or `_bramble` on the end is what they say after it.
+# Everything here is (draft), 22 November 2026.
+
+[save_point]
+The crystal hums on the boards by the hearth. The firelight goes right through it.
+Your progress is saved.
+
+[gold_pouch_empty]
+An empty purse, ash in the seams.
+
+# --- The town all over ---
+[hearth_drift]
+The drift: ash lying level with the roofs, smooth as a sheet, as far as you can see. Somewhere under it is the rest of the town.
+
+[hearth_face]
+A wall of ash cut back by spades, shelf by shelf. A little above your head there's a black band in it, the same height all the way along: the fire.
+
+[hearth_face_bramble]
+{thinking}It's like a cake. A horrible cake.
+
+[hearth_eaves]
+The bottom edge of a roof, the slates holding up a hundred years of ash. Somebody has swept the gutter.
+
+[hearth_wall]
+A house front, limewash gone grey. Somebody washes the bottom of it, as far as they can reach.
+
+[hearth_window]
+A lit window, and on the sill outside, a pot with something green in it. Every sill has one.
+
+[hearth_window_ves]
+{smile}Green. On purpose. In this.
+
+[hearth_door_shut]
+A shut door, its step swept clean, a half ring of ash pushed back from it like the wake of a boat.
+
+[hearth_roof]
+A roof's ridge, coming up out of the drift like the back of something swimming. A chimney pot on the end.
+
+[hearth_chimney]
+A chimney stack standing up out of the ash, and smoke coming out of it: somebody under there has the kettle on.
+
+[hearth_chimney_bramble]
+{awed}People live UNDER the ground here. Like moles. Like nice moles.
+
+# --- Digging (src/overworld/digging.js): Bramble, once Dibble has shown him ---
+[soft_drift]
+Soft ash, packed into the gap like snow into a doorway. It gives under your hand. The hole you'd make would be small.
+
+[soft_mound]
+A low soft mound in the ash. Everything else round here is trodden flat.
+
+[dig_out_of_reach]
+It's up out of reach from down here.
+
+[dig_no_bramble]
+Soft ash. You could scrape at it all day.
+
+[dig_bramble_away]
+Soft ash. Bramble's off somewhere else just now.
+
+[dig_burrow_dug]
+A hole through the ash, Bramble-sized, still crumbling at the edges. You'd get your head in, maybe.
+
+[dig_mound_dug]
+A scuffed hollow where Bramble dug. Ash all round it in a fan.
+
+[dig_first]
+{glee}I'm DIGGING! Like a rabbit! Like a really good rabbit!
+
+[dig_done]
+{proud}Dug it. Nothing in that one. Just more ash. Ash all the way down.
+
+[dig_done_burrow]
+{proud}There! A hole. My size. Just my size, actually. Sorry.
+
+# --- The gate trench ---
+[gate_shovels]
+The town's shovels, stuck upright in the drift like a fence. Every handle is a different wood, and every one has a name burnt into it, except the last few.
+
+[gate_shovels_ves]
+{smile}They've got one each. And spares.
+
+[gate_board]
+HEARTH, cut deep into a board on two posts. Under it, in chalk, a number of folk, rubbed out and written again smaller, and rubbed out and written again smaller. The last one isn't rubbed out.
+
+# (draft, 4 Dec 2026) After the green comes back: the number written bigger, for the first time.
+[gate_board_bigger]
+HEARTH, cut deep into a board on two posts. Under it the old numbers, each one rubbed out and written smaller. And under those, in fresh chalk, a new one. It's bigger than the last.
+
+[gate_board_bigger_bramble]
+{glee}It's a counting-UP board!
+
+[gate_board_bigger_ves]
+{smile}About time.
+
+[gate_board_bramble]
+{thinking}It's a counting-down board.
+
+[gate_board_ves]
+{thoughtful}It's a counting-who's-left board.
+
+[gate_barrow]
+A barrow heaped with the ash they dug out to let you in, the handles still warm from somebody's hands.
+
+[gate_broom]
+A broom leant by the trench wall, its bristles worn down to a slant from sweeping the same way for years.
+
+[gate_pouch]
+Up on the spoil heap, a purse somebody put down while they dug and forgot. There's a note in it: "FOR SOUP."
+
+[gate_bucket]
+A bucket of water, a skin of grey on top. A tin cup hangs off it for anybody digging.
+
+# --- The swept street ---
+[street_inn_sign]
+A sign on an iron bracket off the wall: a fire banked under a pot. THE BANKED FIRE.
+
+[street_smith_sign]
+A sign on an iron bracket off the wall: an anvil. Under it, smaller, painted over a lot of times: FLINT.
+
+[street_broom]
+A broom by a door. The handle is worn pale where the hands go.
+
+[street_barrel]
+A rain barrel full of ash. Somebody's stood on the lid a lot: there are two neat boot marks.
+
+[street_barrel_bramble]
+{grin}That's where the fox stands.
+
+[street_rota]
+A board on a post: THE SWEEPING. Every house on the street, and the days of the week. Every day, every house. Somebody has written "AND TUESDAYS" next to one name, and underlined it.
+
+[street_pump]
+The town pump, its handle wrapped in rag so it doesn't burn in summer or freeze in winter. The water still comes, cold and grey.
+
+[street_bay_barrel]
+A barrel in a little bay dug into the drift, for whoever needs to sit down halfway down the street.
+
+# --- The Banked Fire (the inn) ---
+[inn_wall]
+Plaster gone brown with a hundred years of smoke. You can see where pictures used to hang before they all went up on the one wall.
+
+[inn_fire]
+The fire, banked high. Wether says it hasn't been let go out once, not one night, not since before he was born.
+
+[inn_fire_bramble]
+{glee}It's so WARM in here.
+
+[inn_board]
+The board of old pictures: the whole back wall of the inn, pinned with paintings and drawings of Hearth as it was. Green. All of them green.
+
+The square, with its clock going and a stone hare in a garland. A fair, with a tent and bunting. The mill with its wheel in the water. The fields gold, people in them bent over. A wedding under a tree, everyone squinting into the sun. A hill above the town, and on it a girl flying a kite with a face painted on it.
+
+Under each, somebody has pinned a label in careful writing. THEN. Under the board, in the same writing, on a bit of card: NOW, and an arrow pointing at the window.
+
+[inn_board_ves]
+{thoughtful}They put the window next to it on purpose.
+
+[inn_board_bramble]
+{sad}...Everything was so green.
+
+[inn_window]
+The inn's one window. On the other side of the glass, ash, pressed flat against it right up to the sill, grey light coming through. On the inside sill, a pot of green, the same as everywhere.
+
+[inn_table]
+A table worn into hollows where elbows go. Somebody has carved a little hare into the corner.
+
+[inn_chair]
+A chair with a cushion knitted green. Nan's work, by the look of it. Everything soft in here is.
+
+[inn_table_b]
+A table with a game of draughts laid out on it, halfway through. A note under a piece: DON'T TOUCH, HAW.
+
+[inn_bed]
+A bed made up tight, a blue blanket on it with a green border knitted round. It smells of woodsmoke and lavender.
+
+[inn_pegs]
+Coats on pegs, every one grey on the shoulders, every one brushed.
+
+[inn_rug]
+A rag rug, every rag a different colour, except grey: there's no grey in it at all.
+
+[inn_pot]
+A pot on the floor by the counter, a seedling in it hardly up. A label: "WETHER'S. DON'T WATER IT, I'LL DO IT."
+
+# --- Hettie's forge ---
+[smithy_wall]
+Brick, warm to the touch. The ash has been swept back from the foot of the walls in neat drifts, like snow off a path.
+
+[smithy_forge]
+The forge: a low brick hearth, and in it coals glowing a deep, steady red, the red of something that's been doing this a long time. A hundred years, Hettie says, and not out once.
+
+[smithy_forge_ves]
+{smile}It's the only fire for miles that isn't trying to kill anybody.
+
+[smithy_tools]
+Tongs and hammers on a rack, every one hung back in its own place. The handles are dark with hands.
+
+[smithy_quench]
+A tub of water for cooling iron. A grey skin of ash floats on it, and your face in it, a little wobbly.
+
+[smithy_tea]
+A mug of tea on a stool by the anvil, gone stone cold. She forgets it every time, by the look of the rings on the stool.
+
+[smithy_scrap]
+A heap of old iron: hinges, pans, nails, a kettle with no bottom. Hettie's next week.
+
+[smithy_coal]
+A barrel of charcoal, black to the brim.
+
+# --- The pot garden ---
+[garden_window_house]
+A glasshouse made out of windows: a hundred of them, out of a hundred buried houses, every frame a different size and colour, leaded and plain, square and round-topped, one out of a chapel. Inside, the green comes right up to the glass.
+
+[garden_window_house_ves]
+{surprised}He took the windows out of the whole town.
+
+[garden_window_house_bramble]
+{proud}And now they're all in one place. That's tidy.
+
+[garden_tree]
+An apple tree in half a barrel, the only tree in Hearth with leaves on it. There are apples. Small, red, real.
+
+[garden_tree_bramble]
+{awed}I'm not going to touch it. I'm going to look at it really hard.
+
+[garden_pots_high]
+Pots on a shelf cut up the drift, the highest ones, where they get the most light there is, which isn't much.
+
+[garden_pots]
+Pots of green along the wall: beans up sticks, something feathery, a geranium as red as a postbox.
+
+[garden_pots_b]
+A row of pots with labels: SOMEBODY'S MINT. NOT YOURS. A CABBAGE (TRYING).
+
+[garden_pots_c]
+Seedlings in a row, hardly up, each with a matchstick beside it to mark where.
+
+[garden_pouch]
+In the last pot on the top shelf, under a broken one turned upside down: a purse. A label tied to it: "RAINY DAY (THERE ARE NO RAINY DAYS)".
+
+[garden_seedling]
+A pot by the tub tree, and in it a seedling with two leaves, each the size of a fingernail. A label: "TRYING."
+
+[garden_can]
+A bucket of water carried up from the pump, a tin cup floating in it for the watering.
+
+[garden_trough]
+A trough of water for the pots, carried up from the pump a can at a time. There's a lot of cans' worth.
+
+[garden_bramble_pot]
+An empty pot with a stick in it and a label on the stick: BRAMBLE'S. FOR LATER.
+
+[garden_bramble_pot_bramble]
+{proud}That's mine. It's waiting.
+
+[garden_shelf]
+A shelf cut into the drift and packed hard, with pots along it.
+
+# --- The cellar row ---
+[cellar_wall]
+A cellar wall, whitewashed once. Only the cellars are dug out down here: the houses are all still under.
+
+[cellar_floor]
+Old boards, ash sifted between them, and the sky right overhead where the cellar's roof used to be.
+
+[cellar_other_door]
+A cellar door, shut, swept. A chalk mark on it: a tick.
+
+[cellar_broom]
+A broom stood against the wall by the slide, as if somebody meant to sweep it all up and then thought again.
+
+[cellar_slide]
+Last night's slide: the bank came down in a soft grey fan, right across the row, up to the lintels. It'll take Hearth a week of shovels.
+
+[cellar_slide_bramble]
+{worried}It looks soft. It looks too soft.
+
+[practice_mound]
+A low soft mound in the ash, right where Dibble pointed.
+
+[practice_dig]
+{surprised}There's something in it! It's... a spoon.
+
+{glee}It's a SPOON. I found a spoon. With digging.
+
+[practice_dug]
+The hollow where Bramble found the spoon. He's still holding the spoon.
+
+[chute_drift]
+Thimble's coal chute, in the cellar wall, packed full of soft ash where the slide came down on it. Behind it, the dark of the cellar.
+
+[chute_dig]
+{proud}Through! It's dark in there. It smells like apples.
+
+{worried}...Is that the spider?
+
+[cellar_door]
+Thimble's cellar door: thick planks and iron, and through the crack the dark smells of apples. It won't move. Something's across it on the inside.
+
+[cellar_door_open]
+# (draft, 28 Nov 2026)
+The door stands open. A step down, a warm kitchen, and jam.
+
+[cellar_bar]
+A bar of oak across the inside of the cellar door, in two iron brackets. Lifted, the door would open.
+
+[cellar_bar_not_you]
+The bar's on the inside of the door. You're on the outside of it.
+
+[cellar_jars]
+Shelves of jars: jams, pickles, a hundred years of somebody's summers, labelled in the same hand. GOOSEBERRY. DAMSON. ONE MARKED BRAMBLE.
+
+[cellar_jars_bramble]
+{shout}That one's ME!
+
+[cellar_jars_ves]
+{laughing}It's jam, Bramble.
+
+[cellar_apples]
+Apples on a rack, kept the old way, none of them touching. Small and red. Sallow's, from the tub tree.
+
+[cellar_pouch]
+Tucked behind the apple rack: somebody's purse, put away somewhere safe and forgotten there.
+
+[cellar_way_on]
+# (draft, 28 Nov 2026)
+Steps going down at the back of the kitchen, under a little brick arch. The cellars of the row run into each other under the street, and on under the slide towards the square.
+
+# --- Thimble's house, and its kitchen (draft, 28 Nov 2026) ---
+[thimble_house]
+Thimble's house: the one on the row that's dug out whole, roof and all. Ash lies thick on the slates, the chimney's smoking, and there's a light in every window.
+
+[kitchen_wall]
+Plaster, gone the colour of strong tea.
+
+[kitchen_floor]
+Old boards, swept. Mostly swept. Some of it is jam.
+
+[kitchen_chute]
+The bottom of the coal chute and the heap it pours onto: coal, and a great deal of ash, with a dent in the top exactly the shape of Bramble.
+
+[kitchen_chute_bramble]
+{proud}I landed it.
+
+[kitchen_jam_bench]
+The jam bench. GOOSEBERRY and DAMSON are still standing. Two more are lying down, and one is hanging off the end by its string, thinking about it.
+
+[kitchen_jam_bench_bramble]
+{worried}They were like that when I got here. ...Some of them.
+
+[kitchen_jam]
+Jam on the boards, bits of jar, a lid, and a line of small jammy footprints going off towards the door.
+
+[kitchen_jam_ves]
+{sly}"Mind the jam," he says.
+
+[kitchen_spider]
+There's a LITTLE spider. It has a very good web, and it saw everything.
+
+[kitchen_spider_bramble]
+{scared}Don't look at it. It's looking at me.
+
+[kitchen_spider_ves]
+{smile}Your size, was it?
+
+[kitchen_range]
+The range, banked low and glowing, and the kettle on top still warm. Somebody means to be back for tea.
+
+[kitchen_table]
+The table's laid for tea: the pot in a striped cosy, two cups, the jam with the spoon left in. A note is propped against the pot: BACK FOR TEA. T.
+
+[kitchen_table_bramble]
+{worried}It's not OUR tea. ...Is it?
+
+[kitchen_chair]
+A kitchen chair, pulled out from the table, waiting for whoever's back for tea.
+
+[kitchen_step]
+The step down from the door. There's jam on it.
+
+[kitchen_step_bramble]
+{proud}I SAID mind the step.
+
+[kitchen_bar]
+The oak bar off the door, on the boards where Bramble dropped it. It's about as long as he is.
+
+[kitchen_bar_bramble]
+{proud}I lifted that. On my own. It was HEAVY.
+
+# --- The old square: then and now ---
+[square_rim]
+The square's dug-out sides, cut in rings like the inside of a cup, packed hard.
+
+[square_cobbles]
+The old square's own cobbles, swept clean, warm-coloured. They haven't seen the sky in a long time.
+
+[square_clock]
+The top of the clock tower, all that shows of it above the ash: its slate cap and weathercock, and the clock face, stopped at ten past four.
+
+[square_clock_ves]
+{thoughtful}Ten past four. On whichever day it was.
+
+[square_hare]
+A stone hare's ears and the top of his head, coming up out of the drift. Somebody has hung a ring of dried flowers on one ear.
+
+[square_linden]
+The crown of a great tree, burnt black, its bare limbs coming up out of the ash at the edge of the square.
+
+[square_stalls]
+The tops of two market stall poles, and a scrap of striped awning still on one, faded to two colours of grey.
+
+[square_picture]
+On an easel at the edge of the square, under a scrap of oilcloth: a small painting in a gilt frame.
+
+[square_mound]
+A low soft mound in the ash of the square.
+
+[mound_clock]
+{thinking}A key. A really old key. For... no door, probably. I'll keep it anyway.
+
+[mound_hare]
+{grin}A marble! A green one! That's mine now. Finders.
+
+[mound_middle]
+{bored}A shoe. Just one. Where do all the one shoes come from?
+
+[mound_far]
+{proud}Nothing! Just ash. I dug it really well, though.
+
+[square_box_open]
+The tin box, open, and empty but for the smell of old paper.
+
+# --- The tray run ---
+[tray_slope]
+The drift, trodden into a run by a lot of small boots and polished by a lot of tea trays.
+
+[tray_spare]
+A spare tea tray at the top of the run, a dent in the middle the exact shape of somebody's bottom.
+
+[tray_first]
+{shout}AGAIN!
+
+[tray_first_ves]
+{laughing}...Again.
+
+[tray_again]
+{glee}Best one yet! That was the best one!
+
+[kite_home]
+A kite, rolled up careful round its sticks, propped up beside Midge's tray where she can keep an eye on it. Now and then the tail stirs, though there's no wind down here.
+
+[tray_flag]
+The finish: a post with a red rag on it, and a line scratched across the ash. Somebody keeps a tally of who wins on the post. Mostly a name scratched out and written over: POPPY.
+
+# (draft, 23 Nov 2026) Star lore: a child's chalk drawing low on the trench wall.
+[star_chalk]
+Chalk on the trench wall, low down, where a small arm reaches: a star with a long tail, coming down over two little houses, and under it a stick child holding up a bucket. Beside it, big: WHEN IT COMES AGAIN IM HAVING IT.
+
+# (draft)
+[star_chalk_bramble]
+{proud}Good plan. That's what I'd do.
+
+# (draft)
+[star_chalk_ves]
+{bored}It'll want a bigger bucket.
+
+# (draft)
+[star_chalk 2]
+Somebody has gone over the star in yellow chalk, and over it again, until it's the brightest thing in the trench.
+
+[tray_dropped]
+A tin tray, dented, face down in the ash at the bottom of the run, where somebody came off.
+
+[tray_pouch]
+A little purse, shaken out of somebody's pocket on the way down.
+
+# --- The north trench ---
+[north_house]
+The last house in Hearth, at the north end of the dig. Its windows are dark.
+
+[north_house_window]
+A dark window, and on the sill outside, a pot with something green in it, watered.
+
+[north_house_door]
+The last house's door, shut, and its step swept: a half ring of ash pushed back, fresh this morning. Nobody's lived here in a long time.
+
+[north_broom]
+A broom by the last house's door. It's Haw's: it has a heron feather tied to the handle.
+
+[north_tower]
+A tower of old doors nailed one above the other up the bank, a ladder up the side, a little platform at the top with a rail. A coat on a peg up there.
+
+[north_board]
+A board on a post, scratched all over in fives: a mark for every night the clouds over the north went that colour. Row after row, in two hands. In the corner, a smear of orange chalk, rubbed in with a thumb.
+
+The old rows have gaps in them, a winter wide. This year's has none: the marks are crowded into the last corner, one against the next.
+
+Pinned to it, a child's drawing of a big black shape with its mouth open, and coming out of the mouth, a lot of orange crayon.
+
+[north_board_bramble]
+{scared}...That's a lot of marks.
+
+[north_rope]
+A rope strung across the trench on two stakes, a red rag on it. Past it the digging stops and the ash goes on north, smooth and untrodden, towards the fields.
+You could step over it.
+
+[north_rope_ves]
+{determined}That's where we're going, then.
+
+# (draft, 23 Nov 2026) A SECRET: Old Brush's step on the Swept Street (secret_sweeps_house).
+[unswept_heap]
+Ash, heaped against a door right up to the latch. It's the only step on the street that nobody has swept.
+
+# (draft, 23 Nov 2026) The bolder life pass: the big new pieces you can look at (src/data/art/ch6Life.js).
+[cl6_bench_pots]
+A bench of pots: chives, mint, and one that could be anything but is watered like it's the best of them.
+
+[cl6_bench_pots_ves]
+{smile}That one's watered like it's the best of them. {proud}I know the feeling. I AM the best of them.
+
+[cl6_woodpile]
+The winter's wood, stacked under a scrap of roof. Every log in it was dug up out of the ash, one at a time, and dried.
+
+[cl6_woodpile_bramble]
+{proud}That's proper stacking, that. Bark side up.
+
+[cl6_tin_bath]
+An old tin bath up on bricks, full of kale. Somebody gave up their bath for it. They seem to think it was worth it.
+
+[cl6_tin_bath_ves]
+{laughing}Best use of a bath I've ever seen.
+
+[cl6_bird_table]
+A bird table, two sparrows at the crumbs. Nobody here has much to spare. Somebody puts crumbs out every morning anyway.
+
+[cl6_bird_table_bramble]
+{glee}Little birds! Not crows!
+
+[cl6_bench_square]
+A bench where you can see the clock, pots of herbs along it. It's been swept, like everything here.
+
+[cl6_bench_tray]
+A bench for whoever's watching the run. A tally is cut into the end: a lot of little lines, and one big one.
+
+[cl6_bench_tray_bramble]
+{grin}The big one's the record. I could beat that.
+
+# (draft, 28 Nov 2026) The kite's trail (src/data/scenes/kiteTrail.js): Midge's notice by the way to the tray run
+# (hearth_old_square 26,12). One of its four clues (kite_clue_notice).
+[lost_kite_notice]
+A stick pushed into the ash with a sheet of paper nailed to it. On the paper, in crayon, a green and yellow kite with a face. Under it, in big wobbly letters:
+
+LOST KITE. MINE. IT HAS A FACE. IT IS STILL UP. IF YOU SEE IT TELL MIDGE (TOP OF THE TRAY RUN)
+
+[lost_kite_notice_bramble]
+{thinking}How do you lose a kite UP?
+
+[lost_kite_notice_ves]
+{smile}You let go. That's the only way there is.

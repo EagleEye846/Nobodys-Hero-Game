@@ -1,0 +1,45 @@
+# WARDEN MABB (at the telescope in the Watch's tower, wt_tower): an old barn owl in spectacles and a grey
+# shawl, the warden of the Watch. Her family has kept the tower for a hundred years: they sleep in the day
+# and watch at night, and count the orange nights over the mountain in the log. She has never been
+# east. She doesn't remember anyone who passed this way before (nobody does): she only knows the weather.
+# Dry, brisk, kind underneath. (draft, 24 November 2026)
+
+[first]
+Hm? Visitors. Up out of the white, were you. Sit down. Don't touch the glass, it's set.
+
+We watch. That's the job. My mother did, and hers. Somebody's up here every night, and every night it goes in the book.
+
+[first after ferris_on_beacon_hill]
+Hm? Visitors. Up out of the white, were you. Sit down. Don't touch the glass, it's set.
+
+Somebody lit Beacon Hill the other night. First time in a hundred years, and I answered it, as you do. Saw him by the fire through the glass: a little fox in a great many coats, arms up. A hero, at last.
+
+It's in the book.
+
+[first_ves after ferris_on_beacon_hill]
+{bored}...Of course it is.
+
+[first_bramble after ferris_on_beacon_hill]
+{angry}But WE...
+
+[repeat]
+Some nights the clouds over the mountain go orange. Orange and gold, like a forge door. We count them. Somebody has to.
+
+[repeat 2]
+Have we been east? No. We watch. That's the job. Going is somebody else's.
+
+[repeat_ves 2]
+{thoughtful}Somebody else's. Right.
+
+[repeat 3]
+There was a horse on the hill across the valley. White, cut in the turf. The folk went up every seven years with spades to keep her clean. Then the ash came. I still look. You never know.
+
+[repeat 4]
+Go careful on the tops. Keep a beacon in sight and you'll not go far wrong.
+
+# After the Long Mare (long_mare_done): she says nothing about it at all.
+[first after long_mare_done]
+Hm. Sit down, then. The glass is set.
+
+[repeat after long_mare_done]
+Every seven years, mind. With spades.

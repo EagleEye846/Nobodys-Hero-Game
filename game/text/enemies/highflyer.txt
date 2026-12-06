@@ -1,0 +1,300 @@
+# HIGHFLYER, THE KITE THAT NEVER CAME DOWN: chapter 6's star guardian, over the glass hollow (draft,
+# 23 November 2026). A child's kite, patched linen with a face painted on it by Midge, the little mouse
+# girl in Hearth; her gran-gran made it for her. (2 Dec 2026, Patrick: Midge is little, so not a hundred
+# years.) Last summer she flew it too near the glass spire, the hot wind snatched it, and the string went
+# out of her paws. She shouted up to it: "Stay up there! I'll come and get you!" It came down in the
+# Glass Hollow, where a shard of the fallen star had lain for a hundred years, and it wished on it: let me
+# stay up till she comes. Granted to the letter. Coming down means the game's over. It is
+# not mad or possessed: it is a giddy, cheeky show-off, a small child on a sugar rush, loyal to the
+# bone, frightened of the ground (the last it saw of it was the glass hollow's fire) and very, very lonely.
+# Sparing it lets the wish go (it comes down, and goes home); beating it breaks it.
+# Ves and Bramble never explain it or its games: they react. It tells its own story when it's over
+# (highflyerSpared.js, highflyerBeaten.js). The hero never speaks.
+# Numbers (HP, damage, its three phases) live in src/data/enemies/highflyer.js.
+#
+# A section with ": wind" or ": panic" after its name is used in that phase instead of the plain one.
+# [phase: ...] sections are said as a phase starts: plain ones in the battle panel, "vesper" and
+# "bramble" ones in their boxes, "foe" ones by the kite in speech bubbles.
+
+[boss_intro]
+Not down!
+Never down!
+
+Down means
+the game's
+over!
+
+Watch me
+WIN!
+
+[intro]
+The kite hauls itself down to the lip on the new string, bobbing on the hot wind, every patch of it snapping. The star where its sticks cross blazes. HIGHFLYER!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+HIGHFLYER loops the loop, and looks to see if you saw.
+
+The kite tugs at its new string like a dog that's seen the sea.
+
+Its face was painted on by a child. The eyes don't match. It doesn't know that.
+
+Patches all over it: a page of a hymn book, a gull feather, a square of red-check tablecloth. Things it caught.
+
+Its tail streams out on the wind, bow after bow after bow, with gaps where some came off.
+
+It smells of hot linen and last summer.
+
+On the back of the sail, through the linen, you can read the letters backwards.
+
+[flavor: wind]
+The wind gets up. HIGHFLYER rides it hard, snapping taut, the light running down its sticks like water.
+
+Everything it's caught up there is coming loose.
+
+[flavor: panic]
+HIGHFLYER has gone slack. It tumbles, and climbs, and tumbles, and won't look down.
+
+The painted grin is wobbling. It's only cloth creasing. It doesn't look like only cloth.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+HIGHFLYER is torn along one shoulder, and the wind whistles through it. It keeps climbing anyway.
+
+[flavor: spareable]
+HIGHFLYER has stopped showing off. It hangs on the wind in front of you, very still for a kite, holding on to its string.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Watch!
+WATCH!
+
+Did you
+see that?
+
+Again!
+
+Higher!
+
+No hands!
+
+Bet you
+can't!
+
+Look at
+ME!
+
+[taunts: wind]
+WHEEE-
+EEE!
+
+The wind's
+UP!
+
+Hold ON!
+
+I can
+see FOREVER
+from here!
+
+[taunts: panic]
+Not down!
+NOT DOWN!
+
+Don't
+pull!
+
+It's on
+FIRE down
+there!
+
+Stay up,
+stay up,
+stay up!
+
+I'm not
+scared!
+
+[low_hp]
+I'm
+fine!
+I'm FINE!
+
+Just a
+rip!
+Kites
+rip!
+
+[low_hp: panic]
+...Is it
+still
+burning?
+
+Don't let
+go.
+
+# One section per TALK option. The names after "talk:" must match the TALK options in
+# src/data/enemies/highflyer.js.
+[talk: Inspect]
+HIGHFLYER - HP 400000
+A child's kite. On the back of the sail, in a child's capitals: IF FOUND, RETURN TO MIDGE. The star is stuck fast where its sticks cross, and it hasn't come down since summer.
+It shows off: every trick it does is a trick it wants you to watch. Learn the trick and you can dodge it.
+Everything it throws shows first. Nowhere stays safe for long.
+Where the string is tied to its sticks, the knot is one you've seen before: two turns, and the end tucked back under itself, like a bird with its head under its wing.
+
+[talk: Watch]
+You watch. Really watch: the loop, the dive, the snap at the top. HIGHFLYER is beside itself. "You SAW! Did you see? You saw!" It wants you to watch the next one too.
+
+[talk: Clap]
+You clap. HIGHFLYER goes up the wind like a cork out of a bottle, and does three tricks at once to show you. (The next one is going to be a bit much.)
+
+[talk: Ask whose it is]
+You point at the kite, then shrug: whose? "MIDGE'S," it says, as if everybody knows. "She painted my face. She's coming back. She said so." It says it the way you'd say the sun comes up.
+
+[talk: Say her name]
+You say it. Midge. HIGHFLYER goes still on the wind, which a kite should not be able to do. "...Do you know her?" it says, very small. "Is she coming? Did she send you?"
+
+[talk: Show a bow]
+All three of you hold up a bow: you the ribbon, Bramble the sock, Ves the scrap of pinafore. HIGHFLYER makes a noise like a kettle. Its tail stops whipping and goes soft and trailing, and it leans down to them as far as the string allows. "MINE. Those are MINE. She tied those."
+
+[talk: Hold the string]
+You take the reel in both hands and hold it steady. For a whole turn HIGHFLYER pulls against you, the way a kite should, and you hold, the way somebody should. It goes very quiet. "...Oh," it says. "That's what it's for."
+
+[talk: Bring it down]
+You wind the reel in, Ves's hands on the string beside yours. HIGHFLYER panics: "NOT DOWN. Not DOWN. The ground's ON FIRE."
+Bramble steps up to the lip beside you. "It isn't. Not any more. There's green down there. I covered one up so the wind wouldn't get it."
+The kite looks at him for a long time. "...Green?"
+And it lets you.
+
+[talk: Tug the string]
+You give the string a sharp tug. HIGHFLYER yelps and dives the other way. "DON'T. Don't pull. Pulling is how you get DOWN." The next one is meaner.
+
+[talk: Look away]
+You look away, at the smoke, at your boots. HIGHFLYER can't bear it. "NO! Over HERE! I'm over HERE!" It throws the next trick right at you to make you look.
+
+[talk: Look at the patches]
+You look at the patches, one by one. A page of a hymn book: ABIDE WITH ME. A gull feather. A square of red-check tablecloth with a jam stain on it. "I caught those," it says, proud. "They were going past. Nobody was using them."
+
+[talk: Look at the star]
+You look at the star where its sticks cross. It isn't stuck in the linen. The linen has grown round it, like bark round a nail. "That's my brooch," says HIGHFLYER. "It came down and I CAUGHT it. Nobody else caught one."
+
+# Said when you try to RUN.
+[no_escape]
+You're at the top of a glass tower, holding the string of a kite that won't come down. There's no running from here. There's hardly any standing.
+
+# What's said as each phase starts.
+[phase: wind]
+The hot wind comes up the spire with a roar, and HIGHFLYER rides it, snapped taut. The star at its cross wakes, and the light runs down the sticks like water down a gutter.
+
+[phase: wind foe]
+The WIND!
+The wind's
+up!
+
+Watch me
+go!
+
+[phase: wind bramble]
+{awed}It's going so HIGH. ...Is it meant to go that high?
+
+[phase: panic]
+HIGHFLYER has looked down. Past you, past the lip, down the spire to the glow at the bottom. The sail goes slack. The grin creases and wobbles. It tumbles, and climbs, and tumbles.
+
+[phase: panic foe]
+You're
+pulling me
+DOWN.
+
+You're going
+to put me
+DOWN there.
+
+[phase: panic vesper]
+{scared}It's frightened of the ground. ...It's frightened of the GROUND.
+
+# The rule of each of its tricks, said in the panel the first time it comes up (the name after
+# "deck_hint:" is the attack's, in src/battle/attacks/highflyer.js).
+[deck_hint: hfTail]
+TAIL WHIP! The dotted fan is where the tail will sweep. Be past the end of it.
+
+[deck_hint: hfLoop]
+LOOP THE LOOP! The string draws loops, then they burn. Stand where no loop has been drawn.
+
+[deck_hint: hfSwoop]
+SWOOP! Its shadow shows the line. Get off the line before it dives.
+
+[deck_hint: hfLost]
+LOST PROPERTY! Everything falls its own way. Feathers drift, spoons drop, boots bounce.
+
+[deck_hint: hfCrosswind]
+CROSSWIND! The wind pushes you along its lane. Lean against it.
+
+[deck_hint: hfKnots]
+KNOTS! Every knot has one loose end. That's the way out.
+
+[deck_hint: hfPicture]
+THE PICTURE! It's drawing for you. When it colours in, be inside the house. In through the door.
+
+[deck_hint: hfStarlight]
+STARLIGHT! The star's two beams turn. Keep between them, and mind the stars.
+
+[deck_hint: hfPanic]
+IT'S PANICKING! Two tricks at once, one a moment late.
+
+[deck_hint: hfSmoke]
+THE PICTURE, IN SMOKE! Same as before: when it colours in, be inside the house.
+
+# ITS FINALE, HIGHER THAN EVER (hfHigher, src/battle/attacks/highflyerFinale.js), once, near the very end
+# (draft, 23 November 2026). [finale foe] is its line as it goes still; [finale_go foe] as the music
+# slams in; [finale_spent foe] when it's spent. The [deck_hint: finale_...] lines are the panel's.
+[finale foe]
+Watch! Are you watching?
+
+[finale_go foe]
+I'm going to go higher than EVER!
+
+[finale_spent foe]
+...Was that the highest? ...Did she see?
+
+[deck_hint: finale_string]
+ON THE STRING! Left and right swing you round. Up lets you out; down reels you in.
+
+[deck_hint: finale_smoke]
+UP THROUGH THE SMOKE! Reel in under the gulls, let out over them.
+
+[deck_hint: finale_stars]
+ABOVE THE SMOKE! The stars come down. The tail sweeps round like a clock hand.
+
+[deck_hint: finale_fuse]
+THE FUSE! The string's caught fire. Keep letting out, ahead of it!
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+The ember runs up the last of the string and it parts. For a moment HIGHFLYER hangs there with nothing holding it. Then it lets go of the wind, and comes down, rocking from side to side like a leaf, on to the warm glass.
+
+[pacified]
+HIGHFLYER comes down the last of the string, slowly, the way a kite comes down at the end of a long day, and settles into your hands. It is very light.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} it's got very good tricks, for a kite. {foe} does the best one again, at once, in case she missed any of it.
+
+Ves opens the umbrella and lets the hot wind take it, just a little, so it tugs at her hands. {foe} watches the umbrella with enormous interest. "Are you a kite?" "Sometimes," says Ves.
+
+Ves asks {foe} how long it's been up there. "Since she went," it says, brightly. "She'll be back in a bit." Ves doesn't say anything to that.
+
+[bramble_talk]
+Bramble tells {foe} his grandad used to say a piece of the star got stuck in the sky. {foe} says that was ME. Bramble says he KNEW it.
+
+Bramble does a loop-the-loop with his arm, to show {foe} he can. {foe} does one back, bigger. Bramble does one with both arms. This could go on all day.
+
+Bramble asks {foe} if it gets lonely up there. {foe} says no. Then it says, "What's lonely?" Then it doesn't say anything.
+
+# Under GAME OVER, by the phase you fell in.
+[game_over: look]
+It did another trick. Nobody was watching.
+
+[game_over: wind]
+The wind took the string, and the kite went on up.
+
+[game_over: panic]
+It stayed up. It always stays up.

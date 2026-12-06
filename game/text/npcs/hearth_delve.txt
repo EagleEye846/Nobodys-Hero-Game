@@ -1,0 +1,16 @@
+# DELVE (the gate trench): Tamp's nephew, a young mole in a blue coat and a red scarf, the gate's
+# second shovel. Always widening the tunnel. Talks while he digs, mostly to the ash. (draft)
+
+[first]
+Hold on, I'm nearly... no. No, that's more ash.
+
+Uncle Tamp says dig it wide enough for a barrow and a half. I've never seen half a barrow. I just dig till he stops shouting.
+
+[first_bramble]
+{proud}I could help! I'm good at holes.
+
+[repeat]
+You get to like it. The digging. You know where you are with ash. It's all ash.
+
+[repeat 2]
+Mind your feet. That bit's still soft. That bit's always still soft.

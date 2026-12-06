@@ -1,0 +1,80 @@
+# SCORCHED FURZEPIG (draft, 25 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/furzepig.js.
+
+[intro]
+A heap of red-hot gorse by the path snuffles. It has a nose. The nose has found you. A SCORCHED FURZEPIG!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+SCORCHED FURZEPIG glows redder when it moves. The air around it ripples.
+
+SCORCHED FURZEPIG snuffles at the ash, finds nothing, and snuffles at it again in case.
+
+SCORCHED FURZEPIG puts its head down and points every thorn it has at you. Two of them have flowers on.
+
+SCORCHED FURZEPIG's nose has not stopped moving since the fight began.
+
+A beetle runs past. SCORCHED FURZEPIG's attention is badly divided.
+
+Smells of gorse in flower: warm, like coconut, like a summer nobody here remembers.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+SCORCHED FURZEPIG is mostly curled up now, with one eye out, keeping watch.
+
+[flavor: spareable]
+SCORCHED FURZEPIG has let its thorns lie flat. Its nose is pointing at you in a friendly sort of way.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Hff.
+Hff.
+
+Snrk.
+
+...hhff?
+
+Mine.
+
+Prck.
+
+Grub?
+Grub?
+
+# One section per TALK option.
+[talk: Inspect]
+SCORCHED FURZEPIG - HP 50000
+A hedgehog of burnt gorse. Shakes thorns off its back, rolls up and bounces at you, cracks gorse pods along their length, and sends its beetles running. Watch which way a pod lies.
+
+[talk: Turn over a stone]
+You turn over a flat stone by your foot. There is a beetle under it. SCORCHED FURZEPIG forgets all about you for a moment, which is the nicest thing anyone has done for it in years.
+
+[talk: Sniff back]
+You sniff at SCORCHED FURZEPIG. SCORCHED FURZEPIG sniffs at you. You sniff again. It is a long conversation and neither of you says anything rude.
+
+[talk: Stay very small]
+You crouch down low in the ash and keep very still, so as to be no bigger than a hedgehog. SCORCHED FURZEPIG looks you over and lets one or two thorns down.
+
+# How the fight ends.
+[victory]
+SCORCHED FURZEPIG curls up tight and stays that way. The last flower on it goes out. Tucked in its thorns is a square of something sweet.
+
+[pacified]
+SCORCHED FURZEPIG lets its thorns lie down, sniffs your boot once to remember it by, and trundles off into the ash after a beetle.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves holds her umbrella over {foe} to keep the ash off. {foe} has never been kept dry before. It doesn't know what to do about it and sneezes.
+
+Ves tells {foe} its flowers are the only yellow for miles and it should be pleased with itself. {foe} puts a few more thorns down to show them off better.
+
+Ves offers {foe} the end of her umbrella to sniff. It sniffs the whole umbrella, both sides, very thoroughly. She waits. She is patient about it, for her.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble finds {foe} a beetle and holds it out on his palm, as far away from himself as his arm goes. {foe} takes it ever so gently. Bramble says that was the bravest thing he's ever done.
+
+Bramble asks {foe} if it's the spiky kind or the friendly kind. {foe} is both. Bramble says that's fair, so is he.
+
+Bramble tells {foe} his gran kept a hedgehog in the garden for the slugs and gave it bread and milk. {foe} has never had bread and milk. It would like some, please.

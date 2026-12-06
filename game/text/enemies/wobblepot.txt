@@ -1,0 +1,76 @@
+# WOBBLEPOT (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/wobblepot.js.
+
+[intro]
+A big green pot rocks round on its base like a pot left spinning on the wheel. Its lid rattles. Something inside it is still burning. A WOBBLEPOT!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+WOBBLEPOT wobbles round in a slow circle and nearly falls over. It doesn't.
+
+WOBBLEPOT's lid lifts, and you see the fire in it, and it clacks shut again.
+
+WOBBLEPOT's glaze ran in the kiln. It has never got over it.
+
+WOBBLEPOT is crazed all over. It glows through every crack.
+
+Smells of hot glaze and a kiln opened too soon.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+WOBBLEPOT is wobbling badly now. A shard is missing out of its side.
+
+[flavor: spareable]
+WOBBLEPOT has stopped wobbling. It stands upright, glowing softly, like a pot just out of the kiln.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Wobb.
+
+Clack.
+
+Round and round.
+
+Too hot to touch!
+
+Mind, it runs!
+
+Leave it till morning.
+
+# One section per TALK option.
+[talk: Inspect]
+WOBBLEPOT - HP 19000
+A glazed pot, cracked all over, still burning inside. Rings you round with shards, drips hot glaze, flings clay off its spin, and skims its own lid at you.
+
+[talk: Steady it]
+You put both hands on its sides and hold it still. It is hot. WOBBLEPOT stops wobbling for the first time in a hundred years and doesn't know what to do with itself.
+
+[talk: Praise the glaze]
+You say the glaze running like that looks like the sea. WOBBLEPOT has never seen the sea. It glows a little brighter, wondering.
+
+[talk: Hum a work song]
+You hum something with a steady beat, the sort of tune a wheel turns to. WOBBLEPOT rocks in time, which is very nearly the same as keeping still.
+
+# How the fight ends.
+[victory]
+WOBBLEPOT rocks too far and goes over. The glow in it goes out, crack by crack. A sea-green shard lies where it rolled.
+
+[pacified]
+WOBBLEPOT settles upright, gives one last small wobble, and stands there glowing softly, done at last.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} that crazing is very fashionable. {foe} has no idea what that means, but takes it well.
+
+Ves puts her umbrella over {foe} to keep the ash out of it. {foe} wobbles under it, comfortably, like a pot under a cloth.
+
+Ves asks {foe} what it was meant to hold. {foe} doesn't know. Nobody ever came to fill it. Ves says neither of them knows, then.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if it's soup in there. {foe} rattles its lid. Bramble decides it's probably soup.
+
+Bramble spins round on the spot to show {foe} he can wobble too. He gets dizzy and sits down. {foe} is delighted.
+
+Bramble says his mum would put {foe} on the windowsill where everyone could see it. {foe} glows a little, imagining the windowsill.

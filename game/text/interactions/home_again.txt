@@ -1,0 +1,93 @@
+# HOME AGAIN (Chapter 6's ending): the east drifts at the back of Hearth, where you come down off the
+# drifts at dawn after the Cinderwyrm, and the first green, the old common out past the pot garden.
+# A section with `_ves` or `_bramble` on the end is what they say after it.
+# Everything here is (draft), 24 November 2026.
+
+# --- The east drifts ---
+
+[drift]
+The drift: ash lying level with the roofs. Out this end of town nobody has dug much further. Beyond it, the way you came.
+
+[face]
+A wall of ash cut back by spades. This end of the dig is newer than the rest: the shelves are rougher, and somebody has left a mitten on one.
+
+[eaves]
+The bottom edge of a roof, holding up a hundred years of ash. The gutter is swept, even out here.
+
+[house]
+The front of a house, limewashed once, gone the colour of the ash. The step is swept.
+
+[house_door]
+A painted door, shut. From inside, faintly, somebody snoring.
+
+[house_door_bramble]
+{grin}It's very early. Even for here.
+
+[house_window]
+A window with a pot on the sill. Something green in it, and the green is leaning towards the glass.
+
+[chimney]
+A chimney stack standing up out of the drift, with smoke coming out of it, straight up. There's no wind this morning.
+
+[lantern]
+A lantern on a post, still lit from the night. Nobody has come out yet to put it out.
+
+[woodpile]
+Split wood stacked under a lean of planks. Every log of it was dug up out of the ash.
+
+[east_view]
+Up on the drift, the whole way back is laid out under you: grey, and then black, and then the mountain. Not one crack in it is glowing.
+
+[east_view_ves]
+{smile}Strange. It just looks like ground now.
+
+[slide_marks]
+Where the three of you came down the drift this morning: one long groove, and a heap at the bottom where you all arrived at once.
+
+[first_tuft]
+A few blades of grass, up through the ash at the foot of the wall, where the sun comes first. They're very small. They're very green.
+
+[first_tuft_bramble]
+{worried}Don't touch it. You might put it off.
+
+# --- The first green ---
+
+# (draft, 6 Dec 2026)
+[north_drift]
+Ash has blown into the old cut at the top of the common. Nothing up that way but more grey, for now.
+
+[green_drift]
+The drift ends here in a long low bank, blown thin. Under the grey at the edge of it, you can see roots.
+
+[green_face]
+A bank of ash, cut back where Mr Sallow came through from the pot garden. The spade marks are fresh.
+
+[sward]
+New grass, come up through the ash in a soft green patch. It's cold and wet with the morning, and it smells like somewhere else.
+
+[sward_bramble]
+{glee}It's SOFT. Ves! Feel it! It's soft!
+
+[sward_ves]
+{smile}I'm not lying down in it, Bramble.
+
+[sprig_tree]
+An old tree, burnt black and split down the middle a long time ago. It never fell. On its lowest branch, a handful of new leaves.
+
+[sprig_tree_bramble]
+{awed}It was just waiting.
+
+[stump_shoot]
+A burnt stump with a green shoot standing straight up out of the top of it, as if it has something to say.
+
+[barrow]
+Mr Sallow's barrow, and his watering can. The can is full. He hasn't needed it: everything out here is wet with dew.
+
+[old_wall]
+The end of an old field wall, the stones black on one side and grey on the other. There's moss on the grey side.
+
+[old_fence]
+A bit of fence, burnt down to the stumps of its posts. Grass is coming up round every one.
+
+[cart_wheel]
+A cart wheel, half in the ash. A creeper has found it already, and gone once round the rim.

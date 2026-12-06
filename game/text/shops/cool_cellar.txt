@@ -1,0 +1,64 @@
+# THE COOL CELLAR (draft, 24 November 2026): Madder, a salamander potter, keeps Slagside's food in the only cool
+# room in the red country, and hears everybody's complaints about the cold. Patient, amused. Each section is one
+# line of hers, shown in the shop's text box. Sections starting with "talk:" become topics under TALK.
+
+[greeting]
+Come in, come in, shut the door, you're letting the cold out. ...They all say that. It's my joke.
+
+[greeting 2]
+Cold enough for you?
+
+[greeting 3]
+Back again. It's still cold. I checked.
+
+[menu_prompt]
+What'll it be?
+
+[buy_prompt]
+# (draft, 28 Nov 2026) the coats as well now.
+Cheese, tea, Ochre's pie, and the coats off the back hooks. It all keeps down here. Up top the cheese'd walk off.
+
+[sell_prompt]
+I'll take what keeps.
+
+[talk_prompt]
+Talk? Everybody talks down here. Mostly about the cold.
+
+[bought]
+There. Eat it while it's still cold. It won't be for long.
+
+[bought_item]
+There. Eat it while it's still cold. It won't be for long.
+
+[sold]
+That'll keep. Most things do, down here.
+
+[nothing_to_sell]
+Nothing? Then you'll have to buy something, won't you.
+
+[cant_sell]
+You've got that on. Take it off first, with C.
+
+[owned]
+You've already got one.
+
+[wont_fit]
+That's not for you. Who's it for?
+
+[too_poor]
+Short. Come back. It'll keep.
+
+[bought_stored]
+No room in your bag, so it's gone to your chest, the next one you come to.
+
+[bag_full]
+Bag's full and the chest's full.
+
+[farewell]
+Mind the step. It's cold.
+
+[talk: The cold]
+It's not cold. It's just not hot. Up there everybody's forgotten the difference.
+
+[talk: The complaining]
+They come down here to say it's freezing, and they stay an hour saying it. I think they like it. I think it's the only change they get.

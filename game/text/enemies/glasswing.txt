@@ -1,0 +1,82 @@
+# GLASSWING (draft, 29 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/glasswing.js.
+
+[intro]
+Something thin and dark hangs in the air in front of you, quite still, as if it hopes you're looking past it. Then the fire catches its wings and lights them up like two windows. A GLASSWING!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+GLASSWING tilts its wings away from the fire. The light finds them anyway. It always finds them.
+
+You can see the floor through GLASSWING's wings. GLASSWING would prefer you looked at the floor.
+
+GLASSWING is holding very still in the hope that this makes it invisible. It is partly right.
+
+GLASSWING's feelers droop. Somebody walked into it again yesterday. It wasn't their fault, really.
+
+Smells of a clean window, and of a lamp left on.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+GLASSWING has a crack across one wing, like a pane somebody leaned on. The light comes through it in two directions now.
+
+[flavor: spareable]
+GLASSWING has folded its wings up over its back, so you can hardly see it. It is peeping round them at you.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Don't
+look.
+
+...
+
+Nobody's
+here.
+
+Oh no,
+the light.
+
+Stop
+SEEING me.
+
+Pretend
+I'm a
+window.
+
+# One section per TALK option.
+[talk: Inspect]
+GLASSWING - HP 53200
+A shy moth with wings clear as glass. Bends the firelight into beams (they glow in slowly first), drops scales that dart, throws glints that burst into needles, and sends its little ones across in waves.
+
+[talk: Pretend not to see it]
+You look all round the hollow, slowly, past GLASSWING, as if there's nobody there at all. GLASSWING relaxes so much it nearly drops out of the air. It has never been so pleased to be ignored.
+
+[talk: Shade it from the fire]
+You step between GLASSWING and the fire, so your shadow falls over it. Its wings go clear again, and for once nothing lights them up. It hangs in your shadow, very still, very grateful.
+
+[talk: Look away politely]
+You turn round and look at the wall, the way you would while somebody changed. Behind you, GLASSWING lets out a tiny sigh of relief, and stops throwing light about for a bit.
+
+# How the fight ends.
+[victory]
+A crack runs across GLASSWING's wing like a dropped pane, and down it flutters, the glass breaking up into bright dust as it goes. One clear scale lands at your feet.
+
+[pacified]
+GLASSWING folds its wings away and drifts off into the dark between the fires, where nothing can catch them. You lose sight of it almost at once. It seems very happy about that.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} she can see right through it, and means it kindly. {foe} is mortified. Ves says she meant the wings. That makes it worse.
+
+Ves opens her umbrella and holds it over {foe} to keep the firelight off. {foe} goes clear and quiet under it. Ves says umbrellas are for more than rain, and looks pleased with herself.
+
+Ves tells {foe} that if she had wings like that she'd stand in the brightest place she could find. {foe} looks at her as if she's said something terrible.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if he can look through its wings. {foe} hesitates, then holds one still. Bramble looks through it at the fire and says it's like a church window, only nicer. {foe} glows amber all over.
+
+Bramble plays hide and seek with {foe}. {foe} wins every time. Bramble thinks it is the best at hiding he has ever met, and tells it so, loudly, which gives it away.
+
+Bramble whispers to {foe} that he won't tell anyone it's there. Then he tells Ves. {foe} forgives him.

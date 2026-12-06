@@ -1,0 +1,13 @@
+# Between chapters: shown when you set out from Hearth for where the fireworks went up
+# (toward_the_fireworks: out over the common's north drift at first light), before the ash's edge (pr_1).
+# The chapter is called Petalfall. (draft, 5 December 2026)
+# 6 Dec 2026 (Patrick): the card names the chapter you just finished (SIX), like the card leaving chapter 5.
+
+[title]
+CHAPTER SIX
+
+[subtitle]
+Petalfall
+
+[neutral]
+Past the last of the ash, the road goes down into something that isn't grey.

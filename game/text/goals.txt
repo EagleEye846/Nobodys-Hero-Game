@@ -1,0 +1,426 @@
+# "What was I doing?": the one line about what to do next, shown on the C
+# menu's card and for a few seconds after a save loads.
+#
+# [5] is chapter 5's line before any of the scenes below has played.
+# [5: <scene id>] takes over once that scene has played (the one you saw
+# most recently wins, so the order here doesn't matter). Keep each line
+# short (one line on the card), plain, and free of spoilers: say where to
+# go, not what happens there. {c:gold}...{/c} picks out a place or a thing.
+#
+# (3 Dec 2026) A second line under the goal is the WHY: one short plain line (about 45 letters) on whose trail
+# you're on, what you hope to find, or what's at stake. It shows dimmer under the goal. Two lines at most.
+#
+# A side quest's lines: [5: <scene id> ~<quest>]. They work the same way,
+# until a scene marked [5: <scene id> ~<quest> done] (no words) has played:
+# from then on that quest's lines are passed over, and the line goes back
+# to whatever the main story's latest one is (src/ui/goalLine.js). A main
+# story scene seen later always wins over a side quest's line anyway.
+
+# (draft) 2026-12-03
+[1]
+Find a way out of Candlehollow.
+They're waiting for a Hero. You aren't him.
+
+# (draft) 2026-12-03
+[2]
+Climb Mount Vigil.
+Six climbed the Long Stair before you.
+
+# (draft) 2026-12-03
+[3]
+Find Ves.
+The wind carried her off the summit.
+
+# (draft) 2026-12-03
+[3: found_ves]
+Get Ves somewhere safe.
+She can't walk. She saw windows out east.
+
+# (draft) 2026-12-03
+[4]
+Look around Sunnyside.
+Somebody may know if the Hero ever came.
+
+# (draft) 2026-12-03
+[4: the_ground_gives]
+Find a way back up to the surface.
+The hole you fell down is no way back.
+
+# Chapter 5, The Tide Held. Sunnyside, Gullrest and the Wrack Shore.
+# (draft) 2026-12-03
+[5]
+Follow the lane east, after the boy's trail.
+A hundred years ago, a boy walked east.
+
+# (draft) 2026-12-03
+[5: first_sight_of_the_sea]
+Get down to {c:gold}Gullrest{/c}: ask about the storm.
+The boy's trail stops at the sea.
+
+# (draft) 2026-12-03
+[5: meet_haddock]
+Follow Haddock: he knows about the storm.
+He minds this coast, and all her tides.
+
+# (draft) 2026-12-03
+[5: lantern_at_noon]
+Go on to the cove: Haddock's boat is the way.
+The storm sits out at sea. You need a boat.
+
+# (draft) 2026-12-03
+[5: haddock_shows_bell]
+Ring the tide bell, then take Haddock's boat.
+Haddock is meeting you at the jetty.
+
+# (draft) 2026-12-03
+[5: the_sky_turns]
+Get to {c:gold}Saltcombe{/c}: someone knows this storm.
+The storm put you ashore on the Wrack.
+
+# (draft) 2026-12-03
+[5: dowager_spared]
+Ring the {c:gold}Bathtub Bell{/c}: Saltcombe is past it.
+Somebody in Saltcombe knows this storm.
+
+# (draft) 2026-12-03
+[5: dowager_beaten]
+Ring the {c:gold}Bathtub Bell{/c}: Saltcombe is past it.
+Somebody in Saltcombe knows this storm.
+
+# Saltcombe: the town hall, the inn, the lagoon, then the lookout.
+# (draft) 2026-12-03
+[5: bathtub_gate]
+Go on to {c:gold}Saltcombe{/c} and ask about the storm.
+A whole town lives under it. Ask them.
+
+# (draft) 2026-12-03
+[5: inn_hall_first]
+Go up to the town hall: it's about the storm.
+The whole town is meeting about it.
+
+# (draft) 2026-12-03
+[5: town_meeting]
+Stop the storm at {c:gold}the Last Light{/c}: find Haddock.
+The quay goes under next. Haddock goes out.
+
+# (draft) 2026-12-03
+[5: haddock_hums]
+Stop the storm: meet Haddock at the lagoon.
+Haddock has a boat. Bramble can't swim yet.
+
+# (draft) 2026-12-03
+[5: swimming_lesson]
+Meet Haddock's boat under the {c:gold}lookout{/c}: it's the way out.
+The Wreck Yard is on the way to the tower.
+
+# The Wreck Yard.
+# (draft) 2026-12-03
+[5: wreck_crossing]
+Search the {c:gold}Wreck Yard{/c} for a way to the tower.
+The storm sits on the Last Light, past here.
+
+# (draft) 2026-12-03
+[5: wreck_star_shard]
+Back to Haddock's boat: ask about the star.
+Something hot was stuck in the mast. It's gone.
+
+# (draft) 2026-12-03
+[5: wreck_slip_home]
+Find the {c:gold}Sunken Lanes{/c}: the way out goes under.
+For the Isles, you go by the Lanes.
+
+# The Sunken Lanes, Merrow and the Soundings.
+# (draft) 2026-12-03
+[5: lanes_lantern]
+Keep on through the Lanes, toward the sea.
+The Last Light is out past all of this.
+
+# (draft) 2026-12-03
+[5: merrow_in]
+Get through drowned {c:gold}Merrow{/c} to the sea beyond.
+The way to the tower runs through the town.
+
+# (draft) 2026-12-03
+[5: gulper_spared]
+Open Merrow's sea gate with the {c:gold}Gulper Tooth{/c}.
+Past the gate is the sea, and the tower.
+
+# (draft) 2026-12-03
+[5: gulper_beaten]
+Open Merrow's sea gate with the {c:gold}Gulper Tooth{/c}.
+Past the gate is the sea, and the tower.
+
+# (draft) 2026-12-03
+[5: merrow_sea_gate]
+Follow the tunnel out to the sea caves.
+The storm is still out there, on its tower.
+
+# (draft) 2026-12-03
+[5: soundings_in]
+Climb up through {c:gold}the Soundings{/c} to the Isles.
+Haddock's Light is up on the Isles.
+
+# (draft) 2026-12-03
+[5: soundings_the_weight]
+Hang the brass weight on the gate's counterweight.
+It says FOR THE GATE ABOVE. One is shut.
+
+# (draft) 2026-12-03
+[5: soundings_weight_gate]
+Keep climbing the stair to the Isles.
+Up is the way to Haddock's Light.
+
+# The Beacon Isles, Haddock's Light, the Reach and the Last Light.
+# (draft) 2026-12-03
+[5: isles_four_lights]
+Cross the Isles to {c:gold}Haddock's Light{/c}, then the tower.
+Haddock's boat is the only way to the tower.
+
+# (draft) 2026-12-03
+[5: isles_star_held]
+Go on to {c:gold}Haddock's Light{/c}, then the tower.
+The sword is mended. The storm isn't.
+
+# (draft) 2026-12-03
+[5: haddock_tells_it]
+Cross the {c:gold}Storm Reach{/c} to the Last Light.
+Corrie went out there and never came home.
+
+# (draft) 2026-12-03
+[5: reach_eye_talk]
+Get to {c:gold}the Last Light{/c} and stop the storm.
+Saltcombe's quay goes under next.
+
+# (draft) 2026-12-03
+[5: lastlight_song]
+Climb the Last Light and stop the storm.
+Something is playing, up at the top.
+
+# After the chapter: finish what's left behind, or take the chart in the harbour office to go on.
+# (draft) 2026-12-03
+[5: the_tide_held]
+Finish up here, or take the {c:gold}chart{/c} in the harbour office.
+There's smoke, low in the north-east.
+
+
+# Chapter 6, What Burned. (draft)
+# (draft) 2026-12-03
+[6]
+Follow the boy's boat north-east, to the smoke.
+His boat was bound for the smoke, a hundred years ago.
+
+# (draft) The Ash Road, the Heath Hart, Hearth, and the six old camps.
+# (draft) 2026-12-03
+[6: first_ash]
+Follow the old road inland, toward what's burning.
+Something up there has burned a long time.
+
+# (draft) 2026-12-03
+[6: ves_and_the_ash]
+Keep to the {c:gold}Ash Road{/c}: a town lies at the end of it.
+Somebody there may know what's burning.
+
+# (draft) 2026-12-03
+[6: the_heath_hart]
+Get past the stag, up to the {c:gold}town gate{/c}.
+The old stag lets nobody up the road.
+
+# (draft) 2026-12-03
+[6: hart_spared]
+Go on up to the {c:gold}town gate{/c}.
+Show them his tine. They'll know he let you by.
+
+# (draft) 2026-12-03
+[6: hart_beaten]
+Go on up to the {c:gold}town gate{/c}.
+Show them his tine. They'll know he let you by.
+
+# (draft) 2026-12-03
+[6: gate_choked]
+Go in through the gate: someone is digging.
+A whole town under the ash. Somebody stayed.
+
+# (draft) 2026-12-03
+[6: hearth_welcome]
+Ask in {c:gold}Hearth{/c} about the fire. Haw keeps watch, up north.
+The town is losing to the ash, a little every year.
+
+# (draft) 2026-12-03
+[6: the_north_trench]
+Find where the fire started, and put it out.
+North, past the rope. Hearth can't dig much faster.
+
+# (draft) 2026-12-03
+[6: the_oldest_camp]
+Go on east, toward the fire, after the ones who came before.
+Six came to stop it, each alone. None came back.
+
+# (draft) 2026-12-03
+[6: the_goats_lookout]
+Go on east, toward the red.
+That's where it's burning. Ferris got there first.
+
+# (draft) 2026-12-03
+[6: the_last_fire]
+Go on east, past the last of the {c:gold}old camps{/c}.
+The boy came this way before any of them.
+
+# (draft) 2026-12-03 The Ashwater, Cinderford, the Kilnworks, the High Downs and the Watch, the Flint Pits.
+# (draft) 2026-12-03
+[6: ashwater_below]
+Follow the river east, toward the fire.
+The burn marks on the cliffs all point upstream.
+
+# (draft) 2026-12-03
+[6: the_ferry]
+Sail Lugg's ferry raft on down the river.
+The fire's still east. Ferris swam.
+
+# (draft) 2026-12-03
+[6: the_empty_town]
+Find the way east through {c:gold}Cinderford{/c}.
+The fire got here first. It came from the east.
+
+# (draft) 2026-12-03
+[6: into_the_kilnworks]
+Find the way through the {c:gold}Kilnworks{/c}.
+Ferris means to reach the fire first.
+
+# (draft) 2026-12-03
+[6: up_on_the_downs]
+Cross the downs to the tower on the top.
+A watch tower will have seen where it started.
+
+# (draft) 2026-12-03
+[6: the_watch]
+Go on east from {c:gold}the Watch{/c}, over the downs.
+The fire's waking. The log says so.
+
+# (draft) 2026-12-03 (long_mare_done: marked by both of the Long Mare's endings.)
+[6: long_mare_done]
+Go on east, down off the downs.
+It goes red past here. You saw it from the crag.
+
+# (draft) 2026-12-03
+[6: dark_down_here]
+Find a way through the pits, by ember light.
+The fire went under the hills too.
+
+# (draft) 2026-12-03 The ember lands, the Slag Rivers, Slagside, the Breathing Hills.
+# (draft) 2026-12-03
+[6: into_the_embers]
+Follow the road east, over the hot ground.
+Where it started is close now.
+
+# (draft) 2026-12-03
+[6: the_scales]
+Go on east, along the trail of scales.
+Ferris said dragon. Ferris says a lot of things.
+
+# (draft) 2026-12-03
+[6: the_red_rivers]
+Cross the {c:gold}Slag Rivers{/c}, going east.
+The fire came out of the hills past them.
+
+# (draft) 2026-12-03
+[6: the_chalk_arrows]
+Follow the chalk arrows east.
+The girl from the last fire was going to stop it too.
+
+# (draft) 2026-12-03
+[6: slagside_hello]
+Look round {c:gold}Slagside{/c}, then find the road east.
+The hills it came out of are just past here.
+
+# (draft) 2026-12-03
+[6: the_hills_breathe]
+Cross the black hills, quietly.
+It's asleep in there. It's waking.
+
+# (draft) 2026-12-03
+[6: tatter_takes_the_ember]
+Light the beacon by the gate, and go on up.
+Ferris has gone on ahead, on his own.
+
+# (draft) 2026-12-03
+[6: the_chalk_scale]
+Go on up to the cave mouth.
+This is where it started. Go anyway.
+
+# (draft) The cave at the end of the ember lands.
+# (draft) 2026-12-03
+[6: dragon_beaten]
+Go back down the road to {c:gold}Hearth{/c}.
+The cracks have gone dark. It's out.
+
+# (draft) 2026-12-03 Home again: back in Hearth after the cave.
+# (draft) 2026-12-03
+[6: home_at_dawn]
+Go and see the old common, past the {c:gold}pot garden{/c}.
+Mr Sallow says it's gone green. All of it.
+
+# (draft) 2026-12-03
+[6: the_first_green]
+Look around {c:gold}Hearth{/c}, now the green is back.
+Lights went up, far off. Tomorrow, maybe.
+
+# (draft) 2026-12-03
+[6: the_first_green_kite]
+Look around {c:gold}Hearth{/c}, now the green is back.
+Lights went up, far off. Tomorrow, maybe.
+
+# (draft, 5 Dec 2026) Chapter 7, the Petal Road.
+[7]
+Follow the road down, toward where the {c:gold}fireworks{/c} went up.
+Out of the ash at last. Something down there is pink.
+
+# (draft, 5 Dec 2026)
+[7: pr_one_petal]
+Follow the {c:gold}petal road{/c} down into the valley.
+Everything's in flower. Except the mountain.
+
+# (draft, 5 Dec 2026)
+[7: pr_lookout]
+Go on through the {c:gold}valley gate{/c} into town.
+A kid has run ahead for a banner. The good one.
+
+# (draft, 7 Dec 2026) Chapter 7, Petalford (out of doors).
+[7: pf_welcome]
+Look round {c:gold}Petalford{/c}. Try the shrine steps.
+You've been welcomed. Nobody's said what for.
+
+# (draft, 7 Dec 2026)
+[7: pf_dunmores]
+See {c:gold}Sorrel{/c} at the dojo, up the shrine steps.
+Nobody goes up the mountain without her.
+
+# (draft) 2026-12-07
+[7: dojo_bark]
+Go down to the {c:gold}south bridge{/c}, past the square.
+Sorrel's sent word. The way south is open to you.
+
+# (draft, 7 Dec 2026)
+[7: pf_bridge_open]
+Cross the {c:gold}south bridge{/c} to the Paddy Steps.
+The temple bell is upriver. The spring's meant to hear it.
+
+# (draft, 7 Dec 2026) After the long glide down (ps_12). Keep this the last of the Paddy Steps' lines.
+[7: ps_all_the_way_down]
+Go on down to the {c:gold}river landing{/c} for the ferry.
+The temple's on the far bank. So is the bell.
+
+# (draft) THE FAIR RETURN'S DEEP PART (optional, the ghost ship's star shard: side quest `ship`). After the captain,
+# his book on the chart table says where the compass went; once it's set, the bow; once the figurehead is dealt with,
+# the quest is done and the main story's line comes back.
+[5: captain_spared ~ship]
+Rebuild the captain's compass: his {c:gold}book{/c} says where it went.
+
+[5: captain_beaten ~ship]
+Rebuild the captain's compass: his {c:gold}book{/c} says where it went.
+
+[5: compass_set ~ship]
+Go down the cabin hatch, and forward to the {c:gold}bow{/c}.
+
+[5: figurehead_spared ~ship done]
+
+[5: figurehead_beaten ~ship done]

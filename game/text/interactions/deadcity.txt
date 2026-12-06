@@ -1,0 +1,999 @@
+# THE DEAD CITY (Chapter 3): the half-sunk old city past Lasthome's far door,
+# built to greet a Hero who never came, from the Old Street to the Hero's
+# Gate. Things you can read and look at. See notes/docs/chapter-3-deadcity.md.
+#
+# A section with `_ves` on the end of its name is what Ves says after the
+# section of that name, if she's with you (see OverworldScene.say). Ves can
+# read the old city's writing; the hero can't.
+
+# What a save point says when you save here.
+[save_point]
+The crystal's light goes up the old stone a long way. It's the only warm thing for streets.
+Your progress is saved.
+
+[save_failed]
+The crystal flickers, but nothing happens...
+(Your browser isn't letting the game save.)
+
+[chest_empty]
+Empty.
+
+[gold_pouch_empty]
+An empty purse.
+
+[rested]
+You soak in the hot spring until you can't remember being cold. Your HP is fully restored.
+
+# --- Steering Ves (Q) ---
+
+[swap_first_vesper]
+{surprised}Me? On my own? ...Fine.
+
+{smile}I've got a long crutch and I'm light. I can reach things you can't, and old boards hold me. Point me at something.
+
+{plain}(Press Q to switch between you. Z on the other one to go together again.)
+
+[split_door_ves]
+{worried}I'm not going through there without you.
+
+[split_door_hero_ves]
+You can't leave Ves behind. Go back for her (Z on her to go together).
+
+[ves_rope]
+{angry}A rope. With one leg. Do I look like a squirrel?
+
+[ves_rope_split]
+{bored}I'll wait here, then. Take your time.
+
+{smile}Not too much time. Don't fall off.
+
+[ves_push]
+{sly}That's a pushing job. You're the pusher.
+
+[ves_stays]
+{bored}Off you go, then. I'll find another way round.
+
+{smile}Press Q when you need the clever one.
+
+[ves_cant_reach]
+{bored}I'm not coming up there. Come down.
+
+[high_lever_no]
+A lever, high on the wall, well out of reach. You jump for it. You don't get anywhere near.
+
+[high_lever]
+A bronze lever on a bracket high up on the wall, far out of your reach.
+
+[high_lever_ves]
+{smile}Out of the way.
+
+[treadle]
+A stone plate in the floor. It goes down under anyone standing on it, and comes back up when they step off.
+
+[stone_button]
+A round stone plate in the paving, with a ring carved in it. Something heavy would hold it down.
+
+[rock_stump]
+An old stone post, worn smooth on top. Press on it, and everything you've moved goes back where it started.
+
+[rock_home]
+Everything you've pushed grinds back to where it started.
+
+[rotten_planks]
+Old floorboards over a dark drop, rotten through. They creak just looking at them. They'd never hold you.
+
+[rotten_planks_ves]
+{smile}They'd hold me. I'm lighter than I look.
+
+{shy}...Don't say anything.
+
+[city_gate]
+An old iron gate, shut.
+
+[city_block]
+A fallen block of the old city's stone. Walk into it to push it.
+
+[dead_lamp]
+An old street lamp, gone cold a very long time ago. Its glass is cracked and grey with dust. Something is living in it: you can hear it rustle.
+
+[dead_lamp_ves]
+{sad}All these lamps. Nobody to light them.
+
+[water_mark]
+A tide line on the flagstones, and a puddle. The water came up this far, once, and went down again.
+
+[city_wall]
+The old city's stone, dressed and fitted, carved with leaves and suns. Weeds in every crack.
+
+[city_pillar]
+A pillar of the old city, holding up nothing.
+
+[city_step]
+A raised step of the old stone. You could jump up onto it. Ves couldn't.
+
+[alcove]
+A dark doorway, deep in the wall. You could tuck yourself into it, and keep still.
+
+[claw_gouges]
+Four gouges across the flagstones, each as wide as your hand, running the length of the street. Whatever made them wasn't walking. It was pacing.
+
+[fallen_lamp]
+A street lamp knocked flat, its iron post bent like a reed. The glass is everywhere. Something very big leaned on it, once, and didn't notice.
+
+[bristle_tuft]
+A tuft of black bristles caught on the doorpost, stiff as wire and longer than your arm. They smell of old smoke.
+
+[hush_caught]
+{scared}It saw us.
+
+{scared}It looked right at us, and it didn't do anything. It just looked, and went on.
+
+{determined}Back to the start. Into the doorways when it comes over, and keep STILL. Even me.
+
+[hush_caught_again]
+{scared}Back! Into the doorways, and don't move!
+
+# --- 1. THE OLD STREET ---
+
+[old_street_sign]
+A street sign, in the old city's writing, carved over a doorway.
+
+[old_street_sign_ves]
+{thoughtful}"THE ROAD OF WELCOME." I think. Mum taught me the old letters off the lamp makers' marks.
+
+{sad}...All the way to the Gate. They named a whole street for him.
+
+[old_shutter]
+An iron shutter, down across the whole street, rusted into place.
+
+[old_shutter_lever]
+The shutter's lever, on a bracket high up on the wall.
+
+[old_shutter_lever_ves]
+{determined}I've got it. Hold on.
+
+[old_purse]
+A purse, up on the raised walk by the wall.
+
+# --- 2. THE DROWNED FORUM ---
+
+[forum_water]
+The forum's water: still, and very clear. You can see the paving at the bottom, and coins on it, and a lot of hand-breadths of nothing.
+
+[forum_inscription]
+A stone tablet, covered in the old city's writing. You can't read it.
+
+[forum_inscription_ves]
+{thoughtful}"HERE THE CITY WILL GATHER, ON THE DAY HE COMES, AND SING."
+
+{sad}...They built the whole square for one morning. And then it never came.
+
+[forum_statue]
+A statue of the Hero, toppled, broken into pieces in the grass. His head's gone.
+
+[forum_lever]
+The forum gate's lever, up on the wall on the south side of the pool.
+
+[forum_purse]
+A purse in the gate's alcove.
+
+# --- 3. THE COLONNADE ---
+
+[colonnade_sign]
+Words cut in the wall, by a little door into a little room:
+
+ONE STANDS, ONE GOES. THEN THE OTHER WAY ROUND.
+
+[colonnade_sign_ves]
+{smile}I'll stand. I'm good at standing. It's walking I'm bad at.
+
+[colonnade_stone]
+A fallen block of the colonnade. Walk into it to push it. There's a stone plate in the paving by the south gate.
+
+# --- 4. THE DROWNED LIBRARY ---
+
+[library_shelves]
+Shelves, floor to ceiling, of swollen, ruined books.
+
+[library_shelf]
+Books, fat with old water, stuck together in a block.
+
+[book_heap]
+Books and scrolls, heaped up and mouldering. You open one. The pages are blank with damp.
+
+[library_loose_shelf]
+This shelf isn't fixed to the wall. It rocks when you lean on it.
+
+(Walk into it to push it.)
+
+[library_inscription]
+A stone tablet over the reading desks, covered in the old city's writing. You can't read it.
+
+# (draft) companion voice pass 2026-11-23
+[library_inscription_ves]
+{thoughtful}"THE DOOR OF THE DAY OPENS AS THE DAY DOES. FIRST THE SUN COMES UP. THEN THE SUN STANDS HIGH. THEN THE MOON."
+
+{bored}It's a recipe for a door. Everything in this city came with a recipe.
+
+[lever_dawn]
+A lever, and carved over it, a sun half-risen over a line of hills.
+
+[lever_noon]
+A lever, and carved over it, a sun high up, all its rays out.
+
+[lever_night]
+A lever, and carved over it, a moon and three stars.
+
+[library_gate]
+A gate of bronze bars, with a sun carved on it.
+
+[library_gate_open]
+The bronze gate swings open, all by itself, with a long creak like a yawn.
+
+[library_gate_reset]
+Clunk. All three levers spring back up. Wrong order.
+
+[library_purse]
+A purse, dropped between the stacks.
+
+# --- THE READING ROOM ---
+
+[reading_wall]
+The reading room's walls: dry, and painted with a sky, stars and all, gone faint.
+
+[reading_shelves]
+Shelves of books, dry, every one. The water never got in here.
+
+[reading_lamp]
+A reading lamp. Cold.
+
+[reading_chair]
+A big old reading chair, worn into the shape of whoever sat in it.
+
+[reading_desk]
+A reading desk, and on it a great book, open, where somebody stopped reading. There's a blade in it, keeping the place.
+
+[reading_purse]
+A purse, on the floor by the chair.
+
+# --- THE OLD BATHS ---
+
+[baths_wall]
+The bathhouse walls, tiled in blue and gold, mostly fallen off. Steam rolls along them.
+
+[baths_pool]
+Hot water, coming up from somewhere deep, smelling of iron.
+
+[baths_tub]
+A great stone tub, full of hot spring water. You could get in. You could stay in.
+
+[baths_pots]
+Pots and pans. Slowly says he has no idea where they came from. He says it slowly.
+
+[baths_sign]
+Carved over the door, worn smooth:
+
+REST, TRAVELLER. YOU ARE NEARLY THERE.
+
+[baths_sign_ves]
+{laughing}Everybody keeps saying that.
+
+# --- THE CRIER'S SQUARE ---
+
+[crier_stone]
+The crier's stone: a great block in the middle of the square, worn into a dip on top where a hundred criers stood.
+
+[crier_plinth]
+A plinth, with only a statue's feet left on it.
+
+[crier_board]
+The old notice board. Every notice on it is the same, in the old city's writing, over and over, sun-faded.
+
+[crier_board_ves]
+{sad}"HE COMES TODAY." All of them.
+
+{thoughtful}Somebody put a new one up every single morning.
+
+[crier_inscription]
+A tablet set in the paving, in the old city's writing.
+
+[crier_inscription_ves]
+{thoughtful}"LET THE NEWS BE CRIED EACH MORNING, UNTIL THE MORNING IT IS TRUE."
+
+[crier_purse]
+A purse, in the gutter.
+
+# --- UNDER THE AQUEDUCT ---
+
+[aqueduct_wall]
+A wall across the street, built later than the rest, out of whatever was lying about.
+
+[aqueduct_top]
+The top of the old aqueduct is a dry stone channel, wide enough to walk along.
+
+[aqueduct_sign]
+Somebody's chalked on the wall, a long time ago: LEVER'S UP TOP. GOOD LUCK.
+
+[aqueduct_sign_ves]
+{bored}Up top. Of course it is.
+
+[aqueduct_lever]
+A lever, up on the aqueduct, with a chain running down over the wall to the gate below.
+
+[aqueduct_gate]
+A gate in the wall, its chain running up to the aqueduct.
+
+[aqueduct_gate_open]
+Far below, the chain rattles, and the gate in the wall grinds up.
+
+[aqueduct_purse]
+A purse, on the street below the aqueduct.
+
+# --- THE COURT OF STATUES ---
+
+[court_statue]
+A statue of the Hero. Sword raised, cloak flying, and no face at all: just smooth stone where it should be.
+
+[court_statue_ves]
+{worried}They're all the same. And none of them's got a face.
+
+[court_gate]
+The great gate out of the court, north. Two things hold it: a plate in the paving, and a lever high on the far wall.
+
+[court_gate_open]
+With a groan like something waking, the great gate goes up.
+
+[court_stone]
+A fallen block, big as a cart. Walk into it to push it.
+
+[court_lever]
+A lever, high on the east wall, over the channel.
+
+[court_head]
+A great stone head, a statue's, rolled against the south wall. Behind it, there's a doorway.
+
+(Walk into it to push it.)
+
+[court_inscription]
+A tablet in the old city's writing, at the foot of the biggest statue.
+
+[court_inscription_ves]
+{thoughtful}"WE DO NOT KNOW YOUR FACE. WE WILL KNOW IT WHEN WE SEE IT."
+
+[court_purse]
+A purse at the foot of a statue.
+
+# --- THE SCULPTOR'S YARD ---
+
+[yard_unfinished]
+A statue's plinth, and on it, a statue only begun: a pair of boots, and a sword's point, and the rest still stone.
+
+[yard_heads]
+Heads. Dozens of them, all smooth-faced, waiting to be put on statues.
+
+[yard_chest]
+The sculptor's chest. His tools, and his best mallet.
+
+[yard_purse]
+The sculptor's savings, in a purse.
+
+# --- THE LAST STREET ---
+
+[last_sign]
+A sign at the end of the street, in the old writing.
+
+[last_sign_ves]
+{thoughtful}"THE GATE." That's all it says.
+
+# (draft) The last-chance warning for chapter 3's secrets (the Registry, the smith's forging): past the Gate there is no way back.
+{bored}It doesn't say anything about the way home, either. {thoughtful}If there's something left to do behind us, the old streets, the town, the smith, I'd do it before we walk up to something that big.
+
+# --- THE HERO'S GATE ---
+
+[gate_wall]
+The wall the Gate is in: smooth, sheer, as tall as a cliff. Nobody could climb it.
+
+[gate_doors]
+The Hero's Gate: two great stone doors, shut, carved all over with a figure walking toward the light. They've never been opened.
+
+[gate_warden]
+A colossal statue of the Hero, standing before the Gate with its stone sword raised in welcome. Its eyes are shut. It looks like it's asleep.
+
+[gate_claws]
+Claw marks, gouged deep into the paving. Fresh.
+
+[gate_broken]
+Where the Gate was: the great doors fallen in, and through the gap, grey dawn on the far side.
+
+[gate_warden_broken]
+The Warden, fallen, in great blocks across the court. Its stone sword lies across the Gate's threshold. Its face is turned up, eyes closed.
+
+[gate_warden_broken_ves]
+{sad}...I hope it's resting, now.
+
+[street_chest]
+A chest by the wall, under a dead lamp. Something soft's folded inside.
+
+[forum_chest]
+A chest in the corner, half under the flagstones' moss. Something heavy rolls about inside it.
+
+[colonnade_chest]
+A chest tucked in behind the columns. Someone packed it carefully and never came back for it.
+
+[library_chest]
+A chest of the library's, for the books too precious for the shelves. There aren't any books in it now: something else has been packed in instead.
+
+[crier_chest]
+The crier's chest, by the wall where he stood every morning.
+
+[aqueduct_chest]
+A chest down by the water, out of the drip of the aqueduct.
+
+[keeper_lamp]
+The lamp the Keeper lit. It burns small and steady, and the street around it looks almost like a street again.
+
+# --- CRUMBLING FLOORS (see src/overworld/crumble.js) ---
+
+[cracked_floor]
+The flagstones here are split right through, and they rock when you put your weight on them. Whatever's under them, it isn't stone.
+
+[cracked_floor_ves]
+{worried}Don't stand about on those. Cross them, or don't.
+
+# Ves, steered onto one: she steps straight back off.
+[cracked_floor_no]
+{determined}Not on this leg. I'm not putting a crutch through that.
+
+{thoughtful}Find me something to walk on.
+
+# --- THE STACKS (under the library: a secret) ---
+
+[stacks_wall]
+The library's cellar: the stacks, where they kept the books nobody asked for. The water never got down this far.
+
+[stacks_stair]
+Stairs up, back into the library. Somebody propped the hatch open with a book, a long time ago.
+
+[stacks_shelf]
+Ledgers, shelved by year. Hundreds of them.
+
+[stacks_heap]
+Books, to the ceiling. Account books, mostly. Somebody wrote down every flag they bought for him.
+
+[stacks_heap_ves]
+{smile}A whole city's worth of receipts for bunting.
+
+[stacks_chest]
+A chest pushed under the bottom shelf, where you'd only find it by falling on it.
+
+[stacks_purse]
+A purse, flat under a heap of ledgers.
+
+[stacks_purse_ves]
+{smile}So that's where the library's money went.
+
+# (draft) The Old Street, where the star's splinter used to lie. The scorch, the
+# trail, and the sealed cleft (a secret: the way to the Registry).
+[old_street_scorch]
+A pale scorch on the old step, in the shape of something that was struck into it, and isn't any more. The stone round it is smooth and warm, and glowing a very little.
+
+[old_street_scorch_ves]
+{thoughtful}Something was stuck in there. It's gone, but it didn't go far. Look at the marks.
+
+[old_street_trail]
+A smaller scorch in the flagstones, faintly warm. There's another past it, and another, going away along the foot of the wall.
+
+[old_street_seal]
+A carved panel across a cleft between two houses, taller than a door and as narrow as one. It's cut all over with tiny columns of marks, ruled in rows. Three of the columns are bare: torn off clean, each with a numeral over it. I, II, III. There's a thin line of cold blue light in the stone round the edge.
+
+# (draft) Without the Fallen Star, Ves doesn't bring up a sword.
+[old_street_seal_ves]
+{thoughtful}It's a list, I think. Rows and rows of little marks, and three columns where somebody tore the paper out.
+
+{bored}Somebody wanted this shut. I'd say they managed.
+
+# With the Fallen Star (drawn in the Starfall Glade): the same panel, and Ves's line about the sword.
+[old_street_seal after fallen_star_drawn]
+A carved panel across a cleft between two houses, taller than a door and as narrow as one. It's cut all over with tiny columns of marks, ruled in rows. Three of the columns are bare: torn off clean, each with a numeral over it. I, II, III. There's a thin line of cold blue light in the stone round the edge.
+
+[old_street_seal_ves after fallen_star_drawn]
+{thoughtful}It's a list, I think. Rows and rows of little marks, and three columns where somebody tore the paper out.
+
+{bored}The sword's a start. I'd say the rest of it is paper.
+
+[cleft_lever]
+A lever on a bracket, worn smooth. It's on the east side of the cracked paving.
+
+[cleft_scorch]
+A scorch on the floor, small and round, faintly warm. It gives off a pale blue light, as if there were something underneath.
+
+[cleft_scorch_ves]
+{smile}It's following us. Or we're following it. I can never tell with a thing that hums.
+
+[cleft_inscription]
+A row of tiny marks cut in the wall, in groups of four with a slash through each. Hundreds, going along the lane and out of sight.
+
+[cleft_inscription_ves]
+{thoughtful}Tally marks. Somebody counted something along the whole length of this wall, one stroke at a time.
+
+[cleft_sign]
+A board hung crooked on the wall, in the old city's writing.
+
+[cleft_sign_ves]
+{thoughtful}"REGISTRY STAFF. BY THIS WAY ONLY. PLEASE DO NOT BLOCK THE LANE."
+
+{bored}They'd have hated us.
+
+[cleft_purse]
+A purse, forgotten on the lane's edge by a clerk who must have been in a hurry.
+
+[counting_stone]
+A fallen block of the registry's stone. Walk into it to push it. There's a stone plate in the paving near the south gate.
+
+[counting_desks]
+Rows of tall desks with slanted lids and tin inkwells, side by side along the wall. Every lid is shut.
+
+[counting_desks_ves]
+{thoughtful}Somebody sat at each of these every night with a ledger and a very sharp pencil. It must have been dreadful.
+
+[counting_inscription]
+Words cut deep into the wall over the gate, in the old city's writing, rubbed smooth at the bottom by sleeves.
+
+[counting_inscription_ves]
+{thoughtful}"ALL PRESENT AND CORRECT, OR NOT AT ALL." It's the motto. It's about as cheerful as it sounds.
+
+[counting_sign]
+A board with a list of rules on it, in the old city's writing.
+
+[counting_sign_ves]
+{bored}"No talking. No whistling. No eating at the desks. No leaving until the count is right."
+
+{smile}I'd like to see them enforce the last one.
+
+[counting_purse]
+A purse in a pigeonhole, labelled in tiny neat writing. The label says: PETTY CASH.
+
+[stacks_alcove]
+A narrow gap between two shelves, deep as a doorway. You could slip into it and keep very still.
+
+[stacks_shelves]
+Shelves of ledgers, floor to ceiling, going up out of the lamplight. The spines have years on them, and years, and years.
+
+[stacks_shelves_ves]
+{scared}It's in here, isn't it. Whatever goes along the roof.
+
+[stacks_sign]
+A board on the wall, in the old city's writing, with only one word on it.
+
+[stacks_sign_ves]
+{thoughtful}"HUSH."
+
+{bored}Well. It's not a great start for a reading room.
+
+[registry_stand]
+A stand of black stone, as high as your chest, with a great ledger lying open on it. Its pages are moving, very slightly, like something sleeping. On the right-hand page, a splinter of thin blue light.
+
+[registry_stand_bare]
+The black stone stand, with nothing on it but a few loose pages and a red ribbon.
+
+[registry_stand_after]
+The great ledger lies shut on its stand. It's warm. Its pages are moving very softly, in and out.
+
+[registry_stand_after_ves]
+{smile}Shh. It's asleep.
+
+[registry_ruin]
+A heap of loose paper on the stand where the Register was, going grey. The figures on the top page don't add up. They don't seem to have tried.
+
+[registry_shelves]
+Shelves of old registers, floor to ceiling, one for every year of the Wait. They're all the same. Every page says the same number.
+
+[registry_inscription]
+Letters carved over the shelves in the old city's writing, deep and tidy.
+
+[registry_inscription_ves]
+{thoughtful}"HERE THEY ARE, EVERY ONE. COUNT THEM TWICE." Mum used to say that about the apples.
+
+[registry_purse]
+A fat purse in the pigeonhole at the end of the shelf, labelled in a clerk's hand: FOR THE HERO'S FIRST DAY. UNSPENT.
+
+[registry_purse_ves]
+{bored}Well. He's not going to want it.
+
+# (draft) THE REGISTRY'S QUEST: the Leaf of the Seal, in the Stokehold under the Old Baths; the gauntlet's new rooms; the panel.
+
+[baths_loose_pots]
+A stack of pots, rim to rim, taller than you. It's standing a little crooked against the wall, and there's a drag mark in the dust on the floor under it, as long as it is wide. Walk into it to push it.
+
+[baths_loose_pots_ves]
+{thoughtful}Somebody's been shoving that about. Pots don't wander.
+
+[stoke_inscription]
+A slab of stone over the furnace mouths, cut with the old city's writing. You can't read it.
+
+[stoke_inscription_ves]
+{thoughtful}"STOKERS, TWO TO A SHIFT. ONE TO HOLD THE FIRST DOOR AND ONE TO REACH THE SECOND. THE LEVER IS ON THE WALL, AND THE WALL IS HIGH."
+
+{bored}Of course it is. Every door in this city is somebody's idea of a height joke.
+
+[stoke_stone]
+A round of old millstone, set aside by the stokers to hold a plate down. Walk into it to push it.
+
+[stoke_lever]
+A bronze lever on a bracket high on the wall, well out of your reach, over the second gate.
+
+[stoke_lever_ves]
+{smile}Mine.
+
+[stoke_leaf]
+A page of ruled paper, wedged in the crack of a furnace door to keep it shut, brown at one edge where the fire licked it. In the middle, a round seal in red ink. In the corner: III.
+
+[stoke_leaf_taken]
+A furnace door, ajar, with a crack down the edge where a page was wedged.
+
+[stoke_sign]
+A board over the furnace doors:
+
+STOKERS: TWO TO A SHIFT. FEED THE FIRE. KEEP THE DOORS SHUT.
+
+[cellar_gate]
+A gate of iron bars across the stair up, shut. Three chains run from it into the wall, one to each lever.
+
+[cellar_gate_open]
+The chains go slack, one after another, and the gate rises with a ring like a pen dropped in a glass.
+
+[cellar_gate_reset]
+Clack, clack, clack. All three levers spring back up. Wrong order.
+
+[cellar_lever_names]
+A lever, and carved over it, a column of tiny names.
+
+[cellar_lever_hours]
+A bronze lever on a bracket high up the wall. Over it, a clock face with its hands torn off.
+
+[cellar_lever_hours_ves]
+{smile}Out of the way.
+
+[cellar_lever_seal]
+A lever, and carved over it, a round seal like the one on the panel in the street.
+
+[cellar_lever_span]
+A lever on a bracket, worn smooth. Its chain runs out across the cracked paving, to a span that isn't there yet.
+
+[cellar_inscription]
+A slate over the vats, written in chalk in the old city's letters. You can't read it.
+
+[cellar_inscription_ves]
+{thoughtful}"TO BREAK THE SEAL. FIRST THE NAMES, FOR THEY CAME FIRST. THEN THE HOURS, FOR THEY WERE KEPT. THEN THE SEAL, FOR IT CLOSES."
+
+{smile}Names, hours, seal. It's a very organised cellar.
+
+[cellar_sign]
+A card tacked to a vat: MIX FRESH. DO NOT LEAVE IT TO STAND.
+
+[cellar_purse]
+A purse behind a vat, with an ink stain on it the shape of a thumb.
+
+[waiting_bench]
+A long bench, polished by a great many people sitting very still. A number is cut into each end of the seat.
+
+[waiting_board]
+A board of numbers on the wall, in slots, each number on a tile. Every tile has been turned to the same word, in the old letters.
+
+[waiting_board_ves]
+{thoughtful}It says NEXT. All of them.
+
+{bored}Good. I wasn't looking forward to a wait.
+
+[waiting_sign]
+A card on a nail by the arch: PLEASE HAVE YOUR NAME READY. Underneath, in smaller letters: IT WILL BE ASKED FOR.
+
+# --- THE LIFE PASS, ROUND 2 ---
+
+# city_old_street
+[lp3_os_cart]
+A hand cart with a wheel off, tipped on its side. A sack is still tied on. A child's drawing is pinned to the side: a cart, with a great many arrows.
+
+[lp3_os_cart_ves]
+{thoughtful}They were leaving. Or they were coming back for it. The sack isn't saying.
+
+[lp3_os_chair]
+A plain chair, set against the corridor wall as if for somebody waiting. It's sound: four straight legs, a good back, a seat worn smooth by sitting. Nothing about it wants to be left. You pick it up.
+
+[lp3_os_chair_ves]
+{surprised}You're carrying a chair. That's... a decision. Fine.
+
+[lp3_os_chair_gone]
+A pale square on the wall where a chair used to stand. The dust keeps the shape.
+
+# city_forum
+[lp3_fo_bench]
+A stone bench, the moss on it thick as a cushion, facing the pool. Somebody once sat here to watch the light on the water. A pair of spectacles is folded on the arm.
+
+[lp3_fo_bench_ves]
+{thoughtful}You'd have to love a place to take your glasses off in it.
+
+[lp3_fo_cat]
+A stone cat on a plinth, very upright, its tail wrapped round its feet. Moss has taken one ear. It looks smug about it.
+
+[lp3_fo_cat_ves]
+{smile}The only one in the whole city who still looks pleased with themselves.
+
+[lp3_co_chair]
+A chair on its own between two pillars, facing the way you came. Not tipped, not broken. Somebody sat here and watched the doors for as long as they could.
+
+# (draft)
+[lp3_co_chair_ves]
+{thoughtful}Facing the doors. All day, I bet. I'd have brought a book.
+
+[lp3_li_lectern]
+A lectern for reading aloud, a big book open on it at a page about tides. A pencil stub holds the place. The margin has been used for sums and drawings of a small, serious fish.
+
+[lp3_li_lectern_ves]
+{smile}Whoever was reading wasn't taking the tides very seriously. I like them.
+
+# city_reading_room
+[lp3_rr_ink]
+An ink pot by the armchair, the ink gone to a dark crust, a quill standing in it as if the writer were only thinking. There's a sentence on the desk that ends halfway.
+
+[lp3_rr_ink_ves]
+{tender}Left mid-sentence. I hope it was a good one.
+
+[lp3_ba_gauge]
+A brass gauge on the wall with the needle jammed hard against the stop. A note hangs from a string beside it: IT'S FINE.
+
+[lp3_ba_gauge_ves]
+{laughing}'It's fine.' The least reassuring note I've ever read.
+
+[lp3_ba_mosaic]
+A mosaic set into the bath floor: a blue fish on a blue sea, one eye picked out in a single piece of black stone. It's the only thing in the room that's looking back.
+
+[lp3_ba_mosaic_ves]
+{smile}He's watching the door. Good fish.
+
+[lp3_st_gauge]
+A boiler gauge, the glass cracked, the needle gone long ago. Somebody has drawn a needle on the dial in pencil. It says 'ABOUT HERE.'
+
+[lp3_st_gauge_ves]
+{bored}Technically a reading. That's about the nicest thing I can say.
+
+[lp3_st_rota]
+The stokers' rota, on a board with a post. Every row reads the same: MON: SLOWLY. TUE: SLOWLY. WED: SLOWLY. SUN: SLOWLY (REST: NEVER).
+
+[lp3_st_rota_ves]
+{laughing}A hundred years of overtime. Somebody owes him a lot of Sundays.
+
+[lp3_st_duck]
+A little wooden duck sitting in the coal dust, bright yellow, with one painted eye. It's the pair of one that you've seen somewhere. You take it.
+
+[lp3_st_duck_ves]
+{smile}It's a duck. He's going to say it's a boat. Let him.
+
+[lp3_st_duck_gone]
+A duck-shaped patch where the coal dust is clean.
+
+[lp3_st_purse]
+A small purse behind the boiler, in the corner where the heat's best and nobody looks. Whoever hid it was warm, at least.
+
+[lp3_st_purse_ves]
+{smile}Finders keepers. We've earned a warm corner.
+
+# city_crier_square
+[lp3_cr_trunk]
+A trunk of crier's costumes: a brass bell, a bicorn hat, a coat with a great many buttons, a scroll marked READ THIS LOUDLY.
+
+[lp3_cr_trunk_ves]
+{smile}'Official hat.' Try it on. ...No, I will not be taking questions.
+
+[lp3_aq_purse]
+A purse on the narrow shore behind the west pool, where whoever hid it could sit and look at the water. It's dry, which is odd. Somebody put a stone on it to keep it from blowing away.
+
+[lp3_aq_purse_ves]
+{smile}A secret and a nice view. I'd keep it too.
+
+[lp3_aq_bucket]
+A bucket on a chain by the pool. A tag on the handle: TAKE ONE. LEAVE ONE. There is one bucket. Someone has taken one.
+
+[lp3_aq_bucket_ves]
+{bored}Take one, leave one. And there's one. So who's counting?
+
+[lp3_aq_cat]
+A stone cat sitting very straight on a block at the top of a stair, looking down the length of the channel. It's got a beard of water-stain.
+
+[lp3_aq_cat_ves]
+{sly}A cat. Of course there's a cat. This city's got nothing but cats and rules.
+
+[lp3_sc_posy]
+A little posy in a jam jar at the foot of a statue with no face. The flowers are cut, and the water in the jar is clean.
+
+[lp3_sc_posy_ves]
+{thoughtful}Somebody's been here this week. ...Birds, probably. Birds do that.
+
+[lp3_sy_cat]
+A stone cat, rough, the first thing the sculptor carved. You can tell it was going to be a cat. Somebody has put a tiny bell on it.
+
+[lp3_sy_cat_ves]
+{smile}Everybody starts with a cat.
+
+[lp3_sy_lunch]
+A lunch wrapped in a cloth and left on the sill: a heel of bread, a pickle, an apple with one bite out. He stopped for lunch and, it seems, never went back to the chisel.
+
+[lp3_sy_lunch_ves]
+{bored}A hundred years, and the apple's the only thing in here that finished.
+
+[lp3_rc_slate]
+A slate on an easel by the lane's end: NOW SERVING: THE HERO. The chalk has been rubbed over so many times that the slate has gone grey. It still says the same thing.
+
+[lp3_rc_slate_ves]
+{bored}They kept the queue going. That's more faith than I've ever had in a queue.
+
+[lp3_rc_window]
+A window box under a shuttered window. The flowers are long dead but still standing, brown and neat, in a straight row, as if even they'd been filed.
+
+[lp3_rc_window_ves]
+{smile}Tidy to the end. I'd have wilted sideways.
+
+# registry_counting
+[lp3_rn_page]
+A single loose page on the floor, torn out of a file. It's headed with one letter, W, in a clerk's flourish, and a long list of names under it. You tuck it in your pocket. You think you know where it belongs.
+
+[lp3_rn_page_ves]
+{thoughtful}W. One empty pigeonhole, and one loose W. I know a sum that adds up.
+
+[lp3_rn_ink]
+An ink pot, lid off, ink long gone to a hard black disc. The quill beside it is a good one. It points, very slightly, to the door in the east.
+
+[lp3_rn_ink_ves]
+{smile}Directions by quill. Very clerkly.
+
+# registry_stacks
+[lp3_rs_ladder]
+A rolling ladder on a rail high along the shelves, stopped at the exact place where somebody ran out of rail. Somebody's tied a handkerchief to the top rung, in case.
+
+[lp3_rs_ladder_ves]
+{smile}In case of what, I can't tell you. A very tall sneeze.
+
+[lp3_rw_slate]
+A slate on an easel by the door: NOW SERVING: 0000. A faint rubbed-out line below says: NEXT: THE HERO. NEXT AFTER THAT: ASK AGAIN TOMORROW.
+
+[lp3_rw_slate_ves]
+{smile}'Ask again tomorrow.' I like these people more every minute.
+
+[lp3_rw_ink]
+A pen-and-ink stand at the end of the benches, with a card: FOR FILLING IN YOUR NAME WHILE YOU WAIT. Beneath it, a sheet of names, in a hundred different hands. The last hand is wobbly, and very small.
+
+[lp3_rw_ink_ves]
+{tender}People waited so long they signed in. And then they waited some more.
+
+[lp3_rw_lunch]
+A lunch pail wedged in behind the pillar, with a note on the lid: LUNCH. (MINE.) Inside is a heel of bread and an oatcake that is still, somehow, perfectly good. You take the oatcake.
+
+[lp3_rw_lunch_ves]
+{laughing}A hundred years, and the oatcake's still good. Now I'm worried about us.
+
+[lp3_rw_lunch_empty]
+An empty lunch pail. The note on the lid says LUNCH. (MINE.) The word MINE has been underlined, a little reproachfully.
+
+# registry_lair
+[lp3_rl_slate]
+A slate at the foot of the hall: THE COUNT. The number has been rubbed out and written again so many times the slate has worn thin. The newest number is always exactly one short.
+
+[lp3_rl_slate_ves]
+{worried}One short. It keeps coming out one short.
+
+[lp3_rl_ink]
+An ink pot at the end of a desk, brimming, the ink black and fresh and wet. Nobody has written in this hall for a hundred years.
+
+[lp3_rl_ink_ves]
+{scared}...Fresh ink. I don't like fresh ink in a room that's been empty this long.
+
+# registry_cellar
+[lp3_ce_slate]
+A slate on an easel, ruled in columns: NAMES. HOURS. SEAL. The columns are filled with tally marks, and the last is blank. A small cross has been drawn beside the SEAL column with a note: DON'T FORGET THIS ONE.
+
+[lp3_ce_slate_ves]
+{thoughtful}The seal. Somebody was worried about the seal. I'd worry about the seal.
+
+[lp3_ce_desk]
+A clerk's desk with a lamp and a stack of blotting paper. Every sheet has the ghost of the same signature on it, backwards, over and over, the way you practise being someone.
+
+[lp3_ce_desk_ves]
+{sly}Same signature. Practising to be important. I know that look.
+
+# --- end life pass round 2 ---
+
+# --- THE LIFE PASS, ROUND 3 (r3b): the fun check, the Dead City and the Registry ---
+
+# city_gate_foot
+[r3b_gf_bed]
+A bedroll, still rolled the way a careful person rolls one. The pack beside it has a tin mug and half a biscuit, and the biscuit has been half-eaten for fifty years. Somebody camped at the gate to be first through.
+
+[r3b_gf_bed_ves]
+{sly}First through. I'd rather be second. Second gets to see what happens to first.
+
+[r3b_gf_sticks]
+A barrel of walking sticks, and one hat on top. Left at the gate by people who thought they wouldn't need them. Every stick has a name burned into it. Most are worn off.
+
+[r3b_gf_sticks_ves]
+{bored}A coat-stand for people who thought they were done walking. Optimistic.
+
+[r3b_ls2_bell]
+A bell on a post by a door, wrapped in felt and tied with string. Even here. Even in the city, where nobody walks, they wrapped the bell.
+
+[r3b_ls2_bell_ves]
+{worried}Even here. They knew it was coming. ...They knew a long time.
+
+[r3b_ls2_shoes]
+Soft shoes on a rack by the last gate, felt-soled, in every size, set out as if for a long line. For the last stretch, you changed your shoes.
+
+[r3b_ls2_shoes_ves]
+{smile}A shoe stand at the edge of the world. That's very polite.
+
+[r3b_ls2_stall]
+A stall with its shutter down and a card: CLOSED UNTIL FURTHER NOTICE. THANK YOU FOR YOUR PATIENCE. The card has been left to curl at the corners.
+
+[r3b_ls2_stall_ves]
+{bored}Further notice. We're all waiting on that.
+
+[r3b_sk2_globe]
+A globe. The seas have faded to the same tan as the land, so the world is one dusty ball with writing on it. There's a pin in a place that isn't on any map you know.
+
+[r3b_sk2_globe_ves]
+{thoughtful}A pin. Somebody knew where they were going. That's more than I can say.
+
+[r3b_sk2_sheet]
+Something under a dust sheet, shaped like a desk with an opinion. You lift a corner: a desk. You lower it. It's the sort of room that makes you whisper.
+
+[r3b_sk2_sheet_ves]
+{shy}Why am I whispering?
+
+[r3b_co2_stall1]
+A stall between two pillars, awning faded to pale stripes. The scales are still on the counter, one pan up, one down: weighing something when it stopped. A mouse has moved into the empty pan.
+
+[r3b_co2_stall1_ves]
+{laughing}Two ounces of mouse. Fair price.
+
+[r3b_co2_banner]
+A banner at the colonnade's end, torn, one corner hanging. The picture on it was a lantern. The lantern has faded the least.
+
+[r3b_co2_banner_ves]
+{thoughtful}The lantern outlasted the rest. Lanterns do that.
+
+[r3b_rr2_tower]
+A book tower by the armchair, three open at once, face down: somebody reading three things at the same time. The tower is the height of a bored person's patience.
+
+[r3b_rr2_tower_ves]
+{bored}Three at once. I do that. It means none of them are good.
+
+[r3b_rs2_tower]
+A tower of books in the stacks' aisle, one stack tall, one stack wide. A sticky note on it: PLEASE RESHELVE. A second, below: IT IS REALLY VERY HIGH UP.
+
+[r3b_rs2_tower_ves]
+{bored}Please reshelve. Please reach.
+
+[r3b_rs2_cart]
+A file cart on its side by the shelves, its books spilled in a fan. A fallen ladder beside it. Somebody went for a high book and the cart had other ideas.
+
+[r3b_rs2_cart_ves]
+{laughing}High shelf wins again.
+
+
+# (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch13Life.js).
+[c13_fig_aqueduct]
+A fig tree, grown up out of the paving against the wall. Its roots have lifted the slabs like a rug somebody tripped on.
+
+Nobody planted it. It just came, and stayed.
+
+[c13_fig_aqueduct_ves]
+{sly}Look at that. Somebody turned up.
+
+[c13_urn_forum]
+A great stone urn, cracked down one side. Ivy has filled it and spilled over, all the way to the floor.
+
+[c13_column_court]
+A column that came down across the court and broke in two.
+
+Moss has got into every crack, greener than anything else in the city.
+
+[c13_column_court_ves]
+{bored}Even the pillars got tired of standing about.

@@ -1,0 +1,22 @@
+# UMBER (in the vent lane, ss_vent_lane): a salamander potter, glossy black with yellow spots, clay to the
+# elbows. Cheerful, busy, never stops moving. Thinks the weather is lovely. (draft, 24 November 2026)
+
+[first]
+Mind the pots! Not those, those are fine. Those ones. Lovely. Welcome to Slagside.
+
+Best weather in a hundred years. Every year. Warm all round, slag on tap, and nobody comes bothering. You are the first bothering in ages.
+
+[first_bramble]
+{glee}Everything here is SO many colours.
+
+[repeat]
+We fire them in the vents. Put a pot in, turn it a quarter turn every time you pass, take it out when it rings. Easy.
+
+[repeat_ves]
+{thinking}And if it doesn't ring?
+
+[repeat 2]
+If it doesn't ring you give it to your cousin.
+
+[repeat 3]
+Mother Ochre's the oldest. She did the roofs. All of them. Her eyes aren't what they were, which is why the roofs are like that.

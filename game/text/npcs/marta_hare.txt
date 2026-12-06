@@ -1,0 +1,15 @@
+# BUTTON: Marta's hare, asleep in the chair by her fire.
+
+[first]
+A snow hare, curled up in the warmest chair in the house. Its name, on a little tag on the chair, is BUTTON.
+
+Button opens one eye, decides you're not Marta, and closes it again.
+
+[repeat]
+Button is asleep. Its back feet are running somewhere.
+
+# (draft) 2026-11-23: the town reacts to the story.
+[first after bat_defeated]
+Button is awake, in the warm chair, and watches Ves's umbrella the whole way across the room.
+[repeat after bat_defeated]
+Button is asleep. Its back feet aren't running. It looks, for once, like it's resting.

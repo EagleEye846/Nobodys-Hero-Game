@@ -1,0 +1,24 @@
+# NETTLE (in the cloche garden behind the Watch, wt_cloches): Tor's girl, Warden Mabb's granddaughter, a small
+# barn owl in a warden's scarf much too big for her. Serious, curious, very literal. She has never seen
+# anybody from anywhere. (draft, 24 November 2026)
+
+[first]
+Are you from somewhere? Nobody's from somewhere. Gran says everywhere else is just ash.
+
+[first_bramble]
+{glee}I'm from Lasthome! My mum does bread!
+
+[repeat]
+I have to lift every one and put it back. Every day. If you don't they forget they're green.
+
+[repeat 2]
+When I'm warden I'm going to count the blue ones as well. And the not-blue ones. All of them.
+
+[repeat 3]
+Dad says I can have the next coat on the peg. It's already there. It's too big. It says so on the inside.
+
+[first after nettles_errand_done]
+They liked it. You can tell. They go a bit greener.
+
+[repeat after nettles_errand_done]
+Come back and lift them sometime. You have to be careful. You have to mean it.

@@ -1,0 +1,343 @@
+# THE BURIED WOODS AND FIELDS (Chapter 6, area 3): the last lane, the charcoal ring, the woodward's way,
+# the marked oak, the grey meadow, the mill race, the threshing floor, the roof farm, the black hedges and
+# the wood's end. The green under the ash. A section with `_ves` or `_bramble` on the end is what they say
+# after it. Carrying fire: text/interactions/embers.txt (a section here with the same name wins). (draft)
+
+[save_point]
+The crystal hums in the ash, small and steady. Ash settles on it and slides off.
+Your progress is saved.
+
+[gold_pouch_empty]
+An empty purse, stiff with ash.
+
+[woods_pouch]
+A purse, dropped in the ash a long time ago. The leather has gone hard as bark.
+
+[woods_drift]
+Ash, drifted up higher than your head. Somewhere under it is the rest of the wood.
+
+[woods_step]
+Rock, with ash lying thick on top. You could get up there.
+
+[crack]
+The ground has split here, and down in the split it is still burning, a hundred years on.
+
+[crack_bramble]
+{thinking}It's warm. Like a bread oven with the door open.
+
+[crown]
+The top of a tree, sticking up out of the ash. The rest of it, trunk and all, is down there under your feet.
+
+[crown_ves]
+{bored}We're walking on a wood. Don't think about it.
+
+# --- The last lane ---
+[wain]
+A hay wain, left where it stopped in the lane, its wheels sunk to the hubs. The load is still on it, burnt to black.
+
+[wain_bramble]
+{worried}Where's the horse?
+
+[wain_ves]
+{thoughtful}Somewhere better, I expect.
+
+[lane_shoe]
+A child's shoe in the middle of the lane, the laces still done up.
+
+# --- The charcoal ring ---
+[clamp]
+A dome of turf as big as a cottage, smoking gently at the top. Under the turf, a stack of wood is burning so slowly it has taken a hundred years.
+
+[clamp_take]
+{plain}Bramble puts his arm into the vent at the side of the dome, up to the elbow, and comes out with an ember glowing in his cupped hands.
+
+[clamp_take_ves]
+{surprised}Doesn't that HURT?
+
+[clamp_take_bramble]
+{grin}No. My hands are always cold. Mum says so.
+
+# (draft, 23 Nov 2026) Warming the ember at the clamp: the first time, a closer look at the dome.
+[clamp_warmed]
+{plain}Bramble holds his ember to the vent till it glows again. While he does, you look at the dome.
+
+The turf on top isn't a hundred years old. It's been cut and laid this year, neat as a hem, and the smoke hole trimmed round. Somebody has been minding it.
+
+[clamp_warmed_bramble]
+{surprised}Who'd mind a fire all the way out HERE?
+
+[clamp_warmed_ves]
+{bored}Somebody with nowhere to be.
+
+# (draft) After that.
+[clamp_warmed 2]
+{plain}Bramble holds his ember to the vent till it glows again.
+
+[burners_pouch]
+The charcoal burners' purse, hung on a nail on a post. Somebody's week of work.
+
+[burners_axe]
+An axe left in a stump, the handle burnt off it. The head has rusted into the wood for good.
+
+# --- The woodward's way ---
+[smoulder_stump]
+A stump, black and split. Deep in the split there's a red glow, breathing. It has been burning like that for a hundred years.
+
+[smoulder_stump_take]
+{plain}Bramble reaches into the split and picks out an ember, as easy as an apple.
+
+[woodward_sign]
+A sign on a post, the paint nearly gone: WOODWARD'S WAY. LIGHT AS YOU GO. PUT OUT AS YOU COME.
+
+Under it, cut in smaller: DON'T STAND ABOUT ON THE SLOPE. THE DRAUGHT WILL HAVE YOUR FIRE.
+
+[woodward_sign_ves]
+{smile}Polite, for a sign.
+
+[fire_basket]
+One of the woodwards' fire-baskets, on its post by the way down. Full of old grey ash.
+
+[fire_basket_lit]
+The fire-basket burns, crackling. You can see it from a long way off.
+
+# (draft, 27 Nov 2026) The stump at the bottom of the way, past the brambles (Z on it the first time: banter_baskets_lit).
+[woodward_stump]
+An old stump at the bottom of the woodwards' way, cut flat a long time ago. A good place to stand and look back up the slope.
+
+# --- The marked oak ---
+[marked_oak]
+The oak is too big for the ash to bury. At its foot the bark has been cut away to the pale wood, and an arrow cut into it, pointing north. The bark has grown back over its edges: it's very old.
+Under the arrow, six marks. Each one cut by a different hand, years apart: a square, cut deep and neat. A line of tiny writing, too worn to read. Two strokes side by side. Five lines with a dot on them, like a bar of music. A little smiling face.
+And down at the roots, the bark chewed off in a ring at knee height, as if something had a good go at it.
+Under the six, one more mark. It's fresh. It's very badly cut.
+
+# --- The grey meadow ---
+[meadow_flowers]
+Flowers, coming up through the ash where it lies thin: blue, red, white. They're small and they're very determined.
+
+[meadow_flowers_bramble]
+{glee}FLOWERS! Real ones! Can I pick one?
+
+[meadow_flowers_ves]
+{smile}Leave them. They came all the way up through the ash. {bored}That's more than I'd have done.
+
+[meadow_shoot]
+A green shoot, on its own, as long as your finger.
+
+[shoot_covered]
+A little mound of ash Bramble built over the shoot, patted smooth. A twig stuck in the top so nobody steps on it.
+
+[skeps]
+Old straw bee-skeps on a plank stand. Scorched, but standing. Nothing hums in them.
+
+# (draft, 23 Nov 2026) The kite hill (Highflyer's first bow).
+[kite_post]
+An old fence post on top of the rise, burnt down to a black stub. A twist of string is still knotted round it, its loose end burnt off short. From up here you can see the whole meadow, and, a long way off past it, the smoke.
+
+[kite_post_bramble]
+{thinking}Somebody tied something to this. Something that pulled.
+
+[kite_branch]
+A burnt branch stuck in the ash on top of the rise, and caught on it, flapping, a little bow of faded green ribbon.
+
+[kite_branch_bramble]
+{awed}It's a hair ribbon. A little girl's. ...How did it get all the way up HERE?
+
+[kite_branch_bare]
+A burnt branch on top of the rise. The ribbon's in your pack.
+
+[meadow_pouch]
+A purse in the long grey grass, dropped by somebody bringing the hay in.
+
+# --- The mill race ---
+[mill]
+The mill house, buried to its sills. The loft door is open, and the rope still hangs from the hoist.
+
+[millwheel]
+The wheel turns, slowly, creaking, a paddle at a time. The water's still running, so it still goes round. There's no grain. There hasn't been for a hundred years.
+
+[millwheel_bramble]
+{thinking}It doesn't know.
+
+[race]
+The race runs clear and quick. The ash can't lie on running water: it's the only thing in the whole land that's still clean.
+
+[race_ves]
+{smile}Water that's still doing its job. I could kiss it.
+
+[race_bank]
+The race's stone edge, worn smooth.
+
+[race_flowers]
+Flowers along the race, where the water keeps the ash wet and thin. More of them here than anywhere.
+
+[cherry_stump]
+A stump by the water, red-barked, cut clean. A cherry tree.
+
+[mill_sign]
+The mill's old sign, painted: the mill, green grass, blue water, and by the water a cherry tree in pink flower.
+
+[mill_sign_bramble]
+{worried}...That's here.
+
+[mill_bucket]
+A bucket on a rope, tied to the bank so it could be dropped in the race. The rope's still good.
+
+# --- The threshing floor ---
+[threshing_floor]
+The farm's threshing floor, a great round of old cobbles. You could still dance on it.
+
+[rick]
+A hayrick, burnt right through to black, its thatched cap still on top of it like a hat.
+
+[flail]
+A thresher's flail, dropped where it was being used: two sticks on a leather strap.
+
+[bench_stone]
+A long flat stone at the edge of the floor, worn smooth by a lot of sitting down.
+
+[kiln]
+The farm's corn-drying kiln, a stone hump with a fire mouth at its foot. The mouth is dead and full of ash.
+
+[kiln_lit]
+The kiln roars softly. Warm air pours out of its mouth.
+
+[floor_pouch]
+A purse, dropped on the cobbles and drifted over.
+
+[windpost]
+A post with a long rag tied to the top. The rag streams out, telling anyone who looks which way the wind is going.
+
+[windpost_reset]
+The rag drops, flutters, and swings round. The wind changes, lifts every heap of ash in the place, and lays it all down again where it was.
+The crack the ash had smothered breathes out and glows.
+
+# --- The roof farm ---
+[farm_roof]
+The farmhouse, buried to the eaves. The roof stands up out of the ash like an upturned boat, and the chimney is warm to the touch.
+
+[farm_roof_ves]
+{thoughtful}Somebody's fire still going. Or somebody.
+
+[tortoise_mound]
+A mound in the yard with a garden on top: beans on poles, cress, a bent little apple tree. It's green. It's all so green.
+The mound breathes in. And out.
+
+[tortoise_resting]
+The old tortoise, lying down by the field, its head half in. The beans on its back stir when it breathes.
+
+[tortoise_resting_bramble]
+{smile}Night, old thing.
+
+[farm_pump]
+The yard pump. The handle still goes up and down, and nothing comes out.
+
+[farm_trough]
+A stone trough, full of ash to the brim.
+
+[yard_wall]
+The yard wall, built of field stones. Somebody built it well.
+
+[farm_pouch]
+A purse, hidden under a loose stone in the field wall.
+
+# --- The black hedges ---
+[field_brazier]
+An old iron brazier in the middle of the field, for burning off the hedge cuttings.
+
+[field_brazier_lit]
+The field brazier burns, high and crackling.
+
+[pen_brazier]
+An iron brazier in the stone pen, for keeping the lambs warm in spring.
+
+[pen_brazier_lit]
+The brazier in the pen burns. The lambs would have liked it.
+
+[pen_hole]
+A hole low down in the pen's wall, where a stone has fallen out. Too small for you. Just right for somebody small.
+
+[pen_hole_bramble]
+{proud}I could do that.
+
+# (draft, 29 Nov 2026) The hole in the pen wall, drifted shut.
+[pen_drift]
+Low down in the pen's wall a stone has fallen out, and the ash has blown into the hole and packed it soft. The hole behind it would be small.
+
+[pen_dig]
+{proud}Lambs' door. Lambs and me.
+
+[field_wall]
+A field wall of piled stones. The hedges burned. The walls didn't.
+
+[hedge_pouch]
+A purse at the foot of the hedge bank.
+
+# --- The wood's end ---
+[beacon]
+The woodwards' beacon: an iron cradle of old dry wood on top of a cairn. A plate on the cairn says, in old letters, LIT AT DUSK TO BRING THEM HOME.
+
+[beacon_lit]
+The beacon burns, high and bright, at the end of the wood.
+
+[brazier_catches]
+Bramble tips the ember in. A thread of smoke, a small flame, and then it catches with a soft whump.
+
+[boundary_stone]
+A standing stone, worn smooth. On this side it says HERE ENDS THE WOOD. On the other side, the side that faces out, it says HERE BEGINS THE WOOD.
+
+[boundary_stone_ves]
+{smile}Depends which way you're going.
+
+[rise_pouch]
+A purse on the rock, left by somebody who came up to light the beacon.
+
+# --- After the little scenes ---
+[mill_heights_again]
+The children's heights, up the door frame. ROSIE 9. WILL 7. And at the very bottom, PARSNIP, and PARSNIP AGAIN.
+
+[parsnip_dish_again]
+The water dish with PARSNIP painted round the rim.
+
+[roots_pouch]
+A purse tucked up in the oak's roots, out of the wind. Somebody hid it on purpose and never came back for it.
+
+[heap]
+A heap of soft grey ash, blown up against whatever stopped it.
+
+[farm_well]
+The farm's well, its little roof still on. Drop a stone in and, a long way down, there's a splash.
+
+[farm_cart]
+A handcart, tipped on its nose, full of ash where the turnips were.
+
+# --- Dead brambles (as in embers.txt; kept here so every room's text is in its own file) ---
+[dead_brambles]
+A tangle of dead brambles, black and dry as paper. The thorns are still sharp.
+
+[dead_brambles_catches]
+Bramble pokes the ember into the brambles. They catch at once and the fire runs along them, crackling.
+
+# (draft, 23 Nov 2026) The bolder life pass: the big new pieces you can look at (src/data/art/ch6Life.js).
+[cl6_oak_lane]
+A great oak on the bank, burnt black. A few dry leaves still hang on up top, a hundred years after the rest let go.
+
+[cl6_oak_lane_ves]
+{thoughtful}Stubborn. I like it.
+
+[cl6_wheel_farm]
+The farm cart's wheel, standing out of a drift. The cart's under there, loaded for a market day that never came.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+Three flat stones at the edge of the yard, one on another, the ash set hard round the bottom one. Under it, the corner of a sweet wrapper, faded nearly white.
+
+[boy_pile_bramble]
+{thinking}Who stacks stones in a farmyard?
+
+[boy_pile_ves]
+{thoughtful}Somebody passing. ...I've seen one of those before.
+
+[boy_pile 2]
+The ash has drifted up against everything else in the yard. Not this. It was put here after the fire, and not long after.

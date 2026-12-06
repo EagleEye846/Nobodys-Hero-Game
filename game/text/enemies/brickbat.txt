@@ -1,0 +1,76 @@
+# BRICKBAT (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/brickbat.js.
+
+[intro]
+A brick lifts itself off a stack, flapping two little clay wings as hard as they will go. It looks down its nose at you. It has no nose. A BRICKBAT!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+BRICKBAT flaps furiously to stay exactly where it is.
+
+BRICKBAT turns so you can see its good side. Both sides are the same.
+
+BRICKBAT is fired all the way through. It would like you to know that.
+
+BRICKBAT drops an inch, catches itself, and pretends it didn't.
+
+Smells of a warm kiln yard on a dry afternoon.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+BRICKBAT has a chip off one corner. It is flying so that you can't see it.
+
+[flavor: spareable]
+BRICKBAT has stopped glaring. It is flapping slowly, the way a brick at peace flaps.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Mind the gap.
+
+Course by course.
+
+Load-bearing.
+
+Hod's up!
+
+I am FIRED.
+
+Stretcher bond!
+
+# One section per TALK option.
+[talk: Inspect]
+BRICKBAT - HP 18700
+A living brick, very proud. Throws walls with one gap in, slaps down mortar that stays put a moment, builds chimneys that topple, and tips its hod over the top.
+
+[talk: Admire its frog]
+You admire the little crown stamped in its top. BRICKBAT goes a deeper red. Nobody has noticed its frog in a hundred years.
+
+[talk: Ask about bonds]
+You ask whether it prefers English bond or Flemish. BRICKBAT lectures you on it for some time. It seems to feel better.
+
+[talk: Tap it, listen]
+You tap it with a knuckle. It rings clear and true, the way a good brick should. BRICKBAT can't hide how pleased it is.
+
+# How the fight ends.
+[victory]
+BRICKBAT stops flapping and drops like exactly what it is. It cracks clean in two. Under one wing is something wrapped in paper.
+
+[pacified]
+BRICKBAT flaps a slow lap of honour round you, settles back onto the top of its stack, and is a brick again. A very proud one.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} it's the best brick she's seen all day. {foe} points out it's the only brick flying. Ves says that's why.
+
+Ves holds out her umbrella, crook first, for {foe} to perch on. It perches. The umbrella bends right over. Neither of them mentions it.
+
+Ves asks {foe} what it holds up, exactly. {foe} thinks very hard about this and has to come down for a minute.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble tells {foe} his mum's oven is made of bricks just like it. {foe} asks if they're well fired. Bramble says the bread is.
+
+Bramble tries to flap his arms as hard as {foe} flaps its wings. He gets three inches off the ground. {foe} is impressed despite itself.
+
+Bramble asks {foe} if it gets tired, flying. {foe} says a brick never tires. Its wings are shaking.

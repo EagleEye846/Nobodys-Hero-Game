@@ -1,0 +1,443 @@
+# MADAM FAIRWEATHER, THE FIGUREHEAD: the secret superboss of chapter 5, at the end of the ghost
+# ship's deep part. The carved wooden woman on the brig Fair Return's prow, woken by a piece of the
+# Fallen Star that came down in her hair a hundred years ago: it sits in her STAR-TIARA now (22
+# November 2026, draft; it used to be lodged in her heart). On the Fair Return's last good night
+# she made one wish on it: that the night would never end. The star granted it to the letter, so
+# it is a party nobody can leave, and she can't stop laughing. She isn't mad or possessed; she is
+# stuck inside that wish. Sparing her lets it go (morning can come); beating her breaks it.
+# She laughs, she spins, she is glad of anyone at all, and she doesn't know her own strength. She speaks in bright, broken
+# fragments, like a person at a party who has been alone for a very long time. The hero never speaks.
+# (22 November 2026, draft) Ves and Bramble never explain her games or her story: they react. She
+# tells her own story when it's over (figureheadBeaten.js, figureheadSpared.js).
+# (draft: every line here)
+# Numbers (HP, damage, her four phases) live in src/data/enemies/fairweather.js.
+# She CAN be talked down: a strange TALK (play with her, then say goodbye), as with Jevil.
+#
+# A section with ": laugh", ": shower", ": carousel" or ": chaos" after its name is used in that
+# phase of her fight instead of the plain one. [phase: ...] sections are what's said as a phase
+# starts: plain ones in the battle panel, "vesper" and "bramble" ones in their boxes, "foe" ones by
+# her in speech bubbles. Lines written together (no blank line between) share a bubble; a line
+# starting with ... waits for a bubble of its own.
+
+[boss_intro]
+A GUEST!
+
+Oh, a guest!
+I'd given
+up on
+guests!
+
+Come out
+past the
+rail, dear,
+it's ever so
+bright.
+
+Let's PLAY!
+
+[intro]
+The figurehead turns her whole carved body round on the prow, and her wooden face splits into a laugh. A star burns in the tiara on her carved hair. MADAM FAIRWEATHER!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+MADAM FAIRWEATHER hangs out over the water on her own prow, one hand held out for a coin that has not been given since before the ship sank.
+
+Her laugh goes out over the sea in rings you can almost see. The waves answer it a moment late.
+
+The star in her tiara beats like a second, quicker heart. Its light runs down into the cracks in her wood.
+
+A broken iron cuff hangs off her wrist, a splinter of the bowsprit still in it. She keeps admiring her free hand.
+
+Her hair is carved in thick ribbons and painted walnut. The salt has had the paint off every edge.
+
+She smells of old varnish and a clean night with the frost coming.
+
+Out past her the night goes on, and on. There is no grey in the east at all.
+
+[flavor: shower]
+MADAM FAIRWEATHER's hand can't hold the light in any more, and the stars have noticed. Some of them are coming down to see.
+
+The sky over the perch is much too full. It keeps adding one.
+
+[flavor: carousel]
+MADAM FAIRWEATHER is turning, and the deck turns under her like a carousel. Somewhere a barrel organ plays a waltz that has lost its way home.
+
+The painted horses have got loose from nothing and are riding round on gilt poles. They look delighted. Their eyes are empty.
+
+[flavor: chaos]
+MADAM FAIRWEATHER has come apart down the middle, and every piece of her is laughing at a different time.
+
+It is a party, and it is the whole sky, and it is all at you.
+
+The light in her cracks has stopped being white and turned a pink you do not like at all.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+MADAM FAIRWEATHER is flaking. Gilt and varnish are coming off her in curls, and under them is plain, grey, honest wood.
+
+[flavor: spareable]
+MADAM FAIRWEATHER has stopped spinning. She hangs on her prow, chin lifted, the star beating slowly, looking at you as a figurehead looks at the horizon.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Ha ha
+ha!
+
+Catch me
+if you can!
+
+Oh, DO
+keep up!
+
+Again!
+Again!
+
+Isn't it
+LOVELY?
+
+Watch
+THIS!
+
+Don't go
+yet!
+
+[taunts: shower]
+Make a
+wish!
+
+Stars,
+stars,
+STARS!
+
+Look UP!
+
+Mind your
+head, dear!
+
+They fall
+so nicely.
+
+[taunts: carousel]
+Round and
+round!
+
+Choose a
+horse!
+
+Hold
+on!
+
+One more
+go!
+
+Whee-
+eee!
+
+Faster!
+
+[taunts: chaos]
+HA!
+HA HA!
+HA!
+
+Everything
+at once!
+
+I can't
+STOP!
+
+Isn't it
+a PARTY?
+
+Nobody
+leaves!
+
+More!
+MORE!
+
+[low_hp]
+Oh, it's
+only
+varnish.
+
+Are we
+done?
+...Already?
+
+I was
+having
+such a
+nice time.
+
+[low_hp: chaos]
+...Stay.
+Just
+a bit.
+
+It's so
+quiet when
+you go.
+
+# One section per TALK option. The names after "talk:" must match the TALK options in
+# src/data/enemies/fairweather.js.
+[talk: Inspect]
+MADAM FAIRWEATHER - HP 140000
+The brig Fair Return's figurehead, woken by a piece of the Fallen Star set in her tiara, on a night she wished would never end. Heads or tails, blind man's buff, pass the parcel; then games with the stars; then the carousel's games; then all of them at once, and a clock she won't let strike twelve. She isn't cruel. She is playing, and nobody has told her how hard.
+Every game has a rule. Learn it and it's a game.
+Everything she throws blinks first. Nowhere in the box stays safe.
+The stars she lets fall are hers to give: catch one before it lands and it mends you a little.
+
+[talk: Laugh along]
+You laugh. It isn't much of a laugh, but it's yours. MADAM FAIRWEATHER stops, astonished, and then laughs so hard she has to hold on to the rail. For a moment the rings of her laughter go out softer than before.
+
+[talk: Dance with her]
+You hold out your arms, and the two of you turn round on the prow, badly, under the sky. She leads. She is a figurehead and has never danced. She is thrilled. When the waltz runs out, she is still turning, but more slowly.
+
+[talk: Catch a star]
+A star comes down, a small one, and you catch it, and it burns your hand for exactly as long as it takes to be surprised. You put it in your pocket. MADAM FAIRWEATHER claps her carved hands, and the clap goes off over the sea like a gun.
+
+[talk: Hold out a hand]
+You hold out a hand, palm up, the way hers has been held out for a hundred years. She looks at it. She looks at hers. She puts something into yours. It is nothing, and it is gold, and it weighs exactly what a coin does.
+
+[talk: Ask her name]
+You point at her, and then at yourself, and shrug: who are you? She says it is Madam Fairweather. She says it twice, in two different voices, one of them younger. She says the carpenter chose it, for luck, and that the ship had a good deal of that, at first.
+
+[talk: Name the ship]
+You gesture up at the masts behind her, the rail, the bow, and she follows your hand. You say, with your lips, the way a sailor would: Fair Return. MADAM FAIRWEATHER goes quite still. "Fair," she says, "Return." She says it again, as if trying the weight. "Was that her name?" She has been out here in front of it all this time, and she has never been able to read it.
+
+[talk: Say goodbye]
+You say it with your hands, plainly, as kindly as you know how: you have to go, and she can stop now. She doesn't have to keep the party up for anyone. The star in her tiara beats once, slowly, and then once more. MADAM FAIRWEATHER looks out at the sea she has been showing off to for a hundred years. "Is it morning?" she says. And then, quieter, in her own voice: "...Oh. It's very quiet."
+
+# Said when you try to RUN.
+[no_escape]
+The perch is a plank at the end of a ship in the middle of a fog. There is nowhere to run to but the sea, and the sea is laughing too.
+
+# What's said as each phase starts.
+[phase: shower]
+The sky over the perch fills up. The stars were always there, and now they are looking. MADAM FAIRWEATHER lifts her open hand, and they come down.
+
+[phase: shower foe]
+Make a
+WISH!
+
+Make
+a
+hundred!
+
+# She curtsies (the beat's `curtsy` cue), then asks. (Just manners: the waltz rule was dropped 17 November.)
+[phase: shower curtsy foe]
+Oh! But
+where are my
+manners?
+
+May I have
+this dance?
+
+[phase: shower vesper]
+{surprised}She's pulling the sky down. ...Rude. Pretty, but rude.
+
+[phase: carousel]
+The whole figurehead turns, and the deck turns with her. Out of the dark come painted horses on poles of gold, round and round, a slow, sweet, impossible tune under them.
+
+[phase: carousel foe]
+Round and
+round and
+ROUND!
+
+Pick a
+horse,
+dear!
+
+[phase: carousel bramble]
+{scared}...It's very pretty and I would like to get off.
+
+[phase: chaos]
+The star in her tiara cracks all the way through, and the light runs down out of it into every seam of her. MADAM FAIRWEATHER splits down the middle and laughs, in two voices, at slightly different times.
+
+[phase: chaos foe]
+Oh,
+it's
+ALL
+going!
+
+I can't
+SEE
+who's
+playing!
+
+Don't
+STOP!
+
+[phase: chaos vesper]
+{scared}She's coming apart, and she's still LAUGHING.
+
+# The rule of each of her games, said in the panel the first time it comes up (the name after
+# "deck_hint:" is the attack's, in src/battle/attacks/fairweather.js).
+[deck_hint: fwCoin]
+HEADS OR TAILS! Her face: the left or the top gets it. The ship: the right or the bottom.
+
+[deck_hint: fwBuff]
+BLIND MAN'S BUFF! She can't see you, but she can hear your steps. Keep still when you can.
+
+[deck_hint: fwParcel]
+PASS THE PARCEL! It's always thrown across where you are. Watch the line.
+
+[deck_hint: fwCatch]
+CATCH A FALLING STAR! Touch one before it lands: it mends you a little. Let it land and it breaks into glass.
+
+[deck_hint: fwSeek]
+HIDE AND SEEK! When her lantern lights, hide in a shadow. The shadows move with the light.
+
+[deck_hint: fwShell]
+FIND THE LADY! Follow the goblet with the star under it. The empty ones pour.
+
+[deck_hint: fwChairs]
+MUSICAL CHAIRS! Keep clear of the horses, then sit on one when the music stops.
+
+[deck_hint: fwConga]
+THE CONGA! One, two, three, KICK. Mind the side they kick to.
+
+[deck_hint: fwRoses]
+RING-A-ROSES! Get out through the gap before they all fall down.
+
+[deck_hint: fwMidnight]
+MIDNIGHT! Keep ahead of the long hand; slip past the short one out in a corner.
+
+# HER FINALE, THE LAST DANCE (fwLastDance, src/battle/attacks/fairweatherFinale.js), once, near
+# the very end (draft, 22 November 2026). [finale foe] is her line as the music slams back in;
+# [finale_spent foe] when it's spent. The [deck_hint: finale_...] lines are the panel's, part by part.
+[finale foe]
+One more dance, dear! The LAST one!
+
+[finale_spent foe]
+...Was that the last dance? I always miss the last one.
+
+[deck_hint: finale_carousel]
+LAST DANCE! Her arm beats time like a clock hand. Slip past it between beats, through a gap in the ring.
+
+[deck_hint: finale_waltz]
+SHE LEADS! Your SHADOW steps only on her beat: ONE, two, three. Hold a way and it steps.
+
+[deck_hint: finale_crown]
+THE CROWN! She throws her tiara. Its hoops bounce off the walls and come back to her.
+
+[deck_hint: finale_midnight]
+MIDNIGHT! Inside the clock before its rim closes! Then each bell's ring has one gap: be in it.
+
+[deck_hint: finale_conga]
+ONE MORE SONG! The whole party congas through. Find the one gap in the line.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+The pink goes out of the cracks, and then the white. MADAM FAIRWEATHER stops laughing in the middle of a breath, and stays where she is, a carved figurehead on a prow, her chin lifted, her hand held out. The star in her tiara is only a dull stone now.
+
+[pacified]
+MADAM FAIRWEATHER lets her hand fall. She hangs on her prow a moment longer, smiling, looking out to where the morning is going to be. The star in her tiara goes down, slowly, like a lantern turned low.
+
+# Ves's own TALK lines for her ({foe} is her name).
+[vesper_talk]
+Ves tells {foe} that she has a very good laugh, and that she'd like to hear it again when it isn't aimed at anyone. {foe} looks as if no one has ever said so, and then, carefully, laughs, very softly, to nobody.
+
+Ves says she knows what it is to be the cheerful one when everyone else has gone. {foe} says she is not lonely, she is HAVING FUN. Ves says, quite gently, that she knows.
+
+Ves asks {foe} what she has been looking at all this time. "The sea," says {foe}. "It's ever so big. Nobody's ever come back from it." She says it brightly. It takes her a moment to hear it.
+
+[bramble_talk]
+Bramble tells {foe} that her horses are really good, and also really scary, and could they be a bit less scary. {foe} is so surprised she lets the horses go slow for a moment.
+
+Bramble offers {foe} a toffee. {foe} says she has never been given a toffee. She holds it very carefully, the way you'd hold a star.
+
+Bramble says he'll stay a minute if she wants. He says it in a small, fierce voice, with his hands in fists. {foe} looks at him for a long time and doesn't say anything at all.
+
+# Under GAME OVER, by the phase you fell in.
+[game_over: laugh]
+Ha ha ha. The foam closed over the rail.
+
+[game_over: shower]
+A star came down on the very spot, and it was lovely.
+
+[game_over: carousel]
+Round and round, and the music stops.
+
+[game_over: chaos]
+Everybody left, and she laughed until nobody could hear her.
+
+# (draft, 23 November 2026) More TALK options. Plain sections are for any
+# phase; ": shower", ": carousel" and ": chaos" are used instead in those
+# phases. "Yawn", "Check the time", "Grab at the tiara", "Cover the music box"
+# and "Stop the clock" backfire (they cost MERCY).
+[talk: Curtsey]
+You sweep her the deepest curtsey you've got. MADAM FAIRWEATHER gasps, and curtseys back so deeply that her carved hair swings over her face.
+"Oh, the NICEST guest," she says, from behind it. "Do stay."
+
+[talk: Curtsey: chaos]
+You curtsey in the middle of the whirling, with the clock ticking round and round. MADAM FAIRWEATHER stops mid-twirl, and the whole floor goes still, as if she has caught herself at it.
+"...Oh," she says. "Manners. I did forget. I do forget, these days." She dips back, rather slowly.
+
+[talk: Take a party hat]
+There's a paper hat on the deck, left over from a long time ago, with the crease still in it. You put it on, at an angle. MADAM FAIRWEATHER shrieks with delight and claps.
+She loves it. It's the hat she has been waiting to see on somebody for a hundred years.
+
+[talk: Look at the tiara]
+You look at her tiara, up close: a bit of a thing, tarnished, with one stone in the middle that's far too bright. It isn't a jewel. It's pulsing, very faintly, like a heartbeat in a bird.
+She puts a hand up to it, flustered. "It was a present," she says. "I think. I have always been a little vague about who from."
+
+[talk: Yawn]
+You yawn, widely, in front of the whole party.
+The music stalls. "YOU'RE NOT TIRED," says MADAM FAIRWEATHER. She's smiling. It doesn't stop. "Nobody's tired. It's only the middle of the evening." The next game is faster, and brighter, and not meant for resting.
+
+[talk: Check the time]
+You glance at the sky, then at the pocket where a watch would be, and look at her enquiringly.
+Every clock on the deck stops at once. "WE DON'T DO THAT HERE," she says, still bright. "It is JUST. Past. Eleven." There is a thread of panic in it, and the games go sharper.
+
+[talk: Bow to the guest of honour]
+You turn from her, and bow to the empty air at the head of the table, where the guest of honour would sit. MADAM FAIRWEATHER stares at the empty chair.
+"Oh," she says. "...He isn't here yet." For a moment she looks lost, then she laughs. "He's just LATE."
+
+[talk: Wish on a star]
+A star falls past, and you shut your eyes, and wish on it: not for yourself. For her. You wish only that she gets to rest.
+MADAM FAIRWEATHER watches your face with her carved hands to her mouth. "You've wished," she says. "...Is that what it feels like? I forget." She is much quieter than before.
+
+[talk: Pocket a star]
+You catch a falling star, and slip it into your pocket, where it hums to itself.
+"Oh, a COLLECTOR," says MADAM FAIRWEATHER. "How sweet. Keep it somewhere safe. They go off, you know. Like wishes."
+
+[talk: Grab at the tiara]
+You lunge for her tiara, to look at the star.
+The whole sky goes white. "MY HAIR!" she shrieks, and it isn't laughing now. Every star she has throws itself at you at once. She'll let you look, if you ask. She will not let you grab.
+
+[talk: Take the empty chair]
+In the middle of the whirl, there's one empty chair left, and you sit on it, with your hands in your lap. MADAM FAIRWEATHER spins to a halt, and stares at you in it.
+"You WON," she says, faintly. "Nobody's ever won." She doesn't seem sure whether she's pleased. The music stops a moment, and goes on, more softly.
+
+[talk: Join the conga]
+You get in the line behind her, with your hands on her carved shoulders, and kick when she kicks. It's not hard.
+She leads you round the whole ship, laughing, in and out of every cabin. At the third circuit, she is no longer quite laughing.
+
+[talk: Offer her your arm]
+You offer her your arm, as to a lady at a ball. She looks at it for a long moment, and then puts her carved hand on it, very lightly, like a bird on a rail.
+She walks beside you, upright and careful, down the length of the deck. She has never been escorted anywhere. She has always been in front.
+
+[talk: Cover the music box]
+You put your hand over the music box that's playing the waltz.
+The carousel jolts and shrieks. "WHO STOPPED IT? WHO STOPPED THE MUSIC?" Everything in the room starts up at once, louder, and none of it is a tune.
+
+[talk: Look at the clock]
+You look at the great clock on the wall. It's stopped, a minute to midnight, and as you watch the hands slip back, one minute, with a thin metallic sigh. She's winding it back with the stars.
+She's been doing it, you realise, for a hundred years.
+
+[talk: Sit in the middle]
+You sit down, in the middle of the whirling, as the clocks spin round you. You don't try to dodge. You just sit.
+MADAM FAIRWEATHER spins to a stop over you, and her hands drop. "...Are you tired?" she asks. It's the first time she's asked it as a question.
+
+[talk: Hum the last waltz]
+You hum the last waltz, the slow one: the one that means the night is nearly over. You don't know where you learned it.
+MADAM FAIRWEATHER's head comes up. The clocks stop ticking. For a moment, the whole ship hums it with you, creaking in every plank.
+
+[talk: Stop the clock]
+You reach for the great clock, to stop its hands.
+"NO!" The whole ship wrenches, and the clock's hands whip backward, and everything she is flares up white. "It is NOT YET MIDNIGHT! It's NOT YET! IT'S NOT YET!"
+
+[talk: Hold her hands still]
+She's whirling, her carved hands flung wide. You step in, and take them both in yours, and hold them still. They're cold wood, and very light.
+She goes rigid. She looks down at your hands round hers as if she had never seen anyone touch her. Then, slowly, she stops spinning.

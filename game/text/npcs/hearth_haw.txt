@@ -1,0 +1,26 @@
+# HAW (the north trench, at the foot of his tower): an old heron in a long grey-blue greatcoat with
+# a spyglass. He watches the north and keeps the board. He sweeps the last house's step, though
+# nobody's lived there in a long time. Slow, plain, says less than he knows. (draft, 22 November 2026)
+
+[first]
+You'll be the three the Hart let by. Word gets up the trench fast. It's a short trench.
+
+[repeat]
+I go up the tower at dusk and come down at dawn. Most nights, nothing. Some nights, the board gets another mark.
+
+[repeat 2]
+The Ashbys' house, that one. Last one before the rope. Tom Ashby lived there all his life, and his folk after him, till there weren't any. I sweep his step. Somebody should.
+
+[repeat_bramble]
+{sad}...So there's nobody in it now?
+
+[repeat 3]
+Mind the rope. Past it, it's nobody's.
+
+# (draft) The tin box's letters (hundred_years): one is Tom Ashby's, from when he was a boy.
+[letters]
+Letters? From under the linden?
+
+...Tom Ashby. That's Tom's hand. "I am going to be a smith like Mrs Flint." He was, you know. Hinges, nails, every shovel in the town. Never went further than the end of the street in his life.
+
+Well. I'll keep sweeping, then.

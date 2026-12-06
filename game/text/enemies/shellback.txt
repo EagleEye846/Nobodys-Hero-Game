@@ -1,0 +1,146 @@
+# SHELLBACK (draft, 24 November 2026): the Slag Rivers' optional midboss, in the hermit's pool. A huge old
+# hermit crab living in a shed scale as big as a door, sitting in a pool of slag. Very rude about visitors.
+# House-proud, and secretly vain about the scale. The hero never speaks, so every TALK is something he
+# does. The land never names what the scale came off, and nor does anyone here. Numbers live in
+# src/data/enemies/shellback.js.
+#
+# A section with ": all_claws" after its name is used in its second phase (from half its HP) instead of
+# the plain one. [phase: all_claws] sections are said as that phase starts: plain ones in the battle panel,
+# "vesper" ones by Ves in her box, "foe" ones by it in speech bubbles.
+
+# Said in speech bubbles during its entrance, after its title card.
+[boss_intro]
+NO.
+
+Whatever it is.
+NO.
+
+[intro]
+The slag in the pool heaves, and a crab the size of a cart comes up out of it, wearing its house. SHELLBACK!
+
+[flavor]
+SHELLBACK glares at you from inside its scale. Both eyes. Separately.
+
+The scale shines black, with a green in it, like oil on a puddle. SHELLBACK has polished it. You can tell.
+
+SHELLBACK snaps a claw at nothing in particular, to make a point.
+
+A bubble comes up in the pool and bursts. SHELLBACK acts as if it did that on purpose.
+
+Smells of hot slag and old crab.
+
+[flavor: all_claws]
+SHELLBACK is right out of its scale, both claws up. It has never been this far out for anyone.
+
+The pool is boiling round its legs. SHELLBACK doesn't feel it. It feels rude visitors.
+
+SHELLBACK's eyes have gone flat and cross, like two pebbles that hate you.
+
+[flavor: low]
+SHELLBACK's claws are shaking. It keeps one eye on you and one on its scale.
+
+[flavor: spareable]
+SHELLBACK has sat back in its scale, claws folded. It is still cross. It is cross more quietly.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Shoo.
+
+MINE.
+
+Wipe your
+FEET.
+
+No hawkers.
+
+Out.
+
+Don't TOUCH
+the scale.
+
+[taunts: all_claws]
+OUT OF
+MY POOL.
+
+Still HERE?
+
+Right.
+
+# Low on HP.
+[low_hp]
+Hnn.
+Still mine.
+
+[low_hp: all_claws]
+I'm not
+MOVING.
+
+[no_escape]
+The pool's ring of rock is too steep to climb with SHELLBACK watching your back.
+
+[phase: all_claws]
+SHELLBACK hauls itself right out of its scale, both claws up, and the whole pool boils over round it.
+
+[phase: all_claws vesper]
+{surprised}It's come all the way OUT.
+
+{smile}...It's even bigger out. That doesn't seem fair.
+
+[phase: all_claws foe]
+RIGHT.
+
+# Its finale's line, said as it begins.
+[finale foe]
+NO.
+VISITORS.
+
+[talk: Inspect]
+SHELLBACK - HP 135000
+A huge old hermit crab in a shed scale. Claws from both sides, spins its scale, boils its pool, and shuts you in its pincers. Very proud of that scale.
+
+[talk: Admire the shell]
+You stand back and admire the scale: the black of it, the shine, the size. SHELLBACK pretends not to notice. It sits up a little straighter in it.
+
+[talk: Admire the shell: all_claws]
+Through all of it, you stop and admire the scale. SHELLBACK's claws hold still, mid-snap. It is very hard to stay angry at someone with taste.
+
+[talk: Ask where it got it]
+You point at the scale and look a question. SHELLBACK says it FOUND it. Fair and square. It was just LYING there. It's had it ever since.
+
+[talk: Notice the shine]
+You notice the shine on it, out loud, as near as you can without words. SHELLBACK says it polishes it every morning. With its own leg.
+
+[talk: Wipe your feet]
+You wipe your feet on the rock at the edge of the pool. SHELLBACK watches you do it. Somebody, at last, has manners.
+
+[talk: Say it suits it]
+You look from the scale to SHELLBACK and back, and nod: it suits it. SHELLBACK goes very quiet, and its eyestalks go a little pink.
+
+[talk: Knock on it]
+You knock on the scale, as on a door. SHELLBACK goes rigid with outrage. Nobody KNOCKS on a person's HOUSE.
+
+[talk: Ask if anyone else lives here]
+You look round for whoever else lives here. SHELLBACK says NOBODY else lives here. That is the WHOLE POINT.
+
+[talk: Back away slowly]
+You back away, slowly, to the edge of its pool, the way you'd back out of somebody's front room. SHELLBACK's claws come down a little.
+
+[victory]
+SHELLBACK pulls into its scale, all the way, claws and all, until there's only two cross eyes peeping out over the slag.
+
+[pacified]
+SHELLBACK lowers its claws, backs into its scale, and settles in the slag. It doesn't say you can stay. It doesn't say you can't.
+
+[vesper_talk]
+Ves tells {foe} it has a lovely home. {foe} says it KNOWS. Ves says she was only being polite. {foe} says that's a first.
+
+Ves opens her umbrella and holds it over the scale, to keep the ash off the shine. {foe} looks at the umbrella with deep suspicion, then lets her.
+
+Ves asks {foe} if it gets lonely. {foe} says that's what a house is FOR. Ves says she'll take that as a yes.
+
+[bramble_talk]
+Bramble tells {foe} that is the BIGGEST shell he has ever seen and he's seen LOADS. {foe} says it's not a shell, it's a scale. Bramble says that's even better.
+
+Bramble asks {foe} if he can have a go in the scale. {foe} snaps a claw at him so fast he falls over. Bramble says that's a no, then.
+
+Bramble shows {foe} the best stone in his pocket. {foe} looks at it a long time and says it's all right. For a stone.

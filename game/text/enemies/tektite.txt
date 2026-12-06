@@ -1,0 +1,80 @@
+# TEKTITE (draft, 29 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/tektite.js.
+
+[intro]
+Something small and black bounces off the glass, very high, and comes down in front of you on purpose. A TEKTITE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+TEKTITE bounces on the spot. It is getting a run-up for something.
+
+TEKTITE looks straight up at the smoke, then at you, as if you might be in the way of it.
+
+TEKTITE came down with the star. It would like you to know that.
+
+TEKTITE hops as high as it can. It comes down. It is not discouraged.
+
+There is a warm amber glow right in the middle of TEKTITE. It still hasn't cooled.
+
+Smells of hot glass and a struck match.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+TEKTITE's hops are getting smaller. It keeps trying them anyway.
+
+[flavor: spareable]
+TEKTITE has stopped hopping and is just looking up.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Boing.
+
+Up!
+UP!
+
+Tink.
+
+From the
+sky, me.
+
+Higher!
+
+Plip.
+
+# One section per TALK option.
+[talk: Inspect]
+TEKTITE - HP 53800
+A drop of star-glass that wants to get back up. Skips drops along the floor, splashes rings, splits as it hops, and throws drops at the sky that fall back. Watch for the glints: that's where it lands.
+
+[talk: Give it a leg up]
+You cup your hands. TEKTITE bounces into them, and you throw it as high as you can. It goes up a good way. It comes down a good way. It lands beaming.
+
+[talk: Point at the sky]
+You point up through the smoke to where the stars would be. TEKTITE goes still and follows your finger. It has been up there. It thinks it can see its house.
+
+[talk: Catch it]
+TEKTITE hops at you and you catch it. It's warm, and heavier than it looks, and it hops straight out again, delighted. It wants another go.
+
+# How the fight ends.
+[victory]
+TEKTITE cracks clean across and falls apart into three little drops. They roll away into the glass and the glow goes out of them. One of them was a sweet.
+
+[pacified]
+TEKTITE gives one enormous hop, the best yet, and keeps going, bounce, bounce, bounce, off up the hollow towards the spire, where the wind goes up.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella under {foe} and lets the hot wind take it up off the brolly, a long way. {foe} comes down convinced it can fly. Ves doesn't correct it.
+
+Ves tells {foe} that falling out of the sky isn't the achievement it thinks it is. {foe} bounces anyway. Ves says fine, it's a bit of an achievement.
+
+Ves holds {foe} up to her eye and looks at the light through it. Very nice, she says. Very black. {foe} glows a bit brighter in the middle.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble hops when {foe} hops. {foe} hops higher. Bramble hops higher. Neither of them will be the one to stop first.
+
+Bramble asks {foe} what the sky is like. {foe} bounces once, very high, and lands looking pleased. Bramble says, oh, wow.
+
+Bramble tries to put {foe} in his pocket for later. {foe} hops out. Bramble says that's fair, his pocket's got a snail in.

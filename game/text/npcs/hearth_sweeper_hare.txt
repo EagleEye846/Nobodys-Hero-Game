@@ -1,0 +1,31 @@
+# THE HARE SWEEPER (the swept street, near the smithy): an old hare in a big grey cardigan and a
+# blue scarf. Slow, kind, says the true thing quietly. (draft, 22 November 2026)
+
+[first]
+You came up the road. Nobody comes up the road. You'll have met the Hart, then.
+
+...And he let you by. Well. Well. I'd like to have seen that.
+
+[repeat]
+Hettie's just there. The smithy. You'll hear the hammer before you see the door. Five blows, and a rest. Five blows, and a rest. Like sweeping.
+
+[repeat_ves]
+{smile}Everything here's like sweeping.
+
+[repeat 2]
+I sweep my step for my mother, who swept it for hers. Somebody will sweep it for me. That's what a step is.
+
+[first after tatter_on_the_barrel]
+He'll be back by supper. He always is. The north's a long way, and he's a small fox.
+
+# (draft, 23 Nov 2026) After Ferris (every visit but the first), she still has her two things to say; the second is
+# the unswept step (secret_sweeps_house), and it's the one she comes back to.
+[repeat after tatter_on_the_barrel]
+I sweep my step for my mother, who swept it for hers. Somebody will sweep it for me. That's what a step is.
+
+[repeat 2 after tatter_on_the_barrel]
+That one, just along from Hettie's, with the ash up to the latch. That's Old Brush's.
+
+He swept every chimney in Hearth, and his own step every morning, and then one morning last winter he didn't.
+
+He'd nobody. We all said we'd do it. ...And then nobody could be the first. It didn't feel like ours to sweep.

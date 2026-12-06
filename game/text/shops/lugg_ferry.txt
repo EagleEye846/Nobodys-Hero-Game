@@ -1,0 +1,81 @@
+# LUGG'S FERRY (draft, 24 November 2026): Mother Lugg, an old water vole, at the Ferry Steps on the Ashwater
+# (rv_ferry_steps). She keeps her mother's ferry and her mother's prices, and her mother's way of talking: short,
+# dry, never wasting a word on anybody who hasn't paid. Kind underneath, and would sooner drown than say so.
+# She knows nothing about the six heroes and says nothing about them. Each section is one line of hers, shown
+# in the shop's text box. Sections starting with "talk:" become topics under TALK.
+
+[greeting]
+Ferry's that one. Food's this one. Crossing's twopence. Same as always.
+
+[greeting 2]
+Back, are you. Didn't drown, then. Good. Bad for trade, drowning.
+
+[greeting 3]
+You again. Sit on the step if you like. Mind the third one. It's been loose since Mother.
+
+[menu_prompt]
+Well?
+
+[buy_prompt]
+# (draft, 28 Nov 2026) her mother's gear as well now.
+Eel, biscuit, tea. Mother's gear off the pegs. River things. There's nothing else on a river.
+
+[sell_prompt]
+I'll look at it. I'm not promising I'll like it.
+
+[talk_prompt]
+Talk. Hm. Go on, then. The river doesn't, much.
+
+[bought]
+There.
+
+[bought_item]
+Eat it on the water. Everything tastes better on the water. Mother said that and she was right.
+
+[sold]
+That'll do. Into the box with it.
+
+[nothing_to_sell]
+Nothing? Then buy a biscuit. Twopence. Well. Not twopence.
+
+[cant_sell]
+You've got that on. Take it off first. With C.
+
+[owned]
+You've got one of those.
+
+[wont_fit]
+That's not for you. Whose is it?
+
+[too_poor]
+Short? Then you're short. I don't do slates. Mother didn't do slates.
+
+[bought_stored]
+Bag's full. I've sent it to your chest, the next one along.
+
+[bag_full]
+Bag's full and your chest's full. Eat something.
+
+[farewell]
+Mind the pike. Mind the weir. Don't stand up in the boat.
+
+[talk: Who are you?]
+Lugg. Mother Lugg, they called my mother, and they call me it now, though there's nobody left to. I keep the ferry. Her ferry. Her mother's before.
+
+[talk: The ferry]
+Raft, if you want to be clever about it. You want the sail filling and there's no wind on this river, not since. She's got a brolly, that one, hasn't she. Point it at the sail.
+
+[talk: Nobody crosses]
+No. Nobody crosses. Not for years and years. But you keep the ferry, or it isn't a ferry. It's a raft somebody left.
+
+[talk: The other landings]
+Every landing down the valley's got one of mine tied up. Mother's, and her mother's. Haul post at each, if one's gone off without you. Take what you like. Bring them back if you think of it. You won't.
+
+[talk: The twopence]
+Twopence. Same as always. ...You can pay me when you come back over. Nobody comes back over. That's not your trouble.
+
+[talk: A fox?]
+Fox. In six coats. Came down the road a while back with his nose in the air. Wouldn't pay. Said heroes didn't pay. Swam. Badly. I watched him all the way across and didn't throw him the rope till he asked nicely.
+
+[talk: The pike]
+They lie under the landings. Always did, when it was water. Now they're made of what's in it. Don't trail your hand.

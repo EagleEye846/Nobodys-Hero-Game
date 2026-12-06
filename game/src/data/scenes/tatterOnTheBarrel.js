@@ -1,0 +1,133 @@
+// FERRIS ON THE BARREL (draft, 22 November 2026; reworked 27 November 2026): the swept street
+// (hearth_swept_street), the first time up it after the welcome. Ferris's first appearance (chapter-6-plan.md,
+// "The antagonist", decided 15 November: Ferris, "the Seventh Hero"; races you to things, wants you to
+// watch). Here he's comic: a young fox in six heroes' worth of mismatched armour. He comes strutting down the
+// street from the far end (his theme, "A Minor Setback", starts as he does), hops up on a rain barrel (25,7)
+// and announces himself to people who are sweeping and don't look up. He "helps" the vole by sweeping her
+// step with his cape (all the ash goes back on). He sees the sword, declares a race to the dragon, marches
+// off the wrong way, right off the street; Ves whispers; he comes back: "A minor setback." It's the first
+// anyone has said "dragon".
+// Walks: the three stop at 5..6, rows 8-10. Ferris comes in from off the east end (x 47) along row 8 to the
+// barrel, hops up, hops down (24,9), walks along row 9 past the vole's step to (9,9); then off west along
+// row 11 (under them) out past the gate (x -2), back in to (4,11), and away east along row 11 off the far
+// end. The sweepers (6,7), (16,7), (37,7) are props, off every walk. The hero never speaks.
+export const TATTER_ON_THE_BARREL = {
+  id: 'tatter_on_the_barrel',
+  room: 'hearth_swept_street',
+  once: true,
+
+  actors: [
+    { id: 'tatter', look: 'anim:hd_tatter_strut_left', x: 47, y: 8, portrait: 'tatter', animation: 'hd_tatter_strut_left', speed: 0.13, hidden: true },
+    { id: 'ves', look: 'prop:vesper_stand', x: 2, y: 8, portrait: 'vesper', plays: 'vesper' },
+    { id: 'bramble', look: 'prop:bramble_stand', x: 2, y: 10, portrait: 'bramble', plays: 'bramble' },
+  ],
+
+  steps: [
+    { do: 'walk', who: 'ves', to: { x: 5, y: 8 }, wait: false },
+    { do: 'walk', who: 'bramble', to: { x: 5, y: 10 }, wait: false },
+    { do: 'walk', who: 'player', to: { x: 6, y: 9 }, pace: 44 },
+    { do: 'face', who: 'player', dir: 'right' },
+    { do: 'face', who: 'ves', dir: 'right' },
+    { do: 'face', who: 'bramble', dir: 'right' },
+    { do: 'wait', seconds: 0.4 },
+    // A voice from the far end of the street, before anyone can be seen.
+    { do: 'say', who: 'tatter', text: "{shout}MAKE WAY! Make way, good folk! Make WAY for a HERO!" },
+    { do: 'emote', who: 'bramble', emote: '?', wait: false },
+    { do: 'music', song: 'ferris' },
+    { do: 'camera', to: { x: 27, y: 8 } },
+    { do: 'appear', who: 'tatter', instant: true },
+    { do: 'walk', who: 'tatter', to: { x: 27, y: 8 }, pace: 58, keep: true },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_proud', speed: 0.3 },
+    { do: 'wait', seconds: 0.3 },
+    // Up on the barrel, and the flourish.
+    { do: 'toss', who: 'tatter', to: { x: 25, y: 6.1 }, height: 16, bounces: 0, airtime: 0.4 },
+    { do: 'sound', name: 'land' },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_flourish', speed: 0.11, once: true, seconds: 0.95 },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_proud', speed: 0.3 },
+    { do: 'camera', to: { x: 17, y: 8 } },
+    { do: 'say', text: "A small fox in a great deal of mismatched armour has climbed up on a rain barrel halfway up the street, with his sword held high." },
+    { do: 'say', who: 'tatter', text: "{shout}BEHOLD! Good folk of Hearth! Lay down your brooms! Lift up your eyes! For LO, there walks among you... the SEVENTH HERO!" },
+    { do: 'wait', seconds: 0.9 },
+    { do: 'say', text: "Nobody looks up. The sweeping goes on. Swish. Swish." },
+    { do: 'say', who: 'tatter', text: "{proud}...Seventh of seven. Hello. I ride north this very day, to the dragon. You may wave. Waving is permitted." },
+    { do: 'emote', who: 'bramble', emote: '!', wait: false },
+    { do: 'act', who: 'bramble', act: 'startle' },
+    { do: 'say', who: 'bramble', text: "{scared}The WHAT?" },
+    { do: 'say', who: 'ves', text: "{surprised}...Nobody said dragon." },
+    { do: 'say', text: "Without looking up from her step, the stoat says, \"That's Ferris. He does that on Tuesdays.\"" },
+    { do: 'say', who: 'ves', text: "{bored}Is it Tuesday?" },
+    { do: 'say', text: "\"No.\"" },
+    // He sees the sword.
+    { do: 'emote', who: 'tatter', emote: '!' },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter', speed: 0.3 },
+    { do: 'say', text: "The fox's eyes go to the sword at your side, and stop there." },
+    { do: 'say', wields: 'fallen_star', who: 'tatter', text: "{surprised}Is that... is that a REAL sword? Is it GLOWING?" },
+    { do: 'say', unarmed: 'fallen_star', who: 'tatter', text: "{surprised}Is that... is that a REAL sword? Have you HIT things with it?" },
+    { do: 'toss', who: 'tatter', to: { x: 24, y: 9 }, height: 10, bounces: 0, airtime: 0.35 },
+    { do: 'sound', name: 'land' },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_strut_left', speed: 0.13 },
+    { do: 'camera', to: { x: 14, y: 8 } },
+    { do: 'walk', who: 'tatter', to: { x: 16, y: 9 }, pace: 60, keep: true },
+    // He "helps" the vole on the way past.
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_proud', speed: 0.3 },
+    { do: 'say', who: 'tatter', text: "{proud}Splendid sweeping, citizen! Allow a hero to lend a hand." },
+    { do: 'act', who: 'tatter', act: 'fidget' },
+    { do: 'sound', name: 'whoosh' },
+    { do: 'say', text: "He gives the vole's step a grand sweep with the tail of his coat. Every bit of ash the vole has just swept off it goes straight back on." },
+    { do: 'wait', seconds: 0.8 },
+    { do: 'say', text: "The vole looks at her step. Then at him. Then she starts again." },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_strut_left', speed: 0.13 },
+    { do: 'walk', who: 'tatter', to: { x: 9, y: 9 }, pace: 60, keep: true },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_talk', speed: 0.22 },
+    { do: 'camera', to: { x: 10, y: 8 } },
+    { do: 'say', who: 'tatter', text: "{proud}Ferris. The Seventh Hero. Seventh of seven. Well. Seventh." },
+    { do: 'say', who: 'bramble', text: "{glee}I like your coat!" },
+    { do: 'say', who: 'tatter', text: "{smile}It's six coats, technically. Each one older and more heroic than the last. I wear them all at once, for efficiency." },
+    { do: 'face', who: 'ves', at: 'bramble' },
+    { do: 'say', who: 'ves', text: "{smile}That's a very big title for a very short fox." },
+    { do: 'say', who: 'tatter', text: "{flustered}I'm TALL for a fox!" },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_proud', speed: 0.3 },
+    { do: 'say', who: 'tatter', text: "{proud}A race, then! You and I. Sword and sword. First to the dragon gets the song, so the song gets the right name in it. Mine, I expect." },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_flourish', speed: 0.11, once: true, seconds: 0.95 },
+    { do: 'say', who: 'tatter', text: "{shout}ONWARD!" },
+    // Off he goes. The wrong way. Right off the end of the street.
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_strut_left', speed: 0.12 },
+    { do: 'walk', who: 'tatter', to: { x: 8, y: 11 }, pace: 66, keep: true },
+    { do: 'face', who: 'player', dir: 'down' },
+    { do: 'face', who: 'bramble', dir: 'down' },
+    { do: 'face', who: 'ves', dir: 'down' },
+    { do: 'walk', who: 'tatter', to: { x: -2, y: 11 }, pace: 70, keep: true },
+    { do: 'face', who: 'player', dir: 'left' },
+    { do: 'face', who: 'bramble', dir: 'left' },
+    { do: 'face', who: 'ves', dir: 'left' },
+    { do: 'wait', seconds: 1.2 },
+    { do: 'say', who: 'ves', text: "{bored}(whispering) ...Does he know that's the wrong way?" },
+    { do: 'face', who: 'bramble', at: 'ves' },
+    { do: 'say', who: 'bramble', text: "{thinking}(whispering) Should we tell him?" },
+    { do: 'say', who: 'ves', text: "{smile}(whispering) No." },
+    { do: 'wait', seconds: 1.0 },
+    // And back he comes.
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_strut', speed: 0.12 },
+    { do: 'walk', who: 'tatter', to: { x: 4, y: 11 }, pace: 60, keep: true },
+    { do: 'face', who: 'bramble', dir: 'down' },
+    { do: 'face', who: 'ves', dir: 'down' },
+    { do: 'face', who: 'player', dir: 'down' },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter', speed: 0.3 },
+    { do: 'wait', seconds: 0.6 },
+    { do: 'say', who: 'tatter', text: "{flustered}...A minor setback." },
+    { do: 'animate', who: 'tatter', animation: 'hd_tatter_strut', speed: 0.12 },
+    { do: 'walk', who: 'tatter', to: { x: 20, y: 11 }, pace: 76, keep: true },
+    { do: 'face', who: 'player', dir: 'right' },
+    { do: 'face', who: 'bramble', dir: 'right' },
+    { do: 'face', who: 'ves', dir: 'right' },
+    { do: 'walk', who: 'tatter', to: { x: 47, y: 11 }, pace: 80, keep: true },
+    { do: 'leave', who: 'tatter', instant: true },
+    { do: 'music', song: 'hearth' },
+    { do: 'camera' },
+    { do: 'wait', seconds: 0.5 },
+    // (draft, 4 Dec 2026) His race and your road are the same road.
+    { do: 'say', who: 'ves', text: "{bored}Then he's going where we're going." },
+    { do: 'say', who: 'bramble', text: "{worried}...Is there really a dragon?" },
+    { do: 'say', who: 'ves', text: "{bored}There's really a fox." },
+  ],
+};

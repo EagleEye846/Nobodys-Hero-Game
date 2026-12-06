@@ -1,0 +1,485 @@
+# Weapon descriptions for the EQUIP menu (C in the overworld) and shops.
+# One section per weapon id in src/data/weapons.js. The menus show FIGHT power
+# and the SHIFT ability automatically, so these are just flavour and how it works.
+
+# (draft) Boss rewards, 22 Nov 2026.
+[roost_tent_canopy]
+A climber's tent from the floor of the roost, the canvas whole and the ribs still straight, cut down to fit Ves's umbrella. She says it isn't sentimental. It's just waterproof.
+
+[gatestone_blade]
+The tip of the Warden's stone sword, an arm's length of grey blade with the edge it was cut to welcome the Hero with. It comes down like a gate. A swing shakes the ground.
+
+[worn_sword]
+A dependable old blade. No tricks, full damage.
+
+[old_shield]
+Dented, but sturdy.
+Raise a barrier around your SHADOW that destroys bullets. Takes a few seconds to recharge.
+
+[duelist_blade]
+Thin, quick and very sharp.
+A fast slash around your SHADOW. Parry a bullet just before it hits and it recharges instantly.
+
+[ash_spear]
+Made of ash wood, this spear is known to dash through attacks like a phantom. Some say you can hear the screams of its past wielders wailing from it.
+Dash the way you're moving. Nothing can hurt you mid-dash.
+
+[hunting_bow]
+Strung with something that hums.
+Fire arrows straight up that break the first bullet they hit. Three arrows per turn.
+
+[oak_staff]
+Warm to the touch, even here.
+Hold SHIFT to stand still and channel. Grazing builds SP three times as fast.
+
+[stone_hammer]
+Mostly rock. Partly handle.
+Slam the ground to clear the bullets closest to you. Slow to recharge.
+
+[spare_lantern]
+The Keeper says it was never needed. Until now.
+Leave a pool of light. Bullets inside it slow to a crawl.
+
+[glass_dagger]
+You can see yourself in it, slightly to the left.
+Blink to the opposite side of the box.
+
+[iron_gauntlets]
+Heavy, cold, and eager.
+Punch the nearest bullet back at the enemy for damage. It has to be close!
+
+[chapel_bell]
+One clear note, and everything listens.
+Ring it to freeze every bullet for a moment.
+
+[old_tome]
+The pages remember what you forgot.
+Spend 20% SP to heal 12 HP, right in the middle of an attack.
+
+# Mount Vigil and Heralds' Rest.
+[ice_pick]
+A climber's pick with a worn leather grip, found in the caves inside the spire. It bites deep, and it's made for lunging.
+
+[herald_trumpet]
+A herald's brass trumpet, polished for a hundred years. One blast and everything stops to listen (Toll).
+
+# Sold by Rimble, the goblin in the ice caves.
+[glintstone_sling]
+A leather sling and a pouch of pebbles that glitter in the dark. Rimble picked them up somewhere he won't say. Fire them straight up (Shoot).
+
+[coldlight_lantern]
+A lantern with an ice crystal in it instead of a flame. It glows a cold, steady blue, and never goes out. Hold it up to slow the bullets in its light (Light).
+
+[golem_knuckle]
+A fist of cave stone, hollowed out to fit a hand. It still twitches sometimes. Slam the ground with it to clear the bullets around you (Quake).
+
+# (draft, 27 Nov 2026) A secret: on the rock shelf under the second cairn.
+[cairn_targe]
+A round wooden shield with an iron rim, left roped to a shelf above the village. The back is carved with the names of everyone who ever stood the high watch. Raise it for a barrier around your SHADOW that destroys bullets (Block).
+
+# Ves's umbrella parts. Only she can use them (see `wielder` in
+# src/data/weapons.js); the menus show her stats by themselves.
+[lamplighters_handle]
+The umbrella that came down on the wind: a brass hook worn smooth by her mother's hand, and the patched plum canopy. Ves won't hear a word against either.
+
+[bellwire_ribs]
+Umbrella ribs restrung with old wire from the belltower. They ring when she swings, and the sleet comes off them meaning it. Snow gets in the way.
+
+[hearthwood_crook]
+A handle carved from an offcut of the inn's hearth beam. Greta swears it's still warm. The wind it calls certainly is.
+
+[weathervane_hilt]
+An iron weathercock off a long-gone roof. It always turns into the wind.
+With it, SHELTER brings a gust that slows the next attack.
+
+[tempered_ferrule]
+A steel tip for the end of an umbrella, hammered out and quenched in snow at Tilda's forge. Ves says it's for walking. It isn't for walking.
+
+[skyiron_blade]
+A long blade of dark iron that fell from the sky, Hollis says, and was found in the snow. It's light, it's sharp, and it rings when it parries.
+
+[owlfeather_canopy]
+A canopy of white owl feathers laid over each other like snow on a roof. It turns the wind, and Ves swears it's quieter inside.
+
+[frostglass_canopy]
+An umbrella canopy of paper-thin ice-glass panes, stitched on with goblin thread. It never melts. Its wind soothes, and it mends a little too.
+
+# Chapter 3, below the clouds.
+[woodcutters_hatchet]
+A woodcutter's hatchet, the handle dark with years of hands. No tricks. It just hits very, very hard.
+
+[pinewood_bow]
+A bow cut from a red pine and strung with gut. It smells of sap, and it shoots straight up like the trees grow.
+
+[punt_pole]
+A long ash pole for pushing a boat through the marsh. Push it through a fight instead: you go where it points, and fast.
+
+[reed_knife]
+A knife of sharpened reed, so light you forget you're holding it. So do the bullets, for a moment.
+
+[cistern_maul]
+A great iron mallet from the drowned city's waterworks, made for knocking stuck valves loose. It knocks other things loose too.
+
+[statue_buckler]
+A round stone shield, broken off the arm of one of the city's statues. It was made to greet a hero. It'll do to guard a nobody.
+
+[hollow_blade]
+A sword found in the ruined city, plain and perfectly balanced, with no name on it anywhere. It rings like a bell when it parries.
+
+[scarlet_silk_canopy]
+An umbrella canopy of red silk from the woodcutters' good chest, the colour of the Pinefall in autumn. It hits like a slammed door.
+
+[forum_bronze_ferrule]
+A heavy bronze tip off one of the forum's railings, cut down to fit an umbrella. For when Ves has hers back. It'll hit like a church bell.
+
+[vellum_canopy]
+An umbrella canopy of old vellum pages from the library, waxed and stitched together. The writing's still on them. Things go quiet under it.
+
+[fountain_brass_handle]
+A curved brass handle off a dry fountain, polished smooth by a hundred years of hands. It feels warm, somehow.
+
+[bog_oak_handle]
+A handle of black bog-oak, a thousand years in the marsh and hard as iron. The wind it calls smells of rain, and it mends.
+
+# The Hushwood.
+[fallen_star]
+A sword of pale star-metal, pulled out of the stone that brought it down. It's warm. It glows in the dark like it remembers being up there.
+
+[tidemark]
+A sword out of the old city, kept dry in its vault for longer than Hollin stood. A line runs along the blade like the mark water leaves on a wall, and it turns a blow aside the way a weir turns water.
+
+[bookmark]
+A thin old blade, left in a book to keep somebody's place, a hundred years ago. It was a very long book. It's light as a page and it slips through things like a page through fingers.
+
+[sculptors_mallet]
+The mallet the old city's sculptor carved all the Hero's statues with. Its head is worn into a shape that fits stone exactly. Swing it, and stone remembers it.
+
+[reedcutter]
+The old city's toll-keepers kept the causeway clear with this: a long, curved blade on a short haft, for cutting back the reeds. It still goes through them like a breath. It goes through other things, too, and it wants to go forward.
+
+[sled_runner_sabre]
+A herald's sled runner, ground down to an edge and given a grip of twine. Rummage swears it went downhill faster than anything alive. So do you, now.
+
+[clock_hand_pike]
+The minute hand off a great clock, on a broom handle. Hold it right and you're somewhere else for a second. It's always five to something.
+
+[kettle_shield]
+A huge iron kettle lid with a strap riveted on. It's taken worse than bullets. It's taken a woodcutters' breakfast.
+
+[grandads_hatchet]
+Bramble's grandad's hatchet, far too big for him. The handle's worn to the shape of a much bigger hand. He holds it where his grandad did anyway.
+
+[mas_felling_axe]
+Ma's spare felling axe, left at the trap. Twice as heavy as Bramble's. He says she'd want him to have it. She would also want him at camp.
+
+[twin_hatchets]
+Two little hatchets, one for each hand. Bramble insists he's always been ambidextrous. He found out today.
+
+[splitting_maul]
+A woodsplitter's maul, all head and no manners. Bramble can barely lift it, but when it comes down, everything flinches.
+
+[heartwood_axe]
+An axe with a head of black heartwood, harder than iron, from the oldest tree in the wood. It never needs sharpening. It never needs anything.
+
+# Teasel's forge, in Lasthome's square: the old city's iron and the bell's
+# last bronze, made into weapons for the first time in anyone's memory.
+[hinge_cleaver]
+A hinge off one of the old city's doors, ground to an edge and hafted. It isn't pretty. It's very heavy. No tricks, full damage.
+
+[bell_bronze_gauntlets]
+Cast from the last ingot of the chapel bell. They still ring when they're struck.
+Punch the nearest bullet back at the enemy for damage. It has to be close!
+
+[forge_lantern]
+An iron lantern with a coal from Teasel's forge in it. It never goes out, and it's too hot to hold for long.
+Leave a pool of light. Bullets inside it slow to a crawl.
+
+[stokers_staff]
+The iron bar Teasel stirs the fire with. It's warm all the way up.
+Hold SHIFT to stand still and channel. Grazing builds SP three times as fast.
+
+[bell_shard]
+A piece of the chapel bell that never went into the pots, on a leather thong. Teasel kept it. She won't say why.
+Ring it to freeze every bullet for a moment.
+
+[iron_shod_ferrule]
+A heavy iron tip for the end of Ves's umbrella, for when she has it back. Teasel made it without ever seeing the umbrella. "Bring it and I'll see."
+
+# Chapter 4, under the fields.
+# Sold by Marigold at her lemonade stand in Sunnyside.
+[hayfork]
+A hayfork, for hay. Also for anything that looks at you funny. Marigold says it came with the stand. Lunge straight ahead and nothing in the way gets a say.
+
+# In a quartz nook in the Glimmering, if you know where to look.
+[quartz_edge]
+A blade of clear quartz, chipped to an edge by something very patient. It lets the light right through, and it lets you right through bullets, too. Slip through them for a moment.
+
+# Sold by Hobnail.
+[miners_pick]
+Hobnail's own pick, from before the mine was a mine. The head is as wide as your face and the handle is mostly dents. Slam it down and the ground hops.
+
+# In a chest in the Stillwater.
+[ferry_pole]
+A long punting pole, polished by a hundred years of hands. It's for pushing off the bottom, and for pushing off everything else. Plant it and bullets stop at the pole.
+
+# (draft, 27 Nov 2026) A secret: on a shelf up the Way Up.
+[dripstone_sling]
+A sling of plaited root, with a pouch of pale stones, each one a drip that took a thousand years to set. They fly straight, and they don't come back (Shoot).
+
+# In the Deep, past a lot of dark.
+[deepglass_blade]
+A blade of black glass that formed in the dark, slowly, around nothing. It rings very quietly. It catches a blow and hands it back with interest.
+
+# Ves's.
+# In the fishers' chest in the cliff cave.
+[gaff_hook]
+A fisher's long hook for landing big fish. It lands other things too.
+
+# In a chest in Sunnyside.
+[daisy_ferrule]
+A brass tip for Ves's umbrella, with a daisy stamped in it. Ves says it's embarrassing. She hasn't taken it off.
+
+# In a chest in the Glimmering.
+[prism_canopy]
+Ves's umbrella, re-covered in thin panes of crystal. Rain doesn't fall on it, it shines. It calms things down just by being pretty.
+
+# In a chest in the Diggings.
+[rivet_handle]
+A handle riveted together out of mine-cart scrap. It's heavy, ugly and exactly the right shape for a hand. Ves hits things with it and calls it "persuasion".
+
+# In a chest in the Deep.
+[glowcap_canopy]
+Glowing caps grew right on Ves's umbrella. They hum, and they're warm. It mends you a little every turn.
+
+# CHAPTER 5, the drowned coast.
+# Mrs Wrasse's Chandlery, in Saltcombe.
+[driftwood_cutlass]
+A cutlass whittled from a ship's rib that washed up smooth as a bone. It's light, and quick, and slightly damp forever. Lunge ahead and nothing in the way gets a say.
+
+[brine_harpoon]
+A harpoon with a barbed tip and a salted shaft. Mrs Wrasse sells it with a coil of rope and a warning not to throw it at anything you'd like to keep.
+
+# (draft) Under the Saltcombe market's boards, in the smugglers' hole.
+[whalers_harpoon]
+A whaler's iron, long and heavy, the barb wrapped in oiled cloth and the shaft carved with tally marks nobody kept on paper. It flies straight, and it doesn't come back without what it went for.
+
+# In a chest in the Wreck Yard.
+[anchor_maul]
+A ship's anchor on a driftwood haft. It was never meant to be swung. Slam it down and the ground, the deck and the sea all hop.
+
+# In a chest in the Soundings.
+[glass_float_staff]
+A fisher's glass float on a crook of bleached wood. Something shifts inside it, slow and green. It's calm in your hand.
+
+# (draft) The Fair Return's captain, with his greatcoat.
+[captains_cutlass]
+A brass-hilted cutlass, curved and heavy at the tip, in a sheath gone green at the throat. A hundred years at a captain's hip and hardly drawn: the edge is still the one the smith put on. Lunge, and it goes where it's sent, like a good crew.
+
+# Dropped by Corrie, the Tidecaller.
+[stormglass_blade]
+A blade of storm-green glass with lightning frozen in it. It was the storm, once. Now it's yours, and it catches a blow and hands it back, with a roll of thunder.
+
+# Ves's.
+[sailcloth_umbrella]
+Ves's umbrella in patched sailcloth. It smells of salt and tar, and mends you a little every turn.
+
+[fairweather_parasol]
+# (draft)
+A lace parasol off the figurehead's stage, its handle worn smooth by curtain calls. It keeps off the rain, and the worse weather.
+
+[storm_umbrella]
+Orla built a canopy frame for Ves out of iron ribs and old lamp-brass. It sings in the wind, and the wind does what it says. SHELTER holds the bullets back for longer.
+
+# Bramble's.
+[boat_axe]
+An axe for cutting boat ropes in a hurry, cut down to his size. Bramble says it's his now. Mrs Wrasse says it's still on the tag.
+
+[ships_cleaver]
+A short, heavy cleaver off a wreck. It's rusted in the shape of a ship's wheel. Orla reground it on the forge, and it goes in quiet.
+
+# (draft) More for Ves and Bramble, chapter 5.
+[whalebone_ribs]
+Umbrella ribs cut from a washed-up whale jaw. They're heavier than they look, and they hit harder than Ves lets on.
+
+[spindrift_canopy]
+A canopy of waxed gauze that catches the spray and turns it into a fine, calming mist. Grazing a bullet charges you up.
+
+[lampwick_handle]
+A lamp pole's handle, wrapped in old wick and stitched to the umbrella by a child's hand. It mends you more every turn.
+
+[marlinspike_hatchet]
+A hatchet with a marlinspike for a handle, so it goes in quiet. Bramble can hit twice as hard from behind a barrel.
+
+[capstan_maul]
+A maul made from a capstan bar, nicked at one end. Bramble can roar the next attack short with it.
+
+[keepers_hatchet]
+The keepers' own hatchet, kept dry in a tin box up the Needle. The best axe on the coast, and exactly the right size for him.
+
+# (draft) Chapter 6, the ash plains: the Ash Road stall's weapons, Ves's and Bramble's.
+[cinder_lance]
+A long spear of ash wood, tipped in iron that has been in the fire and kept the colour. It leaves a line of sparks behind it.
+Dash the way you're moving. Nothing can hurt you mid-dash.
+
+[ashwood_longbow]
+A longbow cut from an orchard tree that burned standing. It has a pull like a gate, and the arrows go a long way.
+Fire arrows straight up that break the first bullet they hit. Three arrows per turn.
+
+[milepost_maul]
+A milepost, knocked out of the road and fitted with a handle. It still has half a number on one face. It is very heavy and very sure of itself.
+Slam the ground to clear the bullets closest to you. Slow to recharge.
+
+[emberwick_staff]
+A staff wrapped in lamp wick, and the wick never quite goes out. Hold it and the ash gathers a little closer round you.
+Hold SHIFT to stand still and channel. Grazing builds SP three times as fast.
+
+[cindersteel_blade]
+A sword forged from the road's old rail-iron and quenched in ash, grey as a winter sky and thin as a promise. It rings once when it turns a blow.
+A fast slash around your SHADOW. Parry a bullet just before it hits and it recharges instantly.
+
+[lampblack_ferrule]
+A ferrule dipped in lamp-black, so it leaves dark dots on whatever it taps. Ves says that is a feature. The wind pushes harder when it is pointed.
+
+[hearthstone_crook]
+A crook of pale hearthstone, still holding some warmth. A poor walking stick, and a good thing to hold when tired.
+
+[ashfall_canopy]
+Grey canvas, patched over patched, made for walking under falling ash. It sheds the soot and the mood. Ves says it suits her.
+
+[roadwardens_axe]
+A road warden's axe, cut down to his size, its haft worn smooth by a hundred hands. Bramble holds it properly, mostly.
+
+[charcoal_maul]
+A burner's maul, for splitting logs before the fire. It is not for fighting. He says it will do.
+
+# (draft, 23 Nov 2026) Chapter 6's hidden places, each left for whoever came next.
+# Up the goat's crag, in its larder.
+[knights_lance]
+A knight's lance, very long, made for somebody very tall. A tag is tied round it in a big careful hand: FOR THE NEXT ONE. IT IS VERY HEAVY. SORRY. Lunge and it gets there before you do.
+
+# In the sweep's house on the Swept Street.
+[sweeps_brolly]
+A chimney sweep's brush on a long brass-bound cane, its bristles opened out like an umbrella. It has swept more chimneys than anyone can count. In the wind it sweeps the air.
+
+# Under the Black Orchard, in the cider cellar.
+[orchard_billhook]
+A pruner's billhook, oiled and hung up bright for a harvest that never came. Bramble holds it like he's been told not to.
+
+# (draft, 24 Nov 2026) In the eel house under the Ashwater's lock cottage.
+[lockkeepers_brolly]
+A lock-keeper's huge green umbrella, a brass boat hook screwed into its handle. Left for whoever kept the lock next.
+
+# (draft, 24 Nov 2026) In the Kilnworks, in the kiln of the last firing.
+[saggar_maul]
+A kiln-hand's maul, left out for the morning, its head saggar clay fired harder than stone. Bramble swings it and goes with it.
+
+# (draft, 27 Nov 2026) Hettie's Forge, in Hearth.
+[forge_sledge]
+The sledge from Hettie's forge, its handle black with a hundred years of her family's hands. She says it's spare. It isn't. Bring it down and the floor jumps.
+
+[banked_fire_blade]
+A plain, heavy blade, tempered in a fire that hasn't gone out in a hundred years. It stays warm in the hand. It turns a blow aside like a door shutting.
+
+[iron_ribbed_umbrella]
+An umbrella Hettie fixed between kettles, the broken ribs swapped for iron ones. Heavier than it looks. Ves says she wanted it heavier.
+
+[forge_hatchet]
+A small hatchet Hettie made from a hinge, a horseshoe and a bad mood. Bramble holds it up to the light for a long time.
+
+# (draft, 24 Nov 2026) The Watch Stores, on the High Downs.
+[beacon_pike]
+A long pike the wardens used to push the furze down into the beacon cages, its iron head blackened by a hundred fires. Lunge, and the downs know about it.
+
+[downland_bow]
+A bow of yew from the last tree on the downs, strung for the wind up here. It shoots straight across it, which takes some doing.
+
+[sarsen_maul]
+A maul with a head of sarsen stone, the grey stone that lies about the downs like sleeping sheep. When it comes down, the ground notices.
+
+[wardens_staff]
+A warden's staff, worn smooth where a hundred years of hands have held it on the way up the tower stairs. It hums a little in the wind.
+
+[flint_edge]
+A blade with an edge of knapped flint set along its back, black and sharp as the night it was made on. Turns a blow aside and bites on the way back.
+
+[lookout_gamp]
+A big old gamp of an umbrella the wardens kept by the tower door for going out in weather. Its ribs are bamboo and its cloth is oiled. In the wind it pulls like a kite.
+
+[hurdle_axe]
+A hurdle-maker's axe, light and keen, for splitting hazel to weave the sheep hurdles. Bramble likes that it was for making something.
+
+# (draft, 24 Nov 2026) Under the long barrow, in the shepherd's winter store.
+[shepherds_spear]
+A shepherd's crook with a spear's point bound into its curve. A slate tied to it says FOR WHOEVER MINDS THEM NEXT. Lunge with it, and keep the wolves off.
+
+# (draft, 24 Nov 2026) In the potters' first kiln, off the Slag Rivers' toad flats.
+[ochre_cleaver]
+A clay-cutter's cleaver, heavy as a doorstop, left by the first potters beside a spare cup for whoever turned up. Bramble takes it in both hands and grins.
+
+# (draft, 28 Nov 2026) Mother Lugg's, at the Ferry Steps.
+[mooring_hook]
+Mother's mooring hook. Ash pole, iron hook, worn bright where the ropes went. Lunge with it. Don't drop it in. She did, once. Went in after it.
+
+[ferry_brolly]
+The ferry's brolly, kept by the steps for passengers who moaned about rain. No rain now. No passengers. Your friend'll make it mend you.
+
+[steering_oar]
+The steering oar off the big ferry. Heavy. The small one won't mind. Swing it and things stop what they were doing.
+
+# (draft, 28 Nov 2026) Pim's, in the ember lands.
+[ember_bent_bow]
+Somebody left this with me for a pot of tea, years back. It was warped. I bent it straight again over the warm rocks. It shoots true now. Truer than it did for them.
+
+[glass_sand_staff]
+A staff with a knob of sand on top, gone to glass where it lay on a vent. Found it like that. It hums when you hold it. The tomato doesn't like it.
+
+[sunshade_canopy]
+A sunshade, not that there's sun. Keeps the heat off, and anything cross goes calmer under it. I tried it on the tomato.
+
+[sun_scoured_axe]
+An axe somebody traded me for tomatoes. The hot wind's scoured it clean as a bone. I've kept the edge on it all this time. Something to do.
+
+# (draft, 28 Nov 2026) Mother Ochre's, in Slagside.
+[salt_glaze_sabre]
+Fired in the salt kiln, blade and all. Don't ask me how. It turns a blow and sends it back with a shine on. My best. I'll not say that twice.
+
+[kiln_pestle]
+The pestle off my glaze mill. Ground every colour on every roof in the village. Bring it down hard and the ground knows it. Harder than that. There.
+
+[glazed_rib_umbrella]
+Ribs of fired clay, glazed till they ring. Light as you like, hard as a doorstep. Point it into the wind, girl, and the wind goes where it's told.
+
+[wedging_mallet]
+My wedging mallet, for beating the air out of the clay. Beats it out of most things. The little one can have it. He's got the arms for it.
+
+# (draft, 7 Dec 2026) Petalford's general store (chapter 7, act one). The storekeeper's words.
+[valley_steel_blade]
+Steel from the river forge upstream. Folded eleven times. I counted the hammer marks. Turns a blow and hands it back, with interest.
+
+[bamboo_pike]
+One length of old bamboo, fire-hardened, an iron point. Light enough to run with. Seven foot four. I measured.
+
+[mochi_mallet]
+A rice-pounding mallet, the big size. It has made nine hundred rice cakes and one dent in the floor. A swing shakes the ground.
+
+[cherrywood_bow]
+Cut from a branch that came down on its own. Nobody here cuts a cherry. Draws smooth, and smells of blossom when it's warm.
+
+[river_willow_staff]
+Willow off the river bank, peeled and oiled. Bends a long way before it complains. Good for anyone who'd sooner think than hit.
+
+[bamboo_cutters_hatchet]
+A bamboo-cutter's hatchet. Short handle, a wide edge, quick in a small hand. The little one's been looking at it since he came in.
+
+[bridge_menders_maul]
+The maul they knock the bridge pegs in with. It's the spare. Whatever it hits stops what it was doing for a bit.
+
+# (draft, 7 Dec 2026) The Petalford umbrella-makers'. The grandmother's words.
+[lacquer_rib_umbrella]
+Forty-eight ribs, lacquered black. It opens with a crack like a door slamming. Point it at something and that something moves. My best. Don't lean on it.
+
+[blossom_print_parasol]
+My daughter painted this one. Blossom, and more blossom. Too pretty by half, and it calms people, which is a waste on most of them.
+
+[bamboo_rib_brolly]
+Plain paper, green bamboo. Light as a breath. It won't win a fight. It'll see you all home from one.

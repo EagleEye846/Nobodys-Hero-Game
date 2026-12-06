@@ -1,0 +1,116 @@
+# HETTIE'S FORGE (draft, 22 November 2026): Hettie Flint, Hearth's badger smith, at the forge whose
+# fire has never gone out in a hundred years. Broad, low, grey at the snout, few words, all of them
+# dry. Under it she minds that fire like a child. Five even blows and a rest, like sweeping a step.
+# She reforges the Fallen Star (its chapter 6 forging) once its shard exists: the star guardian
+# isn't built yet, so for now her TALK "The star sword" gives her hint.
+# The hero never speaks: what the hero does is told in brackets.
+# Each section is one line of the shopkeeper's, shown in the shop's text box.
+# Sections starting with "talk:" become topics under TALK, in this order.
+
+[greeting]
+Door. Shut it. Fire doesn't like a draught.
+
+[greeting 2]
+You again. Mind the steps.
+
+[greeting 3]
+Fire's in. Kettle's cold. As usual.
+
+[menu_prompt]
+Well?
+
+[buy_prompt]
+# (draft, 27 Nov 2026) now she sells her own work.
+Not a shop, this. A forge. What I've made is on the rack. Don't touch what's hot.
+
+[sell_prompt]
+Old iron? I'll take it. Everything comes back round to the forge in the end.
+
+[talk_prompt]
+Sit on the coal barrel. Not the anvil.
+
+[bought]
+There.
+
+[bought_item]
+Go on, then.
+
+[bought_skill]
+Hm. Don't ask me what's in it.
+
+# (draft, 28 Nov 2026) the chapter's Notch Charm.
+[bought_notch]
+One notch. Filed it cold, so it keeps. One more spell for each of you. Choose them in SPELLS, with C.
+
+[skill_sold_out]
+That's the lot.
+
+[sold]
+It'll be a hinge by Friday.
+
+[nothing_to_sell]
+Nothing? Then stop dripping ash on my floor.
+
+[cant_sell]
+You're wearing that. Take it off first, with C.
+
+[owned]
+You've got one.
+
+[wont_fit]
+Not cut for you.
+
+[too_poor]
+Short. Come back when you're not.
+
+[bought_stored]
+Your bag's full. It's gone to your chest.
+
+[bag_full]
+Bag's full, chest's full. You carry too much.
+
+[farewell]
+Mind the steps. Shut the door.
+
+[talk: Who are you?]
+Hettie Flint. Smith. My gran was the smith before me, and hers before her. Flints have stood at this anvil since there was a town to stand in.
+
+[talk: The fire]
+A hundred years. Banked every night, opened every morning. The night it all burned, my gran's gran banked it same as always. Folk said she was mad. She said a fire's a fire, and hers wasn't going anywhere.
+
+[talk: Ferris]
+The fox? Came down here once wanting his sword mended. I mended it. He didn't pay. He said the song would. I'm still waiting on the song.
+
+[talk: Up north]
+I make shovels. I mend kettles. I don't go north and I don't ask what's there. That's the arrangement.
+
+# The star sword (the Fallen Star: src/data/fallenStar.js). Not a "talk:" section: the topic only
+# shows once you've got the sword. Its chapter 6 shard (`star_shard_ash`) comes from the chapter's
+# star guardian, not decided or built yet; until then the topic gives [forge_ask] or [forge_hint].
+[forge_ask]
+Let me see it again. (She turns the sword in the forge-light, slowly.)
+
+There's a piece gone off it. Not broke. Gone. Like it was knocked off on the way down and kept going.
+
+Bring me that, and I'll put it back where it goes. Best fire for a hundred miles. Only fire for a hundred miles.
+
+[forge_hint]
+Star-metal? Heard of it. My gran said something came down out of the sky over this country, the summer before it burned. Came down bright and slow.
+
+If there's a bit of it about, it'll be somewhere nobody's looked. Up, maybe. The kids look up. Do what the kids do.
+
+[forge_shard_only]
+That hums. Nice. And no sword to put it in. Shame.
+
+[forge_now]
+That's it. That's the piece. Give it here.
+
+(Hettie sets the shard on the anvil beside the sword, and banks the fire high, and doesn't say anything for a while.)
+
+[forge_done]
+Done. Heavier, isn't it? That's the story getting longer.
+
+Every smith that's had it has left a mark on the tang. There's room for more.
+
+[forge_later]
+Can't. There's somebody else's work missing from this, further back. It takes the work in order. I won't jump the queue.

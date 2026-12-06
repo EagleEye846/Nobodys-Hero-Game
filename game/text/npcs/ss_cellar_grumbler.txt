@@ -1,0 +1,13 @@
+# AN OLD SALAMANDER in the cool cellar (ss_cool_cellar), in a shawl, come down to complain. (draft, 24 November 2026)
+
+[first]
+Cold. Cold, cold, cold. Every time. I come down here and every time it's cold.
+
+[repeat]
+I've been coming down here to complain about it for sixty years. Somebody ought to do something.
+
+[repeat_ves]
+{plain}You could stop coming down.
+
+[repeat 2]
+And complain WHERE?

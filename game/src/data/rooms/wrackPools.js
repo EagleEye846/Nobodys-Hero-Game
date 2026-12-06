@@ -1,0 +1,200 @@
+// THE POOLS: a low-tide crossing. An inlet cuts the beach in two. At high tide it is all
+// deep water, and a crate floats in the middle; at low tide the water draws back off a bed of
+// shingle and tidepools, all but one deep trench. A tide wheel on each bank sends the water
+// either way. At low tide, push the crate two tiles into the trench: it sinks and makes a
+// bridge, and the far bank (and the way on) is reachable. The reset stump sets everything
+// back if the crate goes wrong.
+// (draft, 30 Nov 2026, Patrick: the chapter 5 puzzles are "too easy") Now a race. The bed has TWO
+// trenches (x 15 and x 23) and the sea won't stay out: ring a bell and the water draws back for a
+// few seconds only (`ebb`), then comes straight back in, takes every crate left afloat back out to
+// where it started (`drift`), and washes anyone still on the bed back to the bank they set out from
+// (`washBack`). So both crates have to go in, in order, and you have to be across, inside one low
+// tide: crate A (11,4) DOWN three (stand at 11,3; reef rocks at x 12 stop it going east sooner)
+// then EAST four into trench 1 at (15,7); over it, crate B (19,11) UP two (stand at 19,12) then EAST
+// four into trench 2 at (23,9); over it and up onto the east bank. Push a crate one too far and it
+// jams on a rock (13,8 / 21,8): ring again, or the stump. Going back west: crate C (26,6) WEST three
+// into trench 2 at (23,6), then crate B UP one and WEST four into trench 1 at (15,10).
+// Proved with the play script (running it, with a second or two to spare).
+// The west door goes back over the Headland (wrack_headland) to the landing.
+// Tile key (see src/overworld/coastTiles.js, wrack):
+//   #  cliff top (solid)   W  cliff face (solid)   .  wet shingle   ,  salt grass   q  shingle
+//   ;  shallows (walk)   ~  sea (solid)   x  barnacle rock (solid)   O  boulder   F  weed pile
+
+export const WRACK_POOLS = {
+  // Used to remember things about this room (like beaten enemies) and for doors.
+  id: 'wrack_pools',
+  // The room's name, for the Room Editor.
+  name: 'THE POOLS',
+  // The region it's in (src/data/areas.js): the title card, the storm look and the battle background.
+  area: 'wrack',
+  // The Wrack Shore's song (src/data/music/wrackTheme.js), and the sounds of the place under it.
+  music: 'wrack',
+  ambience: 'storm_shore',
+  // After chapter 5 the storm is over (`calmAfter`, see atmosphere.js): no rain, a washed grey-blue light, quieter sounds.
+  calmAfter: { scene: 'the_light_answers', atmosphere: { rain: 0, lightning: 0, spray: 0.2, foam: 0.6, fog: 0.15, drips: 0.4, gulls: 0.6, shimmer: 0.5 }, ambience: 'calm_shore', lamplight: { shade: 0.16, tint: '34, 44, 68' }, skyline: true },
+  vesWell: true,
+
+
+
+  tiles: [
+    '############################################',
+    '##WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW######WWWW##',
+    '##......~~~~~~~~~~~~~~~~~~~~~...WWW##W....W#',
+    '##;;..x..~~~~~~~~~~~~~~~~~~~~;,,,OO##,,,,,,#',
+    '##;.....O~~~~~~~~~~~~~~~~~~~~;,,,,,##,,,,,,#',
+    '#W.......~~~~~~~~~~~~~~~~~~~~.,,,,,WW,,,,,,#',
+    '#x.......~~~~~~~~~~~~~~~~~~~~~,,,,,,,,,,,,,#',
+    '#........~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,....#',
+    '.........~~~~~~~~~~~~~~~~~~~~............F..',
+    '.........~~x~~~~~~~~~~~~~~~~~...............',
+    '#.......;~~~~~~~~~~~~~~~~~~~~.O........;;..#',
+    '#......;;~~~~~~~~~~~~~~~~~~~~~........;;;..#',
+    '#...;;...~~~~~~~~~~~~~~~~~~~~.......;;.O...#',
+    '#,,,,,,,,~~~~~~~x~~~~~~~~~~~~.x......;;..Ox#',
+    '#O,,,,,F,~~~~~~~~~~~~~~~~~~~~x.x........Oxx#',
+    '#xxO,,,,,..~~~~~~~~~~~~~~~~...........xOxxO#',
+    '#WWWWWWWW~~~~~~~~~~~~~~~~~~~~WWWWWWWWWWWWWW#',
+    '############################################',
+  ],
+
+  // The tide: a bed of shingle shows at LOW, with two trenches of deep water (columns 15 and 23)
+  // that stay deep, and reef rocks (`x`) on the bed. A bell on each bank sends the tide out (both
+  // banks are dry at both tides). The reset stump (3,11) puts the tide and the crates back. Row 15
+  // and 16 of the inlet stay deep so the bed cannot be walked round.
+  tide: {
+    start: 'high',
+    // (draft, 30 Nov 2026) The opt-in knobs (tides.js): the water stays out 16 seconds once the
+    // water's still (the gauge runs down, ticking for the last 3), comes back fast, carries afloat
+    // crates home, and carries you back to the bank.
+    ebb: { seconds: 16, warn: 3 },
+    creep: 1.2,
+    wait: 0.3,
+    drift: true,
+    washBack: true,
+    low: [
+    '                                            ',
+    '                                            ',
+    '         qqqqqq~qqqqqqq~qqqqq               ',
+    '         qqqqqq~qqxqqqq~qqxqq               ',
+    '         qqqxqq~qxqqqqq~qqqqq               ',
+    '         qqqxqq~qqqqqqq~qqqqq               ',
+    '         qqqxqq~qqqqqqq~qqqqq               ',
+    '         qqqqqq~qqqqqqq~qqqqq               ',
+    '         qqqqxq~qqqqqxq~qqqqq               ',
+    '         qq qqq~qqqqqqq~qq;;q               ',
+    '         q;qqqq~qqqqqqq~qqqqq               ',
+    '         qqqqqq~qqqqxqq~qqqxq               ',
+    '         qxqqqq~qqqqqqq~qqqqq               ',
+    '         qqqqxq~ qqqqqq~qxqqq               ',
+    '         qqqqqq~qxqqqqq~qqqqq               ',
+    '                                            ',
+    '                                            ',
+    '                                            ',
+    ],
+  },
+
+  // Where the player starts, in tile coordinates.
+  playerStart: { x: 2, y: 9 },
+
+  // Walking onto a door's tiles takes you to another room; `spawn` is where you arrive.
+  doors: [
+    { x: 0, y: 8, w: 1, h: 2, to: 'wrack_headland', spawn: { x: 37, y: 11 } },
+    { x: 43, y: 8, w: 1, h: 2, to: 'wrack_gaps', spawn: { x: 2, y: 12 } },
+  ],
+
+  // Stepping onto these tiles plays a cutscene (a file in src/data/scenes/).
+  cutscenes: [],
+
+  // Things you can press Z on. `text` names a section of this room's text file.
+  textFile: 'interactions/wrack.txt',
+  props: [
+    // A tide bell on each bank (like the cove's), a reset stump, the crate, and the bank's odds and ends.
+    { sprite: 'c5_harbour_bell', x: 5, y: 6, text: 'pools_bell', animation: 'c5_harbour_bell', speed: 0.9,
+      tideBell: { to: 'toggle', text: 'pools_bell_ring', busy: 'pools_bell_busy' } },
+    { sprite: 'c5_harbour_bell', x: 32, y: 5, text: 'pools_bell', animation: 'c5_harbour_bell', speed: 0.9,
+      tideBell: { to: 'toggle', text: 'pools_bell_ring', busy: 'pools_bell_busy' } },
+    { sprite: 'rock_stump', x: 3, y: 11, text: 'rock_stump', rockReset: true },
+    // (draft, 30 Nov 2026) Crate A (west of trench 1), crate B (between the trenches, used both
+    // ways) and crate C (east of trench 2, for the way back: crates go home every time you come in,
+    // and every high tide here). C can't be reached from the west before crossing.
+    { sprite: 'c5_crate', x: 11, y: 4, text: 'pools_crate', rock: true, float: true, step: true },
+    { sprite: 'c5_crate', x: 19, y: 11, text: 'pools_crate', rock: true, float: true, step: true },
+    { sprite: 'c5_crate', x: 26, y: 6, text: 'pools_crate', rock: true, float: true, step: true },
+    { sprite: 'sign', x: 7, y: 9, text: 'pools_sign' },
+    { sprite: 'c5_buoys_pile', x: 2, y: 14, text: 'pools_buoys' },
+    { sprite: 'c5_driftwood', x: 34, y: 14, text: 'landing_driftwood' },
+    { sprite: 'c5_rope_coil', x: 31, y: 8, text: 'landing_pots', walkable: true },
+    { sprite: 'gold_pouch', x: 40, y: 4, text: 'pools_pouch', gold: 45, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    // Dressing (second pass). Stones out in the inlet (in the water at high tide, on the bed at
+    // low): all on rows 3, 4, 13 and 14, well clear of the crates' rows (8 and 11) and the trench.
+    // The barnacle rocks at (11,9) and (16,13) stand at both tides now.
+    { sprite: 'c5_rocks_weedy', x: 12, y: 3, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 17, y: 4, text: 'shore_rocks' },
+    { sprite: 'c5_rocks_weedy', x: 24, y: 14, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 10, y: 13, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 26, y: 3, text: 'shore_rocks' },
+    { sprite: 'c5_rocks_weedy', x: 21, y: 3, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 28, y: 4, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 13, y: 14, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 9, y: 3, text: 'shore_rocks' },
+    { sprite: 'c5_weed_mat', x: 14, y: 6, flat: true, walkable: true },
+    { sprite: 'c5_weed_mat', x: 23, y: 13, flat: true, walkable: true },
+    { sprite: 'c5_weed_mat', x: 16, y: 2, flat: true, walkable: true },
+    // The west bank: a lantern by the way in, a fire in the grass, weed and pools on the stones.
+    { sprite: 'c5_lantern_hook', x: 1, y: 7, text: 'shore_lantern' },
+    { sprite: 'c5_drift_fire', x: 5, y: 15, text: 'shore_fire' },
+    { sprite: 'c5_rocks_weedy', x: 6, y: 2, text: 'shore_rocks' },
+    { sprite: 'c5_rock_pool', x: 3, y: 5, flat: true, walkable: true },
+    { sprite: 'c5_weed_mat', x: 6, y: 4, flat: true, walkable: true },
+    { sprite: 'c5_wrack_line', x: 4, y: 10, flat: true, walkable: true },
+    { sprite: 'c5_marram', x: 1, y: 13, flat: true, walkable: true },
+    { sprite: 'c5_sea_holly', x: 8, y: 13, flat: true, walkable: true },
+    { sprite: 'c5_crab_trail', x: 2, y: 2, flat: true, walkable: true },
+    // The east bank: an old fence across the turf, a fire and a lantern by the way on.
+    { sprite: 'c5_rocks_weedy', x: 37, y: 3, text: 'shore_rocks' },
+    { sprite: 'c5_fence_broken', x: 35, y: 6, text: 'shore_fence' },
+    { sprite: 'c5_drift_fire', x: 39, y: 6, text: 'shore_fire' },
+    { sprite: 'c5_lantern_hook', x: 42, y: 7, text: 'shore_lantern' },
+    { sprite: 'c5_rock_weedy', x: 37, y: 14, text: 'shore_rocks' },
+    { sprite: 'c5_marram', x: 34, y: 4, flat: true, walkable: true },
+    { sprite: 'c5_marram', x: 30, y: 6, flat: true, walkable: true },
+    { sprite: 'c5_marram', x: 41, y: 3, flat: true, walkable: true },
+    { sprite: 'c5_sea_holly', x: 31, y: 3, flat: true, walkable: true },
+    { sprite: 'c5_sea_holly', x: 38, y: 7, flat: true, walkable: true },
+    { sprite: 'c5_weed_mat', x: 29, y: 9, flat: true, walkable: true },
+    { sprite: 'c5_wrack_line', x: 29, y: 12, flat: true, walkable: true },
+    { sprite: 'c5_rock_pool', x: 32, y: 14, flat: true, walkable: true },
+    { sprite: 'c5_crab_trail', x: 35, y: 9, flat: true, walkable: true },
+    // Stones on the lip of each bank, to break the water's straight edge.
+    { sprite: 'c5_rock_weedy', x: 8, y: 5, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 8, y: 12, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 29, y: 5, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 29, y: 13, text: 'shore_rocks' },
+    { sprite: 'col_glass_white', x: 6, y: 12, walkable: true, flat: true, gives: 'glass_white', taken: { gone: true } },
+    // LIFE-PASS-BEGIN (builder 3, 2026-11-14): rock-pool life, shells, kelp, the odds the sea left. Everything here is walkable, so nothing is ever in anyone's way.
+    { sprite: 'shore_whelk', x: 42, y: 12, text: 'sl_whelk_found', gives: 'big_whelk', react: true, taken: { sprite: 'shore_shells', text: 'sl_whelk_empty' } },
+    { sprite: 'shore_nest', x: 29, y: 10, text: 'sl_nest', walkable: true },
+    { sprite: 'shore_kelp_b', x: 29, y: 8, text: 'sl_kelp_b', walkable: true, animation: 'shore_kelp_b', speed: 0.4 },
+    { sprite: 'c5_lantern_fallen', x: 4, y: 2, text: 'sl_lantern', flat: true, walkable: true },
+    { sprite: 'c5_buoy_yellow', x: 42, y: 3, text: 'sl_float' },
+    // LIFE-PASS-END
+  ],
+  tileTexts: { '#': 'landing_cliff', W: 'landing_cliff', '~': 'pools_sea', x: 'landing_rock', O: 'landing_rock', F: 'landing_weed', ';': 'pools_pool' },
+
+  // A shellac on the west bank (row 14, x 2 to 6: clear of the stump, the wheel, the door and
+  // every tile the tide changes), and a PAIR on the east bank: a limpet knight on sentry (row 12,
+  // x 32 to 34) and a pinwheel rolling about beside it (x 32 to 35, home row 11), within four
+  // tiles of each other so they fight together. The pair is east of the shingle (x 29 on is dry at
+  // both tides), clear of the wheel (32,5), the door and the return crate's lane (row 11, x 21 to
+  // 23). No cutscenes in this room.
+  // AMBUSH: the limpet knight isn't on sentry by the pinwheel any more. It stands as one more weedy
+  // rock in the north-east turf (39,4), by the purse (40,4), and jumps out when you come within two
+  // and a half tiles (its visor slit glints now and then: `look: 'weedy_rock'`, src/overworld/
+  // hideouts.js). The way across the east bank (rows 8 and 9) passes four tiles below it, so only
+  // going up for the purse wakes it.
+  npcs: [
+    { enemy: 'shellac', x: 5, y: 13, patrol: [4, 8], behaviour: 'patrol' },
+    { enemy: 'limpet_knight', x: 39, y: 4, patrol: [39, 39], behaviour: 'disguise', look: 'weedy_rock', reach: 2.5 },
+    { enemy: 'pinwheel', x: 34, y: 11, patrol: [32, 35], behaviour: 'wander' },
+  ],
+};

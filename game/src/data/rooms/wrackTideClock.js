@@ -1,0 +1,165 @@
+// THE TIDE CLOCK: the beach keeps its own time, and so does the water. A rock stands out in
+// the bay, and on it a lantern that is lit (lantern 2 of the chapter; nobody says who by).
+// The rock is reached over a shingle bar that shows only at low tide; the far shore only at
+// high tide, over shallows. Walk out at low, wait on the rock for the water to turn, walk on.
+// (draft, 30 Nov 2026, Patrick: the chapter 5 puzzles are "too easy"; made hard like the First
+// Tube's gauntlet) Now it's a race against a fast clock. Three rocks stand in the bay, one behind
+// the other (A at 13-14, B with the lantern at 21-24, C at 31-32), and between each and the next a
+// single twisting lane, one tile wide, doubled back on itself like a hairpin path: the shingle bars
+// (LOW tide: west bank to A, and B to C) and the reef shallows (HIGH tide: A to B, and C to the
+// east bank). The tide turns every few seconds, so each lane has to be run in one go, from the
+// moment the water clears it: stand on the rock, watch the gauge, and run. Walk it, or miss a
+// turn, and the sea comes back over you and carries you back to the rock (or the bank) that lane
+// set out from (`washBack`), and you wait a whole turn of the tide to try again. Nothing can be
+// lost: the clock never stops, every rock and both banks are dry at both tides, and the lanes run
+// the same way back.
+// Tile key (see src/overworld/coastTiles.js, wrack):
+//   #  cliff top (solid)   W  cliff face (solid)   .  wet shingle   ,  salt grass   q  shingle
+//   ;  shallows (walk)   ~  sea (solid)   x  barnacle rock (solid)   O  boulder   F  weed pile
+
+export const WRACK_TIDE_CLOCK = {
+  // Used to remember things about this room (like beaten enemies) and for doors.
+  id: 'wrack_tide_clock',
+  // The room's name, for the Room Editor.
+  name: 'THE TIDE CLOCK',
+  // The region it's in (src/data/areas.js): the title card, the storm look and the battle background.
+  area: 'wrack',
+  // The Wrack Shore's song (src/data/music/wrackTheme.js), and the sounds of the place under it.
+  music: 'wrack',
+  ambience: 'storm_shore',
+  // After chapter 5 the storm is over (`calmAfter`, see atmosphere.js): no rain, a washed grey-blue light, quieter sounds.
+  calmAfter: { scene: 'the_light_answers', atmosphere: { rain: 0, lightning: 0, spray: 0.2, foam: 0.6, fog: 0.15, drips: 0.4, gulls: 0.6, shimmer: 0.5 }, ambience: 'calm_shore', lamplight: { shade: 0.16, tint: '34, 44, 68' }, skyline: true },
+  vesWell: true,
+
+
+
+  tiles: [
+    '############################################',
+    '##W###WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW####W#',
+    '#W.WWW.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~W##W.#',
+    '#..;;..~~~~~~~~~~~~~~~~~~~~~~~~~~~~;;;,WW,,#',
+    '#..;...~~~~~~~~;;;~~~~~~~~~~~~~~~~~;~~,,,,,#',
+    '#......~~~~~~~~;~;~~~~~~~~~~~~~~~~~;~~,,,,,#',
+    '#......~~~~~~~~;~;~~~~~~~~~~~~~~~~~;~~,,,,,#',
+    '#.O....~~~~~~~~;~;~~~...x~~~~~~~~~~;~~.....#',
+    '.......~~~~~~..;~;~;;....~~~~~~..~~;~~......',
+    '.......~~~~~~..;~;~;~....~~~~~~..;~;~~......',
+    '#......~~~~~~..~~;~;~x...~~~~~~..;~;~~..x..#',
+    '#......~~~~~~~~~~;~;~~~~~~~~~~~~~;~;~~.....#',
+    '#......~~~~~~~~~~;~;~~~~~~~~~~~~~;~;~~...O.#',
+    '#,,,,,,~~~~~~~~~~;;;~~~~~~~~~~~~~;;;~~.....#',
+    '#Ox,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~x....#',
+    '#xxOx,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~xO..O#',
+    '#WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW#',
+    '############################################',
+  ],
+
+  // The beach's tide clock: no wheels, only a timer. (draft, 30 Nov 2026) It was 24 seconds each
+  // way and one wide bar; now it's a few seconds each way (the gauge flashes and ticks for the last
+  // two), the water comes and goes fast (`creep`), and it hardly waits for anybody (`wait`).
+  // The lanes (shingle `q` at LOW, sea at HIGH; shallows `;` at HIGH, reef rock `x` at LOW):
+  //   west bank (exit 7,9) -> rock A (13-14, rows 8-10): LOW, 28 tiles of hairpin (x 8, 10, 12)
+  //   rock A (15,9) -> rock B (21-24, rows 7-10): HIGH, 25 tiles (x 15, 17, 19)
+  //   rock B (25,9) -> rock C (31-32, rows 8-10): LOW, 28 tiles (x 25, 27, 29)
+  //   rock C (33,9) -> east bank (38,3): HIGH, 19 tiles (x 33, 35, 37)
+  // Each lane has sea between its turns, so none can be cut short. Proved with the play script
+  // (running lane by lane makes it with a second or so to spare; walking gets caught).
+  tide: {
+    start: 'low',
+    clock: { high: 5, low: 5, warn: 2 },
+    creep: 1.2,
+    wait: 0.3,
+    // Caught in a lane: back to the rock (or bank) you set out from.
+    washBack: true,
+    low: [
+    '                                            ',
+    '                                            ',
+    '                                            ',
+    '        qqq              qqq       xxx      ',
+    '        q q    xxx       q q       x        ',
+    '        q q    x x       q q       x        ',
+    '        q q    x x       q q       x        ',
+    '        q q    x x       q q       x        ',
+    '        q q    x x xx    q q       x        ',
+    '       qq q q  x x x     q q qq  x x        ',
+    '          q q    x x       q q   x x        ',
+    '          q q    x x       q q   x x        ',
+    '          q q    x x       q q   x x        ',
+    '          q q    xxx       q q   xxx        ',
+    '          qqq              qqq              ',
+    '                                            ',
+    '                                            ',
+    '                                            ',
+    ],
+  },
+
+  // Where the player starts, in tile coordinates.
+  playerStart: { x: 2, y: 9 },
+
+  // Walking onto a door's tiles takes you to another room; `spawn` is where you arrive.
+  doors: [
+    { x: 0, y: 8, w: 1, h: 2, to: 'wrack_dunes', spawn: { x: 42, y: 9 } },
+    { x: 43, y: 8, w: 1, h: 2, to: 'wrack_bathtub', spawn: { x: 2, y: 9 } },
+  ],
+
+  // Stepping onto these tiles plays a cutscene (a file in src/data/scenes/).
+  cutscenes: [],
+
+  // Things you can press Z on. `text` names a section of this room's text file.
+  textFile: 'interactions/wrack.txt',
+  props: [
+    // (22 Nov 2026, draft) A chest on the east shore, out of the tide's reach.
+    { sprite: 'c5_chest', x: 40, y: 8, text: 'clock_chest', gives: 'tideclock_mints', taken: { sprite: 'c5_chest_open', text: 'chest_empty' } },
+    // Two tide dials (one on each bank), the lit lantern on the rock, a purse, a sign and odds and ends.
+    { sprite: 'tide_dial', x: 5, y: 7, text: 'clock_dial', tideDial: true },
+    { sprite: 'tide_dial', x: 40, y: 6, text: 'clock_dial', tideDial: true },
+    { sprite: 'c5_lantern_post_lit', x: 23, y: 7, text: 'clock_lantern', animation: 'c5_lantern_post_lit', speed: 0.25 },
+    { sprite: 'gold_pouch', x: 23, y: 10, text: 'clock_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'sign', x: 5, y: 10, text: 'clock_sign' },
+    { sprite: 'c5_buoy_yellow', x: 6, y: 13, text: 'landing_buoy' },
+    { sprite: 'c5_net_frame', x: 39, y: 4, text: 'clock_net' },
+    { sprite: 'c5_barrel', x: 40, y: 13, text: 'landing_barrel' },
+    // Dressing (second pass). Stones out in the water, on tiles that are sea at both tides (moved off the
+    // new lanes, 30 Nov 2026).
+    { sprite: 'c5_rocks_weedy', x: 22, y: 3, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 13, y: 13, text: 'shore_rocks' },
+    { sprite: 'c5_rocks_weedy', x: 22, y: 13, text: 'shore_rocks' },
+    { sprite: 'c5_rocks_weedy', x: 31, y: 4, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 31, y: 13, text: 'shore_rocks' },
+    { sprite: 'c5_rock_weedy', x: 36, y: 11, text: 'shore_rocks' },
+    // The west bank: a lantern by the way in, a fire in the grass, the tide's leavings.
+    { sprite: 'c5_lantern_hook', x: 1, y: 7, text: 'shore_lantern' },
+    { sprite: 'c5_drift_fire', x: 3, y: 14, text: 'shore_fire' },
+    { sprite: 'c5_rock_pool', x: 6, y: 2, flat: true, walkable: true },
+    { sprite: 'c5_wrack_line', x: 3, y: 11, flat: true, walkable: true },
+    { sprite: 'c5_marram', x: 2, y: 12, flat: true, walkable: true },
+    { sprite: 'c5_sea_holly', x: 5, y: 14, flat: true, walkable: true },
+    { sprite: 'c5_crab_trail', x: 5, y: 11, flat: true, walkable: true },
+    // The east bank: a broken fence, a fire, a lantern by the way on.
+    { sprite: 'c5_rocks_weedy', x: 41, y: 6, text: 'shore_rocks' },
+    { sprite: 'c5_fence_broken', x: 38, y: 11, text: 'shore_fence' },
+    { sprite: 'c5_drift_fire', x: 42, y: 12, text: 'shore_fire' },
+    { sprite: 'c5_lantern_hook', x: 42, y: 7, text: 'shore_lantern' },
+    { sprite: 'c5_marram', x: 39, y: 7, flat: true, walkable: true },
+    { sprite: 'c5_sea_holly', x: 41, y: 3, flat: true, walkable: true },
+    { sprite: 'c5_rock_pool', x: 39, y: 14, flat: true, walkable: true },
+    // LIFE-PASS-BEGIN (builder 3, 2026-11-14): rock-pool life, shells, kelp, the odds the sea left. Everything here is walkable, so nothing is ever in anyone's way.
+    { sprite: 'gold_pouch', x: 2, y: 2, text: 'sl_pouch_tide', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'c5_oar_stuck', x: 6, y: 12, text: 'sl_oar' },
+    { sprite: 'c5_buoy_yellow', x: 38, y: 9, text: 'sl_float' },
+    { sprite: 'shore_bottle', x: 2, y: 11, text: 'sl_bottle', walkable: true },
+    { sprite: 'c5_barrel', x: 42, y: 2, text: 'sl_barrel' },
+    { sprite: 'c5_lantern_fallen', x: 6, y: 3, text: 'sl_lantern', flat: true, walkable: true },
+    // LIFE-PASS-END
+  ],
+  tileTexts: { '#': 'landing_cliff', W: 'landing_cliff', '~': 'clock_sea', x: 'landing_rock', O: 'landing_rock', F: 'landing_weed' },
+
+  // A moonjelly on the west bank (rows 3 to 6, x 2 to 6), a shellac on the east bank (row 5, x 38 to
+  // 41) and a pinwheel south of it (home 40,12, x 39 to 41, clear of the bathtub door's spawn at 42,9).
+  // None stands on a tile the tide changes or on a rock, and none is near a door or a lane's end. No cutscenes.
+  npcs: [
+    { enemy: 'moonjelly', x: 4, y: 5, patrol: [2, 6], behaviour: 'wander' },
+    { enemy: 'shellac', x: 39, y: 5, patrol: [38, 41], behaviour: 'patrol' },
+    { enemy: 'pinwheel', x: 40, y: 12, patrol: [39, 41], behaviour: 'wander' },
+  ],
+};

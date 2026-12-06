@@ -1,0 +1,44 @@
+# THE STOAT SWEEPER (the swept street, at the first house): long apron, brisk, sweeps while she
+# talks and never once looks up. She knows Ferris. (draft, 22 November 2026)
+
+[first]
+Morning. It's always morning on this step. I sweep it, it's morning. I stop, the ash comes, it's night.
+
+Don't stand on the clean bit, love. I've only just done it.
+
+[first_ves]
+{surprised}She hasn't looked up once.
+
+[repeat]
+Every doorstep, every morning. Doesn't stop the ash. Stops it winning.
+
+[repeat 2]
+Every house on the street has a pot on the sill. Mine's mint. Don't tell Sallow I've let it go woody.
+
+[first after tatter_on_the_barrel]
+That's Ferris. He came up the road a few years back in a lot of other people's coats, and he's been going north ever since. He never gets very far north.
+
+He's harmless. Mostly. Shoo, now. Clean bit.
+
+[first_bramble after tatter_on_the_barrel]
+{worried}...Because of the dragon?
+
+[repeat after tatter_on_the_barrel]
+Shoo. Clean bit.
+
+# (draft, 26 Nov 2026) After the Cinderwyrm: Bramble has come home with Ferris's hat.
+[first after dragon_beaten]
+That's Ferris's hat the little one's got.
+
+He went by this step every Tuesday for years. Going north. Back by tea. I never once looked up to wave him off.
+
+...I'd have looked up, if I'd known. Mind the clean bit, love.
+
+[first_bramble after dragon_beaten]
+{determined}He got there. All the way to the top. I saw him.
+
+[repeat after dragon_beaten]
+I'll leave his end of the street a day or two. He never wiped his feet. It won't look right, clean.
+
+[repeat 2 after dragon_beaten]
+Shoo, now. Clean bit.

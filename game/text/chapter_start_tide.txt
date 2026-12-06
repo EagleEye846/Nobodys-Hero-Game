@@ -1,0 +1,11 @@
+# Between chapters: shown after the Chapter Four ending (credits, end card, the little scene after),
+# before the morning in the Soft Field. (draft)
+
+[title]
+CHAPTER FIVE
+
+[subtitle]
+The Tide Held
+
+[neutral]
+Up in the sunshine, the morning after. Somewhere past the fields, the sea.

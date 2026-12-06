@@ -1,0 +1,383 @@
+# THE SLAG RIVERS (Chapter 6, area 11): the red steps, the crust floes, the cooling gap, the scale ride, the slag
+# falls, the toad flats, the old smelter, the floe maze, the thin crust, the kettle, the hermit's pool, the ladle
+# bridge and the hot road; and the potters' first kiln (a secret). Slow rivers of glowing slag, black banks,
+# the green land's old ironworks.
+# The words for the floes, cooling the slag, the drips, the spills and the scale ride (src/overworld/slagRivers.js)
+# are here too, and this file's words for vents and embers win over emberlands.txt and embers.txt.
+# A section with `_ves` or `_bramble` on the end is what they say after it.
+# Everything here is (draft), 24 November 2026.
+
+[save_point]
+The crystal stands in the heat, glowing faintly.
+Your progress is saved.
+
+[gold_pouch_empty]
+An empty purse, scorched stiff.
+
+# --- The ground ---
+
+[sr_rock]
+Black rock, warm to the touch, like a stove left on low.
+
+[sr_slag]
+Slag: slow, heavy, glowing under a grey crust that cracks as it drifts. Not a thing to put a foot in.
+
+[sr_clinker]
+Lumps of clinker, fused together and gone black. They crunch.
+
+[sr_hot]
+The crust here glows between its plates. Hot ground: across it, not on it.
+
+[sr_cool]
+A flat stone the heat never got into.
+
+[sr_ledge]
+A step of black rock.
+
+# --- Floes, cooling, drips, spills and the ride (slagRivers.js) ---
+
+[floe_first]
+The crust is warm through your boots. Then it's hot.
+(A floe heats up the longer you stand on it. Don't stand about.)
+
+[floe_first_bramble]
+{glee}We're SAILING.
+
+[floe_burn]
+The floe goes soft and orange under you, and you're off it and back on the bank before you've thought about it.
+
+[floe_burn_ves]
+{surprised}Off! Off off off.
+
+[burn_again]
+Too hot. Back you go.
+
+[seam]
+A narrow run of slag between two banks, its crust thinner here than anywhere.
+
+[seam_ves]
+{thinking}It's not much wider than a gutter.
+
+[cool_first]
+Ves sweeps her umbrella down at the slag, hard. The gust rolls across the top of it and the glow goes out under it: the crust sets grey, all the way across.
+It won't stay grey for long.
+
+[cool_first_ves]
+{laughing}It held! ...Go on, then, quick, before it remembers.
+
+[cool_burn]
+The crust under you glows, softens, and you're off it in one jump.
+
+[cool_burn_ves]
+{surprised}Sorry! It doesn't stay. I can't make it stay.
+
+[cool_bramble]
+{plain}Bramble puffs out his cheeks and blows at it as hard as he can. A bit of ash goes up. The slag doesn't notice.
+
+[cool_no_ves]
+The slag glows on, a stride too wide. Nothing you can do about that by yourself.
+
+[cool_ves_away]
+If Ves were here she might do something about it. She isn't.
+
+[drip]
+Slag coming down off the lip of the cliff in a glowing curtain, hissing where it lands on the ledge.
+
+[drip_ves]
+{thinking}It's coming off the edge up there. Like rain off a roof.
+
+[drip_first]
+Ves sweeps the umbrella up at the lip of the cliff. The gust catches the slag as it comes over, sets it there in a grey frill, and the curtain stops.
+For now.
+
+[drip_burn]
+The curtain comes down right where you're standing, and you're back along the ledge, smoking.
+
+[drip_burn_ves]
+{worried}Your hair is fine. Mostly.
+
+[spill_burn]
+The kettle boils over, the runnel fills with slag in a rush, and you're up out of it in one leap, back on dry rock.
+
+[spill_burn_bramble]
+{scared}It's coming DOWN it! Wait for it to stop!
+
+[ride_first]
+The scale tips under the three of you, slides off the bank and goes, faster than anything on that slag has a right to. It answers to your weight: lean, and it swings across the run.
+
+[ride_first_ves]
+{surprised}Hold ON...
+
+[ride_hit]
+One knock too many. The scale splits along its cracks, tips, and the three of you scramble off it onto the rock at the top of the run, singed.
+
+[ride_hit_ves]
+{determined}If I see the next one coming, it's mine.
+
+[ride_crack]
+Something catches the scale with a crack you feel through your boots. A line of orange opens across it. It'll take another, maybe. Not many.
+
+[ride_crack_bramble]
+{scared}It's got a CRACK in it!
+
+[ride_up_first]
+Back up the run, the scale crawls against the stream. Nothing comes off the walls this way.
+
+[ride_done]
+The scale grounds on the bank at the bottom of the run with a long scrape and stops.
+
+[ride_done_bramble]
+{glee}AGAIN!
+
+[ride_done_ves]
+{bored}No.
+
+# --- Vents (emberLands.js reads these from here first) ---
+
+[vent]
+A split in the rock, its lips glowing. Every few breaths a column of heat goes up out of it with a roar.
+
+[vent_ves]
+{thoughtful}Same as the ones below Pim's. It wants holding down.
+
+# --- Embers (embers.js reads these from here first) ---
+
+[brazier_catches]
+The coal goes in, the old coke in it takes, and the fire comes up all at once. Somewhere close by, chains start to move.
+
+# --- The red steps ---
+
+[steps_scale]
+A great black scale lying where it fell, a crust of grey over it. Further down, the slag goes on round it.
+
+[steps_post]
+The post of a fence nobody can remember the rest of, burnt to a black stump.
+
+[steps_sign]
+A tin sign on a post, rusted through: the old road's, once. Most of the letters have gone. What's left says ...WORKS, and points down the hill.
+
+[steps_pouch]
+A purse caught in a crack, the leather gone hard as a shell. There's coin in it.
+
+# --- The crust floes ---
+
+[floe_post]
+An iron post with a ring at the top, worn bright on one side: a ferry used to tie up here.
+
+[island_scale]
+A scale standing on its edge in the middle of the rock, like a headstone. Nobody's written anything on it.
+
+[island_scale_bramble]
+{thinking}Good place to sit if you're a floe.
+
+[island_pouch]
+A purse in the lee of the rock. Somebody waited here for a floe once, long enough to drop it.
+
+# --- The cooling gap ---
+
+[footbridge_stump]
+One end of a footbridge, burnt down to a black stump. It's still smouldering, a hundred years later, very patiently.
+
+[pocket_pouch]
+A purse tucked in a pocket of rock between the channels, where nobody could get at it. Until now.
+
+# --- The scale ride ---
+
+[ride_post]
+An iron post at the head of the run, a chain still made fast to it, the other end gone down into the slag.
+
+[ride_scale_other]
+Another scale, standing against the rock. This one doesn't look like a boat at all.
+
+[ride_pouch]
+A purse at the bottom of the run, where something came down it a long time ago and didn't stop.
+
+# --- The slag falls ---
+
+[falls_scale]
+A scale stood up against the cliff at the end of the ledge, glazed red down one side where the slag has run on it.
+
+[falls_niche_pouch]
+A purse in a niche behind the falls, dry as a biscuit. Someone came behind the curtain and left it, or hid here and forgot it.
+
+# --- The toad flats ---
+
+[toad_rock]
+A toad. A great black toad, sitting on its island, eyes half shut, mouth turned down.
+...It's a rock.
+
+[toad_rock_bramble]
+{surprised}It MOVED.
+
+[toad_rock_ves]
+{bored}It didn't.
+
+[glazed_shards]
+Shards of glazed pot along the bank, every colour: blue, green, yellow, plum. A trail of them, going towards the cliff.
+
+[glazed_shards_ves]
+{thinking}Somebody's been carrying pots along here. And dropping them.
+
+[flats_pouch]
+A purse on an island, left by somebody who hopped here and thought better of hopping on.
+
+# --- The potters' first kiln (secret) ---
+
+[first_kiln]
+A low beehive of stone, built by hand, every stone fitted. The fire went out in it a long time ago. It's still the warmest thing in the cave.
+
+[first_cups]
+A shelf of cups, each a different colour, each with a little mark scratched on its foot: a family's. At the end, one plain cup, never used, and laid beside it a heavy clay-cutter's cleaver, its handle in fresh cord.
+You take the cleaver. The spare cup you leave where it is.
+
+[first_cups_bramble]
+{glee}It's heavy! It's a GOOD heavy!
+
+[first_cups_taken]
+The cups, one for every family, and the spare at the end, waiting for whoever turns up.
+
+[first_pots]
+Pots stacked against the wall, crusted over with a hundred years of dust and still not cracked.
+
+# --- The old smelter ---
+
+[smelter]
+The old furnace, a squat tower of stone with a mouth you could walk into, black inside. A tongue of slag has frozen running out over its sill.
+
+[smelter_ves]
+{thinking}This is where it all came from. The iron. Before.
+
+[smelter_sign]
+The smelter's tin sign, rusted through. Where the rust hasn't got, the painting's still there: a green hill, a wheel, a sky, and a man with a bar of iron on his shoulder, smiling.
+
+[smelter_sign_bramble]
+{thinking}That hill's GREEN.
+
+[smelter_heap]
+Saggars and crocks the works threw out, stacked and fused into one lump by the heat.
+
+[smelter_bricks]
+A stack of firebricks, never used, still in the order they were stacked.
+
+[smelter_pouch]
+A purse in the furnace house's corner, under a fallen brick.
+
+[chalk_arrow]
+A little chalk arrow on a low stone, at the height of a child's hand. It points east.
+
+[chalk_arrow_bramble]
+{smile}This way.
+
+[chalk_words]
+THIS WAY, in chalk, in big uneven capitals. The S is backwards.
+
+[chalk_smiley]
+A smiley face in chalk at the end of the arrows. Nothing after it but the road east.
+
+[chalk_smiley_ves]
+{smile}...She was having a nice day.
+
+# --- The floe maze ---
+
+[boom_post]
+An iron post, and chained to it the end of the old boom, snapped off. The rest of it lay across the pool in a straight line, once, to the post on the far bank.
+
+[boom_post_far]
+The boom's other post, on the far bank, straight across from the first. The chain's gone. The line it lay along hasn't.
+
+[maze_pouch]
+A purse on a knob of rock out in the pool. Somebody threw it, or somebody stood here once.
+
+# --- The thin crust ---
+
+[crust_smoulder]
+A heap of clinker on the bank, smouldering, as it has for a hundred years.
+
+[crust_smoulder_take]
+{plain}Bramble pokes about in the heap and comes out with a coal in his bare hands, grinning.
+
+[crust_brazier]
+An iron fire-basket on three legs, cold, with old coke still in it. Beside it, the post of a chain bridge, its chain wound up.
+
+[crust_brazier_lit]
+The brazier's burning. The chain bridge lies across to the far bank.
+
+[chain_post]
+An iron post with a chain wound round it, going off across the slag to the other post.
+
+[islet_pouch]
+A purse on the islet, on its own. A long way to come for a purse.
+
+# --- The kettle ---
+
+[kettle_mouth]
+The kettle's mouth: a ring of clinker round a pit, and in the pit the slag boiling, heaving, slopping over the lip on a beat like breathing.
+
+[kettle_mouth_bramble]
+{scared}Don't LOOK in it.
+
+# (draft, 27 Nov 2026)
+[kettle_sign]
+A tin sign on a post, rusted through. In big letters gone pale: KEEP OUT OF THE RUNNELS WHEN SHE BOILS. Underneath, smaller, somebody else has added: WAIT TILL SHE'S DONE. THEN GO, AND DON'T STOP.
+
+[kettle_pouch]
+A purse at the foot of the cone, where the runnels empty out.
+
+# --- The hermit's pool ---
+
+[shellback_scale]
+A great black scale standing on its edge in the slag. Two eyes on stalks peep at you over the rim of it, very cross.
+
+[pool_scales]
+Scales in the rock round the pool, every one turned over and looked inside, and put back.
+
+[pool_skin]
+A shed skin lying over the rocks like an old coat. Something's been at the edges. Something with claws.
+
+# --- The ladle bridge ---
+
+[ladle_post]
+An iron post with the smelting chain made fast to it, the chain going off over the gorge with its ladles. Between the ladles, every few strides, an iron ring hangs off the chain.
+
+[ladle_smoulder]
+A heap of clinker on the far bank, still smouldering.
+
+[ladle_smoulder_take]
+{plain}Bramble picks a coal out of the heap and holds it up like a prize.
+
+[windlass]
+A squat brick furnace, cold, under a great iron drum. The chains of the last ladles are wound round the drum. The firebox has coke in it, waiting.
+
+[windlass_lit]
+The windlass furnace is roaring. The last ladles hang level across the slag, a bridge of iron baths.
+
+[pier_pouch]
+A purse at the end of the old pier, where the ladles used to be filled.
+
+# --- The hot road ---
+
+[road_vent_pots]
+A little vent in the rock, and pots set in it to fire, three of them, glazed blue and green and yellow. Somebody put them there this morning.
+
+[road_vent_pots_bramble]
+{surprised}Pots! Somebody's up here!
+
+[road_pots]
+A stack of glazed pots, every colour, waiting to be carried up.
+
+[road_sign]
+A painted sign, fresh: SLAGSIDE. UP. MIND THE POTS.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+In the shelter of the smelter wall, three flat stones, one on another, glazed along one edge where the heat has caught them. Under the lowest, the corner of a sweet wrapper.
+
+[boy_pile_bramble]
+{thinking}The chalk girl didn't draw an arrow to it.
+
+[boy_pile_ves]
+{thoughtful}She never knew it was there. Nobody did.
+
+[boy_pile 2]
+The chalk on the road is a few years old. The glaze on these stones took a great deal longer.

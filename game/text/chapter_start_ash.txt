@@ -1,0 +1,12 @@
+# Between chapters: shown when you set out from Saltcombe for the smoke (saltcombe_sees_you_off: down
+# the sea stair from the quay), before the bare seabed. The chapter is called What Burned (decided 13 November 2026).
+# 23 Nov 2026 (Patrick): the card reads CHAPTER FIVE again, not SIX.
+
+[title]
+CHAPTER FIVE
+
+[subtitle]
+What Burned
+
+[neutral]
+The sea has gone out further than anyone has seen it go. To the north-east, low on the sky, the smoke.

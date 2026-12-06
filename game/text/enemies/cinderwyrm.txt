@@ -1,0 +1,371 @@
+# THE CINDERWYRM: chapter 6's main boss, the black dragon at its cave mouth at
+# the end of the ember lands; the thing that burned the land a hundred years
+# ago. Why is never said. Very old, very tired, still on fire: the fire burns
+# inside its burnt-open ribs. It speaks a word or two at a time, with full
+# stops between, like something that has forgotten how talking goes. It never
+# explains. It calls the hero "small one" and looks at the light. The hero
+# never speaks. Ves and Bramble only say what they can see.
+# Numbers (HP, damage, its four phases) live in src/data/enemies/cinderwyrm.js;
+# the concept is notes/docs/ch6-dragon-draft-2026-11-23.md.
+# It can't be spared: the fire answers every kindness ([no_mercy]).
+#
+# A section with ": coiled" (watching), ": risen" (wings open), ": old" (the old fire) or ": mega" (its last phase, in its wings) after its name is used in that
+# phase instead of the plain one. [phase: ...] sections are what's said as a
+# phase starts: plain ones in the battle panel, "vesper" and "bramble" ones in
+# their boxes, "foe" ones by it in speech bubbles. Lines written together (no
+# blank line between) share a bubble.
+
+# Said in speech bubbles during its entrance, after its title card.
+[boss_intro]
+...Small one.
+
+With a light.
+
+...Again.
+
+[intro]
+Something far too big for the cave comes out of it, and rears up over you. THE CINDERWYRM!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+THE CINDERWYRM sits back and hangs its head over you. It hasn't bothered to open its wings.
+
+Each time it breathes in, the fire inside its ribs burns up brighter, and the bones show black against it.
+
+Its eye is a slit of fire deep in a black socket. It isn't watching you. It's watching the light you carry.
+
+Old scales lie all round it in the ash, each as big as a door. It doesn't seem to notice them fall.
+
+The smoke from its nostrils goes up and up, and the wind takes it away over the hills.
+
+[flavor: risen]
+THE CINDERWYRM's wings stand open over the whole ledge. There's no skin left on them: bone, and a few rags.
+
+The ash on the ledge is lit orange from inside its ribs. So is everything else.
+
+Its tail moves along the floor behind it, slow, like it's thinking about something else.
+
+It breathes in. The ash on the floor slides towards it.
+
+[flavor: old]
+Every seam in THE CINDERWYRM is open now, and the fire shows through: it's burning from the inside.
+
+Its head hangs lower than it did. It lifts it every time, though.
+
+Its heart is loud enough to hear. Bang. Bang. ...Bang.
+
+Bits of it come off as it moves, and go out on the floor.
+
+# Its last phase: far back, its wings wrapped round you.
+[flavor: mega]
+THE CINDERWYRM is on every side of you. That wall is a wing. So is that one.
+
+Its head hangs over you, close enough to count the teeth. You don't.
+
+You are standing inside its ribs. The fire is on both sides of you.
+
+Both of its eyes are slits of fire. Both of them are on the light.
+
+A scale comes off the wing beside you and lands. It's bigger than Bramble.
+
+Each time it breathes, the wings move in a little, and out a little.
+
+# Nearly beaten.
+[flavor: low]
+THE CINDERWYRM's breathing has a rattle in it now.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Small.
+
+Burn.
+
+Light.
+
+I remember.
+
+[taunts: risen]
+Burn.
+
+Ash.
+All of it.
+
+I remember.
+A light.
+
+Small one.
+
+[taunts: old]
+...Burn.
+
+Still.
+Burning.
+
+I remember.
+
+Hhhh.
+
+[taunts: mega]
+Small one.
+Stay.
+
+...Burn.
+
+No further.
+
+Mine.
+
+# Said when it's low on HP, now and then, instead of a taunt.
+[low_hp]
+...
+
+[low_hp: old]
+...Not out.
+Not yet.
+
+...
+
+[low_hp: mega]
+...Not out.
+Not yet.
+
+# One section per TALK option. The names after "talk:" must match the TALK
+# options in src/data/enemies/cinderwyrm.js.
+[talk: Check]
+THE CINDERWYRM - HP 330000
+What burned the land. Very old, and still burning inside. Breath, scales, smoke, its tail; then its wings, its claws and falling cinders; at the last, the fire inside. Nothing you say will reach it.
+Its fire comes too thick to feed on: grazing it gives little SP. Spend it well.
+
+[talk: Lower your light]
+You lower the Fallen Star, point down, so its light is on the floor and not on it.
+
+# (draft) Without the Fallen Star.
+[no sword: talk: Lower your light]
+You turn your light down to the floor, so it's on the stone and not on it.
+
+[talk: Hold out an empty hand]
+You hold out your empty hand, palm up, the way you would to anything you didn't want to fight.
+
+# Any kindness (a TALK, Pacify, a candle, a friend's kind word): the fire
+# answers, not it, in the panel. The first time, all of [no_mercy]; after
+# that, one of [no_mercy_again] (each phase has its own).
+[no_mercy]
+The heat comes off it in a wave and takes the breath out of your mouth before you can use it.
+
+Whatever it was once, nothing gets in through that fire now.
+
+[no_mercy_again]
+It doesn't look at you. It looks at the light.
+
+A breath of fire goes over your head. It wasn't aimed. It didn't need to be.
+
+[no_mercy_again: risen]
+Its wings come down, and the wind takes it all away.
+
+It looks down at you from very high up, and doesn't answer.
+
+[no_mercy_again: old]
+It's past hearing anything over its own fire.
+
+Its heart beats once, hard, and that's the only answer.
+
+[no_mercy_again: mega]
+There's nowhere to hold a hand out to. It's all wing.
+
+It breathes out over you. The answer is the same as before, only closer.
+
+# Said when you try to RUN.
+[no_escape]
+The way back down the ledge is behind you. Its tail is lying right across it.
+
+# What's said as each phase starts (see `beat` in cinderwyrm.js).
+[phase: risen]
+THE CINDERWYRM rears, and roars. Its wings come open over the whole ledge like two dead trees. The sky catches, and the ash comes in on the wind.
+
+[phase: risen foe]
+ENOUGH.
+
+[phase: risen bramble]
+{scared}It had its wings SHUT before?! That was it with its wings SHUT?!
+
+[phase: risen vesper]
+{determined}Stay behind me. ...Both of you. That means you too.
+
+[phase: old]
+THE CINDERWYRM comes down on its claws with all its weight, and the ground splits. The fire in its chest flares, and it splits too, along every seam. It sags. It doesn't fall.
+
+[phase: old foe]
+...Tired.
+Of fire.
+
+[phase: old vesper]
+{sad}...It's burning up. From the inside.
+
+[phase: old bramble]
+{scared}Then it can STOP! It can just STOP!
+
+# Its last phase: it takes off, and comes down again far back with its wings round you.
+[phase: mega]
+THE CINDERWYRM stops sagging. Its wings come down once and it's gone, straight up. Then it comes down again behind everything, bigger than the hill. The sky goes black, and its wings close round you.
+
+[phase: mega foe]
+ALL.
+OF ME.
+
+[phase: mega bramble]
+{scared}That's a WING! Ves, that's all one WING!
+
+[phase: mega vesper]
+{determined}I can see that. ...Stay in the middle. Don't touch the walls.
+
+# Ves's and Bramble's own lines on their turns, by phase.
+[vesper_turn: coiled]
+Ves keeps her umbrella between her and the heat. "It's not even trying." Her turn.
+
+Ves squints up at its eye. "Is it looking at us? ...Don't answer that." Her turn.
+
+Ves looks at the scales on the floor. "It's falling apart. Slowly. Like everything out here." Her turn.
+
+[vesper_turn: risen]
+Ves shouts up at it. "We're not WORTH all that!" Her turn.
+
+Ves pulls Bramble back by his collar. "Behind. ME." Her turn.
+
+Ves's umbrella is smoking at the edges. She doesn't put it down. Her turn.
+
+[vesper_turn: old]
+Ves, quietly: "Nearly. Nearly." Her turn.
+
+Ves can't look away from the cracks. "That must hurt." Her turn.
+
+[vesper_turn: mega]
+Ves has her umbrella up over all three of you. It isn't big enough. "Don't say it." Her turn.
+
+Ves looks up into its mouth, then straight ahead again. "Right. Not doing that twice." Her turn.
+
+[bramble_turn: coiled]
+Bramble is shaking so hard his bell rings. He grabs it to stop it. His turn.
+
+Bramble whispers: "It's SO BIG." Then he stands in front of Ves anyway. His turn.
+
+Bramble looks at Ferris's shield on the floor, and then up, and goes very quiet. His turn.
+
+[bramble_turn: risen]
+Bramble, at the top of his voice: "I'M NOT SCARED OF YOU!" He is. His turn.
+
+Bramble, through his teeth: "My turn. My turn. My turn." His turn.
+
+[bramble_turn: old]
+Bramble holds onto Ferris's hat with both hands. His turn.
+
+Bramble, in a small voice: "Is it nearly over?" His turn.
+
+[bramble_turn: mega]
+Bramble has stopped shouting. He's holding the back of your coat. His turn.
+
+Bramble, very quietly: "It's got us in its HANDS." His turn.
+
+# Its ultimate's line (wyrmStage.js), as the music cuts.
+[finale foe]
+I AM WHAT BURNED.
+
+# THE LAST BLOW (src/battle/wyrmNova.js): inside its chest the fire gets the
+# hero down on one knee. Bramble (on the rope) and Ves (her wind) shout in, big,
+# across the screen: one short line each. Then, when its fire is out, one quiet
+# line each under the picture. The hero says nothing.
+[last_blow: bramble]
+I'VE GOT THE ROPE! I'VE GOT YOU!
+
+[last_blow: vesper]
+You climbed a DRAGON. Don't stop NOW.
+
+[last_blow_after: bramble]
+...Is it out?
+
+[last_blow_after: vesper]
+It's out. Your scarf isn't. Hold still.
+
+# Its last words as it's beaten (before the panel says so).
+[beaten: old foe]
+...The last
+small one...
+
+...had a light...
+like that.
+
+# How the fight ends. The rewards line is added automatically. It doesn't die
+# here: the scene after the battle (dragon_beaten) does the rest.
+[victory]
+THE CINDERWYRM's wings fall open. It comes down out of the sky, slowly, onto the stone, and the fire in its ribs goes out.
+
+# Under GAME OVER, by the phase you fell in.
+[game_over: coiled]
+It didn't even open its wings.
+
+[game_over: risen]
+Everything on the ledge was orange, and then it was ash.
+
+[game_over: old]
+It burned. You burned with it.
+
+[game_over: mega]
+It closed its wings, and that was all.
+
+# The things you do and look at, by phase. The ones that cost HP are what you
+# shouldn't have done.
+[talk: Look at its eye]
+Its eye is a slit of fire in a socket as black as a chimney, and it follows the Fallen Star wherever you move it. Not you. The light.
+
+# (draft) Without the Fallen Star.
+[no sword: talk: Look at its eye]
+Its eye is a slit of fire in a socket as black as a chimney, and it follows your light wherever you go. Not you. The light.
+
+[talk: Look at the scales on the floor]
+They lie all round it like dropped doors, black and dull, the oldest gone grey. Under where each one came off, its hide is pale and bare. Nothing grew back. Nothing out here does.
+
+[talk: Look at its ribs]
+Its chest is burnt right open. You can see its ribs, and behind them the fire, still going. It's very old. It doesn't say how it happened, and it doesn't look like it would.
+
+[talk: Walk up to its head]
+You walk right up to its head, close enough to touch. The heat off it is like an oven door.
+It breathes out, without even opening its eyes, and you are thrown back across the ledge.
+
+[talk: Look up at its wings]
+There's almost nothing left of its wings but the bones, and a few rags of skin hanging off them. You can see the sky straight through. They still lift it.
+
+[talk: Keep low]
+You keep low, under the heat. The air down near the floor is a little cooler, and a little less full of ash.
+
+[talk: Look back at the cave mouth]
+You look back at the cave mouth. It came out of there. It can't have fitted. Its tail still goes back inside.
+
+[talk: Stand in front of Bramble]
+You step in front of Bramble. A moment later he steps in front of you. Ves pulls you both back behind her umbrella. Nobody says anything about it.
+
+[talk: Touch a fallen scale]
+You put your hand on one of the old scales on the floor. It's been lying there a hundred years, and it's still hot enough to take the skin off.
+
+[talk: Look at the cracks]
+Every seam in it has opened. The fire inside is the same as the fire in its ribs, and it isn't coming out: it's burning in there, the way the ground outside burns, slowly, and has done for a hundred years.
+
+[talk: Listen to its heart]
+You can hear its heart from here, over the fire. Bang, bang. Bang, bang. Then a long gap. Then once, hard.
+It's an old heart. It's been doing this a long time.
+
+[talk: Look at Ferris's shield]
+Ferris's shield is in your hand, round and much too big, with somebody else's blue tower on it. The paint has blistered. It's still a shield.
+
+[talk: Hold the light up]
+You hold the Fallen Star up high, so it can see it.
+Its eye goes wide all at once, and the whole sky comes at you.
+
+# (draft) Without the Fallen Star.
+[no sword: talk: Hold the light up]
+You hold your light up high, so it can see it.
+Its eye goes wide all at once, and the whole sky comes at you.
+
+[talk: Look up]
+Its head is right over you, bigger than a hay cart. Both its eyes are slits of fire, like a cat's by a hearth, and nothing this size has ever looked straight at you before.
+
+[talk: Look at the walls]
+The walls are wings. The skin of them is burnt through in holes, the edges still alight, and you can see its fire going along inside. Rags of old skin hang off its arms. One is longer than the chapel banner.

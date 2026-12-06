@@ -1,0 +1,45 @@
+# MR PENNY (the post office, Cinderford): a very old pigeon, the town's postmaster. He has sorted the same
+# letters every morning for a hundred years, "in case". Nobody stayed in Cinderford but him. Kind, precise,
+# a little deaf, sad underneath and won't say so. (draft, 25 November 2026)
+
+[first]
+Post's not in yet. It's never in yet. Still. You sort what you've got.
+
+[first_ves]
+{smile}...How long have you been sorting it?
+
+[repeat]
+Every morning I sort them by street, and every evening I put them back in the pigeonholes. In case.
+
+In case of what? In case, that's all. You don't stop a post office just because nobody comes.
+
+[repeat_bramble]
+{thinking}...That's like Ves and her umbrella.
+
+[repeat 2]
+There's one in the tray I can't deliver. Very big handwriting. A fox, all in coats.
+
+Wouldn't buy a stamp. Said a hero's post goes free. It doesn't. I've told him so in writing, but he left no address.
+
+[repeat_ves 2]
+{bored}...Of course he did.
+
+[repeat 3]
+Mind how you go with those letters. Hearth's a long walk, the way the road goes now. It wasn't, once.
+
+# (draft, 26 Nov 2026) Once the letters have reached Haw in Hearth (the_post_gets_through).
+[first after the_post_gets_through]
+Delivered? All three?
+
+...Well. A hundred years, and not one lost. You may tell them that, in Hearth. Cinderford post gets through.
+
+[first_bramble after the_post_gets_through]
+{glee}There was a BUTTON in one!
+
+[repeat after the_post_gets_through]
+Three fewer to sort of a morning. I shan't know what to do with the time.
+
+[repeat 4]
+The engine? Old No. 2. It came back on its own, the day. It stands out in the fire square.
+
+Some afternoons, about ten to four, I hear its bell. I don't go out and look. You don't, do you. Not when it's the bell.

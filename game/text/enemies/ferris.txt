@@ -1,0 +1,202 @@
+# FERRIS, "the Seventh Hero" (draft, 4 Dec 2026): the young fox in other people's armour, at the mouth
+# of the dragon's cave. Loud, grand, flowery, always a step behind, with a real mean streak, and very
+# frightened under all of it: he has been standing here since morning and hasn't gone in. He wants a
+# witness more than he wants to win. The hero never speaks; Ves is dry with him, Bramble is kind.
+# Numbers and the shape of the fight live in src/data/enemies/ferris.js. It can't be finished: half way,
+# the dragon takes him in the middle of his finishing move.
+#
+# A section with ": seventh" after its name is used in his last phase. [phase: ...] sections are what's
+# said as that phase starts: plain ones in the battle panel, "bramble" ones in his box, "foe" ones by
+# Ferris in speech bubbles. Lines written together (no blank line between) share a bubble.
+
+# Said in speech bubbles during his entrance, after his title card.
+[boss_intro]
+TA-DAA!
+
+Nobody's ever landed that.
+Not first go.
+
+Seventh of seven!
+HAVE AT YOU!
+
+[intro]
+FERRIS, the Seventh Hero, stands between you and the cave!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+FERRIS keeps his back to the cave. He hasn't looked at it once.
+
+His sword has a split in the blade, bound up with wire. It's shaking, a little.
+
+That shield is far too big for him. The tower on it is somebody else's.
+
+His pack clinks. A tea tin, by the sound. Some buttons. Chalk.
+
+FERRIS checks you're still watching.
+
+The dark of the cave breathes out behind him. He pretends it's the wind.
+
+[flavor: spareable]
+FERRIS has let his sword point come down. He's looking at his own feet.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Are you watching?
+WATCH!
+
+This one's got a NAME!
+
+Write this bit down!
+
+Six heroes never managed THIS!
+
+I was here FIRST!
+All morning!
+
+Mine's bigger.
+The shield, I mean.
+
+Finders keepers!
+
+[taunts: seventh]
+BEHOLD!
+
+# Said when he's low on HP, now and then, instead of a taunt.
+[low_hp]
+I'm letting you win.
+A BIT.
+
+That didn't hurt!
+...Much!
+
+# Said when you try to RUN.
+[no_escape]
+FERRIS hops into your way, shield first. "You can't LEAVE! Who'd see?"
+
+# One section per TALK option. The names after "talk:" must match the TALK options in
+# src/data/enemies/ferris.js.
+[talk: Check]
+FERRIS - HP 60000
+The Seventh Hero, he says. Throws his shield, turns out his pack at you, and has a flourish with seven strokes. Hits softly. He has been stood at this cave all morning and hasn't gone in.
+
+[talk: Watch him properly]
+You stop, and watch him properly: the whole stance, the sword, the plume. FERRIS stands a little straighter. Nobody has looked at him this long before.
+
+[talk: Clap]
+You clap. FERRIS bows before he can stop himself, then remembers he's meant to be fighting you.
+
+[talk: Lower your sword]
+You let the Fallen Star's point drop to the stone. FERRIS looks at it, and at his own, and his comes down an inch as well.
+
+# (draft) Without the Fallen Star.
+[no sword: talk: Lower your sword]
+You let your sword's point drop to the stone. FERRIS looks at it, and at his own, and his comes down an inch as well.
+
+[talk: Point at the cave behind him]
+You point past him, at the cave. FERRIS doesn't turn round. "I KNOW it's there," he says. His ears have gone flat.
+
+[talk: Hold out a hand]
+You hold out your empty hand. FERRIS looks at it the way he looked at the helm in the ash: like something that belongs to somebody.
+
+[talk: Step back and make room]
+The three of you step back from the cave together, and leave a space beside you his size. FERRIS looks at the space for a long time.
+
+[talk: Yawn]
+You yawn. FERRIS goes red to the tips of his ears. "I'm putting THAT in the song as well," he says.
+
+# Never used (he can't be beaten or spared: the dragon takes him), but every enemy has them.
+[victory]
+FERRIS is gone.
+
+[pacified]
+FERRIS lowers his sword.
+
+[vesper_talk]
+Ves tells {foe} nobody's going in there to be sung about. {foe} says that's exactly what somebody who wanted the song would say.
+
+Ves asks {foe} how long he's been stood there. {foe} says a hero doesn't keep count. Ves says so, all morning, then.
+
+Ves says the shield suits him. {foe} says thank you. Ves says she didn't say whose it was.
+
+[bramble_talk]
+Bramble tells {foe} that was a REALLY good landing. {foe} says he knows. Then, quieter, he asks if it really was.
+
+Bramble asks {foe} to come and stand over here, by them, where it's less cave. {foe} says a hero doesn't. He takes half a step, all the same.
+
+Bramble says {foe} can be seventh AND not go in. {foe} opens his mouth, and shuts it again.
+
+# His last phase, fought down to half: he announces his finishing move (see `beats` in ferris.js).
+[phase: seventh]
+FERRIS plants his feet. For the first time, his sword has stopped shaking.
+
+[phase: seventh foe]
+ENOUGH warming up!
+
+THE SEVENTH FLOURISH!
+Seven strokes!
+
+Nobody's ever seen
+the seventh.
+
+Not even me.
+WATCH!
+
+[phase: seventh bramble]
+{worried}Ferris. The cave's gone a funny colour. Ferris!
+
+# His last phase, talked half way round: sparing him starts to work.
+[phase: talked]
+FERRIS's sword comes down. An inch. Then all the way, until the point is on the stone.
+
+[phase: talked foe]
+...It's very big.
+The cave.
+
+I've been stood here
+since morning.
+
+Don't TELL anyone that.
+
+[phase: talked bramble]
+{smile}Come on. Come and stand with us. There's room.
+
+[phase: talked foe again]
+...All right.
+ALL RIGHT.
+
+But ONE flourish first.
+A small one.
+
+So it counts.
+
+# What he calls out during his finishing move (src/battle/ferrisStage.js shows these itself): his count,
+# one a stroke, the seventh as the band comes in. Talked round, only the one line.
+[snatch count]
+ONE!
+
+TWO!
+
+THREE!
+
+FOUR!
+
+FIVE!
+
+SIX!
+
+And SEVEN—
+
+[snatch count talked]
+Just the one.
+BEHOLD—
+
+# And what he says once the dark behind him has started to glow, in order. The last is cut off.
+[snatch says]
+...Why's it gone all orange?
+
+Why have all your faces gone—
+
+Wait. That's not...
+that's the wrong...
+
+R—

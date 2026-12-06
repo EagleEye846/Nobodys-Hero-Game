@@ -1,0 +1,77 @@
+# SLURRY PIKE (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/slurry_pike.js.
+
+[intro]
+The grey water humps up, and a long grey shape comes up out of it, dripping, all jaw. Two eyes like wet pebbles find you. A SLURRY PIKE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+SLURRY PIKE sways in its pool like weed in a current. It never stops dripping.
+
+SLURRY PIKE opens its jaw a little, to check the teeth are all still there. They are. There are a lot.
+
+SLURRY PIKE is made of the river. When it moves, a bit of the river moves with it.
+
+SLURRY PIKE stares. It has been waiting under this landing for a long time, and it has nowhere else to be.
+
+Smells of a riverbank in a wet October, and something under that.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+SLURRY PIKE is sagging. Bits of it keep slipping back into the pool.
+
+[flavor: spareable]
+SLURRY PIKE has sunk to its eyes. It blows a slow bubble at you. That seems to be all.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Glp.
+
+...
+
+Snap.
+
+Down
+here.
+
+Blub.
+
+Teeth.
+
+# One section per TALK option.
+[talk: Inspect]
+SLURRY PIKE - HP 13000
+A pike made of grey slurry. Leaps across in long arcs and splashes where it lands, snaps its jaws shut out of a silt cloud, stirs a whirl of ash round you, and comes straight up from under its fin.
+
+[talk: Hold very still]
+You stand very, very still, the way you would on a riverbank with a line out. SLURRY PIKE's eyes go over you twice and slide off. It forgets, for a moment, that you were ever food.
+
+[talk: Offer a ration]
+You hold out a crust on the flat of your hand. SLURRY PIKE takes it so fast you count your fingers afterwards. All there. It looks at you differently now.
+
+[talk: Compliment the teeth]
+You tell SLURRY PIKE they really are very good teeth. It opens its jaw all the way so you can see the back ones too. They go on for a while. It is pleased you asked.
+
+# How the fight ends.
+[victory]
+SLURRY PIKE slumps down into its pool, and the pool goes flat and grey and still. Something small and round is left floating on top.
+
+[pacified]
+SLURRY PIKE sinks back under the slurry without a ripple. You stay well away from the edge for a bit anyway.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} she's seen bigger. She hasn't. {foe} sinks an inch, offended, and stays there.
+
+Ves taps {foe} on the nose with the end of her umbrella, once, firmly, like a cat that's been on the table. {foe} blinks.
+
+Ves asks {foe} what there is to eat in a river of ash. {foe} looks at her for a long time. Ves decides she doesn't want to know.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble crouches at the edge and tells {foe} he once caught a fish THIS big. He holds his hands apart. {foe} is bigger than that. Bramble moves his hands further apart.
+
+Bramble asks {foe} if it's lonely down there. {foe} blows a bubble. Bramble decides that means yes, and that he'll come back and visit. He won't be allowed to.
+
+Bramble pulls a face at {foe}. {foe} pulls one back. It is a much better face.

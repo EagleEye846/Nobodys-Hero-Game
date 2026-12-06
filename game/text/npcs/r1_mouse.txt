@@ -1,0 +1,38 @@
+# R1_MOUSE: Fennel, a mouse in a scarf by her door in the Ruins' entrance hall. A tiny errand of the life pass: her lucky button is lost. (draft)
+
+[first]
+A mouse in a knitted scarf sits outside her tiny door, twisting her paws. She sees you, and freezes, all at once, the way mice do.
+
+"You're very big," she says. "Don't be alarmed. I'm Fennel. I live here. It's the only entrance with a doormat."
+
+[repeat]
+Fennel sits outside her tiny door and watches the corridor. She keeps a very careful eye on the dummy.
+
+[button_ask]
+"I've lost my button," Fennel says, in a rush. "Brass. Round. Shiny. It's my lucky one. I was going to give it to the Hero, for luck, when they came, and then I dropped it, and then... well. Nobody's come, so it's only me who's out a button."
+
+"If you see it, I'd be so grateful. I think it rolled towards the flowers. Everything does."
+
+[button_done]
+You put the button down in front of her. She looks at it for a long moment, then at you, then at it again.
+
+"Oh," says Fennel. "Oh! It's the right one. It's even still shiny."
+
+She gives it a quick, rough polish on her scarf, tucks it into her pocket, and gives you something in return, with both paws: a scarf. It's about as long as your thumb.
+
+"I made it," she says. "It's for when you're cold. Just... the thumb. But it's the thought."
+
+[button_after]
+"It's still shiny," Fennel says, patting her pocket. "Thank you. Mind the dummy."
+
+# (draft) 2026-11-23: the town reacts to the story.
+[first after taper_defeated]
+Fennel is sitting very straight outside her door, with her paws in her lap. She doesn't ask about the button.
+"It's gone cold under the floor," she says. "I never noticed it was warm until it wasn't."
+[repeat after taper_defeated]
+Fennel looks at the corridor, then at you. "I'll keep the doormat out. Just in case somebody wants it."
+[first after taper_spared]
+Fennel is standing on her doormat with her ears up. "Can you hear it? Under the floor?" Somebody, very far off, is humming.
+"It's been years. I thought I'd made it up."
+[repeat after taper_spared]
+"Still humming," says Fennel. "I've stopped pretending I'm not listening."

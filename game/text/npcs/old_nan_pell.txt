@@ -1,0 +1,37 @@
+# OLD NAN PELL (in her chair by the fire at the Banked Fire): the oldest in Hearth, a very old mouse
+# in a shawl, knitting something long and green. She was a little girl when the fire came. She
+# remembers the green, and she remembers the kind man with the lamp who came after (decided 14
+# November 2026: the one Keeper hint in Hearth: friendly, a little wrong, nobody says who he was,
+# never more than this). Her real name is Wren. (draft, 22 November 2026)
+
+[first]
+Sit, dear, sit. Mind the wool. It goes on a bit. It's for the linden in the square, for when it comes back. A scarf for a tree. Don't laugh. Trees get cold.
+
+I was seven when it burned. Seven. I remember the square green, and the fair, and my mother's step, and the smell of the hay. And then I remember the smoke, and after that I remember grey.
+
+[first_bramble]
+{plain}You were littler than me.
+
+[repeat]
+After the fire, a man came up the road. A kind man, with a lamp. Ever so gentle. He sat where you're sitting.
+
+He asked after the boy. Which way the boy had gone. And he thanked us, and he took nothing. Not even soup. I always thought that was strange, in such a kind man. To take nothing.
+
+[repeat_ves]
+{thoughtful}What boy?
+
+[repeat 2]
+Oh, he didn't say, dear. I don't think he thought he needed to.
+
+[repeat 3]
+The pictures on the board, I went round for those. Every house that was left. People had them in drawers. In the bottoms of drawers. I said, put them on the wall. You don't keep a thing like that in a drawer.
+
+[repeat 4]
+Knit one, purl one. I'll finish it when the linden's back. I've been finishing it a long time.
+
+# (draft) After wren_reads (the inn, carrying the tin box's letters): she's read her own letter.
+[first after wren_reads]
+Is the linden still there? I asked it that, when I was seven. Well. It's still there. It's only resting.
+
+[repeat after wren_reads]
+A dog. Fancy. A hundred years and I'd forgotten all about the dog.

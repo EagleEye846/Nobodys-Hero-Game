@@ -1,0 +1,116 @@
+# THE GLASS HOLLOW AND THE SPIRE (chapter 6's star detour, rooms gh_*). Every line here is a draft
+# (23 November 2026). The hero never speaks.
+
+# --- The glass itself (tileTexts) ---
+[glass_wall]
+Glass, thick as a wall, green-black, warm to the touch. Deep inside it, bubbles hang where the sand boiled.
+
+[glass_lump]
+A lump of glass the size of a sheep, smooth as a sucked sweet.
+
+[glass_shelf]
+A shelf where the glass ran down the wall and set. It's just about a step.
+
+[glass_crack]
+The glass has split here, and down in the split the old heat is still glowing, a hundred years on.
+
+[tube_mouth]
+The middle of the spire drops away to a glow, very far down. The hot wind comes up out of it so hard it lifts your hair.
+
+[glass_ash]
+Ash, lying in the hollows of the glass like snow in a footprint.
+
+[glass_shards]
+Blades of glass standing up out of the ground where it ran and set, all leaning the same way. There's amber in some of them, like honey in a jar.
+
+[glass_bulge]
+The glass bulged out of the wall here as it cooled, round and smooth. Something about it looks like a held breath.
+
+[glass_pouch]
+A purse, blown into the corner and half sunk in the glass where it was soft. The coins came out easily enough.
+
+[choked_pouch]
+A purse, under the soft ash. Somebody climbed up here once and lost it. Nobody comes up for a purse.
+
+[gold_pouch_empty]
+An empty purse.
+
+# --- The hollow ---
+[spire_foot]
+A tube of glass as wide as a house, going up out of the hollow and out of sight into the smoke. A hot wind roars up the inside of it: you can hear it through the glass, like the sea in a shell.
+
+[arch_heap]
+Ash, drifted deep against the foot of the glass. The wind coming down off the spire has packed it in like a snowdrift against a door.
+
+[heap]
+A heap of soft grey ash, blown up against whatever stopped it.
+
+[glass_windpost]
+A stick pushed into a crack in the glass, with a rag tied to the top. Somebody put it here to see which way the wind goes. It goes up.
+
+[glass_windpost_reset]
+The rag drops, flutters, and swings round. The wind comes down off the spire, lifts every heap of ash in the place, and lays it all down again where it was.
+The cracks the ash had smothered breathe out and glow.
+
+# --- The first tube ---
+# --- The choked tube ---
+[hatch]
+A disc of glass the size of a door, fallen across the tube and jammed there. Under it, the draught that used to come up the spire has stopped. The air is very still.
+
+[hatch_open]
+The hatch has lifted on the hot draught and tipped up on its edge against the wall. The wind roars up past it.
+
+[spire_brazier]
+An iron fire-basket, very old, on three legs, set right under the hatch. Someone kept a fire here once, to keep the draught going up. It's dead.
+
+[brazier_heap]
+The fire-basket under the hatch is buried in a heap of ash, right over its rim. Nobody's lighting that till the ash is off it.
+
+[glass_split]
+A split low in the glass of the east wall. Outside, the hot wind is getting up and dying down, and every time it gets up it comes whistling in through here and right across the floor.
+
+[pocket_vent]
+A vent in the floor in front of the little pocket, breathing heat up out of the glass every few seconds, regular as a sleeper. The soft ash in the pocket's mouth is just past it.
+
+[spire_brazier_lit]
+The basket burns, and the heat goes straight up the tube in a shiver, under the hatch.
+
+[spire_brazier_catches]
+Bramble tips the ember in. A thread of smoke, a little flame, then the whole basket catches with a soft whump, and the draught goes up the tube with a sound like a big breath in.
+
+[pocket_drift]
+Soft ash, packed into a gap in the wall. Through it comes heat, and a red glow, and the smell of a hot stove. The hole you'd make would be small.
+
+[pocket_dig]
+{proud}Through! There's a FIRE in there. On the floor. Just sitting there being a fire.
+
+[pocket_smoulder]
+The floor of the little pocket is hot, and lumps of clinker glow on it, a hundred years on.
+
+[pocket_smoulder_take]
+{plain}Bramble picks a coal out of the hot clinker in his bare hands.
+
+{grin}Got one. It's only warm.
+
+[soft_mound]
+A low soft mound of ash. Everything else in here is packed hard.
+
+# --- The quiet bulb ---
+[bulb_window]
+A round pane where the glass ran clear. Through it: the sky over the smoke, and riding the wind in it, a kite. It has a face.
+
+# --- The lip ---
+[lip_rim]
+A lip of glass round the spire's mouth, waist high, rippled like poured toffee. Far up, the kite rides the hot wind, too high to reach, tugging at nothing.
+
+# --- The First Tube, rebuilt (29 Nov 2026) ---
+
+[glass_face]
+A sheer face of fused glass, ringed where it ran as it cooled. Somebody hammered iron rings into it, a long time ago.
+
+[molten_glass]
+Glass that never cooled, a crust over fire, glowing at the joins. Don't stand on it.
+
+[cool_slab]
+A grey stone sitting in the molten glass, cool enough to stand on: the only cool thing on the ledge.
+

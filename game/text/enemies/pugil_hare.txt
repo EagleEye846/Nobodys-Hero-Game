@@ -1,0 +1,70 @@
+# PUGIL HARE (draft, 24 November 2026)
+# An ash-grey hare of the High Downs, up on its hind legs with red rag bound round its paws. Hares box
+# in the spring; this one has boxed every spring for a hundred springs and never lost. Numbers live in
+# src/data/enemies/pugil_hare.js.
+
+[intro]
+An ash-grey hare sits up on its haunches, looks you up and down, and puts up its paws. A PUGIL HARE!
+
+[flavor]
+PUGIL HARE bobs on its toes. Its ears are straight up. So is its guard.
+
+PUGIL HARE jabs at the air, once, twice, and nods as if the air has learned its lesson.
+
+There's a scar across PUGIL HARE's nose. It wears it like a medal.
+
+PUGIL HARE wipes its nose on the back of a wrapped paw and puts the paw straight back up.
+
+Smells of turf and a hard day's work.
+
+[flavor: low]
+PUGIL HARE is breathing hard. It keeps its paws up anyway.
+
+[flavor: spareable]
+PUGIL HARE has dropped its guard. It looks at you the way one fighter looks at another.
+
+[taunts]
+Hup.
+
+Come on.
+
+Guard UP.
+
+Hff!
+
+One-two.
+
+Again.
+
+[talk: Inspect]
+PUGIL HARE - HP 33200
+A hare that boxes. Jabs in from both sides of the box, kicks ash up off the floor, leaps across in a zig-zag, and throws its ears (they come back). Watch the marks at the walls.
+
+[talk: Touch paws]
+You hold out a fist, slowly. PUGIL HARE looks at it a long while, then touches it with one wrapped paw. That's respect, that is.
+
+[talk: Raise your fists]
+You put your fists up. PUGIL HARE's eyes light up. Somebody's finally taking this seriously.
+
+[talk: Throw in the towel]
+You wave your hand in the air like a towel. PUGIL HARE stops, looks round for a referee, and finding none, accepts.
+
+[victory]
+PUGIL HARE sits down hard, ears flat, and lies down in the turf. In the corner where it was standing there's an orange, cut into slices.
+
+[pacified]
+PUGIL HARE touches paws with you, gravely, and hops away over the down to wait for next spring.
+
+[vesper_talk]
+Ves counts {foe} out loud, slowly, like a referee. {foe} gets up at nine every time, out of pride.
+
+Ves tells {foe} its footwork is sloppy. {foe} is offended. It has never been told. It does better footwork at once.
+
+Ves holds out the end of her umbrella. {foe} spars with it. Ves wins on points. {foe} disputes this.
+
+[bramble_talk]
+Bramble puts up his fists, then thinks better of it and puts up Ves's instead.
+
+Bramble asks {foe} to teach him to box. {foe} shows him the guard. Bramble holds it for nearly a second.
+
+Bramble tells {foe} his gran could punch a hole in a loaf. {foe} is impressed. So is Bramble, still.

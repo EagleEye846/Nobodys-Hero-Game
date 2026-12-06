@@ -1,0 +1,82 @@
+# SCORCHED PEATSTACK (draft, 25 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/peatstack.js.
+
+[intro]
+A stack of peat turfs stands up on two of them. Light is coming out of every gap. It has been fed for a hundred years. A SCORCHED PEATSTACK!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+SCORCHED PEATSTACK glows redder when it moves. The air around it ripples.
+
+SCORCHED PEATSTACK straightens a turf that was perfectly straight already.
+
+SCORCHED PEATSTACK smoulders at you. It has had a lot of practice.
+
+A glow goes round the cracks in SCORCHED PEATSTACK, slow, like breathing.
+
+SCORCHED PEATSTACK is keeping the fire in. It has not been told who for.
+
+Smells of a cottage kitchen, a kettle on, somebody's boots by the door.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+SCORCHED PEATSTACK is leaning badly. It is still smouldering, out of sheer stubbornness.
+
+[flavor: spareable]
+SCORCHED PEATSTACK has settled. One thin, tidy thread of smoke goes straight up from it.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Hmph.
+
+Mind
+the step.
+
+Wipe
+your feet.
+
+...fff.
+
+Not
+going out.
+
+Shut
+the door.
+
+# One section per TALK option.
+[talk: Inspect]
+SCORCHED PEATSTACK - HP 52500
+A peat stack that has smouldered since the heath burned. Drops turfs that stack up where they land, blows smoke rings, cracks the ground open and throws sparks. Go through the rings' holes.
+
+[talk: Admire the stacking]
+You walk all the way round SCORCHED PEATSTACK, looking at how the turfs are laid, and nod. SCORCHED PEATSTACK pretends not to notice. It stands up a little straighter, so as to show the third course off.
+
+[talk: Ask for a light]
+You hold out a twig. SCORCHED PEATSTACK looks at it, and at you, and then very grudgingly lifts its top turf so you can light it. Nobody has asked it for anything in a hundred years.
+
+[talk: Warm your hands]
+You hold your hands out to SCORCHED PEATSTACK as you would to a hearth. It glows a little brighter in all its cracks. It does not say it is pleased. It is.
+
+# How the fight ends.
+[victory]
+SCORCHED PEATSTACK slumps. Its courses slide off one another, and the glow in the cracks goes out at last. In the warm heart of it there is a bannock, baked.
+
+[pacified]
+SCORCHED PEATSTACK settles itself, sends up one tidy thread of smoke, and stumps off along the path, keeping the fire in for somebody, the way it always has.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} her mum used to bank the fire every night with three turfs, just so, and it never once went out. {foe} goes quiet. It seems to think her mum knew what she was doing.
+
+Ves points out a turf on {foe} that's in crooked. {foe} straightens it at once. Ves says much better. They understand each other.
+
+Ves warms her hands at {foe} and says it's warmer than anything else on this road. She doesn't say it nicely. {foe} glows anyway.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if he can toast something on it. He doesn't have anything to toast. He asks anyway. {foe} lifts its top turf for him, in case he finds something.
+
+Bramble tells {foe} there was a peat stack just like it by his back door at home, only less on fire. {foe} would like to know where home is. Bramble says miles away. {foe} sags a little.
+
+Bramble knocks on {foe}, politely, the way you knock on a door. Nobody's knocked in a hundred years. {foe} doesn't know whether to answer.

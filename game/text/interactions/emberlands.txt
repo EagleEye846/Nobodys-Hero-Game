@@ -1,0 +1,384 @@
+# THE EMBER LANDS (Chapter 6, area 5): the ash line, the scale field, the glowing flats, the bellows,
+# Pim's hollow, the wind bridge, the claw stair, the chalk scale and the cave mouth. Black ground,
+# hot ground, vents, the wind up the chasm, old scales as big as doors, and the cave.
+# The words for hot ground, vents and the wind (src/overworld/emberLands.js) are here too, and the
+# room's own words for the ember (a section here wins over text/interactions/embers.txt).
+# A section with `_ves` or `_bramble` on the end is what they say after it (Bramble first).
+# Everything here is (draft), 23 November 2026.
+
+[save_point]
+The crystal stands in the warm, glowing faintly. Even the light it gives off looks hot.
+Your progress is saved.
+
+[gold_pouch_empty]
+An empty purse, scorched stiff.
+
+# --- Hot ground, vents and the wind (emberLands.js) ---
+
+[hot_burn]
+The crust gives under your boots and the heat comes straight up through the soles. You don't think about it: you're back on cool ground before you know you've jumped.
+(It's too hot to walk on for more than a step or two, and it burns you: you lose some HP. Running, you'd get further.)
+
+[hot_burn_again]
+Too hot. Back you go, singed.
+
+[hot_burn_again_bramble]
+{worried}Your BOOTS are smoking!
+
+[hot_bramble]
+{plain}Bramble walks out onto the glowing ground and stands there, rocking on his heels.
+
+{glee}It's only warm! It's like a bath!
+
+[hot_bramble_ves]
+{surprised}Bramble. Your feet.
+
+[hot_bramble_bramble]
+{grin}They're fine! Look! ...Don't tell Mum.
+
+[vent]
+A split in the black ground, its lips glowing. Every few breaths a column of heat goes up out of it with a roar, hot enough to make the air ripple.
+
+[vent_ves]
+{thoughtful}It's breathing out. Like an oven when you open the door.
+
+[vent_burn]
+You walk into the heat coming off the vent, and it shoves you straight back out again, eyebrows first.
+
+[vent_burn_ves]
+{surprised}Are you all right? You've gone a bit pink.
+
+[vent_first_gust]
+Ves snaps her umbrella open at the vent and sweeps it down hard. The gust flattens the heat back into the ground, and it lies there, sulking, smoking a little.
+It won't stay down for long.
+
+[vent_first_gust_ves]
+{laughing}Ha! Sit. ...Go on, then, quick, before it remembers.
+
+[vent_bramble]
+{plain}Bramble puffs out his cheeks and blows at it as hard as he can. The vent doesn't notice.
+
+[vent_no_ves]
+The heat comes up out of it in a solid wall. Nothing you can do about that by yourself.
+
+[vent_ves_away]
+Ves is somewhere else just now, and so is her umbrella.
+
+[wind_nearly_out]
+{plain}The wind comes up out of the chasm, hard, and the ember goes almost black in Bramble's hands.
+
+{scared}Nonono. Come ON.
+{plain}It comes back, just: a red spark the size of a pea.
+
+[wind_nearly_out_ves]
+{worried}Next time, stop when you hear it coming. I'll keep it off.
+
+# --- The ground everywhere ---
+
+[el_rock]
+Black rock that stands in columns, as if somebody had stacked it. It's warm to the touch.
+
+[el_boulder]
+A boulder of black rock. The side facing the glow is warmer than the other.
+
+[el_ledge]
+A step of the black rock, about chest high. You could get up with a jump.
+
+[el_crack]
+A crack in the ground, glowing. Everywhere else the cracks are the fire's way out. Out here, the ground is the fire.
+
+[el_hot]
+Ground like a loaf's crust, with fire showing in the joints of it. It isn't hot like a hearth. It's hot like the inside of one.
+
+[el_cool]
+A flat slab of grey stone the heat never got into. Cool enough to stand on, which out here is cool enough.
+
+[el_chasm]
+The ground just stops, and goes down a long way to a red glow. The warm air comes up out of it in your face.
+
+[el_clinker]
+Lumps of cinder fused together, like the bottom of a stove nobody ever cleaned.
+
+[el_grey]
+The grey ash, the last of it. It lies thinner here, and at its edge it gives out altogether.
+
+[el_bridge]
+Stones fitted together across the drop, each one cut to lean on the next. Whoever built it built it to last, and it has.
+
+# --- 1. THE ASH LINE ---
+
+[pointing_tree]
+A dead tree on the rise, with every one of its branches swept the same way, east, by a hundred years of the same wind. It looks as if it's pointing.
+
+[pointing_tree_bramble]
+{thinking}What's it pointing AT?
+
+[pointing_tree_ves]
+{bored}Wherever the wind's going. Which is where we're going. I'm not taking that as a good sign.
+
+# (draft, 27 Nov 2026)
+[ash_line_edge]
+Here the grey stops, all along a line, as neat as a hem. On one side, ash. On the other, black ground, and warm.
+
+[line_pouch]
+A purse at the foot of the rise, tucked out of the wind.
+
+[ox_bones]
+The bones of an ox, long ago, lying in the grey just short of where it stops. Its yoke is still on its neck.
+
+[ox_bones_bramble]
+{worried}It didn't want to go any further either.
+
+[wheel]
+A cart wheel, iron-rimmed, half sunk in the ash. The cart isn't with it. Nor is whoever drove it.
+
+# --- 2. THE SCALE FIELD ---
+
+[scale_door]
+It stands up out of the ground taller than any of you, black, rounded at the top like a door, with ridges across it like the grain of wood. In the middle, a knot, rubbed shiny.
+Knock on it, and it rings like a bell under a blanket. Something that rings like that isn't stone.
+
+[scale_door after the_scales]
+The great scale, standing by the road. Up close, at the edge of it, there's a sheen like oil on water: not red, not gold, something hot in between. It's the only colour in the field.
+
+[scale_door_bramble]
+{worried}I knocked on it. I said "hello". I'm never telling anyone that.
+
+[scale]
+A black scale as big as a door, lying flat in the dust where it fell. There's dust in the hollow of it, the way rain collects in a dish.
+
+[scale_ves]
+{thoughtful}They're all lying the same way. As if something came through and they dropped off it as it went.
+
+[scale_standing]
+A scale stuck on its edge in the ground, leaning a little. A crack runs up it. Whatever cracked it hit very hard.
+
+[leanto]
+Somebody has propped a scale up on a stone to make a little roof, and stacked flat stones under it to keep the floor dry. A shelter for one, from the heat.
+
+[leanto_pouch]
+A purse, kept in the dry under the propped scale. Whoever made the shelter never came back for it.
+
+# --- 3. THE GLOWING FLATS ---
+
+[chimney]
+A stack of the black columns standing on its own in the middle of the fire, smoke coming off the top of it. The island of stone round its foot is the only cool place for a long way.
+
+[chimney_bramble]
+{glee}It's like a chimney with no house!
+
+[chimney_ves]
+{smile}Every house out here's been the other way round.
+
+# (draft, 27 Nov 2026)
+[flats_lip]
+The shelf ends in a lip of black glass. Below it the whole floor of the bowl glows, wall to wall, with here and there a grey stone sitting in the fire.
+
+[flats_pouch]
+A purse on a stone in the fire, out where only somebody quick would ever get to it.
+
+[bramble_pouch]
+A purse on a stone out in the middle of the fire. Bramble brings it back, puffing. "That was the EASIEST thing I've ever done."
+
+# --- 4. THE BELLOWS ---
+
+[gully_split]
+The gully's floor splits down its length, and in the split the rock glows, getting brighter and dimmer, slow, like something breathing. The vents come off it on either side.
+
+[gully_split_ves]
+{bored}It's breathing. Of course it's breathing. Everything else out here has been alive.
+
+[bellows_pouch]
+A purse wedged at the back of the bay, where the heat goes past outside.
+
+# --- 5. PIM'S HOLLOW ---
+
+# (draft, 23 Nov 2026) Highflyer's third bow, in the Bellows.
+[vent_bow]
+Caught on a spur of rock by the vents, flapping up and down on their hot breath: a strip of blue-check cotton, knotted into a bow.
+
+[vent_bow_bramble]
+{grin}It's waving at us.
+
+# (draft, 23 Nov 2026) The cleft at the back of the hollow: the way to the glass hollow (the star detour).
+[cleft_mound]
+Soft ash, drifted into a split in the back of the hollow. Warm air breathes out through it, smelling of a struck match and something sweet, like sugar burnt in a pan. Far in, something gleams green.
+
+[cleft_dig]
+{glee}There's a WAY in there! It's all shiny! It's like the inside of a bottle!
+
+# (draft, 28 Nov 2026) The same split before Bramble feels the draught (the kite's trail, kiteTrail.js): nothing to see.
+[cleft_ash]
+Ash has drifted into a crack at the back of the hollow and packed in hard. It's only a crack.
+
+# (draft, 28 Nov 2026) The fire-watchers' sighting post at the head of the Bellows, after its first look (kite_clue_glint).
+[sight_post]
+The old fire-watchers' sighting post. Through the ring: black rocks, smoke, and far off, the needle of green glass standing up into it.
+
+[cleft_dug]
+A split in the rock, dug clear, just wide enough to go through sideways. Warm air comes out of it, and a green gleam.
+
+[hut]
+A wall of flat stones stacked dry, a curtain of sacking for a door, and for a roof one great black scale, laid over and weighted with a rock. A board by the door says PIM. TRADES.
+
+[hut_ves]
+{smile}That's clever. That's a properly clever roof.
+
+[tomato]
+A tomato plant in a pot, tied to a stick, taller than Bramble and heavy with fruit. It's green. It's so green it looks painted.
+
+[tomato_bramble]
+{glee}It's the GREENEST thing I've EVER seen!
+
+[tomato_ves]
+{surprised}...It's warm. The leaves are warm. It likes it here.
+
+[kettle]
+A kettle sitting on three stones over its own little vent, which keeps it just short of the boil all day and all night.
+
+[pims_scales]
+Scales off the field, cleaned and stacked. A label tied to one says: ROOF. GOOD. ASK.
+
+# --- 6. THE WIND BRIDGE ---
+
+[smoulder]
+A heap of clinker with the fire still alive in it, glowing between the lumps.
+
+[smoulder_take]
+{plain}Bramble reaches into the heap and picks out a coal.
+
+{grin}Got one!
+
+[beacon]
+An iron fire-basket on a pillar by the gate, full of dead ash. Under it, letters cut in the stone: FIRE FOR THE WAY.
+
+[beacon_ves]
+{thoughtful}Somebody wanted fire before they'd let anyone through. Somebody who didn't have any, maybe.
+
+[beacon_lit]
+The beacon burns, high and bright, and the wind up the chasm makes it roar.
+
+[fire_gate]
+A grille of black iron between two posts of fitted stone, set across the way north. There's no lock on it. There's no handle either.
+
+[fire_gate_open]
+Somewhere in the posts a chain runs, and the grille goes up into the beam over the gate with a long iron groan.
+
+[pier_pouch]
+A purse at the end of the old pier, on the pillar out in the drop. The wind hasn't managed to take it.
+
+# --- 7. THE CLAW STAIR ---
+
+[far_smoulder]
+Far out across the fire, on an island of cool stone, a heap of clinker still burning. There's no running that far.
+
+[far_smoulder_bramble]
+{thinking}...I could go. It doesn't hurt me. You saw.
+
+[far_smoulder_take]
+{plain}Bramble crouches on the island and picks a coal out of the heap, and holds it up for you to see across all that fire.
+
+[claw_marks]
+Three great scores gouged down the rock, each one wider than your hand and deeper than your arm. The edges of them have turned to glass.
+
+[claw_marks_bramble]
+{scared}...Ves. Ves, those are claws.
+
+[claw_marks_ves]
+{worried}I know. Keep walking.
+
+[stair_pouch]
+A purse at the end of the terrace, where the ledge runs out.
+
+[shed_skin]
+Caught across the gap between two rocks, a sheet of something grey and papery, patterned all over with the shapes of scales. It's a skin. Something shed it here, the way a snake does, and went on without it.
+
+[shed_skin_bramble]
+{worried}It's like a snake's old coat. ...A really, really big snake.
+
+[shed_skin_ves]
+{bored}It's dry as paper. It would go up in a second.
+
+[shed_skin_catches]
+Bramble holds the coal to the edge of it. It catches at once, and the fire runs across the whole sheet in a breath, and the gap is open, and the ash of it blows away up the mountain.
+
+# --- 8. THE CHALK SCALE ---
+
+[chalk_scale]
+A scale stood up against the rock, and on its face, in chalk: a small figure in a cape, in front. Five more behind her, fainter, as if drawn lightly on purpose. And ahead of them all, a big dark scribble, gone over and over, with a mouth.
+
+[chalk_scale 2]
+It's the same hand as the drawing under the leaning slab at the last fire. She's drawn herself with one arm out, towards it.
+
+[chalk_nub]
+A stub of chalk lying at the foot of the scale, worn down until there was nothing left to hold.
+
+[rockfall]
+The old way south-west, choked with fallen rock. Beyond the top of the pile, the path goes on. Somewhere else, for another day.
+
+# --- 9. THE CAVE MOUTH ---
+
+[cave_mouth]
+A great arch of black rock, and in it the dark, going back further than the light can follow. Far in, there's a light, coming and going, slowly. Like something breathing on a fire.
+
+[cave_mouth_bramble]
+{scared}I don't want to look at it. I'm looking at it.
+
+[cave_mouth_ves]
+{worried}...Stay together. All of us.
+
+[glass]
+The ground here has run like wax and set again as black glass, in long streaks, with amber caught in them like coals in a grate. Something did this with its breath.
+
+# (draft, 23 Nov 2026) The bolder life pass: the big new pieces you can look at (src/data/art/ch6Life.js).
+[cl6_basalt]
+Stubs of black rock, six-sided, like the ends of enormous pencils. Whatever made them made them very neatly.
+
+[cl6_basalt_bramble]
+{thinking}Like somebody stacked a giant's honeycomb.
+
+[cl6_fumarole]
+A little cone of crusted rock, yellow round its lip, breathing out a thread of smoke. It smells of struck matches.
+
+[cl6_fumarole_ves]
+{bored}Charming.
+
+[cl6_fumarole_cave]
+A little cone of rock by the way in, smoking. Here the smoke doesn't rise. It leans, all of it, towards the cave.
+
+# (draft, 27 Nov 2026) The Cinderwyrm fight has no running away (dragon_wakes).
+# (draft, 4 Dec 2026) Trying to RUN from Ferris's fight at the cave mouth.
+[ferris_no_run]
+Ferris hops into your way, shield first. "You can't LEAVE! Who'd see?"
+
+[wyrm_no_run]
+Bramble is standing between you and it, and he isn't moving. Neither are you.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+Three flat black stones off the path, one on another, warm to the touch. Under the lowest, the corner of a sweet wrapper, gone brown with the heat.
+
+[boy_pile_bramble]
+{surprised}It didn't burn!
+
+[boy_pile_ves]
+{smile}Stubborn sort of sweet paper. I like it.
+
+[boy_pile 2]
+Whoever built the hut built it a little to one side. The pile has the better spot.
+
+# (draft, 4 Dec 2026) The last of the boy's piles, on the way up to the cave: three stones, and nothing under them.
+[last_pile]
+Three flat stones at the foot of the last climb, one on another.
+
+You look under the lowest. There's nothing under it.
+
+[last_pile_bramble]
+{worried}No sweet paper.
+
+[last_pile_ves]
+{thoughtful}...No.
+
+[last_pile 2]
+Three stones. Past them the path goes up to the cave, and there is nothing else on it.

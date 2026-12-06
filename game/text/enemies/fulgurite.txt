@@ -1,0 +1,80 @@
+# FULGURITE (draft, 29 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/fulgurite.js.
+
+[intro]
+You brush one of the glass forks in passing. The whole tangle goes TING, and two eyes snap open in the middle of it. A FULGURITE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+FULGURITE is still ringing from when you brushed it. It may ring for some time.
+
+A bead of light runs down FULGURITE's forks to the floor, and back up, and down again. It does that when it's nervous. It is always nervous.
+
+FULGURITE is listening for thunder. There hasn't been any for a hundred years. It is still listening.
+
+FULGURITE stands on the tips of its own forks, like a chandelier that has been put down somewhere and forgotten.
+
+Smells of a struck match, and of the beach a long time ago.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+FULGURITE has a crack running down one fork. It is trying very hard not to look at it.
+
+[flavor: spareable]
+FULGURITE has stopped ringing. The quiet seems to surprise it more than anything.
+
+# Said in a speech bubble before each attack.
+[taunts]
+TING!
+
+Don't
+touch!
+
+Was that
+thunder?
+
+...still
+ringing.
+
+Tinnnng.
+
+I'm
+FINE.
+
+# One section per TALK option.
+[talk: Inspect]
+FULGURITE - HP 56400
+Lightning that ran to glass when the star came down. Runs cracks across the box, sprays slivers, rings out notes in rings with a gap in them, and strikes down in a bolt. Watch where it blinks.
+
+[talk: Hum a low note]
+You hum the lowest note you can, long and steady. FULGURITE's ringing wavers, finds your note, and settles on it. For a moment you are both humming the same thing. It seems to find this very calming.
+
+[talk: Hold it still]
+You put a hand flat on the nearest fork, very gently, the way you'd stop a glass ringing at a table. The ringing stops. FULGURITE's eyes go wide, then half shut. Nobody has ever thought to do that.
+
+[talk: Show it the clear sky]
+You point up at the sky over the hollow, which is clear, and shake your head: no storm. FULGURITE looks up for a long time. A hundred years. It had sort of thought somebody would have mentioned.
+
+# How the fight ends.
+[victory]
+FULGURITE rings one last high note, and the crack runs right through it. It comes down in pieces, gently, like a chandelier that has decided to sit down.
+
+[pacified]
+FULGURITE lets out a long, low hum, the calmest note it knows, and settles down on its forks with its eyes shut. It doesn't jump when the wind blows. That's new.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} she was frightened of thunder once, when she was small, and got over it by getting bigger than it. {foe} looks at how big it is. It is quite big. Ves says then it has no excuse.
+
+Ves taps {foe} once with the tip of her umbrella, to see. It goes TING. She does not do it again, but she does look pleased.
+
+Ves tells {foe} to stop jumping at every little thing. {foe} jumps. Ves says, fine, every big thing then.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble asks {foe} if it was really lightning. {foe} rings yes. Bramble says that is the best thing anyone has ever been, and he means it.
+
+Bramble runs a stick along {foe}'s forks like railings. It plays a tune. {foe} is horrified, and then, a bit, proud.
+
+Bramble tells {foe} that when there's thunder he hides under the table, and that it can come under too if there's ever any. {foe} doesn't fit under a table. It is touched all the same.

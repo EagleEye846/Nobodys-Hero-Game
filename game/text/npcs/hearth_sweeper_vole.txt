@@ -1,0 +1,19 @@
+# THE VOLE SWEEPER (the swept street): a vole in a yellow kerchief and a red coat, sweeping. Chatty,
+# a bit of a gossip, cheerful in a stubborn way. (draft, 22 November 2026)
+
+[first]
+Visitors! We don't get visitors. We get ash, and the odd peddler, and Ferris. You're not Ferris, are you?
+
+No. You've got a real sword. He'd be ever so cross.
+
+[repeat]
+They all went, you know. Most of the town. After. Went south, went to the coast, went anywhere that wasn't grey. My gran said, I'm not going anywhere, this is my step. So here's the step.
+
+[repeat_bramble]
+{proud}My grandad says that about his chair.
+
+[repeat 2]
+There's not many of us. Fewer every winter. But every house that's got somebody in it has its step done, and every house that hasn't, somebody does it anyway.
+
+[repeat 3]
+Sweep, sweep. You get a rhythm. You could hum to it, if you were the humming kind. I'm the humming kind.

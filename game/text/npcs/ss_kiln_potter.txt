@@ -1,0 +1,13 @@
+# A POTTER at the big kiln (ss_kiln_terrace), stoking. (draft, 24 November 2026)
+
+[first]
+The whole village fires in here together. Your pot, my pot, her pot, all in, door shut, wait. It's the waiting that's the hard bit.
+
+[repeat]
+Every pot has a thumbprint in the foot. That's how you know which is yours. If you lose your thumb you have to start again.
+
+[repeat_ves]
+{thinking}Has that happened?
+
+[repeat 2]
+Once. He uses his other thumb now.

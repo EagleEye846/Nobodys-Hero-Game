@@ -1,0 +1,43 @@
+# EMBERS AND HEAT (Chapter 6, src/overworld/embers.js): the words for carrying fire, used in every room
+# that has a smouldering stump, a brazier or dead brambles (a room's own text file can say any of these
+# its own way). Bramble carries the ember: he doesn't feel the heat (only a joke: he always got the bread out of his
+# mum's oven. Never build on it, 23 Nov 2026). (draft)
+
+[ember_take]
+{plain}Bramble reaches in and comes out with an ember in his cupped hands, glowing.
+
+[ember_warmed]
+{plain}Bramble holds the ember to the fire till it glows again.
+
+[ember_out]
+{plain}The ember has gone grey in Bramble's hands. It's only a cinder now. (It stays warm as long as he stays by a fire.)
+
+[ember_no_bramble]
+It's dead and dry. A spark would do it. You haven't got a spark.
+
+[ember_bramble_away]
+Bramble's got the fire, and Bramble's somewhere else just now.
+
+[ember_too_far]
+Bramble holds the ember out at arm's length. It isn't quite long enough. He needs to be right by it.
+
+[stump_no_bramble]
+It's still burning in there, a hundred years on. Nobody here could carry that.
+
+[brazier]
+An iron fire-basket on a post, full of old grey ash. Nobody has lit it in a long time.
+
+[brazier_lit]
+The basket burns, crackling, and the warmth comes off it in waves.
+
+[brazier_catches]
+Bramble tips the ember in. A thread of smoke, a small flame, and then the whole basket catches with a soft whump.
+
+[dead_brambles]
+A tangle of dead brambles, black and dry as paper. The thorns are still sharp.
+
+[dead_brambles_catches]
+Bramble pokes the ember into the brambles. They catch at once and the fire runs along them, crackling.
+
+[brambles_catch]
+Bramble pokes the ember into it. It catches at once.

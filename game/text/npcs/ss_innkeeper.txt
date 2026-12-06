@@ -1,0 +1,16 @@
+# KAOLIN (behind the counter of the Glaze House, ss_glaze_house): a salamander potter who keeps the inn and
+# would rather be at the wheel. Pale, for a salamander, from years of white clay. (draft, 24 November 2026)
+
+[first]
+The Glaze House. Beds in the nook, kettle on the vent. No charge, we don't get anybody to charge.
+
+The plates? Everybody does one. The land as it was. Nobody's seen it, so nobody can say we've got it wrong.
+
+[repeat]
+My gran said it was all green from here to the sea, once. Green like the middle of a leaf. I've never seen a leaf. I've seen the glaze.
+
+[repeat_bramble]
+{glee}I've seen LOADS of leaves. I'll bring you one!
+
+[repeat 2]
+If you want a plate up on the wall, the table's on the terrace. It comes out how it comes out.

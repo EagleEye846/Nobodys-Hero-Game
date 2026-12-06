@@ -1,0 +1,76 @@
+# CLINKER TOAD (draft, 24 Nov 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/clinker_toad.js.
+
+[intro]
+A toad the size of a footstool hops up out of the slag. Its back is a crust of clinker, and it cracks red down every seam. A CLINKER TOAD!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+CLINKER TOAD's throat puffs out. Somewhere in its crust, something cracks.
+
+CLINKER TOAD snaps a spark out of the air and swallows it. It looks pleased with itself.
+
+CLINKER TOAD shifts about. Its crust itches as it cools. It always itches.
+
+CLINKER TOAD sits in the slag like a toad in a warm bath.
+
+Smells of hot stone and something that might be toad.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+CLINKER TOAD's cracks are going dim. A plate of its crust is missing.
+
+[flavor: spareable]
+CLINKER TOAD has settled down in the slag, eyes half shut, warm right through.
+
+# Said in a speech bubble before each attack.
+[taunts]
+Crk.
+
+Rrrbbt.
+
+Sparks!
+
+Itchy.
+
+Hot hot hot.
+
+Snap!
+
+# One section per TALK option.
+[talk: Inspect]
+CLINKER TOAD - HP 52100
+A toad crusted in clinker, red in the cracks. Lashes fire across the box, sends the clinker jumping, pops bits of its crust at you, and blows slag bubbles.
+
+[talk: Scratch its back]
+You find the itchiest crack and scratch it with a stick. CLINKER TOAD shuts its eyes, and one of its back legs starts going round and round.
+
+[talk: Catch it a spark]
+You snatch a spark out of the air and hold it out. CLINKER TOAD's tongue takes it off your palm so fast you never see it go.
+
+[talk: Hop about]
+You hop about on the hot crust like a toad. CLINKER TOAD watches, and decides you are not much of a toad, but you are trying.
+
+# How the fight ends.
+[victory]
+CLINKER TOAD sags flat in the slag. The red goes out of its cracks one by one, and it's only a toad-shaped rock.
+
+[pacified]
+CLINKER TOAD sinks back into the slag up to its chin, blinks at you once, slowly, and lets you be.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} she's never seen a toad with such a good crust. {foe} puffs its throat out as far as it will go.
+
+Ves gives {foe}'s back a gust to cool it. {foe} sighs a little cloud of steam. Ves says she gets that a lot.
+
+Ves asks {foe} if the itching ever stops. {foe} doesn't think so. Ves says nothing does, round here.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble tells {foe} he once ate a fly by accident. {foe} looks at him with real respect.
+
+Bramble sits down in front of {foe} and croaks at it. {foe} croaks back. They go on like this for a while.
+
+Bramble asks {foe} if the sparks taste of anything. {foe} catches one and thinks about it. Pepper, mostly.

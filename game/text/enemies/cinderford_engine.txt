@@ -1,0 +1,195 @@
+# OLD NO. 2, THE CINDERFORD ENGINE (draft, 24 November 2026): the midboss in
+# Cinderford's fire square. The town's horse-drawn fire engine: it went out at
+# 3.52 with all hands and came back alone, and it has been trying to put the
+# fire out for a hundred years. Brave, loud, dutiful, a little deaf. It won't
+# stop, because stopping would mean it was too late. Not wicked. The hero
+# never speaks, so every TALK is something the hero does. Numbers live in
+# src/data/enemies/cinderford_engine.js.
+#
+# A section with ": all_hoses" after its name is used in its second phase
+# (from half its HP, when it fires its own boiler) instead of the plain one.
+# [phase: all_hoses] sections are what's said as that phase starts: plain ones
+# in the battle panel, "vesper" ones by Ves in her box, "foe" ones by it in
+# speech bubbles.
+
+# Said in speech bubbles during its entrance, after its title card.
+[boss_intro]
+FIRE!
+FIRE IN
+THE TOWN!
+
+STAND
+CLEAR!
+
+ALL HANDS!
+
+[intro]
+A bell clangs across the empty square. The old fire engine shakes the ash off its ladders and swings its hose round at you. OLD NO. 2!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+OLD NO. 2's pump heaves up and down. Nothing comes out of most of the hoses. It pumps anyway.
+
+The brass plate on its side says CINDERFORD VOLUNTEER FIRE BRIGADE. Under it, scratched in by hand: ALL HANDS.
+
+OLD NO. 2's nozzle swings from one empty street to the next, looking for the fire.
+
+The box seat at its front is empty. Its bell keeps ringing for a driver.
+
+There's a smell of wet ash and hot brass, and very faintly, of horses.
+
+[flavor: all_hoses]
+OLD NO. 2's boiler roars. Steam pours off it into the cold square.
+
+Every hose it has is open. Water runs down the cobbles towards fires that went out a hundred years ago.
+
+OLD NO. 2's lamp is blazing. It hasn't been this bright since 3.52.
+
+The bell rings and rings. Nobody comes. It rings again.
+
+# Nearly beaten, then ready to be spared (MERCY full).
+[flavor: low]
+OLD NO. 2's pump is wheezing. It keeps going, a stroke at a time.
+
+[flavor: spareable]
+OLD NO. 2's nozzle has drooped to the cobbles. Its lamp is turned to you, waiting for the word.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+STAND
+CLEAR!
+
+WATER ON!
+
+MIND THE
+HOSE!
+
+SAY
+AGAIN?
+LOUDER!
+
+THREE
+FIFTY-TWO!
+
+WHERE'S
+THE FIRE?
+
+[taunts: all_hoses]
+EVERY
+HOSE!
+
+STOKE IT!
+
+NOT TOO
+LATE!
+
+ALL
+HANDS!
+
+# Said when it's low on HP, now and then, instead of a taunt.
+[low_hp]
+Still...
+pumping...
+
+Hff.
+Hff.
+
+[low_hp: all_hoses]
+Not...
+too late...
+
+# One section per TALK option. The names after "talk:" must match the TALK
+# options in src/data/enemies/cinderford_engine.js.
+[talk: Inspect]
+OLD NO. 2 - HP 200000
+The town's fire engine. Out at 3.52, back alone. Hose, bell, ladder, wheels, the bucket chain; fired, steam and every hose. A bit deaf. Not wicked. Still on duty.
+
+[talk: Check the streets]
+Ves runs off up Market Row while you keep the engine busy. She comes back and says it loud, right at its lamp: "Market Row's clear. No fire. No smoke. Nobody." OLD NO. 2's bell gives one small, unsure clang.
+
+[talk: Check the wharf]
+Bramble runs down to the wharf and comes back with ash to his knees. "THE WHARF'S CLEAR!" he shouts, because Ves told him to shout. "There's only apples! Coal apples!" OLD NO. 2's pump slows by a stroke.
+
+[talk: Check the terraces]
+Ves goes up to the top of the terraces and looks out over every roofless street in town. She comes down and says, very clearly, "All clear. All of it. It went out a long time ago." OLD NO. 2 stops pumping. It's listening.
+
+[talk: Stand down]
+You stand in front of OLD NO. 2 and give it the crew's signal: arms crossed over your head, then down. Stand down. The engine shudders all over. Its nozzle sinks to the cobbles. "...Out," it says. "It's out."
+
+[talk: Speak up]
+You cup your hands and say it slowly and very loudly, right at its lamp, so it can't miss it. OLD NO. 2 stops in the middle of a stroke. "EH?" it says. Then, quieter: "...Oh."
+
+[talk: Wipe its lamp]
+You wipe the ash off its lamp with your sleeve. The light comes through clean for the first time in years. OLD NO. 2 blinks it at you, twice, like a thank you.
+
+[talk: Pump with it]
+You take the other end of the pump handle and work it with the engine, up and down, in time. It goes easier with two. OLD NO. 2 lets you set the pace.
+
+[talk: Read its brass plate]
+CINDERFORD VOLUNTEER FIRE BRIGADE. ENGINE NO. 2. Under it, a row of names scratched into the brass, one for each of the crew. Nine of them.
+At the end, a tenth line, scratched in later and very deep: ALL HANDS.
+
+[talk: Point at the clock]
+You point up at the town clock. Ten to four.
+OLD NO. 2 sees it, and its bell goes wild. "LATE! LATE! THREE FIFTY-TWO!" It thinks the call's only just come in.
+
+[talk: Shout FIRE]
+You shout FIRE across the square, as loud as you can.
+OLD NO. 2 hears that, all right. Every hose it has swings round at once. Ves gives you a look.
+
+[talk: Turn off a hose]
+You find a tap on one of the hoses and turn it off. The water stops. OLD NO. 2 notices, and waits for it to turn back on, and when it doesn't, it lets that one lie.
+
+[talk: Bank its boiler]
+You open its firebox door and rake the fire down, the way a stoker would at the end of a shift. The roar goes out of the boiler. OLD NO. 2 lets out a long breath of steam.
+
+[talk: Stand in the spray]
+You walk into the spray and stand there, soaked through, and don't move. Nothing's burning. Not you, not anything. OLD NO. 2's nozzle wavers, and points at the ground.
+
+[talk: Look at the empty seat]
+The box seat at the front still has the driver's coat folded on it, grey with ash. Beside it, a speaking trumpet, and a crew list in a clip. Every name is ticked off as out.
+None is ticked back in.
+
+# Said when you try to RUN.
+[no_escape]
+OLD NO. 2 has its hoses laid right across the square. It isn't letting anybody go back into a burning town. Not again.
+
+# What's said as its second phase starts.
+[phase: all_hoses]
+OLD NO. 2's firebox door bangs open by itself, and the boiler catches with a WHUMP. Steam bursts out of the chimney, and every hose it has jerks up off the cobbles.
+
+[phase: all_hoses vesper]
+{surprised}It's lit its own boiler.
+
+{smile}Fine. Umbrellas up.
+
+[phase: all_hoses foe]
+EVERY
+HOSE!
+
+# Its finale's line, said as the music cuts (engineStage.js).
+[finale foe]
+IT'S NOT TOO LATE! ALL HANDS!
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+OLD NO. 2's pump gives one last heave and stops. The steam thins off its chimney. Its nozzle sinks to the cobbles and lies there, dripping. The bell swings once, and doesn't ring.
+
+[pacified]
+OLD NO. 2 lets its nozzle down onto the cobbles, gently. Its bell rings once, softly. For the first time in a hundred years, it isn't on call.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves holds her umbrella over {foe}'s lamp to keep the ash off it. {foe} sprays her. She doesn't move the umbrella. She says that's fair.
+
+Ves tells {foe}, slowly and loudly, that it did its job. {foe} says "WHAT?" Ves says it again, louder. It goes quiet.
+
+Ves reads the names on {foe}'s plate out loud, one by one. {foe}'s bell rings once after each of them.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble climbs up onto {foe}'s empty seat and takes the reins that aren't there. {foe} goes very still, so as not to throw him.
+
+Bramble asks {foe} if he can ring its bell. {foe} lets him. Bramble rings it once, very carefully, and climbs down.
+
+Bramble tells {foe} that firemen are the bravest people there are. Everybody knows that. {foe}'s lamp flickers. It doesn't say anything.

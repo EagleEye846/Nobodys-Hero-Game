@@ -1,0 +1,292 @@
+# THE HIGH DOWNS (draft, 24 November 2026): chapter 6, area 9, rooms dn_* (and the secret under the long
+# barrow). What things say when you press Z on them, and the downs' own words for dune steps, the wind, the
+# whiteout and scouring the horse (src/overworld/downs.js). A section with _ves or _bramble after its name
+# is that companion answering, after.
+
+# --- Ves's gust on open ground (the whiteout, the horse hill) ---
+[gust_bramble]
+{bored}Me? I can blow on it. It won't do anything. I've tried.
+
+[gust_no_ves]
+You wave your arms at the air. The air doesn't notice.
+
+[gust_ves_away]
+Ves is somewhere else. The wind's all yours, and it's not listening.
+
+[whiteout_first_gust]
+{surprised}Oh. That works. It doesn't last, but it works.
+
+[drift_flounder]
+You step off the firm ground and the drift takes you to the knees, to the waist, soft as flour, and you have to flounder back the way you came.
+
+[drift_flounder_again]
+{bored}Firm ground. It's the bit that holds you up.
+
+# (draft, 30 Nov 2026) The whiteout, where floundering puts you back at the last marker stone (downs.js).
+[drift_flounder_marker]
+You step off the firm ground and the drift takes you to the waist. By the time you've floundered out of it you've lost the way, and all you can find is the last marker stone, its red rag snapping.
+
+# (draft, 30 Nov 2026) A drift run down a ditch catches you (downs.js `runs`, the hill fort).
+[drift_run_caught]
+The wind comes down the ditch with the whole drift in it, a rolling wall of ash, and it bowls you over and over and leaves you back at the gate, spitting grit.
+
+[scour_first]
+Ves's gust runs over the drift and the ash goes off it in a long grey sheet, and under it, cut into the turf, there's a line of white chalk.
+
+[scour_first_bramble]
+{glee}There's WHITE under it!
+
+[scour_nothing]
+The gust goes over plain turf. Nothing under that bit but grass.
+
+[scour_stuck]
+There's no room in front of you for a gust to run. Stand back from it.
+
+# --- Dune steps ---
+[dune_stand]
+{surprised}It's holding me up! The ASH is holding me up!
+
+[dune_stand_ves]
+{smile}Don't jump about on it. It's only ash.
+
+[dune_heap]
+A heap of ash the wind dumped here, soft and grey, rippled on its windward side.
+
+[dune_heap_ves]
+{thoughtful}Up here they pile up. Look at that one against the bank.
+
+[windpost]
+An old post with a tatter of red rag on it. When the wind changes up here, everything changes with it.
+
+[windpost_reset]
+The wind swings round, just for a breath, and lays every heap back down where it was.
+
+# --- The tiles ---
+[dn_down]
+Short turf on the top of the down, blown pale, and the wind going over it.
+
+[dn_chalk]
+A face of white chalk with a row of black flints set in it, like a row of eyes.
+
+[dn_chalk_bramble]
+{surprised}The flints are LOOKING at me.
+
+[dn_sarsen]
+A sarsen: a big grey stone lying on the down like a sleeping sheep. Lichen on its back.
+
+[dn_flints]
+A heap of fallen flints, black inside where they've broken, white outside.
+
+[dn_wall]
+A wall of knapped flints set in chalk. Somebody split every one of those stones by hand.
+
+[dn_bank]
+A chalk bank, turfed over, twice as high as you can jump.
+
+[dn_deep]
+Deep drift. Soft as flour, and you can't see the bottom of it.
+
+[dn_pond]
+Clean water. The whole sky in it, and clear right down.
+
+[dn_scarp]
+The edge. The land just stops, and starts again a long way down.
+
+[dn_horse_line]
+The drift lies a little flatter here, in a long line.
+
+# --- The chalk track ---
+[far_beacon]
+A tower on the skyline to the north, small with distance, an iron basket on its top.
+
+[fingerpost]
+An old fingerpost with one arm left. The words on it have worn off, all but one, cut deep: WATCH.
+
+[harebells]
+Harebells: three little blue bells on stems like hairs, nodding in the wind. The old turf remembers how.
+
+[harebells_bramble]
+{glee}FLOWERS! Blue ones! Up here!
+
+[sheep_skull]
+A sheep's skull in the turf, white and clean. It's been here a long time.
+
+[track_pouch]
+A purse, dropped in the turf by the track and never picked up.
+
+[gold_pouch_empty]
+An empty purse, stiff with chalk dust.
+
+# --- The dune valley ---
+[stranded_cart]
+A shepherd's cart, stuck in the drift up to its axles, its shafts up in the air. A sack still in it.
+
+[stranded_cart_bramble]
+{sad}Somebody pushed and pushed, I bet.
+
+[bank_pouch]
+A purse up on the old bank, where only somebody who could get up here would find it.
+
+[hurdles]
+Sheep hurdles: panels of woven hazel, stacked against each other. For a fold that's long gone.
+
+# --- The shepherd's hut ---
+[shepherds_hut]
+A shepherd's hut on iron wheels, the kind they dragged out for the lambing. Every spoke of its wheels has been gnawed, round and round, and one of them right through.
+
+There are hoofprints on its curved roof, small and split, all over it in the ash. Something stood up there a long time, turning round and round. The marks are very old. The ash has half filled them.
+
+[shepherds_hut_bramble]
+{surprised}A goat was on the ROOF. Goats go on roofs!
+
+[shepherds_hut_ves]
+{thoughtful}...Facing east, mostly. Look how they go.
+
+[hut_pouch]
+Behind the hut, out of the wind, a purse.
+
+# --- The wind gap ---
+[thorn_tree]
+A hawthorn, grown flat along the bank, every branch pointing the same way, the way the wind goes. It's been told so many times it's stopped arguing.
+
+[shelf_pouch]
+A purse up on the shelf, tucked behind its lip, out of the wind.
+
+# --- The hill fort ---
+[fort_mound]
+The middle ring's east gate, choked to the top with soft ash.
+
+[fort_mound_dug]
+The gate's open, and a path through, where Bramble dug.
+
+[fort_pouch]
+A purse in the middle of the fort, by the sarsen. The safest place for miles, once.
+
+# --- Beacon Hill ---
+[smoulder_root]
+A gorse root under the turf, burning slow for a hundred years. A thread of smoke comes out of the ground and the wind takes it.
+
+[smoulder_root_take]
+{plain}Bramble digs his fingers in under the turf and comes out with a coal.
+
+{grin}Hot one!
+
+[smoulder_root_warmed]
+{plain}Bramble holds the coal down to the root till it glows again.
+
+[beacon]
+The beacon: a squat tower of flint, an iron cage on top full of old furze, grey and dry and ready. It wants fire.
+
+[beacon_lit]
+The beacon roars, leaning in the wind. Somewhere far off, somebody can see it.
+
+[beacon_pouch]
+A purse at the foot of the hill, by the low road.
+
+# --- The white out ---
+[marker]
+A knee-high stone, whitewashed long ago, with a red rag tied to a stake in its top. To show the way, in weather like this.
+
+# --- The dew pond ---
+[dew_dip]
+A flat stone laid into the bank at the water's edge, worn hollow. Somewhere to fill a can.
+
+# --- The long barrow ---
+[barrow_door]
+The barrow's door: two great stones standing and one laid across them, and the gap between packed with chalk rubble, hard as a wall.
+
+[barrow_door_ves]
+{thoughtful}Somebody shut that on purpose. A very long time ago.
+
+[vent_stone]
+A flat stone on the barrow's back with a round hole worn through it. Air comes up out of it, cool.
+
+[vent_ash]
+The hole in the vent stone is choked with soft ash. There's a draught coming up through it from below.
+
+[vent_dig]
+{plain}Bramble digs into the hole.
+
+{grin}There's a ROOM down there! I can feel the air!
+
+[vent_dug]
+The vent stone's hole is open now, just wide enough. Below it, dark, and the smell of chalk.
+
+[winter_store]
+A shepherd's coat on a peg, a crook leaning against it with a slate tied on: FOR WHOEVER MINDS THEM NEXT. Bound into the curve of the crook, a spear's point.
+
+[winter_store_taken]
+The coat, on its peg. It's still waiting for somebody.
+
+[store_hurdles]
+Hurdles, stacked for the winter. Never used.
+
+# --- The sheepfold ---
+[fold_gate]
+The fold's gate, still shut, tied with a shepherd's knot nobody could undo now if they tried.
+
+[fold_gate_bramble]
+{surprised}They didn't use the GATE. They ate the WALL.
+
+[fold_pouch]
+A purse in the lee of the fold's wall, where the shepherd would have sat out of the wind.
+
+# --- The twin beacons ---
+[twin_beacon]
+One of the twins: a beacon tower with its cage full of dry furze. The other stands across the valley.
+
+[twin_beacon_lit]
+It roars and leans with the wind.
+
+[fire_gate]
+A gate of iron bars across the drove road, between flint posts. Its bar hangs on chains that run up and away to the two beacons' cages.
+
+[fire_gate_ves]
+{thoughtful}...Both cages. Not just one.
+
+[fire_gate_open]
+The gate's bar is up, hung on its chains. The heat of both fires lifted it.
+
+[twin_pouch]
+A purse up on the shelf, by the far beacon.
+
+# --- The horse hill ---
+[east_drift]
+A great bank of drift across the way east, piled against the hill.
+
+# --- The east scarp ---
+[small_boots]
+Two small boot prints in the drift, right at the edge. Sharp, as if they were made this morning. The wind hasn't touched them.
+
+[small_boots_bramble]
+{surprised}Somebody stood RIGHT at the edge.
+
+[pits_post]
+A post at the top of a path down the side of the scarp. A board on it, burnt at one end: PITS.
+
+# (draft, 28 Nov 2026) The kite's trail (src/data/scenes/kiteTrail.js): a torn length of Highflyer's tail, snagged on a
+# thorn stub at the east end of the Wind Gap (dn_wind_gap 31,4). One of its four clues (kite_clue_tail).
+[kite_tail]
+A thorn stub grows out of the chalk, bent flat by the wind. Caught on it, streaming out east, is a long torn strip of linen, green and buttercup yellow under the ash.
+
+Every hand's width along it there's a knot, where something was tied on once. Most of the knots are empty.
+
+[kite_tail_bramble]
+{surprised}It's a TAIL! Off a kite! ...Off a really BIG kite.
+
+[kite_tail_ves]
+{bored}Or a little kite with big ideas.
+
+# (draft, 4 Dec 2026) The boy's pile: three flat stones and a sweet wrapper, one in every area on the road
+# east, always the oldest mark there. A quiet look, no scene. Nobody says who he was.
+[boy_pile]
+Under the beacon, out of the wind, three flat flints, one on another. Under the lowest, the corner of a sweet wrapper.
+
+[boy_pile_bramble]
+{thinking}He came all the way up HERE? It's not even on the way.
+
+[boy_pile_ves]
+{thoughtful}It is if you want to see where you're going.
+
+[boy_pile 2]
+From here you can see the whole of the east. Whoever put the stones down stood here first, and had a good look at it.
