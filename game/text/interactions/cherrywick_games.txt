@@ -53,7 +53,7 @@ ves:{smile}I'll watch. Somebody ought to count the dirt ones.
 
 ves:{smile}There are lanterns on the water. And reeds. And something with fins that I'd rather not discuss.
 
-{grin}That's Mr. Whiskers. He just wants to say hello. Violently.
+{grin}That's Mr Whiskers. He just wants to say hello. Violently.
 
 bramble:{pumped}I want a boat!
 
@@ -79,13 +79,13 @@ bramble:{pumped}I want a boat!
 {grin}A go! It floated. That's most of the game.
 
 [boats_mark_good]
-{grin}Good! Mr. Whiskers only got you the once.
+{grin}Good! Mr Whiskers only got you the once.
 
 [boats_mark_great]
 {surprised}Great! He's jealous. He's never leapt at someone twice and missed.
 
 [boats_mark_perfect]
-{awed}PERFECT. Not a splash on it. Mr. Whiskers has gone to sulk.
+{awed}PERFECT. Not a splash on it. Mr Whiskers has gone to sulk.
 
 # --- Kite flying ---
 

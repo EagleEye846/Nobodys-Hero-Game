@@ -1,5 +1,5 @@
 {
- "version": "1.0.5",
+ "version": "1.0.6",
  "files": {
   "assets/audio/ash/rapids.ogg": {
    "size": 582497,
@@ -3838,8 +3838,8 @@
    "sha256": "f3cc5c59b6c5109a1d645786b4f2ead814d198d00511d9e68aebe724e9cddec4"
   },
   "src/audio/music.js": {
-   "size": 232258,
-   "sha256": "db95a79752bd17539f8be07c3f42c20e162a64ee3ad9f0d221db6e09c8e6bcb8"
+   "size": 233720,
+   "sha256": "348d72974273c9bc30eae09f42088bd314be2643d544ddea35e04c23024b1403"
   },
   "src/audio/notation.js": {
    "size": 4886,
@@ -5614,8 +5614,8 @@
    "sha256": "ee5e08285187c73435d1cdd06d6410424ba2e880edd0d2e8da0114872808aab0"
   },
   "src/data/art/props.js": {
-   "size": 126717,
-   "sha256": "855160194789aff7c14318c85240e5d0ca676d9085db31396c92411b68510712"
+   "size": 126721,
+   "sha256": "5fea5a18fb81110cc0393ed87e64af35bf786d992f2e87323664832e1de3aacf"
   },
   "src/data/art/pudding.js": {
    "size": 21676,
@@ -10662,8 +10662,8 @@
    "sha256": "9527c497017eb1789c2f15c3812d8a8fed3e60f27c08e0dcca9f2f3bf6a29e81"
   },
   "src/engine/input.js": {
-   "size": 19125,
-   "sha256": "68d32679e0d3383e64b6cfe8e77cd4c33c5c99ca451db60743446bcdcaf53c54"
+   "size": 19473,
+   "sha256": "11086457eb569cde2b53acea9daa62b4f846dddb82bd5641175786a6c9ab82ed"
   },
   "src/engine/noise.js": {
    "size": 674,
@@ -11506,8 +11506,8 @@
    "sha256": "29e98ac5a4d06e33dc88bc10aaf0f9168943bc5ae9c3920ef0f13ec78d772454"
   },
   "src/state/chapters.js": {
-   "size": 29588,
-   "sha256": "c6d791b38da2ab7086c9faf25614e7a722c9227a81d7702476ccbba83986be4e"
+   "size": 29737,
+   "sha256": "5d8605df91eadf2cfad63fbab75e130d886cedd74af1c6cb4f544ab2bcda0b50"
   },
   "src/state/saveGame.js": {
    "size": 11039,
@@ -11582,8 +11582,8 @@
    "sha256": "48084769ff65f55aebb3f973d51c259fc0e880518f1970866d58d0c02496e46f"
   },
   "src/ui/achievementsMenu.js": {
-   "size": 7383,
-   "sha256": "2f56e5f593bef9b0ca8d5ded6dd3f5d4874514469db0a7fc1f014196c4e8fca4"
+   "size": 8549,
+   "sha256": "1ead58613211410e3751bc0768b8c800b8cfef174dea35938c4f5ded67b32a96"
   },
   "src/ui/candleMenu.js": {
    "size": 4238,
@@ -11622,8 +11622,8 @@
    "sha256": "e11de6d842b558d4ed77527167c98de1597744e9cffb65940c98404f8b2accdf"
   },
   "src/ui/keyBadge.js": {
-   "size": 1400,
-   "sha256": "ba02454304940c50e71638ed60c1d5f51b1cb4c986093cbf67eb9cfe94f87839"
+   "size": 1800,
+   "sha256": "0afd28b3c3695a130dac2b873015f3749c41f081e0159d4efdd028b677033a52"
   },
   "src/ui/mapMenu.js": {
    "size": 21712,
@@ -11642,8 +11642,8 @@
    "sha256": "e198153030f4d857a61071c16fb871e1c3924ac97f85d1308376f2da645ad0dc"
   },
   "src/ui/padGlyphs.js": {
-   "size": 7805,
-   "sha256": "c081f38640d957a2d177f0d9a87a18a137fc283791dc19f27981cf4dc0ecc6ad"
+   "size": 8703,
+   "sha256": "44fa47375b0a50c4e83067dae69160bef80d47bf1b4cd1ee3f718767b53408a2"
   },
   "src/ui/pausedCard.js": {
    "size": 1131,
@@ -12087,7 +12087,7 @@
   },
   "text/enemies/haybob.txt": {
    "size": 3175,
-   "sha256": "ae46cea6fe47b5a188bb355e920553e99286aa1ccad668da6c0d3a1a2ebf57c1"
+   "sha256": "525618145c0eb40bb09a81213c8be46341fe95a6dc8771a6b479bffe67b25ac0"
   },
   "text/enemies/hayward.txt": {
    "size": 2477,
@@ -12446,8 +12446,8 @@
    "sha256": "ad1aa2ad11a891890c6d92ea28b5ba1dcf5527997230aeb7015fbc7e94f634ec"
   },
   "text/interactions/cherrywick_games.txt": {
-   "size": 3865,
-   "sha256": "bf188743f44a074030e510ee4fec8fe33f6009d0d3dfec41eb44ea51c7a7ff80"
+   "size": 3734,
+   "sha256": "031e236094bb92e123f9e92f738c6250dfcb17574e516c9bf1240cc56384cd43"
   },
   "text/interactions/cinderford.txt": {
    "size": 10578,
@@ -12614,8 +12614,8 @@
    "sha256": "20ef0ef7406559c643b1799ec3e3389fef5a09f61123ffc436947a185bdabc24"
   },
   "text/interactions/marsh.txt": {
-   "size": 25333,
-   "sha256": "c29077aed5988e524df54e02c683eaba38519992f5257efc63c1bb1870e4348b"
+   "size": 25292,
+   "sha256": "f1b68bd8fcae4a10fb6f14edd7b784ee69f6e92548484010e61ba913415e10cf"
   },
   "text/interactions/merrow.txt": {
    "size": 18726,

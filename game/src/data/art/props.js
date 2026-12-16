@@ -145,6 +145,7 @@ import { WWP_PROP_SPRITES, WWP_FOOTPRINTS } from './whitewallProps.js';
 
 // (draft, 13 Dec 2026) Whitewall's castle approach and bathhouse (whitewallCastleProps.js, wwc_*; folk in whitewallCastleFolk.js, wwcf_*).
 
+
 // (draft, 14 Dec 2026) Whitewall's festival night (festivalProps.js, fnp_; folk in festivalFolk.js, fnf_). Own colour characters.
 import { FNP_PALETTE, FNP_PROP_SPRITES, FNP_FOOTPRINTS } from './festivalProps.js';
 import { FNF_PALETTE, FNF_PROP_LOOKS } from './festivalFolk.js';
@@ -189,6 +190,7 @@ import { FNS_PALETTE, FNS_PROP_SPRITES, FNS_FOOTPRINTS } from './festivalPropsF.
 // (draft, 15 Dec 2026) The festival night, batch G: the final, the prize-giving, under the stage (festivalPropsG.js, fng_). Own colour characters U+1800-18FF.
 
 // (draft, 15 Dec 2026) The castle walls, chapter 7 area 13 (castleWallsProps.js, cwp_; folk in castleWallsFolk.js, cwf_). Own colour characters U+A500-A6FF.
+
 
 
 export const PROP_PALETTE = {

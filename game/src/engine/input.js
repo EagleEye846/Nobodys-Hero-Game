@@ -70,16 +70,18 @@ export function keyName(code) {
 // soul ability, and running) and Q; the triggers are E and R. The d-pad and
 // the left stick move. Start is the menu too.
 const PAD = {
-  0: ['confirm'], 1: ['cancel', 'focus'], 2: ['jump'], 3: ['menu', 'skip'],
+  0: ['confirm'], 1: ['cancel', 'focus'], 2: ['jump', 'best'], 3: ['menu', 'skip'],
   4: ['swap'], 5: ['run', 'ability'], 6: ['swapB'], 7: ['regroup'],
   8: ['lantern'], 9: ['menu'],
+  // (draft) The stick clicks: the menu shortcuts (STORAGE's quick moves). X is EQUIP's "best" (with jump).
+  10: ['quick1'], 11: ['quick2'],
   12: ['up'], 13: ['down'], 14: ['left'], 15: ['right'],
 };
 // The button each action shows as, on screen (its place in PAD). Run is
 // shown on the right shoulder, the same as the soul ability.
 const PAD_PROMPT = {
   confirm: 0, cancel: 1, focus: 1, jump: 2, menu: 3, skip: 3, swap: 4, run: 5, ability: 5,
-  swapB: 6, regroup: 7, lantern: 8, up: 12, down: 13, left: 14, right: 15,
+  swapB: 6, regroup: 7, lantern: 8, best: 2, quick1: 10, quick2: 11, up: 12, down: 13, left: 14, right: 15,
 };
 // The left stick (draft): it has to lean a third of the way before it counts
 // (so a worn stick that rests a little off centre doesn't walk you), and it
@@ -131,6 +133,10 @@ export function padStyle() {
   if (/057e|nintendo|switch|joy-con|pro controller/i.test(lastPadId)) return 'nintendo';
   return 'xbox';
 }
+// The button (its place in PAD) that does `action` on a pad, or undefined.
+export function padButtonFor(action) {
+  return PAD_PROMPT[action];
+}
 // Whether any controller is plugged in now.
 export function padConnected() {
   try {
@@ -145,11 +151,11 @@ export function padConnected() {
 // only count in places a key would be named: after press/hold/tap, at the
 // start of a 'Z: pick' footer, or starting a 'Z on it' / 'Z to catch'.
 const WORD_ACTIONS = {
-  Z: 'confirm', X: 'cancel', C: 'menu', Q: 'swap', E: 'swapB', R: 'regroup', L: 'lantern',
+  Z: 'confirm', X: 'cancel', C: 'menu', S: 'best', Q: 'swap', E: 'swapB', R: 'regroup', L: 'lantern',
   SHIFT: 'ability', Shift: 'ability', SPACE: 'jump', Space: 'jump', ENTER: 'confirm', Enter: 'confirm',
   TAB: 'swap', Tab: 'swap', ESC: 'cancel', Esc: 'cancel',
 };
-const KEY_WORD = '(Z|X|C|Q|E|R|L|SHIFT|Shift|SPACE|Space|ENTER|Enter|TAB|Tab|ESC|Esc)(?![A-Za-z\'])';
+const KEY_WORD = '(Z|X|C|S|Q|E|R|L|SHIFT|Shift|SPACE|Space|ENTER|Enter|TAB|Tab|ESC|Esc)(?![A-Za-z\'])';
 const GLYPH = '\u2063[\uFE00-\uFE0F]\u00A0+';
 const NAMED_KEY = [
   // Press Z, hold C, tap SHIFT.

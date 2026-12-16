@@ -12,6 +12,8 @@ import { isEarned, earnedAt, earnedCount, achievementProgress } from '../state/a
 import { drawMenuFrame, drawControls, MENU, FOOTER_Y, MENU_COLORS } from './menuFrame.js';
 import { drawText, wrapLines } from './text.js';
 import { drawStar } from './achievementPopup.js';
+import { ENEMIES } from '../data/enemies/index.js';
+import { areaChapter, chapterProgress } from '../state/chapters.js';
 import { glide } from './uiMotion.js';
 
 const TEXT = 'achievements.txt';
@@ -20,6 +22,26 @@ const TAB_H = 30;
 const LIST_Y = TAB_Y + TAB_H + 12;
 const ROW_H = 62;
 const ROWS = Math.floor((FOOTER_Y - 12 - LIST_Y) / ROW_H);
+
+// (draft, 16 Dec 2026) Which chapter an achievement belongs to, so one from a chapter you haven't reached stays "???"
+// (its name and what it's for would give that chapter away). 0 = not tied to a chapter.
+function bossChapter(id) {
+  const area = ENEMIES[id]?.area;
+  if (!area) return 1;
+  return areaChapter(area) ?? (String(area).startsWith('ash') ? 6 : 1);
+}
+function chapterOf(a) {
+  const h = a.how ?? {};
+  if (h.chapter) return h.chapter;
+  if (h.ch) return h.ch;
+  if (h.spareKinds) return h.spareKinds;
+  const bosses = h.spared ?? h.killed ?? h.beat;
+  if (bosses?.length) return Math.max(...bosses.map(bossChapter));
+  return 0;
+}
+let reached = 0;
+let reachedAt = -Infinity;
+const locked = (a) => chapterOf(a) > reached;
 
 function lineFor(id) {
   try {
@@ -107,6 +129,8 @@ export class AchievementsMenu {
   }
 
   drawList(ctx) {
+    const now = performance.now();
+    if (now - reachedAt > 1000) { reached = Math.max(0, ...chapterProgress().started); reachedAt = now; }
     const list = this.list();
     const shown = list.slice(this.top, this.top + ROWS);
     const x = MENU.x + 24;
@@ -115,7 +139,7 @@ export class AchievementsMenu {
       const index = this.top + i;
       const y = LIST_Y + i * ROW_H;
       const earned = isEarned(a.id);
-      const secret = a.hidden && !earned;
+      const secret = (a.hidden || locked(a)) && !earned;
       const chosen = index === this.cursor;
       if (chosen) {
         ctx.fillStyle = 'rgba(255, 225, 77, 0.12)';
@@ -127,10 +151,10 @@ export class AchievementsMenu {
       if (!earned) ctx.globalAlpha *= 0.55;
       drawStar(ctx, x + 6, y + 10, 2, earned ? '#ffe14d' : '#4a4466', earned ? '#c98a1a' : '#332f4a');
       ctx.restore();
-      drawText(ctx, secret && !a.nameShown ? '???' : a.name, x + 34, y, { size: 22, color: earned ? MENU_COLORS.text : MENU_COLORS.dim });
+      drawText(ctx, secret && !(a.nameShown && !locked(a)) ? '???' : a.name, x + 34, y, { size: 22, color: earned ? MENU_COLORS.text : MENU_COLORS.dim });
       // What it's for, then Patrick's line (text/achievements.txt): "Beat a boss without a hit. Sweat." Two lines at most.
       const line = lineFor(a.id);
-      const desc = secret && !a.nameShown ? 'A secret.' : [a.what === '???' ? null : a.what, line].filter(Boolean).join(' ') || '???';
+      const desc = secret && !(a.nameShown && !locked(a)) ? (a.hidden ? 'A secret.' : 'Later in the story.') : [a.what === '???' ? null : a.what, line].filter(Boolean).join(' ') || '???';
       const room = w - 34 - 70;
       let size = 16;
       let fit = wrapLines(ctx, desc, room, size);
@@ -156,7 +180,7 @@ export class AchievementsMenu {
       const when = new Date(earnedAt(a.id));
       const date = when.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
       text = `Earned ${date}.`;
-    } else if (a.hidden) text = 'Keep looking.';
+    } else if (a.hidden || locked(a)) text = a.hidden ? 'Keep looking.' : 'You haven\'t got this far yet.';
     else {
       const progress = achievementProgress(a.id);
       text = progress ? `Not earned yet: ${progress.have} of ${progress.need}.` : 'Not earned yet.';

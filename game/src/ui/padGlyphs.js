@@ -25,6 +25,7 @@ const SMALL = {
   Z: ['###', '..#', '.#.', '#..', '###'], 1: ['.#.', '##.', '.#.', '.#.', '###'],
   2: ['##.', '..#', '.#.', '#..', '###'], '+': ['...', '.#.', '###', '.#.', '...'],
   '-': ['...', '...', '###', '...', '...'],
+  3: ['##.', '..#', '##.', '..#', '##.'],
   // START (three lines) and BACK / VIEW (two little windows).
   menu: ['#####', '.....', '#####', '.....', '#####'],
   view: ['###..', '#.###', '###.#', '..#.#', '..###'],
@@ -38,22 +39,25 @@ const LIGHT = '#ece6f6';
 const STYLES = {
   xbox: {
     0: ['face', 'A', FACE_COLOURS.A], 1: ['face', 'B', FACE_COLOURS.B], 2: ['face', 'X', FACE_COLOURS.X], 3: ['face', 'Y', FACE_COLOURS.Y],
-    4: ['pill', 'LB'], 5: ['pill', 'RB'], 6: ['pill', 'LT'], 7: ['pill', 'RT'], 8: ['pill', 'view'], 9: ['pill', 'menu'],
+    4: ['pill', 'LB'], 5: ['pill', 'RB'], 6: ['pill', 'LT'], 7: ['pill', 'RT'], 8: ['pill', 'view'], 9: ['pill', 'menu'], 10: ['pill', 'L3'], 11: ['pill', 'R3'],
   },
   playstation: {
     0: ['face', 'cross', '#8fb6ff'], 1: ['face', 'circle', '#ff7082'], 2: ['face', 'square', '#f29be0'], 3: ['face', 'triangle', '#4fdcb0'],
-    4: ['pill', 'L1'], 5: ['pill', 'R1'], 6: ['pill', 'L2'], 7: ['pill', 'R2'], 8: ['pill', 'view'], 9: ['pill', 'menu'],
+    4: ['pill', 'L1'], 5: ['pill', 'R1'], 6: ['pill', 'L2'], 7: ['pill', 'R2'], 8: ['pill', 'view'], 9: ['pill', 'menu'], 10: ['pill', 'L3'], 11: ['pill', 'R3'],
   },
   // A Switch pad, read as "standard": the bottom button is B, the right one A.
   nintendo: {
     0: ['face', 'B', LIGHT], 1: ['face', 'A', LIGHT], 2: ['face', 'Y', LIGHT], 3: ['face', 'X', LIGHT],
-    4: ['pill', 'L'], 5: ['pill', 'R'], 6: ['pill', 'ZL'], 7: ['pill', 'ZR'], 8: ['pill', '-'], 9: ['pill', '+'],
+    4: ['pill', 'L'], 5: ['pill', 'R'], 6: ['pill', 'ZL'], 7: ['pill', 'ZR'], 8: ['pill', '-'], 9: ['pill', '+'], 10: ['pill', 'L3'], 11: ['pill', 'R3'],
   },
 };
 const DPAD = { 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
 
 const FILL = '#1f1a2c';
 const RIM = '#d9d2ea';
+// (draft) Face buttons are filled with their own colour and the pill shoulders are light, with dark
+// letters, so they read on a black text box (dark discs vanished into it).
+const PILL_FILL = '#d9d2ea';
 const LIT = '#ffe14d';
 
 function stamp(g, rows, x, y, scale, colour) {
@@ -70,7 +74,7 @@ function face(g, d, label, colour) {
     for (let x = 0; x < d; x++) {
       const dist = Math.hypot(x + 0.5 - r, y + 0.5 - r);
       if (dist > r) continue;
-      g.fillStyle = dist > r - 1.2 ? RIM : FILL;
+      g.fillStyle = dist > r - 1.2 ? FILL : colour;
       g.fillRect(x, y, 1, 1);
     }
   }
@@ -78,15 +82,15 @@ function face(g, d, label, colour) {
   const scale = Math.max(1, Math.floor((d - 4) / (rows.length + 2)));
   const w = rows[0].length * scale;
   const h = rows.length * scale;
-  stamp(g, rows, Math.floor((d - w) / 2), Math.floor((d - h) / 2), scale, colour);
+  stamp(g, rows, Math.floor((d - w) / 2), Math.floor((d - h) / 2), scale, FILL);
 }
 
 // A pill `w` by `h` with small letters or a little picture in it.
 function pill(g, w, h, label) {
-  g.fillStyle = RIM;
+  g.fillStyle = FILL;
   g.fillRect(1, 0, w - 2, h);
   g.fillRect(0, 1, w, h - 2);
-  g.fillStyle = FILL;
+  g.fillStyle = PILL_FILL;
   g.fillRect(1, 1, w - 2, h - 2);
   const parts = SMALL[label] ? [SMALL[label]] : [...label].map((ch) => SMALL[ch]).filter(Boolean);
   const gap = 1;
@@ -96,7 +100,7 @@ function pill(g, w, h, label) {
   let x = Math.floor((w - across * scale) / 2);
   const y = Math.floor((h - tall * scale) / 2);
   for (const rows of parts) {
-    stamp(g, rows, x, y, scale, LIGHT);
+    stamp(g, rows, x, y, scale, FILL);
     x += (rows[0].length + gap) * scale;
   }
 }
@@ -105,13 +109,13 @@ function pill(g, w, h, label) {
 function dpad(g, d, way) {
   const t = Math.max(3, Math.round(d / 3) | 1);
   const a = Math.floor((d - t) / 2);
-  g.fillStyle = RIM;
+  g.fillStyle = FILL;
   g.fillRect(a - 1, 0, t + 2, d);
   g.fillRect(0, a - 1, d, t + 2);
-  g.fillStyle = FILL;
+  g.fillStyle = PILL_FILL;
   g.fillRect(a, 1, t, d - 2);
   g.fillRect(1, a, d - 2, t);
-  g.fillStyle = LIT;
+  g.fillStyle = '#e8573a';
   const arm = a - 1;
   if (way === 'up') g.fillRect(a, 1, t, arm);
   if (way === 'down') g.fillRect(a, d - 1 - arm, t, arm);
@@ -169,4 +173,15 @@ export function drawPadGlyphs(ctx, line, x, y, { size = 28, align = 'left', colo
     ctx.drawImage(image, ix, iy);
   }
   ctx.restore();
+}
+
+// (draft) One button drawn on its own, `d` pixels across: the key badge over the hero (src/ui/keyBadge.js)
+// uses it on a pad. `button` is a place in PAD (see padButtonFor in input.js).
+export function drawPadButton(ctx, button, cx, top, d = 12) {
+  const image = glyphImage(padStyle(), button, d * (button >= 4 && button <= 11 ? 2 : 1), d);
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(image, Math.round(cx - image.width / 2), Math.round(top));
+  ctx.restore();
+  return image.width;
 }

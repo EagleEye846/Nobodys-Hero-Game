@@ -201,6 +201,8 @@ const AREA_CHAPTER = {
   // (draft, 16 Dec 2026) Chapter 7's area 13, the Castle Walls (cw_): its rooms take their area from cwKit.js.
   castlewalls: 7,
 };
+// (draft, 16 Dec 2026) The chapter an area belongs to (null if it isn't listed).
+export const areaChapter = (area) => AREA_CHAPTER[area] ?? null;
 export const roomChapter = (id) => AREA_CHAPTER[ROOMS[id]?.area] ?? null;
 
 // The chapter a cutscene belongs to: its room's, or 5 for one that only a

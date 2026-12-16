@@ -7,7 +7,7 @@ A hay bale at the roadside rolls itself upright, straightens its hat, and beams.
 
 # Shown at the start of each of your turns, in order, then repeating.
 [flavor]
-HAYBOB rocks gently on its base. It has the air of a bale who has Seen Things, mostly fields.
+HAYBOB rocks gently on its base. It has the air of a bale who has seen things, mostly fields.
 
 HAYBOB tips its hat at you. The hat tips back, a little late.
 

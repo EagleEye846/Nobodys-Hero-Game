@@ -2690,10 +2690,24 @@ const RAIN_FILES = {
 const FIRE_GAIN = 0.14;
 function loadRecording(ctx, url) {
   if (!recordings.has(url)) {
-    recordings.set(url, fetch(url)
-      .then((response) => response.arrayBuffer())
-      .then((data) => ctx.decodeAudioData(data))
-      .catch(() => null));
+    // (draft, 16 Dec 2026) A fetch the server drops is tried again, and a failure is forgotten: before, the
+    // failed `null` stayed cached, so that sound stayed silent for the rest of the session.
+    const attempt = async (n) => {
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Couldn't load ${url}`);
+        return await ctx.decodeAudioData(await response.arrayBuffer());
+      } catch (error) {
+        if (n >= 3) return null;
+        await new Promise((resolve) => setTimeout(resolve, 300 * n));
+        return attempt(n + 1);
+      }
+    };
+    const loading = attempt(1).then((buffer) => {
+      if (!buffer && recordings.get(url) === loading) recordings.delete(url);
+      return buffer;
+    });
+    recordings.set(url, loading);
   }
   return recordings.get(url);
 }
@@ -4017,7 +4031,8 @@ class MusicPlayer {
 
   unlock() {
     if (this.ctx) {
-      if (this.ctx.state === 'suspended') this.ctx.resume();
+      // (draft, 16 Dec 2026) Anything but running (suspended, or 'interrupted' after a reload or a sleep) is woken.
+      if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
       return;
     }
     // 'playback': bigger sound buffers, so a busy moment (an orchestra, the
@@ -4072,6 +4087,9 @@ class MusicPlayer {
     this.echoSend.gain.value = 0;
     this.echoVerb = this.ctx.createConvolver();
     this.echoSend.connect(this.echoVerb).connect(this.sfxBus);
+    // (draft, 16 Dec 2026) A context made by a key browsers don't count (a modifier) starts suspended: ask
+    // again, and keep asking on every key or click until it runs.
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
     if (this.wanted) this.start(this.wanted);
     if (this.ambienceWanted) this.startAmbience(this.ambienceWanted);
   }
@@ -4479,8 +4497,14 @@ class MusicPlayer {
   // carries on where it was.
   setPaused(paused) {
     if (!this.ctx) return;
-    if (paused && this.ctx.state === 'running') this.ctx.suspend();
-    else if (!paused && this.ctx.state === 'suspended') this.ctx.resume();
+    // (draft, 16 Dec 2026) suspend() takes a moment to finish. Carrying on inside that moment used to find the
+    // sound still 'running', skip the resume, and then the suspend landed: silent until some later key press woke it.
+    // Now the suspend itself checks, once it's done, whether we're meant to be playing.
+    this.wantPaused = paused;
+    const ctx = this.ctx;
+    if (paused) {
+      if (ctx.state === 'running') ctx.suspend().then(() => { if (!this.wantPaused) ctx.resume().catch(() => {}); }, () => {});
+    } else if (ctx.state !== 'running') ctx.resume().catch(() => {});
   }
 
   toggleMute() {
