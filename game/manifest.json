@@ -1,5 +1,5 @@
 {
- "version": "1.0.3",
+ "version": "1.0.4",
  "files": {
   "assets/audio/ash/rapids.ogg": {
    "size": 582497,
@@ -3957,10 +3957,6 @@
    "size": 79905,
    "sha256": "a68b7dbf4026106b822a713f7438fcb5b005f772c434799253a70c7c12286973"
   },
-  "src/battle/attacks/castleWallsMonsters.js": {
-   "size": 15009,
-   "sha256": "8a30f2c4172660014976f731c26a337e1812d552777bb3348f3891f6ed0dabbf"
-  },
   "src/battle/attacks/charcur.js": {
    "size": 10170,
    "sha256": "516bcaafd55e4bdf71ac3c4c15dae7f8886be35f50c65c271648a97e521246f6"
@@ -4194,8 +4190,8 @@
    "sha256": "c2c6d888c20969fad58422376f2b5e41d6e04a020d6413304f4a4396f2ccefd8"
   },
   "src/battle/attacks/index.js": {
-   "size": 13031,
-   "sha256": "c87e96ddc0ad8185f70b1c74b43a907bf668e785ffc26ec996b1c62eee5003c7"
+   "size": 12924,
+   "sha256": "e5c43a0eb3272a970e896148dde91abfa1450cf30f4d613cfd584eee24d8431e"
   },
   "src/battle/attacks/kelpie_foal.js": {
    "size": 10855,
@@ -4846,8 +4842,8 @@
    "sha256": "041692b74ea502e0626e2852482e9582c40e9a5c04cca1eee73ac05055dcf09e"
   },
   "src/data/areas.js": {
-   "size": 10877,
-   "sha256": "795081a9ceed0c44bc7ef491b0801a91157cf2d503b2d3401b1e206fd3081899"
+   "size": 10842,
+   "sha256": "44afbc3f6bf52427e279bc6ee724c6a023b6bf896a7d91ad81f387e4a7b9f7e4"
   },
   "src/data/armor.js": {
    "size": 25372,
@@ -4981,14 +4977,6 @@
    "size": 11257,
    "sha256": "e0f47cda5612c6dffdbb8208b51a2d01897ed7640e5423bff094fb630581684a"
   },
-  "src/data/art/castleWallsFolk.js": {
-   "size": 6751,
-   "sha256": "1aebe8de712284d555340c906a4271b893576bb558f09e8649cd55b5a18c19fe"
-  },
-  "src/data/art/castleWallsProps.js": {
-   "size": 38529,
-   "sha256": "a7fadd0348459776143fa09cbd699828715bf225c0ae4987571e245403cacc3f"
-  },
   "src/data/art/caveLife.js": {
    "size": 23539,
    "sha256": "4dbc8e70df53346121610695d84c1e006205a5b13507f7c8bdd2004d8d1c9f5a"
@@ -5069,9 +5057,9 @@
    "size": 4529,
    "sha256": "85662a27111ce0a290fb1ca99f46347d8a16f1617103e4b1993890a3e28192c2"
   },
-  "src/data/art/ch7WallsMonsters.js": {
-   "size": 3143,
-   "sha256": "c19969597f3c16fb8baebea2126dc325a63827f96f0240cce7b2e0d4cfb3e692"
+  "src/data/art/ch7WoodsClogs.js": {
+   "size": 7391,
+   "sha256": "b4fdd1ca4535d0f8b145bd9ff508848a3b65a6b73abd6664bf7869bd4d84de90"
   },
   "src/data/art/charcur.js": {
    "size": 5968,
@@ -5268,10 +5256,6 @@
   "src/data/art/festivalPropsC.js": {
    "size": 22082,
    "sha256": "41fcfb069d0a46a21a1584f549e17f51717df72a3ce0fb06b51fdd7f7d99736b"
-  },
-  "src/data/art/festivalPropsD.js": {
-   "size": 35474,
-   "sha256": "603eba0bcd15fd9ae257919b954d4cc79a7b94f5e217cdf04347e6735cd11942"
   },
   "src/data/art/festivalPropsF.js": {
    "size": 25912,
@@ -5622,16 +5606,16 @@
    "sha256": "d91438936def04ea76c957503e90fce504b6f3dc31fb01de2475a0cd73bfd199"
   },
   "src/data/art/portraits.js": {
-   "size": 37558,
-   "sha256": "d1a134b7f5e4adde5a034907cf2dd9e3335ed5d3cc55a7184a210bbe7f844667"
+   "size": 37485,
+   "sha256": "9944c8692192bee5d53cddda385f8302066161ebf01ad48259165c4cee6c7a65"
   },
   "src/data/art/prismoth.js": {
    "size": 41364,
    "sha256": "ee5e08285187c73435d1cdd06d6410424ba2e880edd0d2e8da0114872808aab0"
   },
   "src/data/art/props.js": {
-   "size": 127127,
-   "sha256": "ca34924f4c275b6d04de0ee6caa5e06cfe22e49c392827698d3928d183d52532"
+   "size": 126719,
+   "sha256": "462b8e39c592ca745155df249e80919eaa140a98c647498efb6f991ab304e1dc"
   },
   "src/data/art/pudding.js": {
    "size": 21676,
@@ -5954,8 +5938,8 @@
    "sha256": "8ecdc540aa24ae21296bebf8dc201fc1de9baf97df1828b80fed9df9f39f1a0d"
   },
   "src/data/artManifest.js": {
-   "size": 21065,
-   "sha256": "6587a2b55034b599d8ca76eb52c203879e9f6d929414724e67e677193ea7b888"
+   "size": 20762,
+   "sha256": "e9b42565918715a8dd83caf548cdd55f9b7cbe0d8e51ade5acbe0ad91df02431"
   },
   "src/data/ashwaterTouches.js": {
    "size": 2508,
@@ -6234,8 +6218,8 @@
    "sha256": "bfc54a12ff15c5cd5facc85c4e18d237267718fc057f0e42980a482e66ea783c"
   },
   "src/data/enemies/index.js": {
-   "size": 9614,
-   "sha256": "8b3723d7b362a6387e0de0abe1de17275f57722355d83e212478a91d9cf073ba"
+   "size": 9517,
+   "sha256": "54a42673f7228dfeb7c95b45cad4e0a50a10fe9c97aa472ebd362c69e682b776"
   },
   "src/data/enemies/kelpie_foal.js": {
    "size": 2811,
@@ -6348,10 +6332,6 @@
   "src/data/enemies/reed_stalker.js": {
    "size": 2441,
    "sha256": "9479f7f08b34e677673dc4c8c277ab11cd8ac0f3fef8813b463569a5dbf97ba1"
-  },
-  "src/data/enemies/rimed_ridge_tile.js": {
-   "size": 2095,
-   "sha256": "bc0e389a77c4ae966d9c277adad48ffc30013ac6ca1823c30a03fa7b44bd0c75"
   },
   "src/data/enemies/rimewing.js": {
    "size": 1859,
@@ -6693,14 +6673,6 @@
    "size": 11600,
    "sha256": "6467c9aad79093a569c24a8741122565305395d219585706f8c336f84b2e5cd9"
   },
-  "src/data/music/castleWallsGardenTheme.js": {
-   "size": 1908,
-   "sha256": "4023cdfa3b5d4b07b0f766531fe3fc9450f225db6e27b8575dbd30ab731acd6e"
-  },
-  "src/data/music/castleWallsTheme.js": {
-   "size": 11597,
-   "sha256": "22241295f64fb4fdc03731862a6e79808cd65957b14292d21764c0f08b51809f"
-  },
   "src/data/music/caveBattleTheme.js": {
    "size": 11487,
    "sha256": "a6dfc8be5697eff9ad161e074ac41dca0f1369952ee97d23f1ac7a7d3e4a9430"
@@ -6950,8 +6922,8 @@
    "sha256": "f81a559c9612a0596513dff4f46dc8822cbf6d79d60e9cad60191ba23fc0b79a"
   },
   "src/data/music/index.js": {
-   "size": 19203,
-   "sha256": "c2bbc72dd1bc8cf21907a0c3bd21651140559ffc04e50ead93eac5993e564454"
+   "size": 18995,
+   "sha256": "e82fc36a2bd04c1a3b962ffb2ac3a219d6740ba5020ccdb74ca955ab2521a6ca"
   },
   "src/data/music/islesTheme.js": {
    "size": 13196,
@@ -7797,26 +7769,6 @@
    "size": 4691,
    "sha256": "80ceb86c253c415febe289465236a802a4d4c09b57604e978c258daeccc77903"
   },
-  "src/data/rooms/cwFrozenMoat.js": {
-   "size": 7037,
-   "sha256": "43c158e693a262b52178312db21ccc70af2b4268863b48f7eea335c2b1faf1dd"
-  },
-  "src/data/rooms/cwKit.js": {
-   "size": 2343,
-   "sha256": "0d2fef7da2c12d1abcdf7cb595a78acd0d0445f8cfed02641bfe562a85a8733e"
-  },
-  "src/data/rooms/cwPlumGarden.js": {
-   "size": 6825,
-   "sha256": "8e49d2674d8991d45eb8482a26558ccfe6be162dbab2a0befd2d7da6711f2210"
-  },
-  "src/data/rooms/cwWallFoot.js": {
-   "size": 6324,
-   "sha256": "e9328a0646fa4edf4fc43353688867676ad331979b6442e712c7e57f96f336f7"
-  },
-  "src/data/rooms/cwWallTop.js": {
-   "size": 6382,
-   "sha256": "0dabc325e0626cf46b1830706f8b502cd95c5f544c27cf9f3bf953a6bed56f54"
-  },
   "src/data/rooms/deepCrawl.js": {
    "size": 9020,
    "sha256": "ca7fe80884853badafd2625411dfa0a2a078678d00eea9efc49813731f83a548"
@@ -8446,8 +8398,8 @@
    "sha256": "ae6a3fa968ce36d3c6360b5a5bac04e1a18437b0d18df44c1d9c0b55ebbf8b29"
   },
   "src/data/rooms/index.js": {
-   "size": 32657,
-   "sha256": "e9103a3bbe48bf783b081312d54c99b2ddbfeaf2a40be7889610f886f9657f7c"
+   "size": 32368,
+   "sha256": "d48f6eaa896440f8efc8329c5dc41339f4c9e4410024087322543a3d04544ebf"
   },
   "src/data/rooms/islesBridge.js": {
    "size": 10109,
@@ -9545,10 +9497,6 @@
    "size": 1912,
    "sha256": "c581db4cdd10c4c6d13ee3acfe4be71cd5bbd95b01b7fe2a87c10fd4cc75420f"
   },
-  "src/data/scenes/castleWalls.js": {
-   "size": 9586,
-   "sha256": "0f9bf8ab09c616c1295fd0e96ed6cc7c8de70296af526079bebb8839e5986cbd"
-  },
   "src/data/scenes/ch6Banter.js": {
    "size": 72947,
    "sha256": "bebbf4898e25d1a5f9d7974ae5fc583f5e50a766af7d7eefd9128d9f6cc41bfc"
@@ -9818,8 +9766,8 @@
    "sha256": "16ab6303157078e6b33d0c8d72bdb0084317fd118e80ce4b1bca591e65d197ff"
   },
   "src/data/scenes/index.js": {
-   "size": 19804,
-   "sha256": "a1198125ddbc52ecabf26bdb9f79de5b5c6f90eff998f4cf71d0d6c9dd2e00d9"
+   "size": 19742,
+   "sha256": "4e9c28f90874ac363bd1ff92da4556bf4e6cad5eb8ada7948bb0d85a96dfa1cc"
   },
   "src/data/scenes/innHallFirst.js": {
    "size": 1695,
@@ -10678,8 +10626,8 @@
    "sha256": "2c73f5f0f052c2397a05d5e1c14ce3694857578962a0fa48ef46d59c1266df04"
   },
   "src/data/textManifest.js": {
-   "size": 12858,
-   "sha256": "fe3fbb0c6ab965e0993422a08365c6c3ffe4469e685e2ed514ac2042771bbd41"
+   "size": 12789,
+   "sha256": "2d8a5c2f3ee8b153f6986362221781705717c59e4724b40b0c82d955a4418b67"
   },
   "src/data/touches.js": {
    "size": 17416,
@@ -11558,8 +11506,8 @@
    "sha256": "29e98ac5a4d06e33dc88bc10aaf0f9168943bc5ae9c3920ef0f13ec78d772454"
   },
   "src/state/chapters.js": {
-   "size": 29456,
-   "sha256": "b2fd5dacfa56b771f76f533fd79e69d22c7902d0cae31f4199f18dc8d96236d2"
+   "size": 29588,
+   "sha256": "c6d791b38da2ab7086c9faf25614e7a722c9227a81d7702476ccbba83986be4e"
   },
   "src/state/saveGame.js": {
    "size": 11039,
@@ -12293,10 +12241,6 @@
    "size": 3907,
    "sha256": "88e49a18015e56ca326a3f87a5a899b2b0cc4a1b22efa67cb152a0e2cced1aec"
   },
-  "text/enemies/rimed_ridge_tile.txt": {
-   "size": 4091,
-   "sha256": "44f96a7ab25deb75331696861f85ddad9e9dddb4a6c8c680f3cade4e4bfb26ee"
-  },
   "text/enemies/rimewing.txt": {
    "size": 1842,
    "sha256": "d39ac9d78457a57b8fc5742abc2a1d5e4291865c7d5dfdb1331ec5504445a6b1"
@@ -12496,10 +12440,6 @@
   "text/interactions/belowtown.txt": {
    "size": 31244,
    "sha256": "34c801917edaa36bd74493ff758cbab6fcbc12101e52d3bf3cfccd921dd203f9"
-  },
-  "text/interactions/castle_walls.txt": {
-   "size": 7648,
-   "sha256": "ded464403e05ebf790a0fb1b23a4ce6467f85fa68ac24088d8250650dc8132b8"
   },
   "text/interactions/ch6_secrets.txt": {
    "size": 5995,

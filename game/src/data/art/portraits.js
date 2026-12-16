@@ -30,7 +30,7 @@ import { FNF_PORTRAITS } from './festivalFolk.js';
 
 
 // (draft, 15 Dec 2026) The castle walls' gardener, keyed c7_mossop (src/data/art/castleWallsFolk.js).
-import { CWF_PORTRAITS } from './castleWallsFolk.js';
+
 
 const KEEPER_PALETTE = {
   k: '#120c1c', // outline
@@ -702,7 +702,6 @@ export const PORTRAITS = {
   ...C7_PORTRAITS,
   ...C7MT_PORTRAITS,
   ...FNF_PORTRAITS,
-  ...CWF_PORTRAITS,
 };
 
 // The names of every expression any portrait has, for the Studio's pickers.

@@ -162,7 +162,7 @@ import { GRAND_PRIZE_FINALE } from './grandPrizeFinale.js';
 // Spinning Top.
 import { FESTIVAL_SHAKE_ATTACKS } from './festivalShake.js';
 // (draft, 15 Dec 2026) The castle walls' monsters (chapter 7, area 13): the Rimed Ridge Tile so far.
-import { CASTLE_WALLS_MONSTER_ATTACKS } from './castleWallsMonsters.js';
+
 
 // Every enemy's own attacks, by name. Each enemy has a file here with several
 // distinct attacks and bullet art that looks like things from that enemy (pins
@@ -302,5 +302,4 @@ export const ENEMY_ATTACKS = {
   // (draft, 15 Dec 2026) Old Brolly's festival rematch.
   // (draft, 15 Dec 2026) The shake's three monsters.
   ...FESTIVAL_SHAKE_ATTACKS,
-  ...CASTLE_WALLS_MONSTER_ATTACKS,
 };

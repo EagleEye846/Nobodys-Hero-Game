@@ -153,7 +153,7 @@ import { FNF_PALETTE, FNF_PROP_LOOKS } from './festivalFolk.js';
 // (draft, 14 Dec 2026) The festival night, batch C (festivalPropsC.js, fnc_). Own colour characters U+1B00-1BFF.
 import { FNC_PALETTE, FNC_PROP_SPRITES, FNC_FOOTPRINTS } from './festivalPropsC.js';
 // (draft, 14 Dec 2026) The festival night, batch D (festivalPropsD.js, fnd_). Own colour characters U+1F00-1FFF.
-import { FND_PALETTE, FND_PROP_SPRITES, FND_FOOTPRINTS } from './festivalPropsD.js';
+
 // (draft, 15 Dec 2026) The festival night, batch H: the bank, the roof, the forecourt (festivalPropsH.js, fnh_). Own colour characters U+1C00-1CFF.
 
 // (draft, 15 Dec 2026) The cherry-town festival street (festivalPropsI.js, fni_). Own colour characters U+2000-20FF.
@@ -189,8 +189,8 @@ import { FNS_PALETTE, FNS_PROP_SPRITES, FNS_FOOTPRINTS } from './festivalPropsF.
 // (draft, 15 Dec 2026) The festival night, batch G: the final, the prize-giving, under the stage (festivalPropsG.js, fng_). Own colour characters U+1800-18FF.
 
 // (draft, 15 Dec 2026) The castle walls, chapter 7 area 13 (castleWallsProps.js, cwp_; folk in castleWallsFolk.js, cwf_). Own colour characters U+A500-A6FF.
-import { CWP_PALETTE, CWP_PROP_SPRITES, CWP_FOOTPRINTS } from './castleWallsProps.js';
-import { CWF_PALETTE, CWF_PROP_LOOKS } from './castleWallsFolk.js';
+
+
 
 export const PROP_PALETTE = {
   k: '#120c1c', // outline
@@ -339,7 +339,6 @@ export const PROP_PALETTE = {
   ...FNP_PALETTE,
   ...FNF_PALETTE,
   ...FNC_PALETTE,
-  ...FND_PALETTE,
   ...FNI_PALETTE,
   ...CHW_PALETTE,
   ...CHWK_PALETTE,
@@ -352,8 +351,6 @@ export const PROP_PALETTE = {
   ...CHWH_PALETTE,
   ...CHWF_PALETTE,
   ...FNS_PALETTE,
-  ...CWP_PALETTE,
-  ...CWF_PALETTE,
   // Saltcombe's bunk, ledger, chart, board, painting and the two in the lagoon (src/data/art/saltcombeProps.js).
   ...SC_PALETTE_EXTRA,
   // Life for Saltcombe and Gullrest (src/data/art/saltLife.js).
@@ -3648,7 +3645,6 @@ export const PROP_SPRITES = {
   ...FNP_PROP_SPRITES,
   ...FNF_PROP_LOOKS,
   ...FNC_PROP_SPRITES,
-  ...FND_PROP_SPRITES,
   ...FNI_PROP_SPRITES,
   ...CHW_PROP_SPRITES,
   ...CHWK_PROP_SPRITES,
@@ -3661,8 +3657,6 @@ export const PROP_SPRITES = {
   ...CHWH_PROP_SPRITES,
   ...CHWF_PROP_SPRITES,
   ...FNS_PROP_SPRITES,
-  ...CWP_PROP_SPRITES,
-  ...CWF_PROP_LOOKS,
 };
 
 // How many tiles wide a prop stands, for the big ones. It stands on its tile
@@ -3773,7 +3767,6 @@ export const PROP_FOOTPRINTS = {
   ...WWP_FOOTPRINTS,
   ...FNP_FOOTPRINTS,
   ...FNC_FOOTPRINTS,
-  ...FND_FOOTPRINTS,
   ...FNI_FOOTPRINTS,
   ...CHW_FOOTPRINTS,
   ...CHWK_FOOTPRINTS,
@@ -3786,7 +3779,6 @@ export const PROP_FOOTPRINTS = {
   ...CHWH_FOOTPRINTS,
   ...CHWF_FOOTPRINTS,
   ...FNS_FOOTPRINTS,
-  ...CWP_FOOTPRINTS,
 };
 
 addVariants(PROP_SPRITES, PROP_PALETTE, PROP_FOOTPRINTS);

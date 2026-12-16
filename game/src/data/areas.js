@@ -136,7 +136,6 @@ export const AREA_NAMES = {
   festival: 'FESTIVAL NIGHT',
   // (draft, 15 Dec 2026) Chapter 7, area 13: the castle's walls and grounds after the shake (cw_), the small hours of
   // the festival night, frozen. Area song for now the festival garden's ("Rime on the Slates", `castleWalls`, planned).
-  castlewalls: 'THE CASTLE WALLS',
 };
 
 // Regions out under the open sky: no dark vignette around the screen's edges

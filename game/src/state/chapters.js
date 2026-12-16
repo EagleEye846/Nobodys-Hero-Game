@@ -198,6 +198,8 @@ const AREA_CHAPTER = {
   moatcellars: 7,
   // (draft, 13 Dec 2026) Chapter 7's area 11, Whitewall (ww_).
   whitewall: 7,
+  // (draft, 16 Dec 2026) Chapter 7's area 13, the Castle Walls (cw_): its rooms take their area from cwKit.js.
+  castlewalls: 7,
 };
 export const roomChapter = (id) => AREA_CHAPTER[ROOMS[id]?.area] ?? null;
 
