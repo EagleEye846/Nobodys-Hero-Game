@@ -191,7 +191,6 @@ import { FNS_PALETTE, FNS_PROP_SPRITES, FNS_FOOTPRINTS } from './festivalPropsF.
 // (draft, 15 Dec 2026) The castle walls, chapter 7 area 13 (castleWallsProps.js, cwp_; folk in castleWallsFolk.js, cwf_). Own colour characters U+A500-A6FF.
 
 
-
 export const PROP_PALETTE = {
   k: '#120c1c', // outline
   // Sign

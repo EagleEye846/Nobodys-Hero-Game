@@ -1,5 +1,5 @@
 {
- "version": "1.0.4",
+ "version": "1.0.5",
  "files": {
   "assets/audio/ash/rapids.ogg": {
    "size": 582497,
@@ -5614,8 +5614,8 @@
    "sha256": "ee5e08285187c73435d1cdd06d6410424ba2e880edd0d2e8da0114872808aab0"
   },
   "src/data/art/props.js": {
-   "size": 126719,
-   "sha256": "462b8e39c592ca745155df249e80919eaa140a98c647498efb6f991ab304e1dc"
+   "size": 126717,
+   "sha256": "855160194789aff7c14318c85240e5d0ca676d9085db31396c92411b68510712"
   },
   "src/data/art/pudding.js": {
    "size": 21676,
