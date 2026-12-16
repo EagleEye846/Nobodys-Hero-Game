@@ -118,6 +118,51 @@ import { FERRIS_ATTACKS } from './ferris.js';
 import { STRAW_DUMMY_ATTACKS } from './strawDummy.js';
 // (draft, 7 Dec 2026) Chapter 7's Paddy Steps: the Kettle Badger, Brew Up, Old Brolly's second bout.
 
+// (draft, 6 Dec 2026) Chapter 7's River and Ferry: the River Koi and Kettle of Fish (riverFights.js gathers them).
+
+// (draft, 6 Dec 2026) Chapter 7's Temple Gate: the Gate Twins.
+
+// (draft, 8 Dec 2026) Chapter 7's Temple Woods: Up the Falls (the Knocker and the River Koi).
+
+// (draft, 11 Dec 2026) Chapter 7's River Road: the Streamer Carp, the Lucky Cat and the Ridge Tile.
+import { RIVER_ROAD_MONSTER_ATTACKS } from './riverRoadMonsters.js';
+// (draft, 13 Dec 2026) The River Road redone: the Streamer Carp's and the Lucky Cat's new attacks, and the Well Bucket
+// (in the Ridge Tile's place).
+
+
+
+
+// (draft, 13 Dec 2026) The Moat's Sluice Heron (in the Tangled Net Ghost's place).
+
+// (draft, 13 Dec 2026) The Moat's Bollard Bulldog (in the Barnacle Crab's place).
+
+// (draft, 13 Dec 2026) The Moat's Drawbridge Toad (in the Bowl Goldfish's place).
+
+// (draft, 13 Dec 2026) The Portcullis Spider's (in the Lantern Squid's place).
+
+// (draft, 14 Dec 2026) The Temple Woods redone: the Chimeling's, the Moss Monk's and the Lantern Fox's new attacks.
+
+
+
+// (draft, 14 Dec 2026) The Temple Woods redone, part two: the Clatterclogs', the River Koi's, the Kettle Badger's and
+// the Knocker's new attacks.
+
+
+
+
+// (draft, 11 Dec 2026) Chapter 7's Screen Hall: the Screen Tiger and its ultimate, A HUNDRED TIGERS.
+import { SCREEN_TIGER_ATTACKS } from './screen_tiger.js';
+
+// (draft, 14 Dec 2026) Chapter 7's festival: the Grand Prize and its ultimate, SUDDEN DEATH.
+import { GRAND_PRIZE_ATTACKS } from './grand_prize.js';
+import { GRAND_PRIZE_FINALE } from './grandPrizeFinale.js';
+// (draft, 15 Dec 2026) Old Brolly's festival rematch (fn_9).
+
+// (draft, 15 Dec 2026) The shake's three monsters (fn_29 and the castle walls): the Grin Mask, the Dud Shell, the
+// Spinning Top.
+import { FESTIVAL_SHAKE_ATTACKS } from './festivalShake.js';
+// (draft, 15 Dec 2026) The castle walls' monsters (chapter 7, area 13): the Rimed Ridge Tile so far.
+import { CASTLE_WALLS_MONSTER_ATTACKS } from './castleWallsMonsters.js';
 
 // Every enemy's own attacks, by name. Each enemy has a file here with several
 // distinct attacks and bullet art that looks like things from that enemy (pins
@@ -126,6 +171,8 @@ import { STRAW_DUMMY_ATTACKS } from './strawDummy.js';
 //
 // To give a new enemy its attacks: make <enemy>.js here exporting an object of
 // pattern factories (see dummy.js for the shape), then add it below.
+// (draft, 7 Dec 2026) An attack that keeps its own time (valleyKit.js) also wants its kind in attackKinds.js, so
+// two monsters never bring two you'd have to thread at once.
 export const ENEMY_ATTACKS = {
   ...DUMMY_ATTACKS,
   ...BUNNY_ATTACKS,
@@ -242,4 +289,18 @@ export const ENEMY_ATTACKS = {
   // (draft, 7 Dec 2026) The Petalford dojo's straw dummies.
   ...STRAW_DUMMY_ATTACKS,
   // (draft, 7 Dec 2026) Chapter 7's Paddy Steps.
+  // (draft, 6 Dec 2026) Chapter 7's River and Ferry.
+  // (draft, 6 Dec 2026) Chapter 7's Temple Gate: the Gate Twins.
+  // (draft, 8 Dec 2026) Chapter 7's Temple Woods.
+  // (draft, 11 Dec 2026) Chapter 7's River Road.
+  ...RIVER_ROAD_MONSTER_ATTACKS,
+  // (draft, 11 Dec 2026) Chapter 7's Screen Hall: the Screen Tiger.
+  ...SCREEN_TIGER_ATTACKS,
+  // (draft, 14 Dec 2026) Chapter 7's festival: the Grand Prize.
+  ...GRAND_PRIZE_ATTACKS,
+  ...GRAND_PRIZE_FINALE,
+  // (draft, 15 Dec 2026) Old Brolly's festival rematch.
+  // (draft, 15 Dec 2026) The shake's three monsters.
+  ...FESTIVAL_SHAKE_ATTACKS,
+  ...CASTLE_WALLS_MONSTER_ATTACKS,
 };

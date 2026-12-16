@@ -119,7 +119,7 @@ export const BELOWTOWN_THRONE = {
     { sprite: 'glowworm_lamp', x: 5, y: 7, text: 'throne_lamp', animation: 'glowworm_lamp', speed: 0.5 },
     { sprite: 'glowworm_lamp', x: 20, y: 7, text: 'throne_lamp', animation: 'glowworm_lamp', speed: 0.5 },
     { sprite: 'sign', x: 11, y: 18, text: 'throne_sign' },
-    { sprite: 'gold_pouch', x: 24, y: 18, text: 'throne_pouch', gold: 55, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 24, y: 18, text: 'throne_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
   ],
   tileTexts: { W: 'hall_wall', '#': 'town_rock', V: 'town_lamps_wall', H: 'town_banner_wall', I: 'town_pillar', r: 'throne_carpet' },
 

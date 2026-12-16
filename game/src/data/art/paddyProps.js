@@ -337,20 +337,57 @@ function chute(f) {
 }
 // Sacks: cloth flour sacks tied at the neck, and straw rice bales (tied in three places).
 function flourSack(g, x, y, s = 0) {
-  g.oval(x + 6, y + 8, 6, 6, SACK[1]);
-  g.rect(x + 1, y + 6, 11, 6, SACK[2]);
-  g.rect(x + 3, y + 2, 7, 4, SACK[2]);
-  g.rect(x + 5, y, 3, 3, SACK[1]); g.rect(x + 4, y + 2, 5, 1, ROPE[1]);
-  g.rect(x + 3, y + 4, 3, 1, SACK[3]);
-  g.rect(x + 4, y + 8, 4, 3, INDIGO[2]); g.set(x + 5, y + 7, INDIGO[2]);
-  for (let i = 0; i < 3; i++) g.set(x + 2 + Math.floor(roll(s + i) * 9), y + 5 + Math.floor(roll(s + i + 9) * 7), FLOUR[1]);
+  // (draft, 13 Dec 2026, polish A) A cloth sack slumped full at the bottom and tied at the neck, lit from the
+  // left, a fold or two, the mill's mark two faded stripes round the belly (it was a square blue patch under a pointed top,
+  // so a row of them read as little huts with doors).
+  const cx = x + 6;
+  const h = 14;
+  for (let j = 0; j < h; j++) {
+    const t = j / (h - 1);
+    const half = Math.round(t < 0.2 ? 1.5 + t * 6 : 3.6 + Math.sin(Math.min(1, (t - 0.2) / 0.65) * Math.PI * 0.5) * 2.6);
+    for (let i = -half; i <= half; i++) {
+      const lx = i / Math.max(1, half);
+      let k = lx < -0.4 ? 3 : lx < 0.35 ? 2 : lx < 0.75 ? 1 : 0;
+      if (t > 0.88) k = Math.max(0, k - 1);
+      g.set(cx + i, y + j, SACK[k]);
+    }
+  }
+  // The neck: cloth flared above a tie of rope.
+  g.rect(cx - 2, y, 5, 1, SACK[3]); g.set(cx + 2, y, SACK[1]);
+  g.rect(cx - 2, y + 3, 5, 1, ROPE[1]); g.set(cx + 2, y + 3, ROPE[0]); g.set(cx + 3, y + 4, ROPE[0]);
+  // Folds.
+  g.line(cx - 1, y + 5, cx - 3, y + 8, SACK[1]);
+  g.line(cx + 2, y + 5, cx + 3, y + 9, SACK[0]);
+  // The mill's mark: two faded indigo stripes woven round the belly, following its curve.
+  for (const [row, dip] of [[8, 0], [10, 1]]) {
+    for (let i = -5; i <= 5; i++) {
+      const yy = y + row + (Math.abs(i) > 3 ? -dip : 0);
+      if (g.get(cx + i, yy) && g.get(cx + i, yy) !== OUT) g.set(cx + i, yy, Math.abs(i) > 3 ? INDIGO[1] : INDIGO[2]);
+    }
+  }
+  for (let i = 0; i < 3; i++) g.set(cx - 4 + Math.floor(roll(s + i) * 8), y + 6 + Math.floor(roll(s + i + 9) * 6), FLOUR[1]);
 }
 function riceBale(g, x, y) {
-  g.rect(x, y + 1, 16, 8, STRAW[2]);
-  g.rect(x, y + 1, 16, 1, STRAW[3]); g.rect(x, y + 8, 16, 1, STRAW[1]);
-  for (let i = x + 1; i < x + 15; i += 2) g.set(i, y + 4, STRAW[1]);
-  for (const k of [2, 7, 12]) g.rect(x + k, y + 1, 2, 8, ROPE[0]);
-  g.oval(x, y + 5, 1, 4, STRAW[3]); g.oval(x + 15, y + 5, 1, 4, STRAW[1]);
+  // (draft, 13 Dec 2026, polish A) A straw bale lying on its side: rounded ends, straw running along it in
+  // streaks, three rope ties that dip at the top and bottom as they go round (it was a flat ruled block).
+  for (let j = 0; j < 8; j++) {
+    const inset = j === 0 || j === 7 ? 2 : j === 1 || j === 6 ? 1 : 0;
+    for (let i = inset; i < 16 - inset; i++) {
+      let c = j < 2 ? STRAW[3] : j > 5 ? STRAW[1] : STRAW[2];
+      if (roll(x * 7 + i * 3 + j * 17) < 0.22) c = j < 3 ? STRAW[4] : STRAW[1];
+      if (i === inset && j > 0 && j < 7) c = STRAW[3];
+      g.set(x + i, y + 1 + j, c);
+    }
+  }
+  // Cut ends showing the stalks.
+  for (const j of [2, 4, 6]) { g.set(x, y + j, STRAW[4]); g.set(x + 15, y + j, STRAW[1]); }
+  for (const k of [3, 8, 12]) {
+    for (let j = 0; j < 8; j++) {
+      const inset = j === 0 || j === 7 ? 2 : j === 1 || j === 6 ? 1 : 0;
+      if (x + k < x + inset || k >= 16 - inset) continue;
+      g.set(x + k, y + 1 + j, j < 2 ? ROPE[2] : j > 5 ? ROPE[0] : ROPE[1]);
+    }
+  }
 }
 function sacksPile() {
   const g = new Grid(32, 22);

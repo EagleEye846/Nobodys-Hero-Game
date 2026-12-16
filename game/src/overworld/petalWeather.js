@@ -1,6 +1,9 @@
 import { SCREEN_WIDTH as W, SCREEN_HEIGHT as H } from '../config.js';
 import { music } from '../audio/music.js';
 import { hash } from '../engine/noise.js';
+import { skillBonus } from '../characters/progress.js';
+// (draft, 6 Dec 2026) By night the falling petals go moonlit lilac, still glowing a little (blossomNight.js).
+import { daylight } from './daylight.js';
 
 // PETAL WEATHER (Chapter 7, draft 5 December 2026): the blossom valley's sky. Every outdoor room
 // drawn as the valley (`tileLook: 'blossom'`, not `indoors`) has it without asking:
@@ -40,6 +43,22 @@ const PETAL_LIT = '#fff4f8';
 
 const wrap = (v, n) => ((v % n) + n) % n;
 
+// A petal's colour at this much night (0 to 1, in sixteenths): toward a pale moonlit lilac, kept light
+// enough to read against the blue (the blossom is one of the night's lights in this valley).
+const toned = new Map();
+function nightTone(color, night) {
+  if (night <= 0) return color;
+  const key = `${color}:${night}`;
+  let c = toned.get(key);
+  if (!c) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+    const k = night * 0.55;
+    c = `rgb(${Math.round(r + (206 - r) * k)}, ${Math.round(g + (176 - g) * k)}, ${Math.round(b + (236 - b) * k)})`;
+    toned.set(key, c);
+  }
+  return c;
+}
+
 export const isBlossomData = (data) => data?.tileLook === 'blossom';
 
 // The room's rhythm of gusts, with everything filled in.
@@ -64,7 +83,10 @@ export function petalWindOf(data) {
 //   left      seconds of this gust still to blow
 //   n         which gust this is (counting from the start of the clock)
 //   sign      -1 blowing left, 1 blowing right
-export function gustAt(wind, t) {
+// (draft, 6 Dec 2026) WIND READER (Ves's field move, `gustWarning`: seconds): the tell starts that much sooner.
+export const tellFor = () => TELL + Math.max(0, skillBonus('gustWarning'));
+
+export function gustAt(wind, t, tellSeconds = TELL) {
   const c = t + wind.offset;
   const n = Math.floor(c / wind.every);
   const phase = c - n * wind.every;
@@ -72,14 +94,16 @@ export function gustAt(wind, t) {
   const blow = wind.blow * (strength >= 2 ? 4 / 3 : 1);
   const blowing = phase < blow;
   const k = blowing ? Math.min(1, phase / RISE) * Math.min(1, (blow - phase) / FALL) : 0;
-  const tell = !blowing && phase > wind.every - TELL ? (phase - (wind.every - TELL)) / TELL : 0;
+  const tell = !blowing && phase > wind.every - tellSeconds ? (phase - (wind.every - tellSeconds)) / tellSeconds : 0;
   const next = wind.pattern[wrap(n + 1, wind.pattern.length)];
   return { k, strength: blowing ? strength : next, blowing, tell, left: blowing ? blow - phase : 0, phase, n: blowing ? n : n + 1, sign: wind.sign };
 }
 
 export function makePetalWeather(scene) {
   const data = scene.roomData;
-  if (!isBlossomData(data) || data.indoors || scene.spire || data.petals === false) return null;
+  // (draft, 14 Dec 2026) `petalWeather: true`: a room in another look that has its own old blossom tree and a glide
+  // (the festival's back garden, fn_25) gets the petals and the gusts too.
+  if ((!isBlossomData(data) && !data.petalWeather) || data.indoors || scene.spire || data.petals === false) return null;
   return new PetalWeather(scene, data);
 }
 
@@ -87,13 +111,14 @@ export class PetalWeather {
   constructor(scene, data) {
     this.scene = scene;
     this.wind = petalWindOf(data);
-    this.amount = data.petals?.amount ?? 1;
+    // (draft, 16 Dec 2026) Cherrywick (`town: 'cherrywick'`) is thick with it: petal rain over the whole street.
+    this.amount = data.petals?.amount ?? (data.town === 'cherrywick' ? 1.6 : 1);
     this.push = 0;
     this.heardN = null;
   }
 
   gustAt(t = this.scene.time) {
-    return gustAt(this.wind, t);
+    return gustAt(this.wind, t, tellFor());
   }
 
   // How hard the party's coats and Ves's umbrella blow (gustFlutter.js only blows them leftwards).
@@ -118,13 +143,14 @@ export class PetalWeather {
     const s = turn & 3;
     x = Math.round(x);
     y = Math.round(y);
-    ctx.fillStyle = color;
+    const night = this.night ?? 0;
+    ctx.fillStyle = nightTone(color, night);
     if (s === 0) ctx.fillRect(x, y, big ? 3 : 2, 1);
     else if (s === 1) { ctx.fillRect(x, y, 2, 1); ctx.fillRect(x + 1, y + 1, 1, 1); }
     else if (s === 2) ctx.fillRect(x, y, 1, big ? 2 : 1);
     else { ctx.fillRect(x, y, 2, 2); }
     if (s === 0 || s === 3) {
-      ctx.fillStyle = s === 3 ? PETAL_LIT : PETAL_SHADE;
+      ctx.fillStyle = nightTone(s === 3 ? PETAL_LIT : PETAL_SHADE, night);
       ctx.fillRect(x + (s === 3 ? 0 : 1), y + (s === 3 ? 0 : 1), 1, 1);
     }
   }
@@ -134,11 +160,12 @@ export class PetalWeather {
     const t = scene.time;
     const amount = this.amount * (scene.weatherAmount ?? 1);
     if (amount <= 0) return;
+    this.night = Math.round(daylight().night * 16) / 16;
     const cam = scene.camera;
     const g = this.gustAt(t);
     const sign = this.wind.sign;
     // Falling petals: three depths, the near ones bigger, quicker and moving more with the camera.
-    const count = Math.round(70 * amount);
+    const count = Math.round(70 * amount * (1 - 0.55 * this.night)); // (7 Dec: calmer by night)
     const spanW = W + 40;
     const spanH = H + 30;
     for (let i = 0; i < count; i++) {

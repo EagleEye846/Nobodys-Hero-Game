@@ -74,7 +74,7 @@ export const AW_CHARCOAL_RING = {
     { sprite: "aw_dead_brambles", x: 5, y: 5, burns: true, text: "dead_brambles", scorch: "aw_scorch" },
     { sprite: "aw_dead_brambles_b", x: 6, y: 4, burns: true, text: "dead_brambles", scorch: "aw_scorch" },
     { sprite: "aw_dead_brambles", x: 6, y: 3, burns: true, text: "dead_brambles", scorch: "aw_scorch" },
-    { sprite: "gold_pouch", x: 4, y: 3, text: "burners_pouch", gold: 165, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 4, y: 3, text: "burners_pouch", gold: 150, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     { sprite: "aw_crown", x: 3, y: 10, text: "crown" },
     { sprite: "aw_crown_b", x: 20, y: 3, text: "crown" },
     { sprite: "aw_crown", x: 19, y: 14, text: "crown" },

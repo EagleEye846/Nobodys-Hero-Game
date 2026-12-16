@@ -108,7 +108,7 @@ export const SR_THE_KETTLE = {
     { sprite: 'el_vent', x: 28, y: 5, walkable: true, flat: true, animation: 'el_vent', speed: 0.3, vent: { id: 'k2', hold: 2.6 }, text: 'vent' },
     { sprite: 'el_vent', x: 29, y: 4, walkable: true, flat: true, animation: 'el_vent', speed: 0.3, vent: { id: 'k2', hold: 2.6 }, text: 'vent' },
     { sprite: 'el_vent', x: 29, y: 5, walkable: true, flat: true, animation: 'el_vent', speed: 0.3, vent: { id: 'k2', hold: 2.6 }, text: 'vent' },
-    { sprite: 'gold_pouch', x: 4, y: 18, text: 'kettle_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 4, y: 18, text: 'kettle_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lc_glow', x: 15, y: 15, walkable: true, flat: true, glow: [{ dy: -4, pool: 160, strength: 0.45, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 15, y: 2, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 12, y: 7, walkable: true, flat: true, glow: [{ dy: -4, pool: 80, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },

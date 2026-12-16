@@ -68,7 +68,7 @@ export const RV_GREY_SHALLOWS = {
     // The drowned rowing boat, aground on the shingle, its oar up.
     { sprite: 'rv_rowboat', x: 17, y: 15, text: 'rowboat' },
     // The purse on the island.
-    { sprite: 'gold_pouch', x: 32, y: 13, text: 'island_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 13, text: 'island_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'rv_pike_bones', x: 8, y: 15, walkable: true, decor: true, text: 'pike_bones' },
     { sprite: 'rv_pollard', x: 5, y: 9, text: 'pollard' },
     { sprite: 'rv_reeds', x: 24, y: 17, walkable: true, decor: true },

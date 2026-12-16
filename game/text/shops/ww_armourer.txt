@@ -1,0 +1,64 @@
+# THE ARMOURER (draft, 12 December 2026): the armour shop beside Billet's forge on Cherrywick's smiths' street
+# (ww_2_armour). The owner is half asleep behind the counter and only wakes up properly to haggle. There's an Old
+# Brolly poster in his window (the room's gag; seen from inside it reads back to front).
+# Each section is one line of his, shown in the shop's text box. Sections starting with "talk:" become topics under TALK.
+
+[greeting]
+Mm? Oh. Customers. (He sits up.) Customers! Come in. Don't touch the stands. Well, touch them. Then buy them.
+
+[greeting 2]
+Mm. You again. (Yawn.) Good. Money's money twice.
+
+[greeting 3]
+(He's asleep. He wakes the moment you look at a price.) That one? Good eye.
+
+[menu_prompt]
+Well? I'm awake. Mostly.
+
+[buy_prompt]
+Coats for you, capes for the other two. Tied by hand, lacquered twice. The price is the price. Unless it isn't.
+
+[sell_prompt]
+Selling? (He's wide awake.) Let's see it, then. Hm. Hm. Oh dear.
+
+[talk_prompt]
+Talk? (Yawn.) Talk's cheap. That's why I don't sell it.
+
+[bought]
+Good. Wear it well. Come back when it's dented.
+
+[bought_item]
+There.
+
+[sold]
+I'm robbing myself. Don't tell anyone.
+
+[nothing_to_sell]
+Nothing? Then I'll go back to sleep.
+
+[cant_sell]
+You're wearing that. Take it off first, with C.
+
+[owned]
+You've got that. I sold it to you. I remember. I'm not that asleep.
+
+[wont_fit]
+Not cut for you. Bring the one it's cut for.
+
+[too_poor]
+Short. (He closes his eyes.) Wake me when you're not.
+
+[bought_stored]
+No room in your bag, so it's gone to your chest, the next one you come to.
+
+[bag_full]
+Your bag's full and your chest's full. Wear something.
+
+[farewell]
+Mm. Shut the door. Quietly.
+
+[talk: The forge next door]
+Billet hammers from before breakfast. I sleep in the day. It works out.
+
+[talk: The poster]
+Old Brolly. Champion of something. My wife put it up. I've never looked at it the right way round.

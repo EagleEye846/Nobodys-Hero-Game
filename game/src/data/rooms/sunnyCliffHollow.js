@@ -86,7 +86,7 @@ export const SUNNY_CLIFF_HOLLOW = {
     { sprite: 'sy_shells', x: 3, y: 12, text: 'cave_shells', walkable: true, flat: true, glow: [{ dx: -40, dy: -36, pool: 96, strength: 0.55, flicker: 0.1, color: '150, 180, 196' }] },
     { sprite: 'sy_shells', x: 12, y: 11, text: 'cave_shells', walkable: true, flat: true },
     // The purse out on the sand bar.
-    { sprite: 'gold_pouch', x: 6, y: 8, text: 'hollow_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 6, y: 8, text: 'hollow_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // A thin thread of dusty light from a crack in the roof.
     { sprite: 'sy_dim_shaft', x: 4, y: 15, text: 'cave_shaft', walkable: true, flat: true, animation: 'sy_dim_shaft', speed: 0.55, glow: [{ dx: 3, dy: -4, pool: 30, strength: 0.3, flicker: 0, color: '176, 186, 186' }] },
     // By the way out: a lantern on its post (and the grey daylight from the way out,

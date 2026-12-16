@@ -69,7 +69,7 @@ export const HEARTH_GATE_TRENCH = {
     { sprite: 'hd_delve', x: 6, y: 7, npc: 'hearth_delve', animation: 'hd_delve', speed: 0.32 },
     { sprite: 'hd_tamp', x: 24, y: 9, npc: 'hearth_tamp', animation: 'hd_tamp', speed: 0.5, after: 'hearth_welcome' },
     // The spoil heap: a step and its top, and something somebody dropped up there.
-    { sprite: 'gold_pouch', x: 17, y: 4, text: 'gate_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 4, text: 'gate_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // What shows above the drift of the houses either side: roofs, and a chimney still going.
     { sprite: 'ar_buried_roof', x: 4, y: 3, text: 'hearth_roof' },
     { sprite: 'ar_buried_roof', x: 26, y: 3, text: 'hearth_roof' },

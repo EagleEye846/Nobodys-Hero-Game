@@ -121,7 +121,7 @@ export const DIGGINGS_PITHEAD = {
     { sprite: 'mine_lamp', x: 5, y: 11, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 30, y: 9, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 17, y: 9, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 32, y: 15, text: 'pit_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 15, text: 'pit_pouch', gold: 45, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'mine_cart', x: 6, y: 13, cart: 'demo', text: 'cart_stuck' },
     { sprite: 'bf_mole_miner_a', x: 11, y: 10, npc: 'mole_sedge', animation: 'bf_mole_miner_a', speed: 0.5 },
     { sprite: 'bf_mole_miner_b', x: 19, y: 11, npc: 'mole_mattock', animation: 'bf_mole_miner_b', speed: 0.5, quest: [

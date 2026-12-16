@@ -71,11 +71,11 @@ export const FD_TERRACES = {
     { sprite: 'grapple_ring', x: 10, y: 13, grapple: true },
     // Three houses with a purse inside, each over a short wall.
     { sprite: 'grapple_ring', x: 4, y: 15, grapple: true },
-    { sprite: 'gold_pouch', x: 3, y: 14, text: 'terrace_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 14, text: 'terrace_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'grapple_ring', x: 25, y: 15, grapple: true },
-    { sprite: 'gold_pouch', x: 26, y: 14, text: 'terrace_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 26, y: 14, text: 'terrace_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'grapple_ring', x: 10, y: 6, grapple: true },
-    { sprite: 'gold_pouch', x: 9, y: 5, text: 'terrace_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 9, y: 5, text: 'terrace_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The top wall: sign hooks (swing rings) up to the ledge.
     { sprite: 'swing_ring', x: 20, y: 5 },
     { sprite: 'swing_ring', x: 18, y: 3 },

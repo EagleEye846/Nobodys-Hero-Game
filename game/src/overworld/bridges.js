@@ -29,6 +29,8 @@ export class Bridges {
     // The run each bridge tile belongs to, by "tx,ty".
     this.byTile = new Map();
     const seen = new Set();
+    // Whitewall's bridges are stone and timber on stone: they never sag.
+    if (room.area === 'whitewall' || String(room.id ?? '').startsWith('ww_')) return;
     for (let ty = 0; ty < room.height; ty++) {
       for (let tx = 0; tx < room.width; tx++) {
         if (room.tileAt(tx, ty) !== 'g' || seen.has(`${tx},${ty}`)) continue;

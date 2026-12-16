@@ -3,6 +3,7 @@ import { memberFrames, hurtState } from '../characters/party.js';
 import { PLAYER_PALETTE } from '../data/art/player.js';
 import { VES_PALETTE } from '../data/art/vesper.js';
 import { BRAMBLE_PALETTE } from '../data/art/bramble.js';
+import { spritePixels } from '../engine/sprite.js';
 
 // The party in the storm wind (chapter 5's coast). When a gust comes through
 // (atmosphere.gust, see windGust in atmosphere.js), the hero's scarf streams
@@ -125,13 +126,15 @@ function makeVariant(frame, rig, level, phase) {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   // Worked on as if the wind blew left; mirrored for a wind blowing right.
   if (WIND > 0) {
     ctx.translate(w, 0);
     ctx.scale(-1, 1);
   }
-  ctx.drawImage(frame, PAD, 0);
+  const kept = WIND < 0 ? spritePixels(frame) : null;
+  if (kept) ctx.putImageData(kept, PAD, 0);
+  else ctx.drawImage(frame, PAD, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const image = ctx.getImageData(0, 0, w, h);
   const px = new Uint32Array(w * h);

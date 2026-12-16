@@ -79,7 +79,7 @@ export const HUSH_LEANING_PINES = {
     { sprite: 'rock_stump', x: 22, y: 15, text: 'rock_stump', rockReset: true },
     { sprite: 'rock_stump', x: 17, y: 5, text: 'rock_stump', rockReset: true },
     { sprite: 'chest', x: 1, y: 9, text: 'pines_chest', gives: 'acorn_cap', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 28, y: 1, text: 'pines_pouch', gold: 75, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 1, text: 'pines_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_leaning_pines ?? []),
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch13Life.js, c13_*): a woodpile, a drift of red leaves, toadstools, glowcaps and red bracken.

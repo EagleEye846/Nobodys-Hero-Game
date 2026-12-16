@@ -125,7 +125,7 @@ export const EL_BELLOWS = {
     // (draft, 27 Nov 2026) A little smoking cone by the way in. Z on it the first time plays `banter_gully_breathes`.
     { sprite: 'cl6_fumarole', x: 9, y: 22, animation: 'cl6_fumarole', speed: 0.25, text: 'cl6_fumarole', after: 'banter_gully_breathes' },
     { sprite: 'cl6_fumarole', x: 9, y: 22, animation: 'cl6_fumarole', speed: 0.25, text: 'cl6_fumarole', notice: true, playScene: 'banter_gully_breathes', until: 'banter_gully_breathes' },
-    { sprite: 'gold_pouch', x: 16, y: 7, text: 'bellows_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 16, y: 7, text: 'bellows_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The split down the floor, glowing (lit from below).
     { sprite: 'lc_glow', x: 16, y: 22, walkable: true, flat: true, glow: [{ dy: -4, pool: 110, strength: 0.4, flicker: 0.14, color: '255, 70, 24' }] },
     { sprite: 'lc_glow', x: 25, y: 15, walkable: true, flat: true, glow: [{ dy: -4, pool: 90, strength: 0.4, flicker: 0.14, color: '255, 70, 24' }] },

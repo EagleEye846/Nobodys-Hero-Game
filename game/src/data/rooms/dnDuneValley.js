@@ -66,7 +66,7 @@ export const DN_DUNE_VALLEY = {
     { sprite: 'ar_windpost', x: 6, y: 12, ashReset: true, text: 'windpost' },
     // The stranded cart.
     { sprite: 'dn_cart', x: 3, y: 4, text: 'stranded_cart' },
-    { sprite: 'gold_pouch', x: 22, y: 2, text: 'bank_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 22, y: 2, text: 'bank_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'dn_harebells', x: 31, y: 15, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true },
     { sprite: 'dn_hurdles', x: 27, y: 2, text: 'hurdles' },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 8 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.

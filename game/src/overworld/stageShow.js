@@ -22,7 +22,7 @@ import { whiteScale } from '../state/settings.js';
 //         Velvet curtains over a box of tiles. `open` 0 closed, 1 right back
 //         at the sides; with `seconds` they glide there (without it they
 //         jump). `curtains: null` takes them down.
-//   { do: 'stage', confetti: 4 }      paper rains for that many seconds.
+//   { do: 'stage', confetti: 4 }      paper rains for that many seconds (`petals: true`: blossom).
 //   { do: 'stage', flicker: 2.2 }     the light stutters: the whole view
 //                                     dips dark in jerks and half recovers.
 //   { do: 'stage', dim: 0.2 }         holds the view that much darker
@@ -95,6 +95,7 @@ import { whiteScale } from '../state/settings.js';
 //                                     fills; `glow: null` puts it out.
 
 const CONFETTI = ['#e8484e', '#f6c640', '#4aa8e8', '#58c878', '#f08ad0', '#ffffff'];
+const PETALS = ['#ffc6da', '#f9a9c6', '#ffe2ec', '#ee8db2', '#fbd3e1', '#fff4f8'];
 
 function noise(n) {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -155,7 +156,11 @@ export class Stage {
         if (!this.curtain.seconds) this.curtain.now = open;
       }
     }
-    if (step.confetti) this.confettiLeft = step.confetti;
+    if (step.confetti) {
+      this.confettiLeft = step.confetti;
+      // (draft, 11 Dec 2026) `petals: true`: blossom instead of paper (every tree in the valley letting go at once).
+      this.confettiColors = step.petals ? PETALS : CONFETTI;
+    }
     if (step.flicker) {
       this.flickerAt = this.time;
       this.flickerLength = step.flicker;
@@ -308,7 +313,7 @@ export class Stage {
           sway: noise(seed + 3) * 6.28,
           swing: 4 + noise(seed + 4) * 8,
           spin: 4 + noise(seed + 5) * 6,
-          color: CONFETTI[Math.floor(noise(seed + 6) * CONFETTI.length)],
+          color: (this.confettiColors ?? CONFETTI)[Math.floor(noise(seed + 6) * (this.confettiColors ?? CONFETTI).length)],
         });
       }
     }

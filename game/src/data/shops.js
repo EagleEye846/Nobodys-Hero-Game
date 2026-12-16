@@ -370,8 +370,8 @@ export const SHOPS = {
       { item: 'cucumber_sandwich', price: 105 },
       { item: 'jam_tart', price: 160 },
       { item: 'daisy_chain', price: 130 },
-      { weapon: 'hayfork', price: 560 },
-      { armor: 'sun_hat', price: 520 },
+      { weapon: 'hayfork', price: 615 },
+      { armor: 'sun_hat', price: 570 },
     ],
   },
   // Pebble's stall in Belowtown's market: a shrew who sells what grows and
@@ -393,7 +393,7 @@ export const SHOPS = {
       { item: 'rootcrisp', price: 125 },
       // Candles: the Deep is dark.
       { item: 'glow_candle', price: 95 },
-      { armor: 'mossweave_cloak', price: 640 },
+      { armor: 'mossweave_cloak', price: 705 },
     ],
   },
   // Hobnail's forge at the heat vent in Belowtown: a grumpy old mole who
@@ -412,11 +412,11 @@ export const SHOPS = {
     },
     stock: [
       // A Notch Charm: one more spell for everyone in a fight (see notches.js).
-      { gear: 'notch_hobnail', price: 800 },
+      { gear: 'notch_hobnail', price: 880 },
       { item: 'slag_bread', price: 120 },
       { item: 'ash_candle', price: 75 },
-      { weapon: 'miners_pick', price: 720 },
-      { armor: 'forge_goggles', price: 600 },
+      { weapon: 'miners_pick', price: 790 },
+      { armor: 'forge_goggles', price: 660 },
     ],
   },
   // Grig's pack, in the Hero's camp in the Deep: a cave cricket who walks the
@@ -436,7 +436,7 @@ export const SHOPS = {
       { item: 'cricket_cake', price: 150 },
       { item: 'cave_dew', price: 175 },
       { item: 'cricket_candle', price: 80 },
-      { armor: 'feeler_hood', price: 290 },
+      { armor: 'feeler_hood', price: 320 },
     ],
   },
 
@@ -577,26 +577,26 @@ export const SHOPS = {
       { item: 'lamp_oil', price: 190 },
       { item: 'ash_candle', price: 75 },
       // The hero: one weapon for each ability.
-      { weapon: 'cinder_lance', price: 390 },
-      { weapon: 'ashwood_longbow', price: 410 },
-      { weapon: 'milepost_maul', price: 420 },
-      { weapon: 'emberwick_staff', price: 330 },
-      { weapon: 'cindersteel_blade', price: 480 },
-      { armor: 'roadwardens_greatcoat', price: 390 },
-      { armor: 'cinderglass_mantle', price: 360 },
-      { armor: 'soot_dyed_jerkin', price: 330 },
+      { weapon: 'cinder_lance', price: 430 },
+      { weapon: 'ashwood_longbow', price: 450 },
+      { weapon: 'milepost_maul', price: 460 },
+      { weapon: 'emberwick_staff', price: 365 },
+      { weapon: 'cindersteel_blade', price: 530 },
+      { armor: 'roadwardens_greatcoat', price: 430 },
+      { armor: 'cinderglass_mantle', price: 395 },
+      { armor: 'soot_dyed_jerkin', price: 365 },
       // Ves.
-      { weapon: 'lampblack_ferrule', price: 300 },
-      { weapon: 'hearthstone_crook', price: 330 },
-      { weapon: 'ashfall_canopy', price: 240 },
-      { armor: 'ash_veil_shawl', price: 240 },
-      { armor: 'windbreak_cape', price: 250 },
-      { armor: 'gullwing_mitts', price: 190 },
+      { weapon: 'lampblack_ferrule', price: 330 },
+      { weapon: 'hearthstone_crook', price: 365 },
+      { weapon: 'ashfall_canopy', price: 265 },
+      { armor: 'ash_veil_shawl', price: 265 },
+      { armor: 'windbreak_cape', price: 275 },
+      { armor: 'gullwing_mitts', price: 210 },
       // Bramble.
-      { weapon: 'roadwardens_axe', price: 330 },
-      { weapon: 'charcoal_maul', price: 270 },
-      { armor: 'singed_coat', price: 230 },
-      { armor: 'road_boots', price: 190 },
+      { weapon: 'roadwardens_axe', price: 365 },
+      { weapon: 'charcoal_maul', price: 295 },
+      { armor: 'singed_coat', price: 255 },
+      { armor: 'road_boots', price: 210 },
     ],
   },
 
@@ -619,13 +619,13 @@ export const SHOPS = {
       { item: 'ash_candle', price: 75 },
       { item: 'smoke_sugar_twist', price: 160 },
       // (draft, 27 Nov 2026) Her own work (2,140 in all): a half notch over the peddler's, under the Watch Stores'.
-      { weapon: 'forge_sledge', price: 460 },
-      { weapon: 'banked_fire_blade', price: 560 },
-      { armor: 'forge_mail', price: 430 },
-      { weapon: 'iron_ribbed_umbrella', price: 320 },
-      { weapon: 'forge_hatchet', price: 370 },
+      { weapon: 'forge_sledge', price: 505 },
+      { weapon: 'banked_fire_blade', price: 615 },
+      { armor: 'forge_mail', price: 475 },
+      { weapon: 'iron_ribbed_umbrella', price: 350 },
+      { weapon: 'forge_hatchet', price: 405 },
       // (draft, 28 Nov 2026) A Notch Charm, as every chapter's smith sells: one more spell for everyone in a fight (notches.js).
-      { gear: 'notch_hettie', price: 800 },
+      { gear: 'notch_hettie', price: 880 },
     ],
   },
 
@@ -647,11 +647,11 @@ export const SHOPS = {
       // (draft, 28 Nov 2026) Her own food in place of the Ash Road stall's, and gear: what's been traded or left with
       // her over the years, a notch over the Watch Stores' (2,370 G in all with the tomatoes).
       { item: 'sun_dried_tomatoes', price: 240 },
-      { weapon: 'ember_bent_bow', price: 500 },
-      { weapon: 'glass_sand_staff', price: 440 },
-      { weapon: 'sunshade_canopy', price: 340 },
-      { armor: 'heat_haze_shawl', price: 310 },
-      { weapon: 'sun_scoured_axe', price: 420 },
+      { weapon: 'ember_bent_bow', price: 550 },
+      { weapon: 'glass_sand_staff', price: 485 },
+      { weapon: 'sunshade_canopy', price: 375 },
+      { armor: 'heat_haze_shawl', price: 340 },
+      { weapon: 'sun_scoured_axe', price: 460 },
     ],
   },
 
@@ -672,16 +672,16 @@ export const SHOPS = {
       { item: 'cloche_greens', price: 170 },
       { item: 'wardens_oatcake', price: 240 },
       { item: 'night_watch_tea', price: 190 },
-      { weapon: 'beacon_pike', price: 520 },
-      { weapon: 'downland_bow', price: 540 },
-      { weapon: 'sarsen_maul', price: 530 },
-      { weapon: 'wardens_staff', price: 450 },
-      { weapon: 'flint_edge', price: 600 },
-      { armor: 'wardens_watchcoat', price: 480 },
-      { weapon: 'lookout_gamp', price: 380 },
-      { armor: 'downland_shawl', price: 300 },
-      { weapon: 'hurdle_axe', price: 400 },
-      { armor: 'shepherds_smock', price: 300 },
+      { weapon: 'beacon_pike', price: 570 },
+      { weapon: 'downland_bow', price: 595 },
+      { weapon: 'sarsen_maul', price: 585 },
+      { weapon: 'wardens_staff', price: 495 },
+      { weapon: 'flint_edge', price: 660 },
+      { armor: 'wardens_watchcoat', price: 530 },
+      { weapon: 'lookout_gamp', price: 420 },
+      { armor: 'downland_shawl', price: 330 },
+      { weapon: 'hurdle_axe', price: 440 },
+      { armor: 'shepherds_smock', price: 330 },
     ],
   },
 
@@ -701,10 +701,10 @@ export const SHOPS = {
       { item: 'kiln_baked_pie', price: 280 },
       // (draft, 28 Nov 2026) Her stew, and the chapter's best weapons, fired and glazed (2,260 G in all with the stew).
       { item: 'clay_pot_stew', price: 320 },
-      { weapon: 'salt_glaze_sabre', price: 580 },
-      { weapon: 'kiln_pestle', price: 520 },
-      { weapon: 'glazed_rib_umbrella', price: 400 },
-      { weapon: 'wedging_mallet', price: 440 },
+      { weapon: 'salt_glaze_sabre', price: 640 },
+      { weapon: 'kiln_pestle', price: 570 },
+      { weapon: 'glazed_rib_umbrella', price: 440 },
+      { weapon: 'wedging_mallet', price: 485 },
     ],
   },
 
@@ -724,9 +724,9 @@ export const SHOPS = {
       { item: 'cold_jar_tea', price: 205 },
       { item: 'kiln_baked_pie', price: 280 },
       // (draft, 28 Nov 2026) Clothes kept down in the cold, the chapter's last and best armour (1,160 G).
-      { armor: 'cellar_cool_coat', price: 520 },
-      { armor: 'cold_store_shawl', price: 340 },
-      { armor: 'potters_apron', price: 300 },
+      { armor: 'cellar_cool_coat', price: 570 },
+      { armor: 'cold_store_shawl', price: 375 },
+      { armor: 'potters_apron', price: 330 },
     ],
   },
 
@@ -746,11 +746,11 @@ export const SHOPS = {
       { item: 'smoked_eel', price: 235 },
       { item: 'river_mint_tea', price: 175 },
       // (draft, 28 Nov 2026) Her mother's river gear, a step over Hearth's and under the Watch Stores' (1,540 G).
-      { weapon: 'mooring_hook', price: 380 },
-      { weapon: 'ferry_brolly', price: 280 },
-      { weapon: 'steering_oar', price: 320 },
-      { armor: 'tarred_boat_coat', price: 360 },
-      { armor: 'bargees_boots', price: 200 },
+      { weapon: 'mooring_hook', price: 420 },
+      { weapon: 'ferry_brolly', price: 310 },
+      { weapon: 'steering_oar', price: 350 },
+      { armor: 'tarred_boat_coat', price: 395 },
+      { armor: 'bargees_boots', price: 220 },
     ],
   },
   // (draft, 7 Dec 2026) CHAPTER 7, ACT ONE: PETALFORD's three shops (notes/docs/ch7-petalford-build-2026-12-07.md).
@@ -759,4 +759,65 @@ export const SHOPS = {
   // The general store (pf_store): the storekeeper, a brisk weasel with an abacus. The hero's gear, Bramble's axes
   // and cape, and oddments.
   // The sweet shop (pf_sweets): the sweet-shop keeper, a round golden mouse with a steaming basket. Food, graded.
+  // (draft, 6 Dec 2026) The stall at the foot of the temple steps (tg_1): the stall-keeper, an old moon bear. Food for
+  // the climb and two charms, before the Gate Twins (1,520 G with one of each).
+  // (draft, 6 Dec 2026) Mrs Osier's tea house on stilts (rf_3), on the river between the two ferry crossings: an old
+  // grey heron. A cracker, a grilled fish, a cup of tea (700 G with one of each).
+  // (draft, 7 Dec 2026) The lone tea house on the Petal Road (pr_4): the owner, an old calico cat. Opens on Z once
+  // the cup (pr_the_cup) has been poured. Mochi, soba and a cup that goes cold (650 G with one of each).
+  // (draft, 11 Dec 2026) The roadside tea stall on the River Road (rr_5): a notch over the temple stall's prices,
+  // food and tea for the road and one charm. Nothing full.
+  roadside_tea: {
+    title: 'THE ROADSIDE TEA STALL',
+    textFile: 'shops/roadside_tea.txt',
+    music: 'riverRoad',
+    keeper: { sprite: 'c7f_mother', eyes: [] },
+    look: {
+      wall: '#4e5a3e', wallLine: '#3a462e', shelf: '#76603e', shelfTop: '#b49a6c',
+      counter: '#644c34', counterTop: '#a48a62', counterGrain: '#463222', lantern: '#ffd88a',
+    },
+    stock: [
+      { item: 'steamed_road_bun', price: 200 },
+      { item: 'carters_noodles', price: 335 },
+      { item: 'festival_bento', price: 435 },
+      { item: 'smoky_road_tea', price: 240 },
+      { item: 'patient_ox_charm', price: 230 },
+    ],
+  },
+  // (draft, 12 Dec 2026) Hake's tackle stall on the Moat's quay (mt_3): a notch over the roadside tea stall. Food for the
+  // quay, a tea, a charm and a cape for Bramble. Nothing heals full. (The fishing job adds Bread Paste, the bait, 10 G.)
+  // (draft, 12 Dec 2026) Pudge's stall, the shop nobody found (tw_s3), up a mossy bank off the last steps (tw_12): a
+  // frog who opened in under the cedars a long time ago and has been waiting for his first customer ever since. Priced
+  // like the temple stall at the steps (tg_1). Only odd things you can't get anywhere else; nothing heals full.
+  // (draft, 14 Dec 2026) THE FESTIVAL NIGHT, batch D (chapter 7, area 12; notes/docs/chapter-7-area12-festival.md, "Shops,
+  // prizes and the gold and token economy"). The prize booth (fn_10): prices in Blossom Tokens (`currency: 'tokens'`,
+  // see shopScene.js), it buys nothing back. The good ones at the top, the radish at the front. Everything once: 204
+  // tokens (a relaxed night earns about 135, so you choose). After a joke prize, leaving plays its scene (2.34).
+  // The sweet-makers' corner (fn_11): Petalford's sweet shop, down for the night, the caretaker's wife helping. A calm and
+  // a guard, a notch over Cherrywick's general store (530 G with one of each). The Sugar Blossom isn't sold: one's free.
+  // (draft, 12 Dec 2026) CHAPTER 7, ACT TWO: CHERRYWICK's three shops (notes/docs/chapter-7-area11-whitewall.md, "Shops
+  // (built)"). Grandfather Billet's forge (ww_2_forge): the act's hero weapons, Bramble's axes, and Ves's umbrellas with
+  // his new steel ferrules (3,580 G in all). He reforges the Fallen Star in act three: add him to STAR_FORGINGS then.
+  // The armourer beside him (ww_2_armour): a sleepy owner who wakes up to haggle. Act two armour for all three (1,555 G).
+  // (Keeper art is a stand-in: Cherrywick's folk have no armourer yet.)
+  ww_armourer: {
+    title: 'THE ARMOURER',
+    textFile: 'shops/ww_armourer.txt',
+    music: 'cherrywick',
+    keeper: { sprite: 'c7f_townsman', eyes: [] },
+    look: {
+      wall: '#5e4230', wallLine: '#46301f', shelf: '#7e5434', shelfTop: '#b8865a',
+      counter: '#7a2620', counterTop: '#a8382a', counterGrain: '#4e1814', lantern: '#ffd88a',
+    },
+    stock: [
+      { armor: 'lamellar_coat', price: 700 },
+      { armor: 'noren_cloth_cape', price: 455 },
+      { armor: 'firecloth_cape', price: 400 },
+    ],
+  },
+  // The general store on the market street (ww_3): food on the graded ladder (nothing full), a tea, a charm (1,590 G
+  // with one of each). (Keeper art is a stand-in.)
+  // (draft, 16 Dec 2026) The festival ground's two open stalls by day (ww_8): dumplings and candy apples.
+  // (draft, 14 Dec 2026) THE FESTIVAL'S FOOD ROW (fn_5, the bathhouse yard on the night): one stall, one thing, so buying
+  // is walking the row. Plan: notes/docs/chapter-7-area12-festival.md "Food row".
 };

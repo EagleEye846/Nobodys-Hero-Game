@@ -93,7 +93,7 @@ export const CAMPS_GOAT_CRAG = {
     { sprite: 'lc_hoofprints', x: 22, y: 18, flat: true, walkable: true, text: 'hoofprints', notice: true, playScene: 'banter_a_stair', until: 'banter_a_stair' },
     { sprite: 'lc_hoofprints', x: 22, y: 18, flat: true, walkable: true, text: 'hoofprints', after: 'banter_a_stair' },
     { sprite: 'lc_hoofprints', x: 6, y: 9, flat: true, walkable: true, text: 'hoofprints' },
-    { sprite: 'gold_pouch', x: 23, y: 16, text: 'crag_purse', gold: 165, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 23, y: 16, text: 'crag_purse', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The goat's camp at the top.
     { sprite: 'lc_goat_hollow', x: 15, y: 3, flat: true, walkable: true, text: 'goat_hollow' },
     { sprite: 'lc_goat_bell', x: 19, y: 4, text: 'goat_bell', sound: 'clink' },

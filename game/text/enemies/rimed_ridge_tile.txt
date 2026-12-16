@@ -1,0 +1,102 @@
+# RIMED RIDGE TILE (draft, 15 Dec 2026)
+# The castle walls' frosted ridge tile. Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/rimed_ridge_tile.js.
+
+[intro]
+Something comes down off the turret's cap with a clunk and a skid. It was put on a roof to glare bad luck away. Bad luck has arrived anyway, and it is taking that personally. RIMED RIDGE TILE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+RIMED RIDGE TILE scowls at you through a fringe of frost.
+
+There's an icicle hanging off RIMED RIDGE TILE's chin. It is trying very hard to look as if that is on purpose.
+
+RIMED RIDGE TILE grinds its tusks. Bits of ice fall out.
+
+RIMED RIDGE TILE mutters about the cold, the shake, the roofer and whoever rang that stone.
+
+Smells of wet clay, frost and a sulk that has gone hard overnight.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+RIMED RIDGE TILE has a crack across its brow. The frost has got into it. It looks even crosser about that.
+
+[flavor: spareable]
+RIMED RIDGE TILE's scowl has thawed to a frown. For a ridge tile on a night like this, that's practically a hug.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Hmph.
+
+Off my
+wall.
+
+Bad luck,
+begone.
+
+Cold enough
+for you?
+
+In MY
+day...
+
+# Before a particular attack (sometimes).
+[taunts: rimeTileSlide]
+Mind
+the ice.
+
+[taunts: rimeTileWall]
+Stand
+clear.
+
+[taunts: rimeTileSleet]
+Ptoo.
+(Brr.)
+
+[hurt]
+Chk!
+
+[mercy_high]
+...Hmph.
+Fine.
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/rimed_ridge_tile.js.
+[talk: Inspect]
+RIMED RIDGE TILE - HP 84000
+The same scowling face-tile as on the road, with the night's frost on it. It sheds its roof at you in courses (every third tile glazed, and twice as fast), drops walls of tile-ends with one gap, and spits sleet that freezes on the floor. Step on the ice and you keep going the way you were going.
+
+[talk: Scowl back]
+You scowl at RIMED RIDGE TILE. It scowls harder. A little frost falls off its eyebrows from the effort. It nods, very slightly. You've passed.
+
+[talk: Agree about the weather]
+You say it's cold. RIMED RIDGE TILE agrees at once. It has a great deal to say about tonight: the bell, the stone, the moat, the young people who rang it. You let it say all of it. It feels much better.
+
+[talk: Knock the icicle off]
+You reach up and tap the icicle off RIMED RIDGE TILE's chin. It tinkles on the stones. RIMED RIDGE TILE goes very still. Then it says, gruffly, that it knew it was there.
+
+[talk: Say the frost suits it]
+You tell RIMED RIDGE TILE the frost suits it. It does not want to suit anything. Its face goes a darker grey.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+RIMED RIDGE TILE cracks clean down the middle, both halves still scowling, and skids off in two directions across the ice. A sliver of frost off its brow is left behind.
+
+[pacified]
+RIMED RIDGE TILE grunts, turns round and stomps off along the wall to find a roof that will appreciate it. It slips once. It pretends it didn't.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves holds her umbrella over {foe} so the sleet runs off it properly. {foe} says it doesn't need help. It does stand a bit closer.
+
+Ves tells {foe} she's been glared at by much colder things tonight. {foe} is outraged. Ves holds its glare. {foe} looks away first.
+
+Ves asks {foe} what it's so cross about. {foe} says everything. Ves says fair, it's freezing, and they stand there being cross together.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble breathes on {foe}'s brow to warm it up. {foe} steams gently and says nothing. It doesn't move away, either.
+
+Bramble pulls his best scary face at {foe}. {foe} pulls its scary face back. A bit of frost falls off it. Bramble screams anyway.
+
+Bramble tells {foe} his gran has one of it on her shed, and it's got snow on it too tonight, probably. {foe} asks if it's scowling. Bramble says it's always scowling. {foe} says good.

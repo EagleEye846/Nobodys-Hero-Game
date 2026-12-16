@@ -84,7 +84,7 @@ playerStart: { x: 7, y: 6 },
     { sprite: 'ar_drift', x: 13, y: 7, heap: 1, text: 'shaft_ash' },
     { sprite: 'ar_drift', x: 22, y: 13, heap: 1, text: 'shaft_ash' },
     // A purse in the dark bay.
-    { sprite: 'gold_pouch', x: 14, y: 11, text: 'floor_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 11, text: 'floor_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The knappers' floor: heaps of flakes, a pick, a plain prop.
     { sprite: 'fp_flake_heap', x: 23, y: 6, flat: true, walkable: true, text: 'flake_heap' },
     { sprite: 'fp_flake_heap', x: 5, y: 8, flat: true, walkable: true, text: 'flake_heap' },

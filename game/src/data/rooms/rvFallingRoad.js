@@ -70,7 +70,7 @@ export const RV_FALLING_ROAD = {
     // The signpost at the top: every arm burnt blank but the one pointing down the slope.
     { sprite: 'rv_signpost', x: 4, y: 2, text: 'signpost' },
     // In a nook at the west end of the second run.
-    { sprite: 'gold_pouch', x: 32, y: 11, text: 'falling_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 11, text: 'falling_pouch', gold: 65, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // A few things on the slope, and the shingle at the foot.
     { sprite: 'cl6_lean_snag', x: 20, y: 2, text: 'rv_snag' },
     { sprite: 'cl6_crow_snag', x: 9, y: 9, text: 'rv_snag' },

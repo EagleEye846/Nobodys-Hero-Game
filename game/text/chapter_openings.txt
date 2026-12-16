@@ -1,0 +1,50 @@
+# Chapter openings: the two lines each chapter's opening shows as it starts (src/title/chapterOpenings.js,
+# one picture per chapter in src/title/openings/). These name the chapter that is STARTING; the
+# between-chapters cards (chapter_end*.txt, chapter_start_*.txt) keep naming the one just finished.
+# (draft, 6 Dec 2026)
+
+[chapter_1_number]
+CHAPTER ONE
+
+[chapter_1_name]
+CANDLEHOLLOW
+
+[chapter_2_number]
+CHAPTER TWO
+
+[chapter_2_name]
+MOUNT VIGIL
+
+[chapter_3_number]
+CHAPTER THREE
+
+[chapter_3_name]
+THE SEARCH
+
+[chapter_4_number]
+CHAPTER FOUR
+
+[chapter_4_name]
+THE FIRST
+
+[chapter_5_number]
+CHAPTER FIVE
+
+[chapter_5_name]
+THE TIDE HELD
+
+[chapter_6_number]
+CHAPTER SIX
+
+[chapter_6_name]
+WHAT BURNED
+
+[chapter_7_number]
+CHAPTER SEVEN
+
+[chapter_7_name]
+PETALFALL
+
+# On the CHAPTERS list, once a chapter is picked: watch its opening again.
+[watch_opening]
+WATCH OPENING

@@ -1,0 +1,71 @@
+# THE TEMPLE WOODS' WORKINGS (Chapter 7, area 6): words for the shutters, the stone ball and the bell rope
+# (src/overworld/templeWoods.js), and the test rooms' signs. A room can give the ball's landing its own words
+# (`text` on its stoneBall, a section of the room's own file).
+# Everything here is (draft), 8 December 2026 (the shutter lines reworked 9 December 2026).
+
+# Ves at a glide's edge in a shutter room, with no draught through the floor at all (once a visit).
+# (9 Dec 2026: the second page points at the rattling shutters, not at the answer.)
+[glide_no_wind]
+{bored}There's no wind in here. I'm not stepping off a floor with an umbrella up for the look of it.
+
+{thinking}Something's knocking at those shutters, though.
+
+# A draught through the floor, but blowing the wrong way where you're standing (once a visit).
+[glide_against]
+{bored}It's blowing straight at us. I go where the wind goes. That's the whole trick.
+
+# A draught through the floor, but not over this edge (once a visit).
+[glide_not_here]
+{thinking}There's a draught, but it's going through over there. Not here.
+
+{thinking}...Something's knocking on this side too. Listen.
+
+# (9 Dec 2026) The first time a shutter lets a draught in (once a save), a moment after the rush of petals.
+[shutter_first_draught]
+{thinking}...In one side and straight across the floor. Look at it go.
+
+{sly}My umbrella wants to go with it. It's got no manners.
+
+# At the ball's spot on the ridge without the Twins' stone ball.
+[ball_no_ball]
+Below the ridge, the ice round the log is a hand thick. Nothing you've got would crack it from up here.
+
+# The ball let go: it lands on the ice round the log (the room can have its own words instead).
+[ball_dropped]
+The stone ball drops onto the ice round the log. CRACK. The ice splits all the way along.
+
+The log comes down onto its ropes with a jolt, swings out, and swings back, slower each time.
+
+The ball bounces off the roof, rolls back up the slope as if it knew the way, and stops at your feet. You pick it up.
+
+# At the spot again, once the log is free.
+[ball_done]
+The log hangs on its ropes below, swaying a little. Nobody rings it.
+
+# (draft, 9 Dec 2026) Bramble, the first time he grabs the bell rope (once a save).
+[rope_start]
+{determined}Got it! Which way? Up? Along? Shout and I'll go!
+
+# Bramble, the first time he slips on the iced rope.
+[rope_first_slip]
+{scared}ICE! Ice ice ice. ...I'm fine. That bit's all iced up.
+
+{determined}I'll go round it.
+
+# Bramble, slid all the way off a rope onto the floor.
+[rope_fell]
+{grin}...I meant to come down.
+
+# Bramble at the top, the hatch open (if the room has no scene for it).
+[rope_hatch]
+{proud}It's open! There's a rope ladder up here! I'm letting it down!
+
+# The test rooms' signs (src/data/rooms/testTwShutters.js, testTwBellhouse.js, testTwCrowns.js only).
+[test_shutters_sign]
+A test floor. The wind outside blows from the east and the south. Open a shutter on one of those walls and the one across from it.
+
+[test_bell_sign]
+A test bell house. Climb the rope (E), or let the ball go from the ridge (Z on the notch).
+
+[test_crowns_sign]
+A test gully. The old cedar on this side leans right over it.

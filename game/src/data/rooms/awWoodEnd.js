@@ -67,7 +67,7 @@ export const AW_WOOD_END = {
   props: [
     { sprite: "aw_smoulder_stump", x: 4, y: 15, text: "smoulder_stump", emberSource: true, animation: "aw_smoulder_stump", speed: 0.4 },
     { sprite: "aw_beacon", x: 22, y: 3, brazier: "beacon", text: "beacon" },
-    { sprite: "gold_pouch", x: 19, y: 2, text: "rise_pouch", gold: 135, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 19, y: 2, text: "rise_pouch", gold: 120, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     // (draft, 27 Nov 2026) After the Barrow Tortoise, Z on the boundary stone plays banter_warm_pocket (optional:
     // Bramble keeps checking his pocket for the bean pod). Before and after, it reads as usual.
     { sprite: "aw_boundary_stone", x: 15, y: 9, text: "boundary_stone", until: ["tortoise_spared", "tortoise_beaten"] },

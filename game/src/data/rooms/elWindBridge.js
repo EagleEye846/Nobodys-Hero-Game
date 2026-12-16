@@ -91,7 +91,7 @@ export const EL_WIND_BRIDGE = {
     { sprite: 'el_beacon', x: 40, y: 8, brazier: 'wind_gate', text: 'beacon' },
     { sprite: 'el_fire_gate', x: 36, y: 4, opensWith: ['wind_gate'], openLook: 'el_fire_gate_open', text: 'fire_gate', openText: 'fire_gate_open' },
     // The old pier.
-    { sprite: 'gold_pouch', x: 20, y: 12, text: 'pier_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 20, y: 12, text: 'pier_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Scales the wind has blown against the far bank's foot.
     { sprite: 'el_scale_standing', x: 33, y: 17, text: 'scale_standing' },
     { sprite: 'lc_glow', x: 20, y: 16, walkable: true, flat: true, glow: [{ dy: -4, pool: 160, strength: 0.42, flicker: 0.14, color: '255, 70, 24' }] },

@@ -81,7 +81,7 @@ export const SR_OLD_SMELTER = {
     { sprite: 'lc_glow', x: 6, y: 17, walkable: true, flat: true, glow: [{ dy: -4, pool: 130, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 25, y: 17, walkable: true, flat: true, glow: [{ dy: -4, pool: 130, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 19, y: 9, walkable: true, flat: true, glow: [{ dy: -4, pool: 70, strength: 0.3, flicker: 0.14, color: '255, 90, 30' }] },
-    { sprite: 'gold_pouch', x: 28, y: 4, text: 'smelter_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 4, text: 'smelter_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 8, y: 7, walkable: true, decor: true },
     { sprite: 'cl6_fireweed_b', x: 29, y: 8, walkable: true, decor: true },
     { sprite: 'cl6_obsidian', x: 4, y: 3, decor: true },

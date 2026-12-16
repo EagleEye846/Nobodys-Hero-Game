@@ -71,7 +71,7 @@ export const HEARTH_THIMBLES_KITCHEN = {
     { sprite: 'al_chair', x: 6, y: 6, text: 'kitchen_chair' },
     // The apples on their rack against the east wall, and the purse tucked behind it.
     { sprite: 'hd_apple_rack', x: 9, y: 8, text: 'cellar_apples' },
-    { sprite: 'gold_pouch', x: 11, y: 8, text: 'cellar_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 11, y: 8, text: 'cellar_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Inside the door: the step down (mind it), and the bar, where Bramble dropped it.
     { sprite: 'hd_kitchen_step', x: 6, y: 9, text: 'kitchen_step', walkable: true, flat: true },
     { sprite: 'hd_bar_down', x: 8, y: 9, text: 'kitchen_bar', walkable: true, flat: true },

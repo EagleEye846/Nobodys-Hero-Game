@@ -101,7 +101,7 @@ export const HOLLIN_GATE = {
     { sprite: 'cart_broken', x: 23, y: 8, text: 'hollin_cart' },
     { sprite: 'washing_line', x: 3, y: 8, text: 'hollin_washing' },
     { sprite: 'chalk_rock_up', x: 17, y: 6, text: 'hollin_chalk' },
-    { sprite: 'gold_pouch', x: 1, y: 20, text: 'hollin_gate_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 1, y: 20, text: 'hollin_gate_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     ...(R3P_PROPS['hollin_gate'] ?? []),
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch13Life.js, c13_*): a chair tipped over, a basket of apples dropped and left, a drift of red leaves and red bracken.
     // Standing pieces keep to the edges, off the doors, spawns, scene walks, monster beats, puzzle lanes and

@@ -94,7 +94,7 @@ export const SUNNY_WINDMILL = {
     { sprite: 'gate_narrow', x: 21, y: 15, text: 'mill_bypass', opensWith: ['brake'] },
     { sprite: 'sy_wheelbarrow', x: 6, y: 12, text: 'mill_barrow' },
     { sprite: 'haystack', x: 33, y: 12, text: 'mill_haystack' },
-    { sprite: 'gold_pouch', x: 3, y: 17, text: 'mill_pouch', gold: 50, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 17, text: 'mill_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 37, y: 17, text: 'mill_chest', gives: 'sea_boots', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'bench', x: 27, y: 7, text: 'mill_bench' },
     { sprite: 'daisy_patch', x: 13, y: 7, walkable: true, decor: true },

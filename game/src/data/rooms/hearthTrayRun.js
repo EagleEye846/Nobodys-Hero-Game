@@ -92,7 +92,7 @@ export const HEARTH_TRAY_RUN = {
     // (draft, 23 Nov 2026) Star lore: a child's chalk drawing low on the trench wall by the way in.
     { sprite: 'stl_chalk_star', x: 1, y: 17, text: 'star_chalk' },
     // Shaken out of somebody's pocket on the way down.
-    { sprite: 'gold_pouch', x: 24, y: 20, text: 'tray_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 24, y: 20, text: 'tray_pouch', gold: 55, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'hd_chimney', x: 27, y: 13, text: 'hearth_chimney', animation: 'hd_chimney', speed: 0.44 },
     { sprite: 'ar_buried_roof', x: 8, y: 6, text: 'hearth_roof' },
     // (draft, 23 Nov 2026) Chapter 6 life pass: small things for a bare patch of floor (cl6_*).

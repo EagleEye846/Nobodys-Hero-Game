@@ -397,8 +397,57 @@ A work coat, dyed indigo, stitched all over in white so it never wears through. 
 Dyed in a vat of fallen petals. The dye is free. The valley's full of it. The robe is not free. Thin, but spells go a long way in it.
 
 [rush_mat_cape]
-A cape of woven rushes, the small size. The rain runs off it, and so does most else. He'll look like a haystack. A dry haystack.
+Woven rushes, the small size. The rain runs off it. He'll look like a dry haystack.
 
 # (draft, 7 Dec 2026) The Petalford umbrella-makers'. The grandmother's words.
 [rain_paper_cape]
-Umbrella paper, cut for shoulders. Oiled three times. It rustles. You'll get used to it, girl, or you'll get wet.
+Umbrella paper, cut for shoulders. Oiled thrice. It rustles. You'll get used to it.
+
+# (draft, 6 Dec 2026) The Gate Twins' (tg_twins_beaten, tg_twins_spared).
+[moss_mantle]
+A cape of the quiet one's moss, soft and green and faintly damp, with one small feather caught in it. It was given, not taken. It smells of rain on old stone.
+
+# (draft, 8 Dec 2026) The small Petal Road shops.
+[kettle_cosy_cape]
+Knitted for a kettle, and it didn't fit. It fits the boy a treat. Warm, and smells faintly of tea.
+
+[thatch_reed_cape]
+Reed thatch, laid overlapping, the way the stilt roofs are. Water runs off it. So does most else. Light on the shoulder.
+
+[boardwalk_shawl]
+Woven from the same reed as the boardwalk mats, with river-weed trim. Damp-proof. Mind the slats in it, they snag.
+
+[pilgrims_shawl]
+White wool, left on the stall by a pilgrim who didn't need it after all. Warm enough for the steps, and there are a great many steps.
+
+# (draft, 12 Dec 2026) Hake's tackle stall on the Moat (mt_3).
+[tide_tarred_cape]
+Sailmaker's canvas, tarred black and folded small, the way the fishermen wear it in a blow. It smells of rope. He'll smell of rope.
+
+# (draft, 12 Dec 2026) The Moat: the net loft chest (mt_5) and the washer twins' race (mt_6).
+[tar_twine_gloves]
+A mender's gloves, the fingertips worn shiny with tar and twine. Somebody folded them before they left. Of course they did.
+
+[twins_best_line]
+A length of the twins' best washing line, worn as a sash. Forty pegs on it. Thirty-nine, says Mangle.
+
+# (draft, 12 Dec 2026) The Moat's minigames: Hake's prize for a Moon Bream with a star, and the gull catch's top prize.
+[moon_scale_cape]
+Moon-bream scales, each a little crescent. Bramble says it makes him look like a fish. Nicely.
+
+[wind_readers_cap]
+A soft cap with a gull feather in the band, the kind the wall's old crust-throwers wore. You feel the air move round you a beat sooner. Grazes reach a touch further.
+
+# (draft, 12 Dec 2026) The armourer on Cherrywick's smiths' street (ww_armourer), act two.
+[lamellar_coat]
+Hundreds of little lacquered plates laced together with blue cord. It rustles when you walk, like a lot of polite applause.
+
+[noren_cloth_cape]
+Cut from the same blue cloth as the town's shop curtains, waxed against rain. Ves says it makes her look like a doorway. A nice doorway.
+
+[firecloth_cape]
+A smith's heavy quilted cape, scorched in places and none the worse for it. Bramble says he's fireproof now. He isn't.
+
+# (draft, 14 Dec 2026) The festival's prize booth (fn_10), for Blossom Tokens.
+[drum_tower_coat]
+A drummer's coat in red and gold, padded at the shoulders for carrying the big drum up the tower. It still smells faintly of the tower. Drums, mostly.

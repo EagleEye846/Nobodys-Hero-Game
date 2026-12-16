@@ -472,7 +472,7 @@ Willow off the river bank, peeled and oiled. Bends a long way before it complain
 A bamboo-cutter's hatchet. Short handle, a wide edge, quick in a small hand. The little one's been looking at it since he came in.
 
 [bridge_menders_maul]
-The maul they knock the bridge pegs in with. It's the spare. Whatever it hits stops what it was doing for a bit.
+The maul for knocking in bridge pegs. The spare. Whatever it hits stops for a bit.
 
 # (draft, 7 Dec 2026) The Petalford umbrella-makers'. The grandmother's words.
 [lacquer_rib_umbrella]
@@ -483,3 +483,56 @@ My daughter painted this one. Blossom, and more blossom. Too pretty by half, and
 
 [bamboo_rib_brolly]
 Plain paper, green bamboo. Light as a breath. It won't win a fight. It'll see you all home from one.
+
+# (draft, 8 Dec 2026) The small Petal Road shops: the lone tea house (calico cat), Osier's (heron), the stall at the steps (moon bear).
+[matcha_whisk_staff]
+Bamboo whisk, three feet of it, for beating a cup of green into froth. Or whatever's in front of you. Same wrist.
+
+[tea_stained_umbrella]
+Oilpaper, gone brown at the rim from a thousand wet teacups. Smells of steam. Keeps the rain off, and the company in good spirits.
+
+[heron_quill_bow]
+Strung with a heron's primary, long as my arm. Hits what you look at, and herons look very hard indeed. Mind the fishing.
+
+[pilgrims_staff]
+A pilgrim's staff, worn smooth at the top by a hundred hands. Left it here, they did, going up. Not coming down. Take it, dear, it knows the steps.
+
+[shrine_gate_parasol]
+Paper stretched on cedar, hung with a knot of shrine rope. Calms a nervous soul, they say. I'd say it calms nervous pilgrims best.
+
+[temple_wood_hatchet]
+Cut from the temple's own fallen cedar, and it still smells of incense. The boy can have it. Splitting wood is a kind of prayer.
+
+# (draft, 11 Dec 2026) The Screen Tiger's, given after its fight.
+[gold_leaf_canopy]
+An umbrella of the old screen's spare gold paper. There is one inky paw print on it. Ves says it wasn't there yesterday.
+
+# (draft, 12 Dec 2026) Dibs's, for beating him in the third heat of the lock race (mt_4).
+[dibs_lucky_oar]
+A tub oar with LUCKY burnt in the blade. Dibs notched it once for you, twice for himself. Sneak hits land harder.
+
+# (draft, 12 Dec 2026) Grandfather Billet's forge in Cherrywick (ww_billet), act two.
+[folded_steel_blade]
+Folded over and over at Billet's forge till the grain runs like water. His mark is on the tang. Parries.
+
+[canal_glaive]
+A long blade on a long pole, the kind the canal watch once carried. It reaches where you'd rather not. Lunges.
+
+[bearded_axe]
+An axe with a long hooked chin, for hooking and then chopping. Bramble says it looks like his uncle. Sneak hits land harder.
+
+[square_head_maul]
+A plain square block of steel on a short haft. Hits square, hits hard, and the foe flinches. Better when it's two of you.
+
+[steel_ferrule_umbrella]
+Ves's old frame with one of Billet's new steel ferrules on the tip. She checks it's still pointy. It is.
+
+[plum_shade_parasol]
+A plum-coloured parasol on a new steel ferrule. It casts a soft shade, and everybody under it breathes easier.
+
+# (draft, 14 Dec 2026) The festival's prize booth (fn_10), for Blossom Tokens.
+[fireworks_parasol]
+A parasol painted all over with bursting fireworks, off the top shelf of the prize booth. Ves opens it, shuts it, and opens it again to check the fireworks are still there.
+
+[prize_hatchet]
+A short-handled hatchet with a red ribbon tied round the haft that says FIRST. It has never won anything. Bramble has decided it won him.

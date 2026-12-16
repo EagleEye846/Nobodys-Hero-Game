@@ -69,7 +69,7 @@ export const BH_WOLF_HOLLOW = {
   props: [
     { sprite: 'bh_den', x: 12, y: 3, text: 'den' },
     { sprite: 'bh_den', x: 14, y: 18, text: 'den' },
-    { sprite: 'gold_pouch', x: 17, y: 18, text: 'den_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 18, text: 'den_pouch', gold: 125, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'el_scale_b', x: 24, y: 16, text: 'scale_lying' },
     { sprite: 'cl6_cinders', x: 8, y: 9, walkable: true, decor: true },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 7 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.

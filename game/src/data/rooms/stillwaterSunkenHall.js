@@ -113,7 +113,7 @@ export const STILLWATER_SUNKEN_HALL = {
     { sprite: 'crystal_eye', x: 26, y: 7, eye: 'hall_b', text: 'hall_eye' },
     // The hall.
     { sprite: 'sign', x: 4, y: 9, text: 'hall_plaque' },
-    { sprite: 'gold_pouch', x: 12, y: 12, text: 'hall_purse', gold: 105, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 12, y: 12, text: 'hall_purse', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 37, y: 5, text: 'hall_chest', gives: 'olmskin_vest', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'glow_reeds_tall', x: 1, y: 13, text: 'glow_reeds', animation: 'glow_reeds_tall', speed: 0.5 },
     { sprite: 'glow_reeds', x: 3, y: 13, text: 'glow_reeds', animation: 'glow_reeds', speed: 0.45 },

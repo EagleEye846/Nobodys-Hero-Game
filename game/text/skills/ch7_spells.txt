@@ -1,3 +1,156 @@
 # Chapter 7 skill descriptions, wave 2 (draft, 6 Dec 2026): new spells (chunk C): src/data/skills7/*.js, SPELLS sections.
 # One [skill_id] section per skill, two lines at most on the skills screen, the same as text/skills/skills.txt.
 # The skills screen looks in skills.txt first, then ch7_tricks.txt, ch7_spells.txt, ch7_field.txt and ch7_graft.txt.
+
+# The hero (draft).
+[kingfisher]
+Learn KINGFISHER: three darting hits, each at whichever enemy has the least HP just then.
+
+[bell_note]
+Learn BELL NOTE: one gold note on every enemy, and their next attack starts out slow.
+
+[hone]
+Learn HONE: a small hit, and your next FIGHT this battle lands half again as hard.
+
+[spotlight]
+Learn SPOTLIGHT: a hit on one enemy, harder the fewer of them are left standing.
+
+[skyrocket]
+Learn SKYROCKET: it bursts in the middle of their next attack, on all of them, and clears the box.
+
+[repertoire]
+Learn REPERTOIRE: a hit that grows with every kind of move the party has used this fight.
+
+[fox_mask]
+Learn FOX MASK: they can't find you. Their next attack has 40% fewer bullets.
+
+[mirror_pond]
+Learn MIRROR POND: half of what hits the party next enemy turn ripples back at the attackers.
+
+[high_noon]
+Learn HIGH NOON: a hit that grows each round the fight goes on, like the sun climbing.
+
+[meltwater]
+Learn MELTWATER: next enemy turn, nothing can burn, soak, chill or stick to anyone.
+
+[hoarfrost]
+Learn HOARFROST: one enemy frozen, sitting out its next attack. A boss only once a fight.
+
+[icebreak]
+Learn ICEBREAK: a big cut. A frozen enemy shatters and takes far more.
+
+[thin_ice]
+Learn THIN ICE: a hit that lands harder the less HP the enemy has left.
+
+[paper_swallow]
+Learn PAPER SWALLOW: a paper bird circles you at the start of the next attack, catching bullets.
+
+# Ves (draft).
+[ves_toss]
+Learn UMBRELLA TOSS: it hits one going and another coming back. No SHELTER the turn after.
+
+[ves_cold_shoulder]
+Learn COLD SHOULDER: one enemy's next attack is all at Ves, and her umbrella takes 2 hits.
+
+[ves_herbarium]
+Learn HERBARIUM: a petal pressed on every enemy. The next hit on each lands half again as hard.
+
+[ves_soft_rain]
+Learn SOFT RAIN: rain for 3 turns. Her lightning hits harder, and nothing burns.
+
+[ves_snowfall]
+Learn SNOWFALL: snow for 3 turns. Every bullet comes a little slower.
+
+[ves_thundery]
+Learn THUNDERY: a storm for 3 turns. After each enemy turn, lightning strikes one of them.
+
+[ves_weather_break]
+Learn BREAK IN THE WEATHER: her weather ends at once, on all of them, harder the more it had left.
+
+[ves_tea_leaves]
+Learn TEA LEAVES: each bullet of the next attack waits a moment and shows where it's going.
+
+[ves_thunder_egg]
+Learn THUNDER EGG: whichever enemy attacks first next turn gets struck by lightning.
+
+[ves_rain_check]
+Learn RAIN CHECK: their next turn waits until after yours, but comes 30% longer.
+
+[ves_seven_colours]
+Learn SEVEN COLOURS: seven bands of light shared out between the enemies. One alone takes all seven.
+
+[ves_curtain]
+Learn CURTAIN OF RAIN: next attack, nothing can aim at you or follow you.
+
+[ves_veil]
+Learn BLOSSOM VEIL: strings of petals hang in the next attack's box. Bullets in them go at half speed.
+
+[ves_draw_fire]
+Learn DRAW FIRE: her umbrella stands in the next attack's box and pulls 12 bullets into itself.
+
+[ves_warming_pan]
+Learn WARMING PAN: a little HP for a friend, and their next knockout leaves them at 1 HP.
+
+[ves_sudden_frost]
+Learn SUDDEN FROST: a hit on every enemy, and the first second of their next attack is frozen still.
+
+[ves_frost_flower]
+Learn FROST FLOWER: a hit, and a flower of ice. Every hit on that enemy adds more, for 3 turns.
+
+[ves_snow_globe]
+Learn SNOW GLOBE: the next attack plays in a smaller box, but every bullet goes 30% slower.
+
+[ves_umbrella_stand]
+Learn UMBRELLA STAND: a decoy takes the first 2 hits next attack. Her FIGHT is weak the turn after.
+
+[ves_cloudburst]
+Learn CLOUDBURST: her biggest hit on one enemy, and it's soaked: her lightning lands harder on it.
+
+# Bramble (draft).
+[bram_squirrel]
+Learn SQUIRREL AWAY: one more acorn in his stash (3 at most), for a rainy day.
+
+[bram_rainy_day]
+Learn RAINY DAY: the whole stash at every enemy. The more he's saved, the harder.
+
+[bram_pea_shooter]
+Learn PEA SHOOTER: eight little hits on one enemy. Every pea counts as a hit.
+
+[bram_good_stick]
+Learn GOOD STICK: his FIGHT has one more slash for the rest of the battle.
+
+[bram_drive_in]
+Learn DRIVE IT IN: a wedge in one enemy. Every hit on it drives it in, harder each time.
+
+[bram_drop_in]
+Learn DROP IN: up a tree, out of reach for their attack, then down on one of them.
+
+[bram_mud_pie]
+Learn MUD PIE: a little hit, and that enemy's next attack starts late.
+
+[bram_bootlaces]
+Learn BOOTLACES: two enemies tied together. A hit on one hits the other for half.
+
+[bram_dare]
+Learn I DARE YOU: their next attack is all at Bramble. If none of it lands, his next hit is huge.
+
+[bram_sawdust]
+Learn SAWDUST: a hit on every enemy, and they sneeze: some of their next bullets never fire.
+
+[bram_log_wall]
+Learn LOG WALL: three logs stand in the next attack's box. Bullets stop on them.
+
+[bram_stubbed_toe]
+Learn STUBBED TOE: a big hit on every enemy for little SP. It costs him some HP.
+
+[bram_bear_hug]
+Learn BEAR HUG: one enemy and Bramble both sit out a round. A boss only once a fight.
+
+[bram_stone_shoe]
+Learn STONE IN THE SHOE: one enemy's next 3 attacks are each a little shorter.
+
+[bram_to_core]
+Learn TO THE CORE: his biggest hit on one enemy, straight through any hard hide.
+
+[bram_avalanche]
+Learn AVALANCHE: his biggest hit on everyone, and their next attack is shorter.

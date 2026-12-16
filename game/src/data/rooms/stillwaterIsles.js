@@ -85,8 +85,8 @@ export const STILLWATER_ISLES = {
     { sprite: 'sign', x: 7, y: 8, text: 'isles_sign' },
     // Tarn's whistle barrel, in a barrel washed up where the stepping stones run out (the whistle quest: Seam Nine's roster).
     { sprite: 'barrel', x: 16, y: 14, text: 'isles_barrel', gives: 'whistle_barrel', notice: true, taken: { sprite: 'barrel', text: 'isles_barrel_empty' } },
-    { sprite: 'gold_pouch', x: 20, y: 14, text: 'isles_purse', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
-    { sprite: 'gold_pouch', x: 30, y: 14, text: 'isles_far_purse', gold: 105, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 20, y: 14, text: 'isles_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 30, y: 14, text: 'isles_far_purse', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 29, y: 13, text: 'isles_chest', gives: 'jam_tart', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'glow_reeds_tall', x: 2, y: 7, text: 'glow_reeds', animation: 'glow_reeds_tall', speed: 0.5 },
     { sprite: 'glow_reeds', x: 9, y: 13, text: 'glow_reeds', animation: 'glow_reeds', speed: 0.45 },

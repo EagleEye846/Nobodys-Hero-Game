@@ -24,9 +24,14 @@ import { VES_FRAMES } from '../data/art/vesper.js';
 import { BRAMBLE_FRAMES } from '../data/art/bramble.js';
 import { HERO_STATE } from '../characters/heroState.js';
 import { ITEMS } from '../data/items.js';
-import { KIT_WEAPONS, KIT_ITEMS, KIT_BUSH } from '../data/art/partyBattle.js';
+import { KIT_ITEMS, KIT_BUSH } from '../data/art/partyBattle.js';
 import { sfx } from '../audio/music.js';
 import { kick } from './battleFeel.js';
+import { UI_SCALE } from '../config.js';
+import { equippedGear } from '../characters/equipment.js';
+// (draft, 13 Dec 2026) Each weapon family's look and swing (weaponLook.js, weaponMoves.js).
+import { weaponLook, weaponArt } from './weaponLook.js';
+import * as fam from './weaponMoves.js';
 
 const SCALE = 2;
 // The canvas each member is put together on, in sprite pixels, and where
@@ -118,6 +123,9 @@ const SMEARS = {
   umbrella: ['#ffffff', '#d8f0fa', '#9a7ad8'],
   axe: ['#ffffff', '#ffd2a0', '#e0662c'],
 };
+// Whose smear a swing leaves: the hero's teal whatever he holds (gold and
+// blue for the Fallen Star), Ves's lilac, Bramble's orange.
+const smearFor = (key, kind) => (kind === 'star' ? SMEARS.star : key === 'vesper' ? SMEARS.umbrella : key === 'bramble' ? SMEARS.axe : SMEARS.sword);
 
 // ---------- what each spell looks like being cast ----------
 
@@ -136,6 +144,11 @@ const HERO_CASTS = {
   pacify: ['calm', '#ffe14d'], truce: ['calm', '#ffe14d'], weaken: ['calm', '#b07cff'], stall: ['calm', '#bfe8ff'],
   sidestep: ['step', '#ffe9a0'], duck: ['step', '#bfe8ff'],
   starstorm: ['raise', '#ffe14d'], starfall: ['starfall', '#ffe14d'], nova: ['nova', '#ffffff'],
+  // Chapter 7, wave 2 (draft, 6 Dec 2026).
+  kingfisher: ['point', '#4fc8ff'], bell_note: ['raise', '#ffd25e'], hone: ['hone', '#ffd25e'], spotlight: ['point', '#fff6d0'],
+  skyrocket: ['hurl', '#ff5470'], repertoire: ['point', '#e8c35a'], fox_mask: ['calm', '#e0383e'], mirror_pond: ['sweep', '#2a6fb0'],
+  high_noon: ['raise', '#ffb43a'], meltwater: ['raise', '#bfe8ff'], hoarfrost: ['point', '#d8f4ff'], icebreak: ['slash', '#9ad8ff'],
+  thin_ice: ['slash', '#d8f4ff'], paper_swallow: ['calm', '#ffffff'],
 };
 
 // Ves's and Bramble's, by the label on the button.
@@ -164,6 +177,17 @@ const ALLY_CASTS = {
   'STAND FIRM': ['standFirm', '#ffe9a0'], "I'VE GOT YOU": ['standFirm', '#7dff9a'],
   'SHAKE IT OFF': ['shakeOff', '#7fd0ff'],
   HIDE: ['dive', '#b81e30'],
+  // Chapter 7, wave 2 (draft, 6 Dec 2026).
+  'UMBRELLA TOSS': ['toss', '#a8608a'], 'COLD SHOULDER': ['headwind', '#bfe8ff'], HERBARIUM: ['snap', '#ff9ec0'],
+  'SOFT RAIN': ['openUp', '#8fd0ff'], SNOWFALL: ['twirl', '#ffffff'], THUNDERY: ['point', '#fff2a0'], 'BREAK IN THE WEATHER': ['snap', '#fff2a0'],
+  'TEA LEAVES': ['breeze', '#c8b878'], 'THUNDER EGG': ['pointFoe', '#fff2a0'], 'RAIN CHECK': ['shield', '#8fd0ff'],
+  'SEVEN COLOURS': ['openUp', '#ffe14d'], 'CURTAIN OF RAIN': ['twirl', '#8fd0ff'], 'BLOSSOM VEIL': ['breeze', '#ff9ec0'],
+  'DRAW FIRE': ['tap', '#fff2a0'], 'WARMING PAN': ['openUp', '#ffb06a'], 'SUDDEN FROST': ['snap', '#d8f4ff'],
+  'FROST FLOWER': ['pointFoe', '#d8f4ff'], 'SNOW GLOBE': ['twirl', '#e6f6ff'], 'UMBRELLA STAND': ['tap', '#d8f0fa'], CLOUDBURST: ['pointFoe', '#5fb8ff'],
+  'SQUIRREL AWAY': ['breathe', '#c08a4e'], 'RAINY DAY': ['throw', '#c08a4e'], 'PEA SHOOTER': ['throw', '#7ac850'], 'GOOD STICK': ['rally', '#ffe14d'],
+  'DRIVE IT IN': ['chop', 0.25], 'DROP IN': ['dive', '#2f6b45'], 'MUD PIE': ['throw', '#5a3a1e'], BOOTLACES: ['dive', '#f4ecdc'],
+  'I DARE YOU': ['holler', '#ff5470'], SAWDUST: ['throw', '#e0c890'], 'LOG WALL': ['chop', 0.3], 'STUBBED TOE': ['cannonball', '#e0b888'],
+  'BEAR HUG': ['standFirm', '#e0662c'], 'STONE IN THE SHOE': ['throw', '#8a8296'], 'TO THE CORE': ['chop', 0.9], AVALANCHE: ['holler', '#ffffff'],
 };
 
 // A spell nobody's listed yet, by what it does.
@@ -242,6 +266,10 @@ export class PartyMoves {
     this.tosses = [];
     this.lastCast = new Map();
     this.boomed = new WeakSet();
+    // (draft, 13 Dec 2026) Arrows in the air, the last blow's hit on the enemy, and a hammer's shake waiting for the slam.
+    this.shots = [];
+    this.hit = null;
+    this.pending = [];
     this.canvas = document.createElement('canvas');
     this.canvas.width = CW;
     this.canvas.height = CH;
@@ -279,10 +307,60 @@ export class PartyMoves {
     if (!member || member.hurt || member.hp <= 0) return;
     if (kind === 'fight') this.start(battle, member, 'finish', { seed: Math.floor(Math.random() * 1e6) });
     else this.start(battle, member, 'release', { cast: this.lastCast.get(member) ?? null });
+    // (draft, 13 Dec 2026) The family's own hit on the enemy, as the blow lands (drawFront).
+    const look = this.lookOf(battle, member);
+    // (Ves's last blow goes by the part she has on: ves_canopy, ves_handle.)
+    const hitStyle = look?.part ? `ves_${look.part}` : look?.style;
+    const finish = fam.FINISH[hitStyle];
+    const foe = battle.target ?? battle.slashFoe;
+    this.hit = kind === 'fight' && finish && foe ? { style: hitStyle, at: battle.time, delay: finish.impact, foe, color: member.ally ? member.color : '#4fe3d0' } : null;
+    if (kind === 'fight' && finish) {
+      // Each kind's own sound as the blow lands; a hammer's last slam also shakes the stage as it hits the floor.
+      const at = battle.time + finish.impact;
+      if (fam.HIT_SOUND[hitStyle]) this.pending.push({ at, sound: fam.HIT_SOUND[hitStyle] });
+      if (look.style === 'hammer') this.pending.push({ at, kick: [7, 0.4] });
+    }
   }
 
   start(battle, member, kind, data = {}) {
     this.acts.set(member, { kind, at: battle.time, ...data });
+    // (draft, 13 Dec 2026) A bow looses an arrow at them with each slash hit, and a charged one to finish.
+    if (kind === 'swing' || kind === 'finish') {
+      const look = this.lookOf(battle, member);
+      const foe = battle.target ?? battle.slashFoe;
+      // A hammer's every slam gives the stage a little jolt as it lands; a bell rings only on a PERFECT slash
+      // (and its last blow), so a long fight isn't all ringing.
+      if (look?.style === 'hammer' && kind === 'swing') this.pending.push({ at: battle.time + 0.13, kick: [3, 0.1] });
+      if (look?.style === 'bell' && kind === 'swing' && data.perfect) this.pending.push({ at: battle.time + 0.1, sound: 'equipBell' });
+      if (look?.style === 'bow' && foe && battle.memberFeet) {
+        const feet = battle.memberFeet(member);
+        const big = kind === 'finish';
+        this.shots.push({
+          at: battle.time + (big ? 0.12 : 0), big,
+          from: { x: feet.x + 30, y: feet.y - 16 },
+          to: { x: foe.center.x - 4 + Math.random() * 8, y: foe.center.y - 6 + Math.random() * 12 },
+        });
+      }
+    }
+  }
+
+  // (draft, 13 Dec 2026) What `member` holds (weaponLook.js): the family, its swing and its drawing.
+  lookOf(battle, member) {
+    if (!member) return null;
+    if (member === battle.hero) return weaponLook('hero', HERO_STATE.weapon);
+    if (member.id === 'vesper' || member.id === 'bramble') return weaponLook(member.id, equippedGear(member.id, 'weapon'));
+    return null;
+  }
+
+  // (draft, 13 Dec 2026) Over everything, in UI space (battleScene.drawSlash):
+  // arrows in the air and the last blow's own hit. Returns whether that hit
+  // was drawn (then the usual crescent isn't).
+  drawFront(ctx, battle) {
+    this.shots = this.shots.filter((shot) => battle.time - shot.at < 0.5);
+    fam.drawShots(ctx, this.shots, battle.time, UI_SCALE);
+    const drew = fam.drawHit(ctx, this.hit, battle.time, UI_SCALE);
+    if (!drew && this.hit && battle.time - this.hit.at > 2) this.hit = null;
+    return drew;
   }
 
   // ---- watching the battle ----
@@ -324,21 +402,31 @@ export class PartyMoves {
       }
     }
     this.tosses = this.tosses.filter((toss) => battle.time - toss.at < TOSS_SECONDS + 0.4);
+    // (draft, 13 Dec 2026) Sounds and shakes waiting for a blow to land: a hammer hitting the floor
+    // jolts the stage (none with SCREEN SHAKE off), each kind's last blow its own sound, a bell its ring.
+    for (const due of this.pending.filter((p) => battle.time >= p.at)) {
+      if (due.kick) kick(battle, ...due.kick);
+      if (due.sound) sfx(due.sound);
+    }
+    this.pending = this.pending.filter((p) => battle.time < p.at);
   }
 
   // ---- drawing ----
 
-  spritesFor(key) {
-    if (!this.sprites[key]) {
+  // `frame` (weaponLook.js) recolours the umbrella or hatchet drawn into Ves's or Bramble's own sprite.
+  spritesFor(key, frame = null) {
+    const id = frame ? `${key}:${JSON.stringify(frame)}` : key;
+    if (!this.sprites[id]) {
       const rig = RIGS[key];
-      this.sprites[key] = { bare: makeSprite(rig.rows(), rig.palette), base: makeSprite(rig.base(), rig.palette) };
+      const palette = frame ? { ...rig.palette, ...frame } : rig.palette;
+      this.sprites[id] = { bare: makeSprite(rig.rows(), palette), base: makeSprite(rig.base(), palette) };
     }
-    return this.sprites[key];
+    return this.sprites[id];
   }
 
   weaponSprite(kind) {
     const key = `w:${kind}`;
-    if (!this.sprites[key]) this.sprites[key] = makeSprite(KIT_WEAPONS[kind].rows, KIT_WEAPONS[kind].palette);
+    if (!this.sprites[key]) this.sprites[key] = makeSprite(weaponArt(kind).rows, weaponArt(kind).palette);
     return this.sprites[key];
   }
 
@@ -379,17 +467,56 @@ export class PartyMoves {
     return RIGS[member.id] ? member.id : null;
   }
 
+  // What's in their hand: a weaponLook.js kind (the Fallen Star is 'star').
+  // Ves's and Bramble's poses still name 'umbrella', 'umbrellaOpen' and 'axe';
+  // compose() turns those into theirs (realKind).
+  heldKind(battle, member) {
+    if (member === battle.hero) return this.lookOf(battle, member).kind;
+    return member.id === 'vesper' ? 'umbrella' : member.id === 'bramble' ? 'axe' : null;
+  }
+
+  // As before 13 Dec 2026, for the team-ups (teamUpFx.js), which draw from the old kit: the hero's 'sword' or 'star'.
   heroWeapon() {
     return HERO_STATE.weapon === 'fallen_star' ? 'star' : 'sword';
   }
 
+  // (round four) The hero's is now his own weapon (its family drawing in its colours), team-ups too.
   weaponFor(battle, member) {
-    if (member === battle.hero) return this.heroWeapon();
+    if (member === battle.hero) return this.lookOf(battle, member).kind;
     return member.id === 'vesper' ? 'umbrella' : member.id === 'bramble' ? 'axe' : null;
+  }
+
+  // The family's swing for a member ('blade', 'star', 'spear', 'hammer', 'axe', 'bow', 'staff', 'shield', 'umbrella').
+  styleOf(battle, member) {
+    return this.lookOf(battle, member)?.style ?? null;
+  }
+
+  // (round four) The part of the umbrella Ves has on ('canopy', 'ribs', 'handle', 'umbrella'), or null.
+  vesPart(battle, member) {
+    return member?.id === 'vesper' ? this.lookOf(battle, member)?.part ?? null : null;
+  }
+
+  // (round four) A team-up's pose for the hero, as his weapon's family would do it (teamUpFx.js):
+  // a shield kept upright, a bow kept upright, a gauntlet the way his arm points; no sword arc
+  // behind a shield or a bow.
+  teamPose(battle, member, pose) {
+    if (!pose?.weapon || member !== battle.hero || pose.own) return pose;
+    const style = this.styleOf(battle, member);
+    const weapon = fam.teamHold(style, pose.weapon);
+    if (weapon === pose.weapon) return pose;
+    return { ...pose, weapon, smear: style === 'shield' || style === 'bow' || style === 'fists' ? null : pose.smear };
+  }
+
+  realKind(look, kind) {
+    if (!look || !kind) return kind;
+    if (look.who === 'vesper') return kind === 'umbrellaOpen' ? look.open : kind === 'umbrella' ? look.kind : kind;
+    if (look.who === 'bramble') return kind === 'axe' ? look.kind : kind;
+    return kind;
   }
 
   // One member, standing (not down): `i` is their place in the line.
   drawMember(ctx, battle, member, i, feetX, feetY) {
+    this.now = battle.time;
     const key = this.rigKey(battle, member);
     const lunging = (battle.phase === 'fight' || battle.phase === 'fightResult') && member === (battle.striker ?? battle.hero);
     let sx = lunging ? 12 : 0;
@@ -431,10 +558,11 @@ export class PartyMoves {
   // them, a few stars going round their head. Not hurt badly: just down.
   drawDown(ctx, battle, member, feetX, feetY) {
     const key = this.rigKey(battle, member);
-    const sprite = key && !member.hurt ? this.spritesFor(key)[member === battle.hero ? 'bare' : 'base'] : member.sprite;
+    const look = key && key !== 'hero' ? this.lookOf(battle, member) : null;
+    const sprite = key && !member.hurt ? this.spritesFor(key, look?.frame ?? null)[member === battle.hero || look?.slung ? 'bare' : 'base'] : member.sprite;
     const w = sprite.width * SCALE;
     const h = sprite.height * SCALE;
-    const kind = key && !member.hurt ? this.weaponFor(battle, member) : null;
+    const kind = key && !member.hurt ? this.heldKind(battle, member) : null;
     // (Ves's and Bramble's stay over their shoulders, in their frames.)
     if (kind && member === battle.hero) {
       const weapon = this.weaponSprite(kind);
@@ -498,21 +626,23 @@ export class PartyMoves {
   // swing, a light at the tip, a tint, and anything else drawn with them.
   pose(battle, member, key) {
     const t = battle.time;
-    const kind = this.weaponFor(battle, member);
+    const kind = this.heldKind(battle, member);
+    // (draft, 13 Dec 2026) The weapon family's swing (weaponMoves.js).
+    const style = this.styleOf(battle, member);
     const hero = member === battle.hero;
     const act = this.acts.get(member);
     const age = act ? t - act.at : Infinity;
     let pose = null;
-    if (act && this.alive(act, age, battle, member)) pose = this.actPose(battle, member, key, kind, act, age);
+    if (act && this.alive(act, age, battle, member)) pose = this.actPose(battle, member, key, kind, act, age, style);
     else if (act) this.acts.delete(member);
     // Won: the last word.
-    if (!pose && this.wonAt !== null) pose = this.victoryPose(member, key, kind, t - this.wonAt);
+    if (!pose && this.wonAt !== null) pose = this.victoryPose(member, key, kind, t - this.wonAt, style);
     if (!pose && member.id && battle.hiding === member.id) pose = this.hidePose(battle, member, t);
-    if (!pose && this.guarding(battle, member)) pose = this.guardPose(member, key, kind, t, battle.wading === member.id);
+    if (!pose && this.guarding(battle, member)) pose = this.guardPose(member, key, kind, t, battle.wading === member.id, style);
     // Waiting on the strike bar: weapon up, ready.
-    if (!pose && battle.phase === 'fight' && member === (battle.striker ?? battle.hero)) pose = this.readyPose(key, kind, 0, t);
-    if (!pose && member.maxHp && member.hp / member.maxHp < TIRED_SHARE) pose = this.tiredPose(member, key, kind, t, hero);
-    if (!pose) pose = this.idlePose(member, key, kind, t, hero);
+    if (!pose && battle.phase === 'fight' && member === (battle.striker ?? battle.hero)) pose = this.readyPose(key, kind, 0, t, style, this.vesPart(battle, member));
+    if (!pose && member.maxHp && member.hp / member.maxHp < TIRED_SHARE) pose = this.tiredPose(member, key, kind, t, hero, style);
+    if (!pose) pose = this.idlePose(member, key, kind, t, hero, style);
     // A hit taken shows over whatever they were doing.
     if (act?.kind === 'flinch' && age < FLINCH_LIFE) {
       const p = age / FLINCH_LIFE;
@@ -529,7 +659,7 @@ export class PartyMoves {
       case 'swing':
       case 'whiff':
         return battle.phase === 'fight' || age < SWING + SWING_HOLD;
-      case 'finish': return age < FINISH_LIFE;
+      case 'finish': return age < (fam.FINISH[this.styleOf(battle, member)]?.life ?? FINISH_LIFE);
       case 'cast': return age < this.castLife(act);
       case 'release': return age < RELEASE_LIFE;
       case 'item': return age < ITEM_LIFE;
@@ -556,17 +686,19 @@ export class PartyMoves {
     return { kind, angle, arm, reach, ...extra };
   }
 
-  idlePose(member, key, kind, t, hero) {
+  idlePose(member, key, kind, t, hero, style) {
     // Ves's umbrella and Bramble's hatchet rest over their shoulders, as
     // they're drawn; the hero holds his sword up in front of him, ready.
+    // (A spear, a hammer on his shoulder, a bow, a staff or a shield: each its own way, weaponMoves.js.)
+    if (fam.OWN_STYLES.has(style) && (hero || key === 'bramble')) return fam.idle(style, kind, t);
     if (!hero) return {};
     return { weapon: this.hold(kind, 0.55 + Math.sin(t * 2.5) * 0.05, 2.5, 0.9) };
   }
 
-  tiredPose(member, key, kind, t, hero) {
+  tiredPose(member, key, kind, t, hero, style) {
     const heave = Math.sin(t * 2.2) > 0.2 ? 1 : 0;
     const pose = { crouch: 1 + heave, lean: 1 };
-    if (hero) pose.weapon = this.hold(kind, 2.35, 2.6, 0.9);
+    if (hero) pose.weapon = fam.tired(style, kind) ?? this.hold(kind, 2.35, 2.6, 0.9);
     // A bead of sweat now and then. (29 Nov 2026, Patrick: "why is ves crying") It used to run down past the
     // face, which read as tears: now it flicks off the back of the head, up top, and away behind.
     const drop = (t * 0.7) % 1;
@@ -578,9 +710,11 @@ export class PartyMoves {
     return pose;
   }
 
-  guardPose(member, key, kind, t, wading) {
+  guardPose(member, key, kind, t, wading, style) {
     const shimmer = (t % 1.4) < 0.18;
     const step = wading ? 2 : 0;
+    const own = key === 'hero' ? fam.guard(style, kind, shimmer ? '#ffffff' : null) : null;
+    if (own) return { ...own, dx: step };
     if (key === 'vesper') return { crouch: 1, dx: step, weapon: this.hold('umbrellaOpen', 1.35, 1.35, 0.8, { glint: shimmer ? '#ffffff' : null }) };
     if (key === 'bramble') return { crouch: 1, dx: step, weapon: this.hold('axe', 0.85, 1.3, 0.8, { glint: shimmer ? '#ffffff' : null }) };
     return { crouch: 1, dx: step, weapon: this.hold(kind, 0.2, 1.6, 0.75, { glint: shimmer ? '#ffffff' : null }) };
@@ -595,14 +729,18 @@ export class PartyMoves {
   }
 
   // Before a swing: where the blade waits for slash `n`.
-  readyPose(key, kind, n, t) {
-    const s = this.swingArc(key, n);
+  readyPose(key, kind, n, t, style, part = null) {
+    if (fam.OWN_STYLES.has(style)) return fam.ready(style, kind, t);
+    // (round four) Ves waits her own way for each part she has on.
+    const ves = key === 'vesper' && part ? fam.vesReady(part, t) : null;
+    if (ves) return ves;
+    const s = this.swingArc(key, n, style);
     return { lean: 0, weapon: this.hold(kind, s.from + Math.sin(t * 8) * 0.04, s.armFrom, s.reachFrom, { behind: s.behind }) };
   }
 
   // Each character's swings: where the blade starts and ends, and the arm.
-  swingArc(key, n) {
-    if (key === 'bramble') {
+  swingArc(key, n, style) {
+    if (key === 'bramble' || style === 'axe') {
       // Every one an overhead chop.
       return { from: -2.5, to: 2.1, armFrom: -0.6, armTo: 2.1, reachFrom: 1, reachTo: 1, behind: true };
     }
@@ -618,28 +756,34 @@ export class PartyMoves {
       : { from: 2.3, to: -0.4, armFrom: 2.4, armTo: 0.3, reachFrom: 1, reachTo: 1 };
   }
 
-  actPose(battle, member, key, kind, act, age) {
+  actPose(battle, member, key, kind, act, age, style) {
     switch (act.kind) {
       case 'swing':
-      case 'whiff': return this.swingPose(battle, key, kind, act, age);
-      case 'finish': return this.finishPose(key, kind, act, age);
+      case 'whiff': return this.swingPose(battle, key, kind, act, age, style);
+      case 'finish': return (key === 'vesper' && fam.vesFinish(this.lookOf(battle, member)?.part, age, member.color ?? '#9a7ad8')) || this.finishPose(key, kind, act, age, style);
       case 'cast': return this.castPose(battle, member, key, kind, act, age);
-      case 'release': return this.releasePose(key, kind, act, age);
+      case 'release': return this.releasePose(key, kind, act, age, style);
       case 'item': return this.itemPose(battle, member, key, kind, act, age);
-      case 'spare': return this.sparePose(member, key, kind, age, battle.time);
+      case 'spare': return this.sparePose(member, key, kind, age, battle.time, style);
       default: return null;
     }
   }
 
-  swingPose(battle, key, kind, act, age) {
-    const s = this.swingArc(key, act.n);
+  swingPose(battle, key, kind, act, age, style) {
     const whiff = act.kind === 'whiff';
+    if (fam.OWN_STYLES.has(style)) return fam.swing(style, kind, act.n, age, whiff, battle.phase === 'fight', smearFor(key, kind), battle.time);
+    // (round four) Ves's own slash for the part she has on (null: her old jab and sweep).
+    if (key === 'vesper') {
+      const own = fam.vesSwing(this.vesPart(battle, battle.party.find((p) => p.id === 'vesper')), act.n, age, whiff, battle.phase === 'fight', smearFor(key, kind));
+      if (own) return own;
+    }
+    const s = this.swingArc(key, act.n, style);
     const p = easeOut(age / (whiff ? SWING * 1.6 : SWING));
     const angle = lerp(s.from, whiff ? lerp(s.from, s.to, 0.6) : s.to, p);
     const pose = {
       dx: Math.round(2 * p),
       lean: p > 0.3 ? 1 : 0,
-      crouch: key === 'bramble' && p > 0.8 ? 1 : 0,
+      crouch: style === 'axe' && p > 0.8 ? 1 : 0,
       trail: age < SWING ? 0.8 : 0,
       weapon: this.hold(kind, angle, lerp(s.armFrom, s.armTo, p), lerp(s.reachFrom, s.reachTo, p), { behind: s.behind && p < 0.35 }),
     };
@@ -647,21 +791,22 @@ export class PartyMoves {
       pose.lean = p > 0.6 ? 2 : 1;
       return pose;
     }
-    if (age < SWING + 0.1) pose.smear = { from: s.from, to: angle, colors: SMEARS[kind], alpha: 1 - span(age, SWING, SWING + 0.1), jab: s.jab, big: act.perfect };
+    if (age < SWING + 0.1) pose.smear = { from: s.from, to: angle, colors: smearFor(key, kind), alpha: 1 - span(age, SWING, SWING + 0.1), jab: s.jab, big: act.perfect };
     // After the hold, back to where the next one starts.
     if (age > SWING + SWING_HOLD * 0.5 && battle.phase === 'fight') {
       const q = easeInOut((age - SWING - SWING_HOLD * 0.5) / SWING_BACK);
-      const next = this.swingArc(key, act.n + 1);
+      const next = this.swingArc(key, act.n + 1, style);
       pose.weapon = this.hold(kind, lerp(s.to, next.from, q), lerp(s.armTo, next.armFrom, q), lerp(s.reachTo, next.reachFrom, q), { behind: next.behind && q > 0.5 });
       pose.dx = Math.round(2 * (1 - q));
     }
-    if (key === 'bramble' && age > SWING * 0.8 && age < SWING + 0.15) pose.chips = { age: age - SWING * 0.8, seed: act.n * 97 + 13 };
+    if (style === 'axe' && age > SWING * 0.8 && age < SWING + 0.15) pose.chips = { age: age - SWING * 0.8, seed: act.n * 97 + 13 };
     return pose;
   }
 
   // The strike bar's last blow, as the damage lands: a big swing all the way
   // through, a step in behind it.
-  finishPose(key, kind, act, age) {
+  finishPose(key, kind, act, age, style) {
+    if (fam.OWN_STYLES.has(style)) return fam.finish(style, kind, age, smearFor(key, kind));
     const p = easeOut(age / FINISH);
     const back = easeInOut(span(age, FINISH_LIFE - 0.3, FINISH_LIFE));
     if (key === 'vesper') {
@@ -673,14 +818,18 @@ export class PartyMoves {
         gust: { age, color: SMEARS.umbrella[2] },
       };
     }
-    if (key === 'bramble') {
-      // A hop and a chop with everything behind it.
+    if (key === 'bramble' || style === 'axe') {
+      // A hop and a chop with everything behind it (and the hero's own axes the same way).
       const hop = age < FINISH ? -Math.round(Math.sin(p * Math.PI) * 4) : 0;
+      // (The hero's axe stops short of the floor and comes back up to ready; Bramble's stays buried as before.)
+      const hero = key === 'hero';
+      const end = hero ? 1.75 : 2.3;
+      const up = hero ? back : 0;
       return {
-        dy: hop, crouch: age > FINISH && age < FINISH + 0.25 ? 2 : 0, lean: 1,
+        dy: hop, crouch: age > FINISH && age < FINISH + 0.25 ? 2 : 0, lean: up < 0.5 ? 1 : 0,
         trail: age < FINISH ? 1 : 0,
-        weapon: this.hold('axe', lerp(-2.6, 2.3, p), lerp(-0.6, 2.2, p), 1, { behind: p < 0.3 }),
-        smear: age < FINISH + 0.12 ? { from: -2.6, to: lerp(-2.6, 2.3, p), colors: SMEARS.axe, alpha: 1 - span(age, FINISH, FINISH + 0.12), big: true } : null,
+        weapon: this.hold(kind, lerp(lerp(-2.6, end, p), 0.55, up), lerp(lerp(-0.6, 2.2, p), 2.5, up), 1, { behind: p < 0.3 }),
+        smear: age < FINISH + 0.12 ? { from: -2.6, to: lerp(-2.6, end, p), colors: smearFor(key, kind), alpha: 1 - span(age, FINISH, FINISH + 0.12), big: true } : null,
         chips: age > FINISH * 0.8 ? { age: age - FINISH * 0.8, seed: 77, many: true } : null,
         dust: age > FINISH * 0.8 ? age - FINISH * 0.8 : null,
       };
@@ -692,17 +841,106 @@ export class PartyMoves {
       dx: Math.round(3 * p * (1 - back)), lean: p > 0.3 && back < 0.5 ? 1 : 0,
       trail: age < FINISH ? 1 : 0,
       weapon: this.hold(kind, lerp(angle, 0.55, back), lerp(lerp(-0.5, 2.2, p), 2.5, back), lerp(1, 0.9, back)),
-      smear: age < FINISH + 0.14 ? { from, to: angle, colors: SMEARS[kind], alpha: 1 - span(age, FINISH, FINISH + 0.14), big: true } : null,
+      smear: age < FINISH + 0.14 ? { from, to: angle, colors: smearFor(key, kind), alpha: 1 - span(age, FINISH, FINISH + 0.14), big: true } : null,
       starTrail: kind === 'star' && age < FINISH + 0.3 ? age : null,
     };
   }
 
+  // The hero's cast, the sword's way (castPose turns it into his weapon's family's).
+  heroCastPose(kind, style, act, age, color, into, out, settle, pulse, motes) {
+    switch (style) {
+      case 'raise':
+        return { dy: -Math.round(Math.sin(span(age, 0, 0.25) * Math.PI)), weapon: settle(this.hold(kind, lerp(0.55, -0.05, into), lerp(2.5, -0.1, into), 1, { glow: out < 0.5 ? { color, size: pulse + 1 } : null })), motes };
+      case 'point':
+        return { dx: Math.round(2 * into * (1 - out)), lean: 1, weapon: settle(this.hold(kind, lerp(0.55, 1.5, into), lerp(2.5, 1.45, into), lerp(0.6, 1, into), { glow: out < 0.5 ? { color, size: pulse, burst: age } : null })) };
+      case 'hurl': {
+        const swing = easeOut(span(age, 0.32, 0.44));
+        const up = easeOut(age / 0.2);
+        const angle = lerp(lerp(0.55, -0.4, up), 1.7, swing);
+        return {
+          dx: Math.round(2 * swing * (1 - out)), lean: swing > 0.3 ? 1 : 0,
+          weapon: settle(this.hold(kind, angle, lerp(lerp(2.5, -0.3, up), 1.7, swing), 1, { glow: swing < 0.5 ? { color, size: pulse + 1 } : null })),
+          smear: age > 0.32 && age < 0.56 ? { from: -0.4, to: angle, colors: ['#ffffff', color, color], alpha: 1 - span(age, 0.44, 0.56) } : null,
+        };
+      }
+      case 'slash': {
+        const p = easeOut(span(age, 0.08, 0.2));
+        const angle = lerp(-2.4, 2.3, p);
+        return {
+          dx: Math.round(2 * p * (1 - out)), lean: p > 0.3 && out < 0.5 ? 1 : 0, trail: age > 0.08 && age < 0.2 ? 1 : 0,
+          weapon: settle(this.hold(kind, age < 0.08 ? lerp(0.55, -2.4, easeOut(age / 0.08)) : angle, lerp(-0.4, 2.1, p), 1)),
+          smear: age > 0.08 && age < 0.34 ? { from: -2.4, to: angle, colors: ['#ffffff', color, color], alpha: 1 - span(age, 0.2, 0.34), big: true } : null,
+        };
+      }
+      case 'sweep': {
+        const p = easeOut(span(age, 0.1, 0.3));
+        const angle = lerp(-1.9, 2.4, p);
+        return {
+          crouch: 2 - Math.round(out * 2), lean: 1,
+          weapon: settle(this.hold(kind, age < 0.1 ? lerp(0.55, -1.9, easeOut(age / 0.1)) : angle, lerp(-1.4, 2.0, p), 1)),
+          smear: age > 0.1 && age < 0.45 ? { from: -1.9, to: angle, colors: ['#ffffff', color, '#2a6fb0'], alpha: 1 - span(age, 0.3, 0.45) } : null,
+          drops: age > 0.2 ? { age: age - 0.2, color, seed: act.seed } : null,
+        };
+      }
+      case 'hone': {
+        // (draft, 6 Dec 2026) Hone: the blade held level and drawn back and forth along a stone, a glint running down it.
+        const stroke = Math.sin(age * 16) * (1 - out);
+        return { crouch: 1, weapon: settle(this.hold(kind, 1.57, lerp(2.5, 1.6, into), 0.8 + stroke * 0.15, { glow: out < 0.5 && Math.sin(age * 16) > 0.6 ? { color, size: 1 } : null })) };
+      }
+      case 'calm':
+        return { crouch: age > 0.15 && age < 0.6 ? 1 : 0, weapon: settle(this.hold(kind, lerp(0.55, 2.75, into), lerp(2.5, 2.9, into), 0.8)), motes: { ...motes, soft: true } };
+      case 'ward':
+        return { crouch: 1 - Math.round(out), weapon: settle(this.hold(kind, lerp(0.55, 0.15, into), lerp(2.5, 1.5, into), 0.8, { glow: out < 0.5 ? { color, size: pulse } : null })), ring: { color, age } };
+      case 'step': {
+        const hop = span(age, 0, 0.3);
+        return { dx: -Math.round(Math.sin(hop * Math.PI * 0.5) * 5 * (1 - out)), dy: -Math.round(Math.sin(hop * Math.PI) * 3), crouch: age > 0.3 && age < 0.45 ? 1 : 0, weapon: settle(this.hold(kind, 0.8, 1.8, 0.8)), streaks: { color, age } };
+      }
+      case 'starfall': {
+        // Up to the sky while the stars gather and fall, then brought down
+        // at the enemy as the great star lands.
+        const down = easeOut(span(age, 0.95, 1.1));
+        const up = easeOut(age / 0.3);
+        const angle = lerp(lerp(0.55, -0.05, up), 1.9, down);
+        return {
+          dy: -Math.round(Math.sin(span(age, 0, 0.3) * Math.PI) * 2),
+          crouch: age > 1.1 && age < 1.4 ? 1 : 0, lean: down > 0.3 ? 1 : 0,
+          weapon: settle(this.hold(kind, angle, lerp(lerp(2.5, -0.1, up), 1.9, down), 1, { glow: down < 0.6 && out < 0.5 ? { color: '#ffe14d', size: 2 + pulse, star: true } : null })),
+          smear: age > 0.95 && age < 1.3 ? { from: -0.05, to: angle, colors: SMEARS.star, alpha: 1 - span(age, 1.1, 1.3), big: true } : null,
+          starTrail: age > 0.95 && age < 1.5 ? age - 0.95 : null,
+        };
+      }
+      case 'nova': {
+        // Down on one knee, the blade up, the light gathering to it; the
+        // white; then up, the blade at the enemy.
+        const rise = easeOut(span(age, 0.9, 1.15));
+        return {
+          crouch: Math.round(3 * (1 - rise)), lean: rise > 0.5 ? 1 : 0,
+          weapon: settle(this.hold(kind, lerp(-0.05, 1.5, rise), lerp(-0.1, 1.5, rise), 1, { glow: age < 0.5 ? { color: '#ffffff', size: 1 + Math.round(age * 9), star: true } : null })),
+          gather: age < 0.45 ? { age, seed: act.seed } : null,
+        };
+      }
+      default:
+        return null;
+    }
+  }
+
   // A spell going off (the words read, the damage landing): a quick thrust,
   // or a chop.
-  releasePose(key, kind, act, age) {
+  releasePose(key, kind, act, age, style = null) {
     const p = easeOut(age / 0.1);
     const back = easeInOut(span(age, 0.22, RELEASE_LIFE));
     const color = typeof act.cast?.extra === 'string' ? act.cast.extra : '#ffffff';
+    // (round four) The hero's weapon put out at them its own family's way, and back (weaponMoves.js holdFor).
+    const aim = key === 'hero' ? fam.holdFor(style, kind, 'point') : null;
+    const rest = aim ? fam.restFor(style, kind) : null;
+    if (aim && rest) {
+      // Out to the aim, then home: rest to aim by `p`, aim to rest by `back`.
+      const [from, to, k] = back > 0 ? [aim, rest, back] : [rest, aim, p];
+      const weapon = this.hold(back > 0.5 ? kind : aim.kind, lerp(from.angle, to.angle, k), lerp(from.arm, to.arm, k), lerp(from.reach, to.reach, k), { behind: rest.behind && back > 0.6 });
+      if (aim.bow) weapon.bow = { draw: back > 0 ? 0 : 1.2 * p, arrow: back === 0, glow: age < 0.25 ? color : false };
+      else if (age < 0.25) weapon.glow = { color, size: 2 };
+      return { dx: Math.round(3 * p * (1 - back)), lean: back < 0.5 ? 1 : 0, weapon };
+    }
     if (key === 'bramble') {
       return {
         crouch: age < 0.2 ? 1 : 0, lean: 1,
@@ -729,75 +967,11 @@ export class PartyMoves {
     const pulse = 1 + Math.round(Math.sin(age * 18) * 0.5 + 0.5);
     const motes = { color, seed: act.seed, age };
     if (key === 'hero') {
-      switch (style) {
-        case 'raise':
-          return { dy: -Math.round(Math.sin(span(age, 0, 0.25) * Math.PI)), weapon: settle(this.hold(kind, lerp(0.55, -0.05, into), lerp(2.5, -0.1, into), 1, { glow: out < 0.5 ? { color, size: pulse + 1 } : null })), motes };
-        case 'point':
-          return { dx: Math.round(2 * into * (1 - out)), lean: 1, weapon: settle(this.hold(kind, lerp(0.55, 1.5, into), lerp(2.5, 1.45, into), lerp(0.6, 1, into), { glow: out < 0.5 ? { color, size: pulse, burst: age } : null })) };
-        case 'hurl': {
-          const swing = easeOut(span(age, 0.32, 0.44));
-          const up = easeOut(age / 0.2);
-          const angle = lerp(lerp(0.55, -0.4, up), 1.7, swing);
-          return {
-            dx: Math.round(2 * swing * (1 - out)), lean: swing > 0.3 ? 1 : 0,
-            weapon: settle(this.hold(kind, angle, lerp(lerp(2.5, -0.3, up), 1.7, swing), 1, { glow: swing < 0.5 ? { color, size: pulse + 1 } : null })),
-            smear: age > 0.32 && age < 0.56 ? { from: -0.4, to: angle, colors: ['#ffffff', color, color], alpha: 1 - span(age, 0.44, 0.56) } : null,
-          };
-        }
-        case 'slash': {
-          const p = easeOut(span(age, 0.08, 0.2));
-          const angle = lerp(-2.4, 2.3, p);
-          return {
-            dx: Math.round(2 * p * (1 - out)), lean: p > 0.3 && out < 0.5 ? 1 : 0, trail: age > 0.08 && age < 0.2 ? 1 : 0,
-            weapon: settle(this.hold(kind, age < 0.08 ? lerp(0.55, -2.4, easeOut(age / 0.08)) : angle, lerp(-0.4, 2.1, p), 1)),
-            smear: age > 0.08 && age < 0.34 ? { from: -2.4, to: angle, colors: ['#ffffff', color, color], alpha: 1 - span(age, 0.2, 0.34), big: true } : null,
-          };
-        }
-        case 'sweep': {
-          const p = easeOut(span(age, 0.1, 0.3));
-          const angle = lerp(-1.9, 2.4, p);
-          return {
-            crouch: 2 - Math.round(out * 2), lean: 1,
-            weapon: settle(this.hold(kind, age < 0.1 ? lerp(0.55, -1.9, easeOut(age / 0.1)) : angle, lerp(-1.4, 2.0, p), 1)),
-            smear: age > 0.1 && age < 0.45 ? { from: -1.9, to: angle, colors: ['#ffffff', color, '#2a6fb0'], alpha: 1 - span(age, 0.3, 0.45) } : null,
-            drops: age > 0.2 ? { age: age - 0.2, color, seed: act.seed } : null,
-          };
-        }
-        case 'calm':
-          return { crouch: age > 0.15 && age < 0.6 ? 1 : 0, weapon: settle(this.hold(kind, lerp(0.55, 2.75, into), lerp(2.5, 2.9, into), 0.8)), motes: { ...motes, soft: true } };
-        case 'ward':
-          return { crouch: 1 - Math.round(out), weapon: settle(this.hold(kind, lerp(0.55, 0.15, into), lerp(2.5, 1.5, into), 0.8, { glow: out < 0.5 ? { color, size: pulse } : null })), ring: { color, age } };
-        case 'step': {
-          const hop = span(age, 0, 0.3);
-          return { dx: -Math.round(Math.sin(hop * Math.PI * 0.5) * 5 * (1 - out)), dy: -Math.round(Math.sin(hop * Math.PI) * 3), crouch: age > 0.3 && age < 0.45 ? 1 : 0, weapon: settle(this.hold(kind, 0.8, 1.8, 0.8)), streaks: { color, age } };
-        }
-        case 'starfall': {
-          // Up to the sky while the stars gather and fall, then brought down
-          // at the enemy as the great star lands.
-          const down = easeOut(span(age, 0.95, 1.1));
-          const up = easeOut(age / 0.3);
-          const angle = lerp(lerp(0.55, -0.05, up), 1.9, down);
-          return {
-            dy: -Math.round(Math.sin(span(age, 0, 0.3) * Math.PI) * 2),
-            crouch: age > 1.1 && age < 1.4 ? 1 : 0, lean: down > 0.3 ? 1 : 0,
-            weapon: settle(this.hold(kind, angle, lerp(lerp(2.5, -0.1, up), 1.9, down), 1, { glow: down < 0.6 && out < 0.5 ? { color: '#ffe14d', size: 2 + pulse, star: true } : null })),
-            smear: age > 0.95 && age < 1.3 ? { from: -0.05, to: angle, colors: SMEARS.star, alpha: 1 - span(age, 1.1, 1.3), big: true } : null,
-            starTrail: age > 0.95 && age < 1.5 ? age - 0.95 : null,
-          };
-        }
-        case 'nova': {
-          // Down on one knee, the blade up, the light gathering to it; the
-          // white; then up, the blade at the enemy.
-          const rise = easeOut(span(age, 0.9, 1.15));
-          return {
-            crouch: Math.round(3 * (1 - rise)), lean: rise > 0.5 ? 1 : 0,
-            weapon: settle(this.hold(kind, lerp(-0.05, 1.5, rise), lerp(-0.1, 1.5, rise), 1, { glow: age < 0.5 ? { color: '#ffffff', size: 1 + Math.round(age * 9), star: true } : null })),
-            gather: age < 0.45 ? { age, seed: act.seed } : null,
-          };
-        }
-        default:
-          return null;
-      }
+      // (round four) Worked out the sword's way, then held as his weapon's family holds it
+      // (weaponMoves.js castPose: a shield raised, a bow drawn, a bell rung, fists clenched...).
+      // The Fallen Star and the blades and axes keep the sword's.
+      const sword = this.heroCastPose(kind, style, act, age, color, into, out, settle, pulse, motes);
+      return (sword && fam.castPose(this.styleOf(battle, member), kind, style, age, life, sword)) ?? sword;
     }
     if (key === 'vesper') {
       switch (style) {
@@ -835,6 +1009,13 @@ export class PartyMoves {
           return { weapon: this.hold('umbrellaOpen', -0.5 + Math.sin(age * 5) * 0.12, 0.3, 0.8), motes: { ...motes, soft: true }, gust: { age, color } };
         case 'headwind':
           return { lean: 1, crouch: 1, weapon: this.hold('umbrellaOpen', 1.0, 1.0, 0.9), gust: { age, color, against: true } };
+        case 'toss': {
+          // (draft, 6 Dec 2026) UMBRELLA TOSS: her arm back, flung, empty-handed while it's away, and caught on its way home.
+          const p = easeOut(span(age, 0.1, 0.2));
+          const back = age > 0.95;
+          if (back) return { dy: age < 1.05 ? -1 : 0, weapon: this.hold('umbrella', lerp(1.6, 1.2, easeOut(span(age, 0.95, 1.1))), 1.2, 1) };
+          return { bare: true, lean: p > 0.3 ? 1 : -1, arm: { angle: age < 0.1 ? lerp(1.2, -1.4, easeOut(age / 0.1)) : lerp(-1.4, 1.6, p), reach: 1 } };
+        }
         default:
           return null;
       }
@@ -939,17 +1120,35 @@ export class PartyMoves {
     return pose;
   }
 
-  sparePose(member, key, kind, age, t) {
+  sparePose(member, key, kind, age, t, style = null) {
     const nod = age > 0.15 && age < 0.55 ? 1 : 0;
+    if (key === 'hero' && kind.startsWith('fam:shield')) return { crouch: nod, weapon: this.hold(kind, 0.3, lerp(2.25, 2.9, easeOut(age / 0.25)), 0.85) };
+    // (round four) Every other family lowered its own way (its cast 'calm' hold, without the trumpet's toot).
+    const low = key === 'hero' ? fam.holdFor(style, kind, 'calm') : null;
+    const rest = low ? fam.restFor(style, kind) : null;
+    if (low && rest && style !== 'trumpet') {
+      const k = easeOut(age / 0.25);
+      return { crouch: nod, weapon: this.hold(kind, lerp(rest.angle, low.angle, k), lerp(rest.arm, low.arm, k), lerp(rest.reach, low.reach, k)) };
+    }
     if (key === 'hero') return { crouch: nod, weapon: this.hold(kind, lerp(0.55, 2.85, easeOut(age / 0.25)), lerp(2.5, 3.0, easeOut(age / 0.25)), 0.85) };
     if (key === 'bramble') return { arm: { angle: 0.25 + Math.sin(age * 16) * 0.45, reach: 1 } };
     return { crouch: nod };
   }
 
-  victoryPose(member, key, kind, age) {
+  victoryPose(member, key, kind, age, style = null) {
     const hop = age > 0.12 && age < 0.42 ? -Math.round(Math.sin(span(age, 0.12, 0.42) * Math.PI) * 3) : 0;
     const crouch = age < 0.12 ? 1 : 0;
     const glint = (age % 1.6) > 1.3 ? '#ffffff' : null;
+    // (round four) The hero's weapon held up its own family's way (a shield lifted, a fist up, the bow aloft).
+    const up = key === 'hero' ? fam.holdFor(style, kind, 'raise') : null;
+    const rest = up ? fam.restFor(style, kind) : null;
+    if (up && rest) {
+      const k = easeOut(span(age, 0.1, 0.3));
+      const weapon = this.hold(kind, lerp(rest.angle, up.angle, k), lerp(rest.arm, up.arm, k), lerp(rest.reach, up.reach, k), { glint, behind: rest.behind && k < 0.3 });
+      if (style === 'bow') weapon.bow = { draw: 0, arrow: false };
+      if (style === 'lantern') weapon.sway = Math.sin(age * 3) * 0.3;
+      return { dy: hop, crouch, weapon };
+    }
     if (key === 'hero') return { dy: hop, crouch, weapon: this.hold(kind, lerp(0.55, -0.05, easeOut(span(age, 0.1, 0.3))), lerp(2.5, -0.05, easeOut(span(age, 0.1, 0.3))), 1, { glint, glow: kind === 'star' ? { color: '#ffe14d', size: 1 + Math.round(Math.sin(age * 6) + 1) / 2, star: true } : null }) };
     if (key === 'vesper') return { dy: hop, crouch, flip: age > 0.15 && age < 0.45 && Math.floor((age - 0.15) / 0.075) % 2 === 1, weapon: this.hold('umbrellaOpen', -0.35 + Math.sin(age * 3) * 0.1, 0.0, 0.9) };
     // Bramble: two hops, the hatchet up.
@@ -963,12 +1162,18 @@ export class PartyMoves {
   compose(battle, member, key, pose) {
     const c = this.c;
     const rig = RIGS[key];
-    const { bare, base } = this.spritesFor(key);
+    // (draft, 13 Dec 2026) Their own weapon's look: its colours on the umbrella
+    // or hatchet in their sprite, the poses' 'umbrella' and 'axe' turned into
+    // theirs, and a hammer Bramble isn't swinging slung on his back.
+    const look = key === 'hero' ? null : this.lookOf(battle, member);
+    const { bare, base } = this.spritesFor(key, look?.frame ?? null);
+    if (pose.weapon) pose.weapon = { ...pose.weapon, kind: this.realKind(look, pose.weapon.kind) };
+    const slung = look?.slung && !pose.weapon ? this.hold(look.kind, -0.55, 0, 0) : null;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.globalAlpha = 1;
     c.globalCompositeOperation = 'source-over';
     c.clearRect(0, 0, CW, CH);
-    const sprite = pose.weapon || pose.bare || (pose.arm && key === 'hero') ? bare : base;
+    const sprite = pose.weapon || pose.bare || look?.slung || (pose.arm && key === 'hero') ? bare : base;
     const crouch = pose.crouch ?? 0;
     const lean = pose.lean ?? 0;
     const ox = AX - sprite.width / 2 + (pose.dx ?? 0);
@@ -991,14 +1196,18 @@ export class PartyMoves {
     }
 
     // A weapon behind them (wound up behind the head) goes first.
+    if (slung) this.drawWeapon(c, slung, { x: ox + rig.shoulder.x - 3, y: oy + rig.shoulder.y + 2 });
     if (pose.weapon?.behind) this.drawWeapon(c, pose.weapon, hand);
     if (pose.smear?.behind) this.drawSmear(c, hand, pose.weapon, pose.smear);
     this.drawBody(c, sprite, rig, ox, oy, lean, crouch);
     if (pose.extra) pose.extra(c, ox, oy);
     if (armSpec) this.drawArm(c, rig, shoulder, hand);
-    if (pose.weapon && !pose.weapon.behind) this.drawWeapon(c, pose.weapon, hand);
+    // (A shield goes over the hand holding it, not the hand over the shield.)
+    const handFirst = pose.weapon && !pose.weapon.behind && weaponArt(pose.weapon.kind).over;
+    if (handFirst && hand) this.drawHand(c, rig, hand);
+    if (pose.weapon && !pose.weapon.behind) this.drawWeapon(c, pose.weapon, hand, rig.hand);
     if (pose.smear && !pose.smear.behind && hand) this.drawSmear(c, hand, pose.weapon, pose.smear);
-    if (hand) this.drawHand(c, rig, hand);
+    if (hand && !handFirst) this.drawHand(c, rig, hand);
     if (pose.held && hand) this.drawHeld(c, pose.held, hand);
     if (pose.weapon?.glow && hand) this.drawGlow(c, pose.weapon, hand, t);
     this.drawBits(c, pose, rig, ox, oy, hand, t);
@@ -1042,15 +1251,19 @@ export class PartyMoves {
     c.fillRect(hand.x, hand.y, 1, 1);
   }
 
-  drawWeapon(c, weapon, hand) {
+  drawWeapon(c, weapon, hand, skin = '#f1c49a') {
     if (!hand) return;
-    const art = KIT_WEAPONS[weapon.kind];
+    const art = weaponArt(weapon.kind);
     const sprite = this.weaponSprite(weapon.kind);
     c.save();
     c.translate(hand.x + 0.5, hand.y + 0.5);
-    c.rotate(weapon.angle);
+    // (Square to the grid when it's nearly so: a quarter turn draws crisp, a slant can't.)
+    const quarter = Math.round(weapon.angle / (Math.PI / 2)) * (Math.PI / 2);
+    c.rotate(Math.abs(weapon.angle - quarter) < 0.03 ? quarter : weapon.angle);
     c.imageSmoothingEnabled = false;
     c.drawImage(sprite, -art.grip.x, -art.grip.y);
+    // (draft, 13 Dec 2026) A bow's string, the arrow on it and the hand drawing it (weaponMoves.js).
+    if (art.string) fam.drawBowString(c, weapon, art, skin);
     // A glint running up the blade.
     if (weapon.glint) {
       c.fillStyle = weapon.glint;
@@ -1058,11 +1271,13 @@ export class PartyMoves {
       c.fillRect(-2, -art.grip.y + 3, 4, 1);
     }
     c.restore();
+    // (round two) A lantern hangs from its pole's tip.
+    if (art.hang) fam.drawHanging(c, weapon, art, hand, this.now ?? 0);
   }
 
   // How far the tip of the weapon is from the hand.
   reach(kind) {
-    return KIT_WEAPONS[kind].grip.y;
+    return weaponArt(kind).grip.y;
   }
 
   tipOf(weapon, hand) {
@@ -1182,6 +1397,8 @@ export class PartyMoves {
   drawBits(c, pose, rig, ox, oy, hand, t) {
     const midX = ox + rig.shoulder.x;
     const footY = AY;
+    // (draft, 13 Dec 2026) A slam's dust, a bonk's pop, a bash's shock lines (weaponMoves.js).
+    if (pose.fam && hand && pose.weapon) fam.drawPoseBits(c, pose.fam, this.tipOf(pose.weapon, hand), footY);
     if (pose.motes) {
       const { color, seed, age, soft } = pose.motes;
       for (let i = 0; i < 10; i++) {

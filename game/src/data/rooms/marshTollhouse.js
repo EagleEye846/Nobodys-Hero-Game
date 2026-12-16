@@ -55,7 +55,7 @@ export const MARSH_TOLLHOUSE = {
   textFile: 'interactions/marsh.txt',
   props: [
     { sprite: 'chest', x: 11, y: 3, text: 'toll_rack', gives: 'reedcutter', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 3, y: 2, text: 'toll_box', gold: 300, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 2, text: 'toll_box', gold: 240, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'sign', x: 4, y: 8, text: 'toll_board' },
     { sprite: 'rubble_heap', x: 8, y: 7, text: 'rubble' },
     { sprite: 'savepoint', x: 2, y: 4, save: true },

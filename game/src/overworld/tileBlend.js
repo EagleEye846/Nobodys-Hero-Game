@@ -257,7 +257,8 @@ export function blendTiles(ctx, room) {
   for (let ty = 0; ty < H; ty++) {
     for (let tx = 0; tx < W; tx++) {
       // (A look can name more of them: Sunnyside's stepping stones and planks over the brook.)
-      const own = look.floorOf?.[room.tiles[ty][tx]];
+      // (Or work it out tile by tile: Petalford's bridge rails stand on water, bank or grass.)
+      const own = typeof look.floorOf === 'function' ? look.floorOf(room, tx, ty) : look.floorOf?.[room.tiles[ty][tx]];
       if (!onFloorSet.includes(room.tiles[ty][tx]) && !own) continue;
       const under = own ?? floorUnder(room, tx, ty);
       const k = look.kind(under);

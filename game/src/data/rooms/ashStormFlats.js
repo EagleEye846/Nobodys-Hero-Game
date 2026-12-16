@@ -91,7 +91,7 @@ export const ASH_STORM_FLATS = {
     { sprite: 'ar_cairn', x: 20, y: 11, text: 'cairn', marker: true },
     { sprite: 'ar_cairn', x: 26, y: 8, text: 'cairn', marker: true },
     { sprite: 'ar_cairn', x: 41, y: 8, text: 'cairn', marker: true },
-    { sprite: 'gold_pouch', x: 43, y: 4, text: 'ash_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 43, y: 4, text: 'ash_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass (14 November 2026): signs of old life, things to look at, depth.
     { sprite: 'al_scarecrow', x: 7, y: 12, text: 'scarecrow', after: 'banter_storm_coat' },
     // (draft, 27 Nov 2026) Optional: Z on the scarecrow plays banter_storm_coat (Bramble, still hanging on to

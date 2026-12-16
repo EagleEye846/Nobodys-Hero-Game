@@ -69,7 +69,7 @@ export const RV_FORD_MEADOWS = {
     // (draft, 27 Nov 2026) Z on it plays `cinderford_ahead` the first time; after that, its own words.
     { sprite: 'rv_skyline', x: 27, y: 2, text: 'skyline', walkable: true, decor: true, after: 'cinderford_ahead' },
     { sprite: 'rv_skyline', x: 27, y: 2, text: 'skyline', walkable: true, decor: true, notice: true, playScene: 'cinderford_ahead', until: 'cinderford_ahead' },
-    { sprite: 'gold_pouch', x: 37, y: 15, text: 'meadow_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 37, y: 15, text: 'meadow_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'rv_reeds', x: 11, y: 5, walkable: true, decor: true },
     { sprite: 'rv_reeds_b', x: 25, y: 14, walkable: true, decor: true },
     { sprite: 'rv_reeds', x: 13, y: 15, walkable: true, decor: true },

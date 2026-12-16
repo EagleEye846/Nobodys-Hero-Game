@@ -5,6 +5,7 @@ import { memberFrames, inParty } from '../characters/party.js';
 import { sfx } from '../audio/music.js';
 import { WORLD_STATE } from '../state/saveGame.js';
 import { brambleHere, drawDangle, BRAMBLE_DROP } from './trioFloat.js';
+import { skillBonus } from '../characters/progress.js';
 
 // Wind geysers: columns of wind roaring up out of the ground, for puzzles
 // and for getting somewhere you can't climb to. A room lists them in
@@ -19,6 +20,12 @@ import { brambleHere, drawDangle, BRAMBLE_DROP } from './trioFloat.js';
 // room's data, { x, y, to: { x, y } }. Step on one (with or without Ves) and
 // it tosses you up in an arc and drops you on tile `to`, up on a block if
 // that's where `to` is.
+//
+// (draft, 6 Dec 2026) GEYSER STEER (Ves's field move, `geyserSteer`): a geyser
+// can list `steerTo: { left: { x, y }, right: { x, y } }`, other spots in the
+// room above. Riding it with the move learnt, hold Left or Right as you rise
+// and you're set down there instead of at `spawn`. Opt-in (secrets): the room
+// above must still be whole from `spawn` alone.
 
 const COLUMN_HEIGHT = 74; // how high the swirl reaches, in pixels
 const RIBBONS = 4;
@@ -43,11 +50,12 @@ function airStyle(rgb, a) {
 export const VES = 'vesper';
 
 export class WindGeyser {
-  constructor({ x, y, to, spawn }) {
+  constructor({ x, y, to, spawn, steerTo = null }) {
     this.tx = x;
     this.ty = y;
     this.to = to;
     this.spawn = spawn;
+    this.steerTo = steerTo;
     this.x = x * T + T / 2;
     this.y = (y + 1) * T - 3;
   }
@@ -288,8 +296,18 @@ export class GeyserRide {
     return { x: this.x + BESIDE / 2, y: this.y - Math.min(40, this.height * 0.4) };
   }
 
-  update(dt) {
+  update(dt, input) {
     this.t += dt;
+    // Geyser Steer: Left or Right held on the way up leans you over to that side's spot in the room above.
+    if (this.geyser?.steerTo && this.t >= RIDE.dip && this.t < RIDE.rise && skillBonus('geyserSteer') > 0) {
+      const way = input?.isDown?.('left') ? 'left' : input?.isDown?.('right') ? 'right' : null;
+      if (way && this.geyser.steerTo[way] && this.steered !== way) {
+        this.steered = way;
+        sfx('umbrella');
+        this.geyser = { ...this.geyser, spawn: this.geyser.steerTo[way] };
+      }
+    }
+    this.lean = (this.lean ?? 0) + ((this.steered === 'left' ? -1 : this.steered === 'right' ? 1 : 0) - (this.lean ?? 0)) * Math.min(1, dt * 4);
     if (this.geyser && this.t >= RIDE.fade) this.done = true;
     if (this.landing && this.t >= LAND.end) this.done = true;
   }
@@ -319,7 +337,7 @@ export class GeyserRide {
   draw(ctx, camera) {
     const t = this.t;
     const gust = this.gusting;
-    const sway = Math.round(Math.sin(t / SWAY_SECONDS) * 3 * gust);
+    const sway = Math.round(Math.sin(t / SWAY_SECONDS) * 3 * gust + (this.lean ?? 0) * 10);
     // Stepping in: they walk from where the hero was onto the geyser.
     let x = this.x;
     let feet = this.y;

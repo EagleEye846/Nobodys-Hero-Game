@@ -61,7 +61,7 @@ export const KW_LAST_FIRING = {
     { sprite: 'kw_slate', x: 13, y: 8, text: 'last_slate', after: 'the_last_firing' },
     { sprite: 'kw_slate', x: 13, y: 8, text: 'last_slate', notice: true, playScene: 'the_last_firing', until: 'the_last_firing' },
     { sprite: 'kw_tool_crate', x: 11, y: 10, text: 'tool_crate', gives: 'saggar_maul', taken: { sprite: 'kw_tool_crate_empty', text: 'tool_crate_empty' } },
-    { sprite: 'gold_pouch', x: 7, y: 5, text: 'firing_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 7, y: 5, text: 'firing_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'kw_saggars', x: 14, y: 6 },
   ],
   tileTexts: { '#': 'kw_bank', m: 'kw_kiln_wall', M: 'kw_kiln_wall', ':': 'kw_kiln_floor' },

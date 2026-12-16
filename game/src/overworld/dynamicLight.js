@@ -258,7 +258,7 @@ class DynamicLight {
     this.night = night;
     // (Last frame's flash: the weather draws after the people. Already scaled
     // by the LIGHTNING FLASHES option, so OFF is nothing here too.)
-    this.flash = heldFlash !== null ? heldFlash * flashScale() : s.atmosphere?.flashK ?? 0;
+    this.flash = heldFlash !== null ? heldFlash * flashScale() : Math.max(s.atmosphere?.flashK ?? 0, s.fireworkShow?.flashK ?? 0);
     let dim = 0;
     if (data.dark) {
       dim = data.dark;
@@ -376,7 +376,7 @@ class DynamicLight {
     }
     // Lightning: everything standing throws a long shadow the same way.
     if (this.flash > 0.03 && this.outside) {
-      const n = s.atmosphere?.flashN ?? 0;
+      const n = s.atmosphere?.flashN ?? s.fireworkShow?.flashShadowN ?? 0;
       const sun = { alpha: Math.min(0.5, 0.5 * this.flash), length: 1.1 + hash(n * 1.7) * 0.5, lean: (hash(n * 3.1) - 0.5) * 1.8 };
       drawBlockShadows(ctx, cam, s.room, sun);
       this.tall ??= [];

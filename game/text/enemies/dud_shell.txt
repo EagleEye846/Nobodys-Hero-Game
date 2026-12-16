@@ -1,0 +1,96 @@
+# DUD SHELL (draft, 15 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/dud_shell.js. The shake (fn_29), then the castle walls.
+
+[intro]
+A firework rolls out of a broken crate, a hundred years old and never lit. It screws its eyes shut and strains. It was promised a sky. DUD SHELL!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+DUD SHELL's fuse sputters, and goes out. It sighs.
+
+DUD SHELL strains until it goes red. Nothing happens. It pretends it was stretching.
+
+DUD SHELL looks up at the sky where the other fireworks went. It doesn't say anything.
+
+DUD SHELL's label says GRAND FINALE. It has been the grand finale for a hundred years.
+
+Smells of damp paper, old powder and a very small amount of hope.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+DUD SHELL is coming unpasted at the seams. A little powder trickles out.
+
+[flavor: spareable]
+DUD SHELL's fuse is burning, quietly, like a candle on a cake. It isn't going to go off. It doesn't seem to mind any more.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Nnnnngh!
+
+Any
+second now.
+
+Stand
+back!
+
+Watch
+THIS.
+
+...fizz.
+
+# Before a particular attack (sometimes).
+[taunts: dudFuse]
+Light
+me!
+
+[taunts: dudFlower]
+Here it
+GOES!
+
+[taunts: dudFizzle]
+Lads?
+
+[hurt]
+Pfft!
+
+[mercy_high]
+...ooh?
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/dud_shell.js.
+[talk: Inspect]
+DUD SHELL - HP 81600
+A firework that never went off. Fuse is laid through the box and lit: keep off the spark, burnt fuse is safe, and where fuses cross the spark splits both ways. Its flowers open with a gap (shown as the shell goes up) and turn a notch each time. Its little shells fizz: gold goes off, grey goes out, until the third lot, when pink goes off and gold goes out.
+
+[talk: Say ooooh]
+You say ooooh, slowly, the way people do at fireworks. DUD SHELL hasn't done anything yet. It goes pink all over anyway.
+
+[talk: Light its fuse]
+You strike a match and hold it to DUD SHELL's fuse. The fuse catches, fizzes all the way down, and goes out at the bottom. DUD SHELL looks at you. You look at it. It says thank you for trying.
+
+[talk: Tell it to dry out]
+You tell DUD SHELL it just needs to dry out. It has been drying out for a hundred years. It takes this very badly.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+DUD SHELL finally goes off. A small flower of sparks, about the size of a hat. It looks absolutely delighted. A twist of damp powder drops where it was.
+
+[pacified]
+DUD SHELL waddles off towards the harbour with its fuse burning quietly, looking for somewhere with a view of the sky. Somewhere behind the stalls, much later, there's a very small bang, and a cheer.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella over {foe} to keep the damp off. {foe} says it's a bit late for that. Ves says it's never too late to stop making it worse.
+
+Ves tells {foe} the best fireworks are the ones that wait. She can't think of a single example. {foe} is moved anyway.
+
+Ves claps once, politely, for {foe}. It hasn't done anything. It's the best night of its life.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble shakes {foe} to see if anything's loose. Something is. They both decide not to find out what.
+
+Bramble goes BANG for {foe}, very loudly. {foe} says that's not the same. Bramble does it again, louder. It's a bit the same.
+
+Bramble lies on his back and points at the sky and says that's where {foe} is going one day. {foe} lies down beside him to look.

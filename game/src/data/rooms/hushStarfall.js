@@ -74,8 +74,9 @@ export const HUSH_STARFALL = {
     { sprite: 'kid_gap', x: 16, y: 8, text: 'kid_gap', gap: true },
     { sprite: 'lever', x: 14, y: 6, text: 'starfall_lever', lever: 'star' },
     { sprite: 'gate_narrow', x: 11, y: 12, text: 'starfall_gate', opensWith: ['star'], openText: 'starfall_gate_open' },
-    { sprite: 'gold_pouch', x: 2, y: 2, text: 'starfall_pouch', gold: 300, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
-    { sprite: 'sign', x: 19, y: 7, text: 'starfall_sign' },
+    { sprite: 'gold_pouch', x: 2, y: 2, text: 'starfall_pouch', gold: 240, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'sign', x: 19, y: 7, text: 'starfall_sign' },
+
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_starfall ?? []),
   ],

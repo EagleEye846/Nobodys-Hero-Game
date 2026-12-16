@@ -1,0 +1,280 @@
+# CHERRYWICK'S FESTIVAL NIGHT (Chapter 7, area 12), batch F: backstage (fn_18), the stage (fn_19 to fn_22) and the
+# contest's four rounds (src/minigames/ricePound.js, umbrellaTwirl.js, quietRound.js, threeLegged.js). The scenes' own
+# lines are in src/data/scenes/festivalF.js. A section with `_ves` or `_bramble` on the end is what they say after it.
+# Sections ending `_floats` are one-liners that float over somebody's head as you pass. A round's words: `<key>_rules`
+# before it, `<key>_mark_<fine|good|great>` after; a page there can start `ves:`, `bramble:` or `words:`.
+# Everything here is (draft), 15 December 2026.
+
+# --- BACKSTAGE (fn_18) ---
+
+[save_point]
+You sit on the stool by the tea urn and somebody puts a cup in your hands without asking. It's very strong. Everything stops aching.
+Your progress is saved.
+
+[fn18_through_curtain]
+Beyond the curtain, a crowd you can hear but not see.
+
+[fn18_lamp]
+A paper floor lamp, lit. It's a lamp, not a lantern. Ves checked.
+
+[fn18_final_wait]
+The heavy curtain. You need to be called on. Z on the curtain when you're ready for a round.
+
+[fn18_trap]
+A square of floorboards that doesn't quite sit flush. Underneath, a long way under, something smells of old streamers.
+
+[fn18_trap_bramble]
+{thinking}It's a DOOR. In the FLOOR. Nobody's using it. I'm just saying.
+
+[fn18_cup_peek]
+In the dark of the wings, a gold cup on a plinth under a dust cloth. It bows. It holds the bow. It comes up, and bows again, a little lower, to the other side.
+
+[fn18_cup_peek_ves]
+{smile}It's doing both sides. In case the crowd's on both sides.
+
+[fn18_cup_peek 2]
+It has stopped bowing to adjust its cloth so the handles show.
+
+[fn18_costumes]
+A rail of costumes. A paper fish suit with a man-sized hole in the bottom. A tiger. A sun, slightly squashed.
+
+[fn18_costumes_bramble]
+{glee}Can we be the TIGER? All three of us? In the race?
+
+[fn18_costumes_b]
+More costumes. A long blue coat with SECOND sewn on the back in big careful letters. A fish's tail with nobody in it. A tall hat on the end post, keeping an eye on things.
+
+[fn18_mirror]
+A standing mirror with a pink ribbon tied on for luck. You look exactly like you did a minute ago.
+
+[fn18_mirror_ves]
+{proud}I've already checked. We look fine. I look better than fine, but that's not news.
+
+[fn18_ropes]
+The stage ropes, tied off on iron cleats, going up into the dark. One has a label: DO NOT. Nothing else. Just DO NOT.
+
+[fn18_sandbag]
+A sandbag on a rope, holding something up somewhere. Somebody has drawn a face on it.
+
+[fn18_urn]
+A copper tea urn, ticking as it heats. A sign says HELP YOURSELF in one hand, and NOT YOU, ODO in another.
+
+[fn18_stool]
+The stool by the urn. Sitting on it is the best idea anyone has had all night.
+
+[fn18_regulars]
+The second-place regulars, warming up by doing nothing at all. "Eleven times," says one. "Twelve tonight. You can feel it in the air, can't you? Second."
+
+[fn18_regulars_floats]
+Second again! Lovely.
+
+Have you had the tea? Have the tea.
+
+Twelve years running.
+
+[fn18_third]
+A man in his best shirt, doing lunges. "Third," he says, between them. "All year. Third. I can taste it."
+
+[fn18_third 2]
+He has moved on to stretching his calves for third.
+
+[fn18_third_floats]
+Third... third... third...
+
+One more lunge.
+
+[fn18_starch]
+Starch, one of the Moat's washer twins, tied at the ankle to Tolly. "Found our third!" she says. "He was on a bench. He didn't say no."
+
+[fn18_mangle]
+Mangle, tied at the other ankle. "He didn't say yes either. We counted that as yes. It's the festival."
+
+[fn18_tolly]
+Tolly, the Moat's tally-man, tied in the middle of the washer twins. He is looking at the tea urn as if it might flood.
+
+[fn18_tolly_bramble]
+{shout}TOLLY! You're IN it? You're in the RACE?
+
+[fn18_tolly 2]
+Tolly, very quietly: "I came to watch. I sat on a bench. That was all I did."
+
+[fn18_tolly_floats]
+That urn is too full.
+
+I came to watch.
+
+[fn18_masked]
+An entrant in a fox mask, juggling three onions to warm up. She drops one every time she looks at you.
+
+[fn18_masked_floats]
+Don't look. Don't LOOK.
+
+Onions are easier than eggs.
+
+[fn18_bench]
+A bench for entrants. Somebody has carved WON SECOND on it, and the date, eleven times.
+
+[fn18_crates]
+Crates marked PROPS. One is open: forty wooden fish, all the same, all smiling.
+
+[fn18_mallet]
+A spare mallet, as tall as Bramble, lying on the boards. It's for the pounding.
+
+[fn18_mallet_bramble]
+{determined}That's MINE. That's my one. I can tell. It's looking at me.
+
+[fn18_wall]
+The back of the stage: plaster over timber, and on it a hundred years of chalk: cues, names, a drawing of the cup, a smaller drawing of the cup.
+
+[fn18_wings]
+The wings: dark, dusty, full of the next set waiting to go on.
+
+# --- THE STAGE (fn_19 to fn_22) ---
+
+[fn_streamers]
+A rope of streamers between two poles, every colour, and paper lanterns hung along it, folded flat. Not lit. They're for after.
+
+[fn_stage_backdrop]
+A painted backdrop in a timber frame. Up close it's all brush marks. From the benches it's the best thing you've ever seen.
+
+[fn_stage_judges]
+The judges' table: a woman in a heron mask, a man in a tanuki mask, and a very old man who is asleep and has been every year. Score cards in front of each.
+
+[fn_stage_cup]
+The gold cup on its plinth, round the base a hundred little brass plates, all the same name. It is watching the stage with enormous interest.
+
+[fn_stage_drum]
+The big drum. A drummer sits by it for the big moments, with nothing to do between them but nod.
+
+[fn_stage_crowd]
+The crowd on the benches: heads, masks pushed up, little signs on sticks. One sign says BRAMBLE. One says WHO?
+
+[fn_stage_mortar]
+A great wooden mortar, a rice cake in it, white as a pillow.
+
+[fn_stage_bowl]
+A goldfish bowl on a stool. Inside, a fat old goldfish in a very small crown.
+
+[fn_stage_twirl_table]
+A little table: a red ball, a teacup, a cloth to polish them with.
+
+[fn_stage_tea]
+The little table on the far side of the stage, waiting for one bowl of tea.
+
+[fn_stage_finish]
+Two posts and a ribbon across: the finish line.
+
+[fn_stage_wall]
+The castle's great white wall behind the stage, gone silver in the moon.
+
+[fn_stage_boards]
+The stage's planks, worn pale down the middle where a hundred years of entrants have walked on.
+
+# --- THE ROUNDS (the minigames' words) ---
+
+[pound_rules]
+words:On every clap, Z brings Bramble's mallet down. Then any arrow key, and you turn the cake.
+
+words:Get your hand out before the next clap. If the caller lifts his hands and doesn't clap, don't pound.
+
+bramble:{determined}Ready when you are! I'm READY NOW!
+
+[pound_mark_fine]
+words:The cake is lumpy, but it is unmistakably a cake.
+
+bramble:{shout}WE MADE A CAKE! A whole CAKE! Ves! A CAKE!
+
+[pound_mark_good]
+words:Smooth, round, and still steaming. The caller looks at it twice.
+
+ves:{proud}Good texture. You'll be wanting to know who fanned it.
+
+[pound_mark_great]
+words:A perfect rice cake, smooth as a pebble. The heron judge takes off her mask to look at it properly.
+
+ves:{proud}I fanned that. That's the fanning, that shine. Write it down.
+
+bramble:{glee}I POUNDED IT! She just WAVED at it!
+
+[twirl_rules]
+words:LEFT and RIGHT tip the umbrella. Tip it away from the side the thing has rolled to, and it comes back to the middle.
+
+words:Z flicks the spin. Leave it all alone for three seconds and Ves yawns: that's style. Three things, fifteen seconds each.
+
+ves:{bored}Don't help.
+
+[twirl_mark_fine]
+words:Some of it stayed up. Ves looks at her nails as if none of this was her idea.
+
+ves:{huffy}The wind changed. Twice. Indoors.
+
+[twirl_mark_good]
+words:Round they went, and down they came, mostly when they were told.
+
+ves:{smile}Not bad. For an umbrella.
+
+[twirl_mark_great]
+words:Ball, cup, bowl, round and round, and Ves yawning through it all. The crowd starts yawning with her, on purpose.
+
+ves:{proud}I told you there wasn't a hard part.
+
+[quiet_rules]
+words:LEFT and RIGHT walk the tea across. Every change of speed sets it slopping: smooth is dry.
+
+words:HOLD Z to stop and steady the bowl with both hands. And keep an eye on the cup.
+
+[quiet_mark_fine]
+words:There is tea in the bowl. Some of it is also on the stage, and on you.
+
+ves:{smile}It's mostly in. The crowd liked the bits that weren't.
+
+[quiet_mark_good]
+words:You set it down with most of it still in. The heron judge nods slowly.
+
+[quiet_mark_great]
+words:You set it down without a ripple. Somebody in the crowd starts to clap and is shushed by everybody, and then everybody claps.
+
+bramble:{glee}NOT A DROP! He didn't spill a DROP! I'd have spilled it ON PURPOSE!
+
+[legs_rules]
+words:Follow the ribbons as they flash: LEFT, RIGHT, and Z when Bramble has to hop.
+
+words:Bramble will be shouting the legs. Bramble will often be wrong.
+
+bramble:{shout}LEFT FIRST! Or RIGHT! One of them!
+
+[legs_mark_fine]
+words:You get there. Eventually. With help.
+
+[legs_mark_good]
+words:A finish. A real one, with legs in it.
+
+[legs_mark_great]
+words:The judges look at each other, put their cards down, and just clap.
+
+[contest_purse]
+words:The caller presses a heavy purse into your hands: the contest purse, for everyone who goes all four rounds.
+
+bramble:{surprised}We get MONEY? For falling OVER?
+
+ves:{smile}For falling over well.
+
+[contest_crowd_pleaser]
+words:And from the judges' table, with the old judge still asleep: a little painted charm on a string, the Crowd-Pleaser. They haven't given one out in forty years.
+
+# --- Batch G: the old scenery round the trap (the way under the stage) ---
+
+[fn18_flats]
+An old painted flat, leaning: a sun, gone the colour of weak tea. Somebody has stacked a hundred years of scenery in this corner.
+
+[fn18_flats_b]
+An old painted flat, leaning: a wave, flaking. Behind the stack, in the corner, something square is set into the boards.
+
+[fn18_flats_gap]
+Two flats lean head to head. Between their feet there's a gap, low and dark. You'd fit an arm. Ves would fit an umbrella.
+
+[fn18_flats_gap_bramble]
+{glee}I'D fit. All of me. I'm just SAYING.
+
+[fn18_old_streamers]
+A crate of last year's streamers, and the year before's. They've gone the same colour.

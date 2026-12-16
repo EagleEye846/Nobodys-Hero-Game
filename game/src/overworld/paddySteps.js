@@ -1,4 +1,5 @@
 import { TILE_SIZE as T } from '../config.js';
+import { skillBonus } from '../characters/progress.js';
 import { WORLD_STATE } from '../state/saveGame.js';
 import { sfx } from '../audio/music.js';
 import { textSection } from '../engine/textLoader.js';
@@ -6,6 +7,7 @@ import { SCENES } from '../data/scenes/index.js';
 import { TILES } from './tileset.js';
 import { glideProblems } from './petalGlide.js';
 import { petalWindOf } from './petalWeather.js';
+import { hookLineReach } from './hookLines.js';
 import { makeSprite, flipHorizontal } from '../engine/sprite.js';
 import { animationFrame } from '../engine/animations.js';
 import { PROP_SPRITES, PROP_PALETTE } from '../data/art/props.js';
@@ -43,6 +45,11 @@ import { PDS_PALETTE, tuneStoneRows, TUNE_MARKS } from '../data/art/paddyProps.j
 //            one tune between them (the three knockers of ps_11; their gate opensWith all three levers)
 //   scene    (optional) a scene to play the first time it's knocked right (it plays once)
 //   text     (optional) a section of the room's text file to say when it's knocked right
+//   duet     (optional, draft 6 Dec 2026) the id of a second knocker: its tune only takes with Bramble standing at
+//            that one and knocking along (his field move KNOCK TOGETHER, `brambleKnocks`). Steer him there, swap back,
+//            and knock: each of your knocks, he knocks his too. Without the move, or without him there, it's a
+//            dull clack (`duetText`, a section of the room's text, the first time). A SECRET only: the route proof
+//            never counts what a duet sets, so nothing on the way can need one.
 //
 // WATER SWAPS. Water that comes and goes with a lever, as tiles: a paddy that drains to show what's under it
 // (`$` flooded to `;` mud, and whatever was under the water, a stone shelf, `B`), a channel that fills (`y`
@@ -71,6 +78,8 @@ import { PDS_PALETTE, tuneStoneRows, TUNE_MARKS } from '../data/art/paddyProps.j
 const TEXT = 'interactions/knockers.txt';
 // Held this long (seconds), a knock is a LONG one. Under it, a short one.
 export const HOLD = 0.3;
+// (draft, 6 Dec 2026) KNOCKER'S EAR (the hero's field move, `knockEase`): a long knock needs that much less holding.
+const holdFor = () => HOLD * (1 - Math.min(0.5, skillBonus('knockEase')));
 // Between knocks: after this long with nothing, the marks go dark again and the tune starts over.
 const FORGET = 4;
 // A knocker left alone, with water in it, fills and tips by itself about this often.
@@ -139,6 +148,7 @@ export function paddyProblems(data, room) {
       else if (other.tune !== c.tune) problems.push(`knocker '${id}' carves '${c.tune}' for '${c.for}', but its tune is '${other.tune}'`);
     }
     if (k.blank && !knockers.some((o) => (o.carves ?? []).some((c) => c.for === k.id))) problems.push(`knocker '${id}' is blank, but no other stone has its tune carved on it`);
+    if (k.duet && (k.duet === k.id || !knockers.some((o) => o.id === k.duet))) problems.push(`knocker '${id}' plays a duet with '${k.duet}', which isn't another knocker here`);
     for (const t of knockerTiles(k)) {
       if (!(t.x >= 0 && t.y >= 0 && t.x < room.width && t.y < room.height)) problems.push(`knocker '${id}' runs off the room at ${t.x},${t.y}`);
     }
@@ -180,6 +190,8 @@ export function paddyRoute(data, room) {
   const knockers = data.knockers ?? [];
   const blocked = new Set(knockers.flatMap((k) => knockerTiles(k).map((t) => `${t.x},${t.y}`)));
   const wind = petalWindOf(data);
+  // (draft, 12 Dec 2026) Ves's hook lines (mt_9): getting on by a line's first post takes you to where its rides land.
+  const hooks = data.hookLines?.length ? hookLineReach(data) : [];
   let reached = new Set();
   for (let round = 0; round < 12; round++) {
     const on = (name) => levers.has(name);
@@ -225,6 +237,11 @@ export function paddyRoute(data, room) {
           const ny = y + dy;
           if (raise(nx, ny) - h > 12) continue;
           add(nx, ny);
+        }
+        for (const hk of hooks) {
+          if (hk.when && !leverSays(hk.when, on)) continue;
+          if (Math.abs(hk.from.x - x) > 1 || Math.abs(hk.from.y - y) > 1) continue;
+          for (const land of hk.lands) add(land.x, land.y);
         }
         for (const g of data.glides ?? []) {
           if (g.when && !on(g.when)) continue;
@@ -293,7 +310,8 @@ export function paddyRoute(data, room) {
       if ([[0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => reached.has(`${tx + dx},${ty + dy}`))) { levers.add(p.lever); more = true; }
     }
     for (const k of knockers) {
-      if (!k.sets || levers.has(k.sets)) continue;
+      // (A duet needs Bramble's field move: never on the way, so the proof doesn't count it.)
+      if (!k.sets || levers.has(k.sets) || k.duet) continue;
       if (k.needs && !on(k.needs)) continue;
       if (knockSpots(k).some((s) => reached.has(`${s.x},${s.y}`))) { levers.add(k.sets); more = true; }
     }
@@ -486,6 +504,22 @@ export class PaddySteps {
     }
     sfx(long ? 'knockLong' : 'knockShort');
     if (this.solved(k)) { k.solvedFlash = 0.4; return; }
+    // A duet: Bramble, standing at the other knocker, knocks along with you; without him it won't take.
+    if (k.spec.duet) {
+      const partner = this.duetPartner(k);
+      if (!partner) {
+        sfx('knockWrong');
+        k.wrong = 0.55;
+        k.wrongAt = k.input.length;
+        k.input = [];
+        const flag = `knock_duet_${this.data.id}_${k.spec.id}`;
+        const own = k.spec.duetText && textSection(this.data.textFile, k.spec.duetText);
+        if (own?.length && !seen().includes(flag)) { seen().push(flag); this.scene.textbox.open(own); }
+        return;
+      }
+      partner.clack = k.clack;
+      partner.flash = 0.35;
+    }
     const want = k.spec.tune[k.input.length];
     const got = long ? 'L' : 'S';
     if (got !== want) {
@@ -498,7 +532,20 @@ export class PaddySteps {
     }
     k.input.push(got);
     k.flash = 0.35;
+    // Knocker's Ear: the tune stone hums back on a right knock.
+    if (skillBonus('knockEase') > 0) sfx('ping');
     if (k.input.length === k.spec.tune.length) { k.input = []; this.solve(k); }
+  }
+
+  // The other knocker of a duet, if Bramble's standing at it (left there, not steered) and knows how.
+  duetPartner(k) {
+    if (!(skillBonus('brambleKnocks') > 0)) return null;
+    const other = this.knockers.find((o) => o.spec.id === k.spec.duet);
+    if (!other) return null;
+    const kid = (this.scene.others ?? []).find((b) => b.skin === 'bramble' && !b.hidden);
+    if (!kid) return null;
+    const [tx, ty] = kid.tilePosition();
+    return knockSpots(other.spec).some((s) => s.x === tx && s.y === ty) ? other : null;
   }
 
   solve(k) {
@@ -519,7 +566,16 @@ export class PaddySteps {
     const spec = k.spec;
     if (!spec.sets) seen().push(`knocked_${this.data.id}_${spec.id}`);
     let opened = [];
-    if (spec.sets && !this.room.isLeverOn(spec.sets)) opened = this.room.flipLever(spec.sets).opened;
+    let reset = [];
+    if (spec.sets && !this.room.isLeverOn(spec.sets)) ({ opened, reset } = this.room.flipLever(spec.sets));
+    // (draft, 8 Dec 2026, the Temple Woods' knocker court) A gate that wants its knockers `inOrder` (room.js): one
+    // knocked out of turn puts every one of its levers back off. A dull clack and the gate's `resetText`; nothing else.
+    if (reset.length) {
+      sfx('knockWrong');
+      const words = reset[0].resetText && textSection(this.data.textFile, reset[0].resetText);
+      if (words?.length) scene.textbox.open(words);
+      return;
+    }
     if (opened.length) sfx('doorWood');
     const own = spec.text && textSection(this.data.textFile, spec.text);
     if (own?.length) scene.textbox.open(own);
@@ -575,8 +631,8 @@ export class PaddySteps {
       pr.t += dt;
       if (!input?.isDown?.('confirm')) {
         this.press = null;
-        this.knock(pr.k, pr.t >= HOLD);
-      } else if (pr.t >= HOLD && !pr.longShown) {
+        this.knock(pr.k, pr.t >= holdFor());
+      } else if (pr.t >= holdFor() && !pr.longShown) {
         pr.longShown = true;
         sfx('select');
       }
@@ -812,8 +868,8 @@ export class PaddySteps {
     const hy = Math.round(p.y - cam.y) - 40;
     if (this.press) {
       const t = this.press.t;
-      const long = t >= HOLD;
-      const fill = clamp01(t / HOLD);
+      const long = t >= holdFor();
+      const fill = clamp01(t / holdFor());
       ctx.fillStyle = '#2a2018';
       ctx.fillRect(hx - 11, hy + 2, 22, 7);
       ctx.fillStyle = '#4a3c2e';

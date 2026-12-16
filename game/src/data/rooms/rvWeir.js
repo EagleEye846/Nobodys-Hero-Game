@@ -79,7 +79,7 @@ export const RV_WEIR = {
     // The old sluice gates' winding gear on the piers, rusted solid.
     { sprite: 'rv_haul_post', x: 16, y: 9, text: 'sluice_gear' },
     { sprite: 'rv_haul_post', x: 16, y: 13, text: 'sluice_gear' },
-    { sprite: 'gold_pouch', x: 33, y: 20, text: 'weir_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 33, y: 20, text: 'weir_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'rv_reeds', x: 3, y: 4, walkable: true, decor: true },
     { sprite: 'rv_reeds_b', x: 28, y: 18, walkable: true, decor: true },
     { sprite: 'cl6_great_snag', x: 10, y: 2, text: 'rv_snag' },

@@ -111,8 +111,8 @@ export const DIGGINGS_STAR_SCORCH = {
     { sprite: 'rock_stump', x: 6, y: 10, text: 'sc_stump', rockReset: true },
     { sprite: 'sign', x: 4, y: 6, text: 'sc_route' },
     { sprite: 'warning_sign', x: 11, y: 12, text: 'sc_warning' },
-    { sprite: 'gold_pouch', x: 25, y: 4, text: 'sc_pouch_a', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
-    { sprite: 'gold_pouch', x: 21, y: 13, text: 'sc_pouch_c', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 25, y: 4, text: 'sc_pouch_a', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 21, y: 13, text: 'sc_pouch_c', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing.
     { sprite: 'mine_lamp_hung', x: 18, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },
     { sprite: 'mine_lamp_hung', x: 26, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },

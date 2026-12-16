@@ -97,7 +97,7 @@ export const RV_LONG_REACH = {
     { sprite: 'rv_mooring_stone', x: 20, y: 15, text: 'mooring_stone' },
     { sprite: 'rv_mooring_stone', x: 30, y: 15, text: 'mooring_stone' },
     // On the shoal.
-    { sprite: 'gold_pouch', x: 24, y: 8, text: 'shoal_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 24, y: 8, text: 'shoal_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'rv_reeds', x: 25, y: 9, walkable: true, decor: true },
     { sprite: 'rv_reeds_b', x: 3, y: 16, walkable: true, decor: true },
     { sprite: 'cl6_crow_snag', x: 42, y: 2, text: 'rv_snag' },

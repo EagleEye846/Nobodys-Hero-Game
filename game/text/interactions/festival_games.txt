@@ -1,0 +1,280 @@
+# THE FESTIVAL STALLS (chapter 7, area 12, the festival night): goldfish scooping, ring toss and petal catch in fn_6,
+# and the prize-booth keeper's tray of joke prizes. Code: src/minigames/ (stallKit.js and one file a game). A page that
+# starts `ves:`, `bramble:` or `words:` is said by them (or is plain words); the rest are the stallholder's.
+# Everything here is (draft), 14 December 2026. The hero never speaks.
+
+# --- Goldfish scooping (the black cat's tubs; scene 2.25 on the first go) ---
+
+[goldfish_hello]
+{smile}Goldfish! Paper scoops! Quick and shallow, miss. Hold it under too long and the paper goes.
+
+ves:{proud}It's a fish and a piece of paper. Watch, Bramble.
+
+words:The scoop goes in. The fish goes round it. The paper goes.
+
+ves:{surprised}...That one was faulty.
+
+words:The second scoop goes the same way. So does the third. The fish isn't even hurrying.
+
+bramble:{grin}Ves. That little girl's got five.
+
+ves:{huffy}That little girl has had practice. I'm not being beaten by a fish.
+
+{smile}Most people are, miss. That big one's been in the tub four years.
+
+ves:{stern}...What's her name?
+
+{proud}Hers? That's the Duchess.
+
+ves:{determined}Then you have a go. For the Duchess. I'll be watching her.
+
+[goldfish_again]
+{smile}Back for the Duchess? Everybody comes back for the Duchess.
+
+[goldfish_rules]
+{smile}First one's free. It's the festival. Three scoops. Dip, wait, lift. Little ones one, big ones two.
+
+{proud}The Duchess five. If she lets you.
+
+[goldfish_go]
+{smile}Fifteen, three scoops. Mind the paper.
+
+[goldfish_bye]
+{smile}Come back when the paper's dried. It never does, but come back.
+
+[goldfish_skint]
+{worried}Fifteen for three scoops, and you've not got fifteen. The fish don't mind. I do a bit.
+
+[goldfish_walk_away]
+{surprised}Off already? The fish think they've won.
+
+[goldfish_mark_go]
+{smile}That's a go. Everybody's first goes look like that. The fish are very proud of themselves.
+
+[goldfish_mark_good]
+{smile}Good! That's a proper bag of fish.
+
+[goldfish_mark_great]
+{surprised}Great! You've done this before. ...You haven't? You have now.
+
+[goldfish_mark_perfect]
+{awed}PERFECT. Nobody does that. The Duchess is looking at you differently.
+
+ves:{proud}As she should.
+
+[goldfish_figure]
+{proud}First good bag of the night! Here. The painter does one for every game.
+
+[goldfish_charm]
+{smile}Great, and on my tubs! Here, have a scoop that's seen action. A torn one. For luck.
+
+[goldfish_perfect]
+{awed}Ten tokens off the top, for a perfect. I've only ever paid that once, and it was to myself.
+
+[goldfish_bramble_up]
+bramble:{pumped}My go! I know how now! You WATCH it!
+
+[goldfish_bramble_end]
+words:For the last fish he puts down the scoop and uses both hands.
+
+{surprised}...That counts. I've never had to say that before. That counts.
+
+bramble:{glee}ONE MORE!
+
+# --- Ring toss (the rabbit's pegs; scene 2.26 on the first go) ---
+
+[rings_hello]
+{smile}Ring toss! Nine rings a go. Over the peg and it counts.
+
+ves:{proud}I'll use this.
+
+{surprised}The umbrella? That's... there's no rule. Nobody's ever asked.
+
+words:Ves flicks a ring off the crook. It goes over the far peg and stays.
+
+ves:{smile}There's a rule now. I'd write it down.
+
+ves:{smile}Here. You aim. I'll flick. Nobody's ever done it with two people either.
+
+[rings_again]
+{smile}Back! The far peg's been asking after you.
+
+[rings_rules]
+{smile}First go's free, festival rules. Near pegs one, middle two, the far one three.
+
+{smile}Another ring on a peg that's got one, that's one more. The streamers show the breeze. Don't trust the breeze.
+
+[rings_go]
+{smile}Fifteen, nine rings. Off the crook, is it? Off the crook.
+
+[rings_bye]
+{smile}The pegs'll be here. They don't go anywhere. That's the trouble with pegs.
+
+[rings_skint]
+{worried}Fifteen a go, and you're short. I'd let you, but the pegs would talk.
+
+[rings_walk_away]
+{surprised}Walking off with rings still to throw! Bold.
+
+[rings_mark_go]
+{smile}That's a go! The board's still standing. That's something.
+
+[rings_mark_good]
+{smile}Good! The bells think so too.
+
+[rings_mark_great]
+{surprised}Great! You two have done that before.
+
+ves:{proud}We haven't. That's the impressive part.
+
+[rings_mark_perfect]
+{awed}...Perfect. I'm going to need a bigger board.
+
+[rings_figure]
+{smile}First good of the night! Here, the painter's little umbrella. It's got a ring on the crook. Look.
+
+ves:{smile}She's got my good side.
+
+[rings_charm]
+{surprised}Great, off an umbrella! Here. The crook ring off my best set. Don't tell the others.
+
+[rings_perfect]
+{awed}Ten more off the top. For the perfect. I'll stand further back next time.
+
+[rings_bramble_up]
+bramble:{pumped}My go! No umbrella! I'm using my ARMS!
+
+[rings_bramble_end]
+words:He throws overarm, far too hard. One ring goes clean over the stall, comes back down out of the dark, and lands on a peg.
+
+{surprised}...I'll allow it. I don't know what else I'd do.
+
+bramble:{glee}ONE MORE!
+
+# --- Petal catch (the Petalford kids; scene 2.30 on the first go) ---
+
+[petals_hello]
+{grin}Same as at home. Catch them before they land. Only now there's prizes.
+
+bramble:{determined}I've been PRACTISING. The whole way down the river.
+
+{grin}Did you get one?
+
+bramble:{huffy}...I've been practising.
+
+ves:{smile}I'll sit this one out. It wouldn't be fair on them.
+
+[petals_again]
+{grin}Back for more petals! There's plenty. It's a big tree.
+
+[petals_rules]
+{grin}First go's free. Petals one, gold ones three. Five in a row and your basket counts double.
+
+{grin}We might blow a bit. We might throw a leaf. We're only little.
+
+[petals_go]
+{grin}Fifteen, and we're not cheating. Much.
+
+[petals_bye]
+{grin}Bye! The petals'll keep coming. They don't know how to stop.
+
+[petals_skint]
+{grin}Fifteen. You've not got it. We'd let you, but we're saving up.
+
+[petals_walk_away]
+{surprised}You're going? The petals are still coming down!
+
+[petals_mark_go]
+{grin}That's a go! You'll get better. We did.
+
+[petals_mark_good]
+{grin}Good! That's nearly as good as us.
+
+[petals_mark_great]
+{surprised}Great! ...We'll have to blow harder.
+
+[petals_mark_perfect]
+{awed}PERFECT. We're telling everybody in Petalford.
+
+[petals_figure]
+{grin}First good one! The painter made you a little figure with a basket. It doesn't drop anything.
+
+[petals_charm]
+{grin}Great! You can have the basket. A spare. It's got a leaf in. That one's free.
+
+[petals_perfect]
+{grin}Ten more tokens! We've been saving them for somebody who did that. We didn't think anybody would.
+
+[petals_bramble_up]
+bramble:{pumped}My turn! This is MY game! I'm from the VALLEY!
+
+[petals_bramble_end]
+{grin}That's a basket of leaves.
+
+bramble:{huffy}It's a FULL basket.
+
+ves:{smile}We don't count that one. For his sake.
+
+# --- Bramble's turn (2.33): one of these after he beats you by one ---
+
+[turn_a]
+bramble:{glee}ONE MORE than him! Did you see? I got ONE MORE!
+
+ves:{smile}I saw. I'm keeping count.
+
+[turn_b]
+bramble:{proud}I'm not even trying! ...I'm trying a bit. I'm trying loads.
+
+ves:{smile}It shows. In a good way. Mostly.
+
+[turn_c]
+bramble:{glee}ONE MORE! AGAIN!
+
+ves:{grin}I've run out of paper. I'm using your arm.
+
+[turn_d]
+bramble:{determined}Best of three.
+
+ves:{smile}Careful. There's a cup round here that talks like that.
+
+[turn_perfect]
+bramble:{surprised}...He got ALL of them. There isn't a one more. Ves, there's no one more!
+
+ves:{laughing}Then that's one to him. He's catching up.
+
+# --- The prize tray (the prize-booth keeper, by the armourer's, until his booth is up; scene 2.34) ---
+
+[tray_hello]
+{smile}Tokens for prizes! The good ones are at the booth, when it's built. The radish is at the front.
+
+{smile}Tokens only. Coins I can't take. It's a festival, not a shop.
+
+[tray_again]
+{smile}Back with tokens? The radish has been waiting.
+
+[tray_bye]
+{smile}Win some more and come back. The tray's not going anywhere. Neither's the radish.
+
+[tray_short]
+{worried}Not enough tokens for that one. Win a few more at the stalls. I'll keep it warm.
+
+[tray_fn_radish]
+words:You got the Very Large Radish. It is very large. That's all it does.
+
+bramble:{huffy}Why am I carrying it? It's not even MY radish.
+
+ves:{smile}You're the same height. It's only fair.
+
+[tray_fn_second_ribbon]
+words:You got a second-place ribbon, slightly used.
+
+ves:{thinking}Slightly used by whom?
+
+[tray_fn_confetti]
+words:You got a bag of confetti. It has been thrown once already. It's a bit tired.
+
+[tray_fn_empty_bowl]
+words:You got a goldfish bowl. There's no goldfish. The label says it's resting.
+
+bramble:{whisper}...Don't wake it up.
+

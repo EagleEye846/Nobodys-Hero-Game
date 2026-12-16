@@ -109,6 +109,9 @@ export class EditFx {
   apply(step) {
     switch (step.do) {
       case 'letterbox': {
+        // (Patrick, 9 Dec 2026) No black bars in any scene: the step is kept in the scenes but does nothing.
+        break;
+        // eslint-disable-next-line no-unreachable
         const size = step.size ?? this.bars.size ?? BAR_SIZE;
         this.bars = { from: this.barsNow(), to: step.off ? 0 : 1, t: 0, seconds: step.seconds ?? (step.off ? 0.3 : 0.14), size, slam: !step.off };
         break;

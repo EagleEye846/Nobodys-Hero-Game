@@ -87,7 +87,7 @@ export const STILLWATER_SHORE = {
     { sprite: 'jetty_post', x: 39, y: 9, text: 'jetty_post' },
     { sprite: 'mooring_ring', x: 11, y: 8, text: 'mooring_ring', walkable: true },
     { sprite: 'chest', x: 1, y: 13, text: 'shore_chest', gives: 'ferry_pole', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 41, y: 10, text: 'shore_purse', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 41, y: 10, text: 'shore_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'glow_reeds', x: 12, y: 5, text: 'glow_reeds', animation: 'glow_reeds', speed: 0.45 },
     { sprite: 'glow_reeds_tall', x: 12, y: 11, text: 'glow_reeds', animation: 'glow_reeds_tall', speed: 0.5 },
     { sprite: 'glow_reeds', x: 11, y: 13, text: 'glow_reeds', animation: 'glow_reeds', speed: 0.4 },

@@ -90,7 +90,7 @@ export const DN_HILL_FORT = {
     { sprite: 'hd_soft_mound', x: 27, y: 11, dig: 'mound', text: 'fort_mound', dugText: 'fort_mound_dug' },
     { sprite: 'hd_soft_mound', x: 27, y: 12, dig: 'mound', text: 'fort_mound', dugText: 'fort_mound_dug' },
     // In the inner ring.
-    { sprite: 'gold_pouch', x: 16, y: 11, text: 'fort_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 16, y: 11, text: 'fort_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'dn_skull', x: 21, y: 13, walkable: true, flat: true, text: 'sheep_skull' },
     { sprite: 'dn_harebells', x: 14, y: 12, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true },
     { sprite: 'dn_harebells', x: 8, y: 3, animation: 'dn_harebells', speed: 0.44, walkable: true, decor: true },

@@ -28,6 +28,16 @@ import { installBlossomTiles, blossomDrops } from './blossomTiles.js';
 import { installPetalfordTiles } from './petalfordTiles.js';
 // (draft, 7 Dec 2026) The Paddy Steps' paddies, channels and terraces (`town: 'paddy'`): see paddyTiles.js.
 import { installPaddyTiles } from './paddyTiles.js';
+// (draft, 8 Dec 2026) The Temple Woods' cedars, mossy steps, spring and roofs, and the pagoda inside (`town: 'temple'` / 'pagoda').
+import { installTempleWoodsTiles } from './templeWoodsTiles.js';
+// (draft, 6 Dec 2026) The River's water, shallows, mud banks, reeds, jetties and stilts (`town: 'river'`): see riverTiles.js.
+import { installRiverTiles } from './riverTiles.js';
+// (draft, 11 Dec 2026) The Moat's salt and stone (`tileLook: 'moat'`, chapter 7 area 10): see moatTiles.js.
+import { installMoatTiles } from './moatTiles.js';
+// (draft, 15 Dec 2026) The cherry town's dirt road, boardwalk and turf over the Moat's, for rooms with `townLook: 'cherry'`: see cherryTownTiles.js.
+import { installCherryTownTiles } from './cherryTownTiles.js';
+// (draft, 15 Dec 2026) Cherrywick, the festival town (blossom rooms with `town: 'cherrywick'`): its festival road. See cherrywickTiles.js.
+import { installCherrywickTiles } from './cherrywickTiles.js';
 import { ch3BlendOn, ch3SoftEdge } from './ch3Blend.js';
 // (draft) Chapters 1 and 2's soft-edge pass (rooms pass, 23 Nov): its grounds lie flat under its patches.
 import { ch12BlendOn } from './ch12Blend.js';
@@ -475,6 +485,8 @@ function drawDoorway(ctx, x, y, tx, ty, room) {
     drawCottageDoorOpen(ctx, x, y, tx, ty, room);
     return;
   }
+  // (15 Dec 2026, Patrick) Inside a house, a house's doorway, not the Ruins' dark stair-hole (drawHouseDoorway).
+  if (room?.indoors && room.area !== 'ruins' && drawHouseDoorway(ctx, x, y, tx, ty, room)) return;
   ctx.fillStyle = '#07040f';
   ctx.fillRect(x, y, T, T);
   ctx.fillStyle = '#140b26';
@@ -491,6 +503,119 @@ function drawDoorway(ctx, x, y, tx, ty, room) {
       ctx.fillRect(x + T - 2, y + 2, 2, 2);
     }
   }
+}
+
+// (15 Dec 2026) A doorway inside a house. Two kinds, by what's round it:
+//   the way out through the bottom wall (the row below is solid): the room's own floor runs up to it, a doormat
+//     lies on the sill, wooden jambs stand either side and daylight spills in under the door;
+//   a doorway in a wall (the row above is solid too, or it's in a wall row): a timber frame and lintel round a
+//     dark way through, with a worn sill.
+// Wide doorways (D beside D) share one frame. Returns false if it can't tell, and the old doorway is drawn.
+const HOUSE_WOOD = { dark: '#3b2416', mid: '#6b4428', light: '#94643a', hi: '#b98552' };
+function houseFloorNear(room, tx, ty) {
+  for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -2]]) {
+    const c = room.tileAt(tx + dx, ty + dy);
+    if (c && c !== 'D' && TILES[c] && !TILES[c].solid) return c;
+  }
+  return null;
+}
+function houseWallNear(room, tx, ty) {
+  for (const [dx, dy] of [[-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1]]) {
+    const c = room.tileAt(tx + dx, ty + dy);
+    if (c && c !== 'D' && TILES[c]?.solid) return c;
+  }
+  return null;
+}
+function drawHouseDoorway(ctx, x, y, tx, ty, room) {
+  const solid = (c) => !c || (c !== 'D' && TILES[c]?.solid);
+  const leftD = room.tileAt(tx - 1, ty) === 'D';
+  const rightD = room.tileAt(tx + 1, ty) === 'D';
+  const below = room.tileAt(tx, ty + 1);
+  const above = room.tileAt(tx, ty - 1);
+  if (solid(below) || ty === room.height - 1) {
+    // The way out, in the bottom wall.
+    const floor = houseFloorNear(room, tx, ty);
+    if (!floor) return false;
+    TILES[floor].draw(ctx, x, y, tx, ty, room);
+    // The open door: daylight in the opening between the jambs, brightest at the foot, with the door leaf swung
+    // back against one jamb and the light falling in across the boards.
+    const ox = x + (leftD ? 0 : 3);
+    const ow = T - (leftD ? 0 : 3) - (rightD ? 0 : 3);
+    const glow = ['#c9a86a', '#dcbd7c', '#ead08f', '#f3e0a8', '#f8ecc4', '#fdf6dc'];
+    for (let i = 0; i < 12; i++) {
+      ctx.fillStyle = glow[Math.min(glow.length - 1, Math.floor(i / 2))];
+      ctx.fillRect(ox, y + 4 + i, ow, 1);
+    }
+    // Light thrown in on the floor just inside.
+    ctx.fillStyle = 'rgba(255, 236, 180, 0.35)';
+    ctx.fillRect(ox - 1, y, ow + 2, 4);
+    // A threshold board across the top of the opening.
+    ctx.fillStyle = HOUSE_WOOD.mid;
+    ctx.fillRect(ox, y + 3, ow, 2);
+    ctx.fillStyle = HOUSE_WOOD.hi;
+    ctx.fillRect(ox, y + 3, ow, 1);
+    // The door leaf, swung open against the left jamb (on a wide doorway, the left one only).
+    if (!leftD) {
+      ctx.fillStyle = HOUSE_WOOD.dark;
+      ctx.fillRect(ox, y + 5, 3, 11);
+      ctx.fillStyle = HOUSE_WOOD.mid;
+      ctx.fillRect(ox + 1, y + 5, 2, 11);
+      ctx.fillStyle = '#d8b04a';
+      ctx.fillRect(ox + 2, y + 10, 1, 1);
+    }
+    // The jambs, full height, standing up out of the bottom wall.
+    if (!leftD) {
+      ctx.fillStyle = HOUSE_WOOD.dark;
+      ctx.fillRect(x, y + 2, 3, 14);
+      ctx.fillStyle = HOUSE_WOOD.light;
+      ctx.fillRect(x + 1, y + 2, 1, 14);
+    }
+    if (!rightD) {
+      ctx.fillStyle = HOUSE_WOOD.dark;
+      ctx.fillRect(x + T - 3, y + 2, 3, 14);
+      ctx.fillStyle = HOUSE_WOOD.mid;
+      ctx.fillRect(x + T - 3, y + 2, 1, 14);
+    }
+    return true;
+  }
+  // A doorway in a wall: the wall behind it, then the frame and the dark way through.
+  const wall = houseWallNear(room, tx, ty);
+  if (wall) TILES[wall].draw(ctx, x, y, tx, ty, room);
+  else {
+    ctx.fillStyle = '#2a1d16';
+    ctx.fillRect(x, y, T, T);
+  }
+  const topOfDoor = solid(above) || above === undefined;
+  const ox = x + (leftD ? 0 : 3);
+  const ow = T - (leftD ? 0 : 3) - (rightD ? 0 : 3);
+  // The way through: dark at the top, a little warmer low down where the next room's light reaches.
+  ctx.fillStyle = '#120a08';
+  ctx.fillRect(ox, y + (topOfDoor ? 3 : 0), ow, T - (topOfDoor ? 3 : 0));
+  ctx.fillStyle = '#24160f';
+  ctx.fillRect(ox, y + 11, ow, 5);
+  // Frame: posts either side, the lintel along the top.
+  ctx.fillStyle = HOUSE_WOOD.dark;
+  if (!leftD) ctx.fillRect(x + 1, y, 2, T);
+  if (!rightD) ctx.fillRect(x + T - 3, y, 2, T);
+  ctx.fillStyle = HOUSE_WOOD.light;
+  if (!leftD) ctx.fillRect(x + 2, y + (topOfDoor ? 3 : 0), 1, T - (topOfDoor ? 3 : 0));
+  if (!rightD) ctx.fillRect(x + T - 3, y + (topOfDoor ? 3 : 0), 1, T - (topOfDoor ? 3 : 0));
+  if (topOfDoor) {
+    ctx.fillStyle = HOUSE_WOOD.mid;
+    ctx.fillRect(x + (leftD ? 0 : 1), y, T - (leftD ? 0 : 1) - (rightD ? 0 : 1), 3);
+    ctx.fillStyle = HOUSE_WOOD.hi;
+    ctx.fillRect(x + (leftD ? 0 : 1), y, T - (leftD ? 0 : 1) - (rightD ? 0 : 1), 1);
+    ctx.fillStyle = HOUSE_WOOD.dark;
+    ctx.fillRect(x + (leftD ? 0 : 1), y + 3, T - (leftD ? 0 : 1) - (rightD ? 0 : 1), 1);
+  }
+  // The sill: worn boards at the foot.
+  if (!solid(below)) {
+    ctx.fillStyle = HOUSE_WOOD.mid;
+    ctx.fillRect(ox, y + T - 2, ow, 2);
+    ctx.fillStyle = HOUSE_WOOD.hi;
+    ctx.fillRect(ox, y + T - 2, ow, 1);
+  }
+  return true;
 }
 
 // Ivy creeping down a wall.
@@ -2228,7 +2353,8 @@ function drawSideRim(ctx, room, tx, ty, dir) {
     px(ctx, '#eef3fa', ox, wy, out, 1);
     px(ctx, '#aab6c9', dir < 0 ? ox - 1 : ox + out, wy, 1, 1);
   }
-  // A soft shadow off the side, so the edge stands above the drop.
+  // A soft shadow off the side, so the edge stands above the drop. (Not over a petal ride's morning sky: room.skyEdges.)
+  if (room.skyEdges) return;
   ctx.fillStyle = edgeShadow(ctx, x, x + dir * 5);
   ctx.fillRect(dir < 0 ? x - 5 : x, y, 5, T);
 }
@@ -2269,6 +2395,8 @@ function roundCorner(ctx, tx, ty, right, bottom) {
 }
 
 export function drawDrops(ctx, room) {
+  // (draft, 8 Dec 2026) The pagoda's top floor: its roofs end in eaves over the air, not in earth (templeWoodsTiles.js).
+  if (room.town === 'pagoda') return;
   for (let ty = 0; ty < room.height; ty++) {
     for (let tx = 0; tx < room.width; tx++) {
       const char = room.tileAt(tx, ty);
@@ -2928,3 +3056,10 @@ installBlossomTiles(TILES, { floorUnder });
 installPetalfordTiles(TILES, { floorUnder });
 // (draft, 7 Dec 2026) And the Paddy Steps' paddies, channels, terrace faces and steps.
 installPaddyTiles(TILES, { floorUnder });
+// (draft, 6 Dec 2026) And the River's (chapter 7, area 4).
+installRiverTiles(TILES);
+// (draft, 8 Dec 2026) And the Temple Woods' (chapter 7, area 6), outside and in the pagoda.
+installTempleWoodsTiles(TILES);
+installMoatTiles(TILES);
+installCherryTownTiles(TILES);
+installCherrywickTiles(TILES);

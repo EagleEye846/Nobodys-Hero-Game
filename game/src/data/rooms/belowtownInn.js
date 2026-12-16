@@ -60,7 +60,7 @@ export const BELOWTOWN_INN = {
       { needs: ['q_toffee_done'], text: 'toffee_after', append: true },
     ] },
     { sprite: 'bf_bat_sleeper', x: 3, y: 2, npc: 'bt_inn_bat', animation: 'bf_bat_sleeper', speed: 0.6 },
-    { sprite: 'gold_pouch', x: 14, y: 11, text: 'inn_pouch', gold: 25, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 11, text: 'inn_pouch', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass (14 Nov): pegs, stools, a tub, lost property, and a larder behind the wall.
     { sprite: 'bt_tea_table', x: 11, y: 6, text: 'bl_inn_tea' },
     { sprite: 'bt_sacks', x: 14, y: 3, text: 'bl_sacks' },

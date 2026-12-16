@@ -73,7 +73,7 @@ export const MARSH_SUNKEN_ROAD = {
     { sprite: 'marsh_lantern', x: 11, y: 5, text: 'marsh_lantern', light: 60 },
     { sprite: 'marsh_lantern', x: 20, y: 9, text: 'marsh_lantern', light: 60 },
     { sprite: 'marsh_lantern', x: 29, y: 5, text: 'marsh_lantern', light: 60 },
-    { sprite: 'gold_pouch', x: 5, y: 2, text: 'road_purse', gold: 180, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 5, y: 2, text: 'road_purse', gold: 145, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The variety pass (23 November 2026, draft): this room's one thing of its own (notes/docs/ch3-variety-pass-2026-11-23.md).
     // (Out on the water by the little island: seen from the road, never reached.)
     { sprite: 'vp_road_warden', x: 22, y: 12, text: 'vp_road_warden' },

@@ -113,7 +113,7 @@ export const GLIMMER_LANDING = {
     { sprite: 'glowcap_small', x: 10, y: 6, text: 'landing_small' },
     { sprite: 'glow_moss', x: 6, y: 12, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
     { sprite: 'glow_moss', x: 15, y: 11, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
-    { sprite: 'gold_pouch', x: 3, y: 4, text: 'landing_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 4, text: 'landing_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     { sprite: 'gold_pouch', x: 1, y: 4, text: 'lp_land_nook', gives: 'glow_sugar', taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- end life pass ---

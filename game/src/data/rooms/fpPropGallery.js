@@ -92,7 +92,7 @@ playerStart: { x: 1, y: 6 },
     { sprite: 'fp_prop_cracked', x: 29, y: 7, text: 'cracked_prop' },
     { sprite: 'fp_prop', x: 34, y: 5, text: 'pit_prop' },
     // A purse in the bay to the north.
-    { sprite: 'gold_pouch', x: 30, y: 1, text: 'gallery_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 30, y: 1, text: 'gallery_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'fp_antler_pick', x: 8, y: 12, flat: true, walkable: true, text: 'antler_pick' },
     { sprite: 'fp_flake_heap', x: 27, y: 2, flat: true, walkable: true, text: 'flake_heap' },
   ],

@@ -14,6 +14,7 @@ import { glide, opening, bob } from './uiMotion.js';
 import { AREA_NAMES } from '../data/areas.js';
 import { WORLD_STATE } from '../state/saveGame.js';
 import { EquipMenu } from './equipMenu.js';
+import { StatsMenu } from './statsMenu.js';
 import { SkillsMenu } from './skillsMenu.js';
 import { NotchMenu } from './notchMenu.js';
 import { ItemsMenu } from './itemsMenu.js';
@@ -21,6 +22,7 @@ import { CandleMenu } from './candleMenu.js';
 import { SettingsMenu } from './settingsMenu.js';
 import { JournalMenu } from './journalMenu.js';
 import { MapMenu } from './mapMenu.js';
+import { AchievementsMenu } from './achievementsMenu.js';
 import { currentGoal, currentGoalWhy } from './goalLine.js';
 import { promptName } from '../engine/input.js';
 
@@ -31,6 +33,8 @@ import { promptName } from '../engine/input.js';
 const TABS = [
   { label: 'ITEMS', icon: 'items' },
   { label: 'EQUIP', icon: 'fight' },
+  // (draft, 13 Dec 2026) Each of the party's numbers, gear and spells, a page each (statsMenu.js).
+  { label: 'STATS', icon: 'defend' },
   { label: 'SKILLS', icon: 'spells' },
   // Which learned spells go in each person's SPELL NOTCHES (notchMenu.js).
   { label: 'SPELLS', icon: 'notch' },
@@ -38,13 +42,15 @@ const TABS = [
   { label: 'JOURNAL', icon: 'talk' },
   // The area map (mapMenu.js, draft).
   { label: 'MAP', icon: 'map' },
+  // (draft, 15 Dec 2026) Achievements, kept across every save (achievementsMenu.js).
+  { label: 'AWARDS', icon: 'star' },
   { label: 'OPTIONS', icon: 'sound' },
 ];
 const BAR_HEIGHT = 96;
 // Eight buttons across the bar with room between them: the icon sits centred
 // above the label, so the labels don't crowd the icons. (Narrowed from 80 wide,
-// 8 apart, when MAP came in: draft.)
-const BUTTON = { w: 72, h: 72, gap: 5, y: 12 };
+// 8 apart, when MAP came in, and to 66 wide, 4 apart, when STATS came in: draft.)
+const BUTTON = { w: 60, h: 72, gap: 3, y: 12 };
 const ICON_SIZE = 20;
 const LABEL_SIZE = 18;
 const CARD = { x: 100, y: 330, w: 440, h: 134 };
@@ -77,7 +83,7 @@ export class PauseMenu {
   constructor() {
     this.isOpen = false;
     this.tab = 0;
-    this.screens = [new ItemsMenu(), new EquipMenu(), new SkillsMenu(), new NotchMenu(), new CandleMenu(), new JournalMenu(), new MapMenu(), new SettingsMenu()];
+    this.screens = [new ItemsMenu(), new EquipMenu(), new StatsMenu(), new SkillsMenu(), new NotchMenu(), new CandleMenu(), new JournalMenu(), new MapMenu(), new AchievementsMenu(), new SettingsMenu()];
   }
 
   // `room` is the room you're in (its data), for the area name on the card.
@@ -160,7 +166,9 @@ export class PauseMenu {
       // The heart on the chosen button bobs a little.
       const lift = selected ? bob(2, 800) : 0;
       ctx.drawImage(image, x + (BUTTON.w - w) / 2, BUTTON.y + 12 + (ICON_SIZE - h) / 2 - lift, w, h);
-      drawText(ctx, tab.label, x + BUTTON.w / 2, BUTTON.y + 42, { size: LABEL_SIZE, color, align: 'center' });
+      // (15 Dec 2026) Ten buttons now: a long label shrinks a little to stay inside its button.
+      const size = Math.min(LABEL_SIZE, Math.floor((LABEL_SIZE * (BUTTON.w - 6)) / Math.max(1, textWidth(ctx, tab.label, LABEL_SIZE))));
+      drawText(ctx, tab.label, x + BUTTON.w / 2, BUTTON.y + 42 + (LABEL_SIZE - size) / 2, { size, color, align: 'center' });
     });
   }
 

@@ -61,9 +61,9 @@ export const SUNNY_CLIFF_MEADOW = {
     { sprite: 'sign', x: 4, y: 8, text: 'cliff_sign' },
     { sprite: 'sy_windsock', x: 15, y: 8, text: 'cliff_windsock', animation: 'sy_windsock', speed: 0.3 },
     { sprite: 'bench', x: 21, y: 12, text: 'cliff_bench' },
-    { sprite: 'gold_pouch', x: 35, y: 5, text: 'cliff_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 35, y: 5, text: 'cliff_pouch', gold: 45, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Up on the old bank (jump onto the b, then the B): only seen from the high bits.
-    { sprite: 'gold_pouch', x: 31, y: 4, text: 'cliff_bank_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 31, y: 4, text: 'cliff_bank_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 42, y: 16, text: 'cliff_chest', gives: 'lemonade', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'sy_sand_patch', x: 27, y: 7, walkable: true, decor: true },
     { sprite: 'sy_sand_patch', x: 35, y: 12, walkable: true, decor: true },

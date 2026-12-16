@@ -1,0 +1,341 @@
+# GRAFT team-ups in battle (draft, 6 Dec 2026; src/battle/teamUps.js, src/data/teamUps.js).
+# [<id>]        what the panel says while the team-up plays (the hero never speaks: it's told, not said)
+# [<id>_menu]   its line under the TEAM list ({damage}: what it does as things stand, {each}: to each enemy)
+# [<id>_after]  what's said once it has landed, if anything ({turns}, {foe}...)
+# Every line is (draft).
+
+# ---- why one can't be picked right now ({name}: whoever it is) ----
+[team_no_sp]
+Not enough SP. It takes {sp}% SP.
+
+[team_down]
+{name} is down.
+
+[team_had_turn]
+{name} has already had a turn.
+
+[team_hurt]
+{name} can't, without the umbrella.
+
+[team_hero_up]
+The hero is still on his feet.
+
+[team_needs_ves]
+Ves has to be standing to take the hits.
+
+[team_header]
+GRAFT
+
+# ---- the hero and Ves ----
+[vault]
+Ves plants the umbrella. The hero runs straight up it.
+
+[vault_menu]
+One enemy, {damage}, through its guard. Its next attack is shorter.
+
+[vault_after]
+{foe}'s next attack will be shorter.
+
+[pinned]
+Ves pins a petal to {foe}. The hero lines up the cut.
+
+[pinned_menu]
+Your FIGHT bar, landing double on one enemy. A fresh petal sticks.
+
+[pinned_after]
+A fresh petal sticks to {foe}. The next hit on it lands harder.
+
+[on_three]
+Ves counts. Press Z on three.
+
+[on_three_menu]
+Press Z on Ves's three. Perfect: {damage} on one enemy.
+
+[count_one]
+"One."
+
+[count_two]
+"Two."
+
+[count_three]
+"Three!"
+
+[count_perfect]
+"...Exactly on three. Don't let it go to your head."
+
+[count_close]
+"Near enough."
+
+[count_late]
+"...You were late."
+
+[count_early]
+"I said THREE."
+
+[count_four]
+"...And four!"
+
+[carousel]
+Ves spins, and the hero holds on to the shaft for dear life.
+
+[carousel_menu]
+Your FIGHT bar lands on every enemy, and Ves's swing with it.
+
+[carousel_lap]
+Every slash perfect. Round again!
+
+[parasol_parry]
+Ves sends the umbrella spinning round your shadow.
+
+[parasol_parry_menu]
+Next enemy turn, the first 3 bullets that touch the umbrella bounce back.
+
+[parasol_parry_after]
+The umbrella circles your shadow for the next enemy turn.
+
+[there_back]
+The hero throws his sword. Ves reaches out with the crook.
+
+[there_back_menu]
+Two hits of {damage}: one enemy, then whichever is weakest.
+
+[sunshower]
+Sun through rain. A rainbow hangs over the whole fight.
+
+[sunshower_menu]
+Every enemy, {damage}. For 3 enemy turns, both of your spells hit harder.
+
+[sunshower_after]
+For {turns} enemy turns, Ves's spells hit 30% harder and the hero's 20%.
+
+[sunshower_over]
+The sunshower clears.
+
+[star_canopy]
+Ves opens the umbrella under the raised sword. Its underside is full of stars.
+
+[star_canopy_menu]
+Every enemy, {damage}. Next attack, each of you shrugs off a hit.
+
+[star_canopy_after]
+Next enemy turn, the first hit on each of you does nothing.
+
+# ---- the hero and Bramble ----
+[saw]
+A two-man saw. Press Z as it reaches each end.
+
+[saw_menu]
+Tap Z on each stroke. Up to {strokes} strokes, each one harder.
+
+[saw_after]
+{strokes} strokes!
+
+[saw_miss]
+The saw jams.
+
+[piggyback]
+Bramble climbs onto the hero's shoulders. His hatchet's up.
+
+[piggyback_menu]
+Your FIGHT bar, with three of Bramble's slashes in it (orange).
+
+[leg_up]
+The hero cups his hands. Bramble takes a run up.
+
+[leg_up_menu]
+One enemy, {damage}. Knock it out and he bounces on to the next.
+
+[leg_up_after]
+Bramble bounces on to {foe}!
+
+[slingshot_star]
+Bramble loads the slingshot with a pinch of the sword's light.
+
+[slingshot_star_menu]
+One enemy, {damage}, and marked: your hits on it land 30% harder.
+
+[slingshot_star_after]
+A little star sticks to {foe}. The hero's and Bramble's hits on it land harder for {turns} enemy turns.
+
+[topple]
+Bramble cuts the notch. The hero swings for the other side.
+
+[topple_menu]
+One enemy, {damage}. It topples onto the others.
+
+[topple_after]
+TIMBER! {foe} goes over onto the others.
+
+[hide_seek]
+The hero and Bramble duck into the same bush.
+
+[hide_seek_menu]
+Nothing aims at the two of you next turn, and your next hits sneak in.
+
+[hide_seek_after]
+Ves is on her own out there. Their next hits will be sneak attacks.
+
+[barrel_through]
+Shoulder to shoulder, the two of them charge the line.
+
+[barrel_through_menu]
+Every enemy, {damage}. Their next attacks are shorter.
+
+[barrel_through_after]
+Their next attacks will be shorter.
+
+[back_on_feet]
+Bramble hauls the hero up by the arm. Swing!
+
+[back_on_feet_menu]
+The hero's back up at 40% HP, and swings at once, harder.
+
+# ---- Ves and Bramble ----
+[fling]
+Bramble sits on the folded umbrella. Ves pulls it right back.
+
+[fling_menu]
+One enemy, {damage}. He lands out of reach, ready to sneak in.
+
+[fling_after]
+Bramble lands behind {foe}, out of reach. His next hit is a sneak attack.
+
+[parcel]
+A brown-paper parcel goes round the three of you.
+
+[parcel_menu]
+Next enemy turn, the damage taken is shared out evenly.
+
+[parcel_after]
+Next enemy turn, whatever hits one of you is shared by all.
+
+[surprised_bird]
+Bramble whistles. Something in the trees is very, very surprised.
+
+[surprised_bird_menu]
+After each of the next 3 enemy turns, the bird pecks an enemy for {damage}.
+
+[surprised_bird_after]
+The bird is circling. It has not calmed down.
+
+[surprised_bird_peck]
+The bird dives!
+
+[puddle_jump]
+Ves makes a puddle. Bramble takes a run at it.
+
+[puddle_jump_menu]
+Every enemy, {damage}, and soaked: Ves's next spell on each lands harder.
+
+[puddle_jump_after]
+Every enemy is soaked through.
+
+[lightning_hatchet]
+Ves charges the hatchet. Bramble's hair stands on end.
+
+[lightning_hatchet_menu]
+One enemy, {damage}; it jumps on to every other at 60%. Soaked: more.
+
+[snowball]
+Ves makes the snow. Bramble starts it rolling.
+
+[snowball_menu]
+One hit on each enemy, weakest first, from {damage}, bigger each time.
+
+[acorn_hail]
+Bramble empties his pockets into the upturned umbrella. Ves spins it.
+
+[acorn_hail_menu]
+{hits} acorns on every enemy, {damage} each.
+
+# ---- Ves's own (draft, 8 Dec 2026) ----
+[blown_away]
+Ves opens the umbrella behind the hero and starts to fan.
+
+[blown_away_menu]
+Press Z at full gale: up to {damage} on one enemy, and on into the next.
+
+[gust_gale]
+"Full gale. You're welcome."
+
+[gust_good]
+"Breezy. It'll do."
+
+[gust_weak]
+"...That was a draught."
+
+[dropping_in]
+Bramble grabs the umbrella's handle. Ves calls up the wind.
+
+[dropping_in_menu]
+One enemy, {damage}. Knock it out and half the SP drifts back.
+
+[dropping_in_after]
+The umbrella drifts back down to Ves. {sp}% SP comes with it.
+
+[good_airing]
+Ves throws the umbrella open. "Right. Everyone, get some air."
+
+[good_airing_menu]
+Every enemy, {damage}, then everyone standing gets {heal}% HP back.
+
+[good_airing_after]
+Everyone gets their breath back. "Told you."
+
+# ---- all three ----
+[relay]
+The hero, then Ves, then Bramble. Tag!
+
+[relay_menu]
+Three FIGHT bars on one enemy, each landing harder than the last.
+
+[relay_tag_vesper]
+Tag! Ves's turn.
+
+[relay_tag_bramble]
+Tag! Bramble's turn.
+
+[ring_out]
+The three of them swing the log back, and let go.
+
+[ring_out_menu]
+Every enemy, {damage}. Their next attacks are much shorter.
+
+[ring_out_after]
+The note rings on. Their next attacks will be much shorter.
+
+[three_as_one]
+Three sides at once.
+
+[three_as_one_menu]
+Every enemy, {damage}. Their next attacks are shorter.
+
+[three_as_one_after]
+Their next attacks will be shorter.
+
+[pyramid]
+Bramble on the hero's shoulders, on Ves's open umbrella.
+
+[pyramid_menu]
+One enemy, {damage}. The party's biggest hit.
+
+[pyramid_after]
+What's left of it lands on everyone else!
+
+[huddle]
+All three under the umbrella, in a heap.
+
+[huddle_menu]
+For the next 2 enemy turns, every hit on anyone does half.
+
+[huddle_after]
+For the next {turns} enemy turns, every hit on any of you does half.
+
+[huddle_over]
+The huddle breaks up.
+
+[rest_hero]
+The hero is still catching his breath.
+
+[rest_ally]
+{name} is still catching her breath.

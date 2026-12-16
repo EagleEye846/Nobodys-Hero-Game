@@ -85,7 +85,7 @@ export const BELOWTOWN_GATE = {
     { sprite: 'bf_snail_elder', x: 23, y: 11, npc: 'bt_gate_snail', animation: 'bf_snail_elder', speed: 0.5, stroll: { path: [[23, 11], [26, 11]], speed: 4, pause: [3, 7], greet: true } },
     { sprite: 'bf_mole_miner_b', x: 22, y: 6, npc: 'bt_gate_mole2', animation: 'bf_mole_miner_b', speed: 0.5 },
     { sprite: 'bf_beetle_postman', x: 26, y: 6, npc: 'bt_gate_beetle', animation: 'bf_beetle_postman', speed: 0.5 },
-    { sprite: 'gold_pouch', x: 27, y: 13, text: 'gate_pouch', gold: 50, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 27, y: 13, text: 'gate_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing: a front door and a tidy row of tools along the wall.
     { sprite: 'tiny_door', x: 13, y: 1, text: 'town_house_door' },
     { sprite: 'tiny_tools', x: 27, y: 1, text: 'bt_tiny_tools' },

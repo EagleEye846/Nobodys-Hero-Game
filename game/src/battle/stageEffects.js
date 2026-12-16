@@ -24,6 +24,12 @@ import { SHELL_STAGE } from './shellStage.js';
 import { MARE_STAGE } from './mareStage.js';
 // (draft, 4 Dec 2026) Ferris at the cave mouth: the dragon takes him (ferrisStage.js).
 import { FERRIS_STAGE } from './ferrisStage.js';
+// (draft, 6 Dec 2026) The Gate Twins' ultimate, THE GATE SHUTS (twinsStage.js).
+import { TWINS_STAGE } from './twinsStage.js';
+// (draft, 11 Dec 2026) The Screen Tiger: in and out of the paint, the box as the screen, A HUNDRED TIGERS (tigerStage.js).
+import { TIGER_STAGE } from './tigerStage.js';
+// (draft, 14 Dec 2026) The Grand Prize: the judges, the crowd along the front, SUDDEN DEATH (prizeStage.js).
+import { PRIZE_STAGE } from './prizeStage.js';
 
 // Stage effects a boss's phase can bring with it (`stage: '<name>'` on the
 // phase, see the phases notes in battleScene.js): things that happen to the
@@ -101,4 +107,10 @@ export const STAGE_EFFECTS = {
   mare: MARE_STAGE,
   // Ferris's last phase: nothing until his finishing move, then the fire, the jaws, the shield (ferris.js). (draft)
   ferris: FERRIS_STAGE,
+  // The Gate Twins' AS ONE phase: nothing until their ultimate, THE GATE SHUTS (gate_twin_loud.js). (draft)
+  twins: TWINS_STAGE,
+  // The Screen Tiger's whole fight (screen_tiger.js). (draft)
+  tiger: TIGER_STAGE,
+  // The Grand Prize's whole fight (grand_prize.js). (draft)
+  prize: PRIZE_STAGE,
 };

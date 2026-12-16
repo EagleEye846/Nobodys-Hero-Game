@@ -109,7 +109,7 @@ export const GH_HOLLOW_RIM = {
     { sprite: 'lc_glow', x: 14, y: 10, walkable: true, flat: true, glow: [{ dy: -4, pool: 90, strength: 0.32, flicker: 0.14, color: '255, 120, 44' }] },
     { sprite: 'lc_glow', x: 17, y: 3, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.3, flicker: 0.14, color: '191, 244, 255' }] },
     // Blown into the corner past the cracks long ago.
-    { sprite: 'gold_pouch', x: 31, y: 7, text: 'glass_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 31, y: 7, text: 'glass_pouch', gold: 35, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
   ],
 
   // A tektite south-west (the hollow's own, 29 Nov 2026, was an ashling) and a glasswing south-east, clear of the way in and of the heaps.

@@ -6,6 +6,7 @@ import { inParty } from '../characters/party.js';
 import { PROP_SPRITES } from '../data/art/props.js';
 import { SCENES } from '../data/scenes/index.js';
 import { pokingOut, drawGlint } from './treasureGlint.js';
+import { skillBonus } from '../characters/progress.js';
 
 // DIGGING (Chapter 6, taught in Hearth's cellar row by the scene dig_lesson). Soft ash lies
 // deep in places: packed into a doorway, slid down over a cellar, heaped where something
@@ -30,6 +31,10 @@ import { pokingOut, drawGlint } from './treasureGlint.js';
 //   digText: 'section' Bramble's words as he digs it (default [dig_done] in hearth.txt).
 //   digScene: 'id'     a cutscene to play the moment it's dug, instead of any words (what was
 //                      under it, found: the tin box under the old square's linden).
+//
+// (draft, 6 Dec 2026) Either kind can be frozen (`hard: true`: a frozen mound, a snow drift packed to ice, the
+// mountain's): only Bramble's field move FROZEN GROUND (`frostDig`) gets through it ([dig_frozen] otherwise; dug,
+// his words are [dig_done_frozen] unless it has its own digText).
 //
 // Who digs: Bramble, once dig_lesson has been. Steered with E he digs what he's facing;
 // trailing behind you, he comes up and digs it for you (a burrow is still his size, so
@@ -142,6 +147,7 @@ export class Digging {
     if (prop.raise > scene.player.ground) return 'dig_out_of_reach';
     if (!inParty('bramble')) return 'dig_no_bramble';
     if (!(WORLD_STATE.seenScenes ?? []).includes(LESSON)) return null;
+    if (prop.digInfo?.hard && !(skillBonus('frostDig') > 0)) return 'dig_frozen';
     const here = this.bramble();
     if (!here) return 'dig_no_bramble';
     if (!here.steered && scene.isSplitOff?.('bramble')) return 'dig_bramble_away';
@@ -231,7 +237,7 @@ export class Digging {
       const first = !(WORLD_STATE.read ?? []).includes('dig_first');
       WORLD_STATE.read ??= [];
       if (first) WORLD_STATE.read.push('dig_first');
-      const section = prop.digInfo.digText ?? (first ? 'dig_first' : prop.dig === 'burrow' ? 'dig_done_burrow' : 'dig_done');
+      const section = prop.digInfo.digText ?? (first ? 'dig_first' : prop.digInfo.hard ? 'dig_done_frozen' : prop.dig === 'burrow' ? 'dig_done_burrow' : 'dig_done');
       this.scene.textbox.open(textSection(prop.digInfo.digText ? (this.data.textFile ?? TEXT) : TEXT, section), 'bramble');
     }
   }

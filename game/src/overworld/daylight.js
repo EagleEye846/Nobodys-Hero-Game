@@ -121,8 +121,26 @@ export function skyOf(data) {
   return hasFixedSky(data) ? 'veiled' : 'open';
 }
 
+// (draft, 11 Dec 2026) Hours held only for a stretch of the story: from one scene (`after`) until another (`until`),
+// in a whole area or one room (`room`). Petalford keeps the night of the party, from the bell (sh_3's 1.43) until
+// you call it a night in the square (pf_party_end). A room can say the same for itself: `dayNightWhile: [...]`.
+// (draft, 12 Dec 2026) Not just Petalford: the whole valley stays night from the bell until you sleep (the old
+// caretaker, pf_party_end), wherever you wander, so the morning after reads as a real time skip.
+export const HELD_WHILE = [
+  ...['petalford', 'petalroad', 'paddysteps', 'templegate', 'templewoods', 'screenhall', 'riverroad'].map((area) => (
+    { area, after: 'sh_bell_rung', until: 'pf_party_over', hour: 0.7 })),
+];
+
 // The hour a room holds still, or null for the clock.
 export function heldHourOf(data) {
+  const seen = WORLD_STATE.seenScenes ?? [];
+  for (const w of [...(data.dayNightWhile ?? []), ...HELD_WHILE]) {
+    if (w.area && w.area !== data.area) continue;
+    if (w.room && w.room !== data.id) continue;
+    if (w.after && !seen.includes(w.after)) continue;
+    if (w.until && seen.includes(w.until)) continue;
+    return w.hour;
+  }
   if (typeof data.dayNight === 'number') return data.dayNight;
   return HELD_HOURS[data.id] ?? null;
 }

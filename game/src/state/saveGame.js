@@ -10,6 +10,7 @@ export const WORLD_STATE = {
   room: null,
   spawn: null,
   defeated: [],
+  spared: [],   // (draft, 12 Dec 2026) room monsters' keys that were spared, not beaten
   seenScenes: [],
   // Gifts already picked up (see Prop.markTaken), and play time in seconds.
   taken: [],
@@ -34,6 +35,9 @@ export const WORLD_STATE = {
   // by room id (see src/overworld/carts.js).
   carts: {},
   playSeconds: 0,
+  // (draft, 16 Dec 2026) Never hit in any fight so far (the Full Turkey achievement). A new game starts true; the
+  // first hit taken clears it; a save from before this counted nothing, so it starts cleared (upgradeSave).
+  fullTurkey: true,
 };
 
 const SAVE_KEY = 'ruins-rpg-save-v1';
@@ -131,6 +135,7 @@ export function saveGame(roomId, spawn) {
 // Brings an older save (`saved`, as it was read) up to date.
 const PIP_SKILL_COSTS = { pip_loud: 1, pip_brave: 1, pip_encore: 2, pip_lucky: 2 };
 function upgradeSave(saved) {
+  if (!('fullTurkey' in saved.world)) WORLD_STATE.fullTurkey = false;
   // From before Ves replaced Pip: she takes Pip's place in the party, with
   // the points spent on Pip's old skills given back to her.
   if (HERO_STATE.party?.includes('pip')) {
@@ -200,9 +205,12 @@ export function snapshotState() {
 export function restoreState(snapshot) {
   // (Time played keeps counting through the tries.)
   const played = WORLD_STATE.timePlayed;
+  const unhit = WORLD_STATE.fullTurkey !== false;
   resetTo(HERO_STATE, FRESH.hero, JSON.parse(JSON.stringify(snapshot.hero)));
   resetTo(WORLD_STATE, FRESH.world, JSON.parse(JSON.stringify(snapshot.world)));
   if (played !== undefined) WORLD_STATE.timePlayed = played;
+  // A hit taken in the lost try still counts.
+  if (!unhit) WORLD_STATE.fullTurkey = false;
 }
 
 // The saved game without loading it, for the title screen's save card: null if there isn't one.

@@ -6,8 +6,11 @@ import { memberFrames } from '../characters/party.js';
 import { sfx } from '../audio/music.js';
 import { canRide, VES } from './windGeyser.js';
 import { brambleHere, drawDangle, BRAMBLE_DROP } from './trioFloat.js';
-import { petalWindOf, gustAt } from './petalWeather.js';
+import { petalWindOf, gustAt, tellFor } from './petalWeather.js';
+import { skillBonus } from '../characters/progress.js';
 import { WORLD_STATE } from '../state/saveGame.js';
+import { glideWay } from './templeWoods.js';
+import { drawKeyBadge } from '../ui/keyBadge.js';
 
 // (7 Dec 2026, Patrick: the white glow clashed with the built bridge.) A glide can name the scene that
 // bridges its gap (`bridged: '<scene id>'`). Once that's played the edge stops glowing, and a glide with
@@ -42,6 +45,16 @@ const isBridged = (g) => Boolean(g.bridged && (WORLD_STATE.seenScenes ?? []).inc
 //   when   (draft, 7 Dec 2026) a lever: the glide's only there while it's on (the Paddy Steps: a shelf that's under
 //          the water till its paddy's drained). Its edge doesn't stir and Ves won't go till then. Its landing is
 //          checked with the water drained, by the Paddy Steps' route proof (paddySteps.js), not here.
+//   side   (optional, draft 6 Dec 2026) ledges one tile off the landing line, for GLIDE STEER (Ves's field move,
+//          `glideSteer`): hold Up or Down while you're carried and you come down on the side ledge that way
+//          instead (one within a tile of where you'd land). A list of tiles. Secrets only: the route proof never
+//          counts them, so nothing on the way can need one.
+//   farAny (optional, draft 6 Dec 2026) true: with FAR GLIDE (Ves's, `farGlide`), holding the way the wind blows
+//          as you're lifted reaches the `far` ledge on any gust, not only a big one. Secrets only, as `side`.
+//
+// Ves's other glide moves need nothing in the room: WIND READER (`gustWarning`, petalWeather.js) shows the tell
+// sooner; NO NEED TO FOLD (`glideChain`) lets you land on another glide's edge and go straight on with Q; FEATHER
+// LANDING (`glideSoft`) sets you down on crumbling snow as softly as a step (crumble.js, `snow` rooms).
 //
 // The glide always goes the way the room's wind blows (a glide against the wind is a mistake the
 // route proof reports). With Bramble along he hangs off Ves's boot, as on the wind geysers.
@@ -65,6 +78,8 @@ const FOLD_SECONDS = 0.22;
 // big gust any more: after this long with the umbrella up, any breath of wind will do (an ordinary glide). A gust
 // that's already blowing still carries you as before, so pressing Q during a BIG one still reaches the far ledge.
 const MAX_WAIT = 0.6;
+// (draft, 6 Dec 2026) No Need to Fold: how long after landing on another glide's edge Q still goes straight on.
+const CHAIN_SECONDS = 1.2;
 // Letters that stand tall: a glide can't pass through them.
 const TALL = new Set(['#', 'W', 'V', 'H', 'M', 'm', 'T', 'I', 'J', 'Z', 'K', 'k', '5', '6', '7', '8']);
 
@@ -115,7 +130,9 @@ export function glideProblems(data, room) {
         const dist = Math.hypot(dx, tile.y - t.y);
         const reach = g.reach ?? GLIDE_REACH[strength];
         if (dist > reach) problems.push(`glide '${id}': its ${what} is ${dist.toFixed(1)} tiles from the edge at ${t.x},${t.y}; a ${strength === 2 ? 'big ' : ''}gust reaches ${reach}`);
-        if (dx === 0 || Math.sign(dx) !== wind.sign) problems.push(`glide '${id}': its ${what} isn't downwind of the edge at ${t.x},${t.y} (the wind blows ${wind.dir})`);
+        // (draft, 8 Dec 2026) In a room with shutters (templeWoods.js) the wind is whichever way the open shutters
+        // send it, and a glide may go any of four ways: its wind is the shutters' route proof's business.
+        if (!data.shutters?.length && (dx === 0 || Math.sign(dx) !== wind.sign)) problems.push(`glide '${id}': its ${what} isn't downwind of the edge at ${t.x},${t.y} (the wind blows ${wind.dir})`);
         // Nothing tall in the way: sample the line across.
         const steps = Math.ceil(dist * 3);
         for (let s = 1; s < steps; s++) {
@@ -127,7 +144,18 @@ export function glideProblems(data, room) {
       }
     }
   }
+  // The field moves' opt-in ledges (draft, 6 Dec 2026): real ground, and only a tile off the line.
+  for (const g of glides) {
+    for (const t of g.side ?? []) {
+      if (!standable(room, t.x, t.y)) problems.push(`glide '${g.id}': its side ledge ${t.x},${t.y} isn't ground you can stand on`);
+      const near = [g.to, g.far].filter(Boolean).some((l) => Math.abs(l.y - t.y) === 1 && Math.abs(l.x - t.x) <= 1);
+      if (!near) problems.push(`glide '${g.id}': its side ledge ${t.x},${t.y} should be one tile above or below its landing (or far landing)`);
+    }
+    if (g.farAny && !g.far) problems.push(`glide '${g.id}' has farAny but no far ledge`);
+  }
   if (problems.length) return problems;
+  // (draft, 8 Dec 2026) A shutter room's walk depends on the shutters: templeWoods.js shutterProblems does it.
+  if (data.shutters?.length) return problems;
   // Walk the room: on foot from the start (up a block only from one at most 12 lower), and by glide.
   const { reached } = glideRoute(data, room);
   for (const g of glides) {
@@ -200,7 +228,13 @@ export class Glides {
   }
 
   gust() {
-    return this.scene.petalWeather?.gustAt() ?? gustAt(this.wind, this.scene.time);
+    return this.scene.petalWeather?.gustAt() ?? gustAt(this.wind, this.scene.time, tellFor());
+  }
+
+  // (draft, 8 Dec 2026) The way a glide goes: the room's wind, or in a shutter room (templeWoods.js) its own way
+  // (left, right, up or down), which the shutters' draught has to be blowing.
+  wayOf(spec) {
+    return this.scene.roomData.shutters?.length ? glideWay(spec) : this.wind.dir;
   }
 
   launchAt(tx, ty) {
@@ -222,8 +256,13 @@ export class Glides {
     const [tx, ty] = p.tilePosition();
     const spec = this.launchAt(tx, ty);
     if (!spec) return false;
+    // (draft, 8 Dec 2026) Shutters: no draught blowing this glide's way here, and Ves won't go (she says why once).
+    if (scene.temple && !scene.temple.windFor(spec, tx, ty)) { scene.temple.refuse(spec, tx, ty); return true; }
     const ves = scene.followers.find((f) => f.id === VES && !f.hidden);
-    scene.ride = new GlideRide(this, spec, { x: p.x, y: p.y }, ves ? { x: ves.x, y: ves.y } : null);
+    // No Need to Fold: just landed on this edge from another glide, and she never folded it.
+    const chain = this.chainAt && scene.time - this.chainAt.time < CHAIN_SECONDS && this.chainAt.x === tx && this.chainAt.y === ty;
+    this.chainAt = null;
+    scene.ride = new GlideRide(this, spec, { x: p.x, y: p.y }, ves ? { x: ves.x, y: ves.y } : null, chain);
     sfx('umbrella');
     return true;
   }
@@ -246,6 +285,25 @@ export class Glides {
       for (const tile of boxTiles(spec.from)) {
         const cx = (tile.x + 0.5) * T - cam.x;
         const cy = (tile.y + 1) * T - 4 - cam.y;
+        // (draft, 9 Dec 2026) In a shutter room (templeWoods.js) an edge with no draught carrying it is only a faint,
+        // still glow; the moment a draught blows its way over it, it lights up and whirls.
+        const dead = this.scene.temple && !this.scene.temple.windFor(spec, tile.x, tile.y);
+        if (dead) {
+          if (bridged) continue;
+          ctx.save();
+          ctx.globalAlpha = 0.16 + 0.06 * Math.sin(t * 1.4 + tile.y);
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(Math.round(cx), Math.round(cy), 10, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          // A couple of petals lying still on the edge.
+          ctx.fillStyle = PETAL[tile.y % 4];
+          ctx.fillRect(Math.round(cx - 4), Math.round(cy), 2, 1);
+          ctx.fillStyle = PETAL[(tile.y + 2) % 4];
+          ctx.fillRect(Math.round(cx + 3), Math.round(cy - 1), 2, 1);
+          continue;
+        }
         // The glow underneath (not once a bridge lands here: it clashed with the boards).
         const breathe = 0.5 + 0.5 * Math.sin(t * 2.2 + tile.y * 0.7);
         if (!bridged) {
@@ -287,21 +345,7 @@ export class Glides {
     if (!this.launchAt(tx, ty)) return;
     const cam = scene.camera;
     const bob = Math.round(Math.sin(scene.time * 4) * 1.5);
-    const x = Math.round(p.x - cam.x) - 5;
-    const y = Math.round(p.y - cam.y) - 40 + bob;
-    ctx.fillStyle = '#3a2430';
-    ctx.fillRect(x - 1, y - 1, 12, 12);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x, y, 10, 10);
-    ctx.fillStyle = '#ee8db2';
-    ctx.fillRect(x, y + 8, 10, 2);
-    ctx.fillStyle = '#3a2430';
-    ctx.font = 'bold 8px monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Q', x + 5, y + 4.5);
-    ctx.textAlign = 'start';
-    ctx.textBaseline = 'alphabetic';
+    drawKeyBadge(ctx, Math.round(p.x - cam.x), Math.round(p.y - cam.y) - 40 + bob);
   }
 
   // While a gust blows: the stream of petals from each edge across to where it would set you down
@@ -315,6 +359,8 @@ export class Glides {
     for (const spec of this.specs) {
       if (!this.active(spec)) continue;
       if (spec.needs === 2 && g.strength < 2) continue;
+      // (draft, 8 Dec 2026) In a shutter room, only where the draught's blowing its way.
+      if (this.scene.temple && !boxTiles(spec.from).some((t) => this.scene.temple.windFor(spec, t.x, t.y))) continue;
       const land = g.strength >= 2 && spec.far ? spec.far : spec.to;
       const tiles = boxTiles(spec.from);
       const from = feet(tiles[Math.floor(tiles.length / 2)]);
@@ -397,15 +443,20 @@ function composite(vesFrame, heroFrame, left) {
 let heroSprites = null;
 
 export class GlideRide {
-  constructor(glides, spec, hero, ves) {
+  constructor(glides, spec, hero, ves, chain = false) {
     this.glides = glides;
     this.scene = glides.scene;
     this.spec = spec;
     this.state = 'ready';
-    this.t = 0;
+    // (No Need to Fold: the umbrella's still open, so no stepping up and no waiting for a breath of wind.)
+    this.chain = chain;
+    this.t = chain ? MAX_WAIT : 0;
     this.age = 0;
     this.done = false;
-    this.left = glides.wind.sign < 0;
+    // (draft, 8 Dec 2026) Its way: left or right (the art faces it), or up or down in a shutter room (drawn facing
+    // right, the hero facing the way you go when you land).
+    this.way = glides.wayOf(spec);
+    this.left = this.way === 'left';
     this.trio = brambleHere();
     this.start = { ...hero };
     this.vesFrom = ves;
@@ -443,9 +494,14 @@ export class GlideRide {
       const g = this.glides.gust();
       const strong = this.spec.needs === 2 ? g.strength >= 2 : true;
       const gusting = g.blowing && g.k > 0.25 && strong;
-      const breath = this.t >= MAX_WAIT && this.spec.needs !== 2;
+      // (6 Dec 2026, Patrick: a glide "takes a while to start", poll: lift off at once.) A glide that needs a BIG
+      // gust no longer waits for one either: after MAX_WAIT the wind is pulled forward and carries you to its landing.
+      const breath = this.t >= MAX_WAIT;
       if (this.t >= READY_STEP && (gusting || breath)) {
         this.landing = gusting && g.strength >= 2 && this.spec.far ? this.spec.far : this.spec.to;
+        // Far Glide: on a `farAny` glide, holding the way the wind blows stretches any gust to the far ledge.
+        const downwind = this.left ? input?.isDown?.('left') : input?.isDown?.('right');
+        if (this.spec.farAny && this.spec.far && downwind && skillBonus('farGlide') > 0) this.landing = this.spec.far;
         this.from = { x: this.x, y: this.y };
         const to = feet(this.landing);
         this.path = arc(this.from, to);
@@ -461,6 +517,29 @@ export class GlideRide {
       this.z = this.base + LIFT * k;
       if (k >= 1) this.enter('glide');
     } else if (this.state === 'glide') {
+      // Glide Steer: Up or Down held in the first half of the glide turns it onto a side ledge that way.
+      if (!this.steered && this.spec.side?.length && skillBonus('glideSteer') > 0 && this.t < this.seconds / 2) {
+        const way = input?.isDown?.('up') ? -1 : input?.isDown?.('down') ? 1 : 0;
+        const ledge = way && this.spec.side.find((t) => t.y - this.landing.y === way && Math.abs(t.x - this.landing.x) <= 1);
+        if (ledge) {
+          this.steered = true;
+          const kNow = clamp01(this.t / this.seconds);
+          const now = this.path(kNow);
+          // (The floor under you so far, so the height carries on smoothly from where you are.)
+          this.base += (this.toBase - this.base) * kNow;
+          const to = feet(ledge);
+          const rest = Math.max(0.35, Math.hypot(to.x - now.x, to.y - now.y) / SPEED);
+          // Carry on from here to the new ledge, over the time that's left of the glide (at least a moment).
+          const from = { x: now.x, y: now.y };
+          const hump = now.z;
+          this.path = (k) => ({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, z: LIFT + (hump - LIFT) * (1 - k) + Math.sin(Math.PI * k) * 3 });
+          this.landing = ledge;
+          this.toBase = this.scene.room.raiseAt(ledge.x, ledge.y);
+          this.seconds = rest;
+          this.t = 0;
+          sfx('umbrella');
+        }
+      }
       const k = clamp01(this.t / this.seconds);
       const at = this.path(k);
       this.x = at.x;
@@ -482,8 +561,16 @@ export class GlideRide {
     p.y = this.y;
     p.ground = scene.room.raiseAt(this.landing.x, this.landing.y);
     p.z = 0;
-    p.facing = this.left ? 'left' : 'right';
+    p.facing = this.way ?? (this.left ? 'left' : 'right');
     p.moving = false;
+    // Feather Landing (crumble.js): a glide's landing on crumbling snow is as hard as a jump's, unless she knows it.
+    p.glideLanded = true;
+    // No Need to Fold: landed on another glide's edge, Q goes straight on for a moment.
+    if (skillBonus('glideChain') > 0) {
+      const tile = this.landing;
+      const next = this.glides.launchAt(tile.x, tile.y);
+      this.glides.chainAt = next && next !== this.spec ? { x: tile.x, y: tile.y, time: scene.time } : null;
+    }
     scene.unstick?.();
     sfx('land');
     this.done = true;

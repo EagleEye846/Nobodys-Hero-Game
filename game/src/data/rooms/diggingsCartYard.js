@@ -132,7 +132,7 @@ export const DIGGINGS_CART_YARD = {
     { sprite: 'mine_lamp_hung', x: 26, y: 2, text: 'd_lamp', animation: 'mine_lamp_hung', speed: 0.35 },
     { sprite: 'mine_lamp', x: 8, y: 7, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 24, y: 14, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 28, y: 8, text: 'yard_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 8, text: 'yard_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing: shoring timbers on the walls, and loose stones, spilled
     // ore and a drip or two on the floor (walkable: in nobody's way).
     { sprite: 'wall_shoring', x: 3, y: 1, text: 'd_post' },

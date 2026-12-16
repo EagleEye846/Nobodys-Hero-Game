@@ -70,7 +70,7 @@ export const FP_SHAFT_HEAD = {
     { sprite: 'fp_shaft_mouth', x: 13, y: 9, flat: true, text: 'shaft_mouth' },
     { sprite: 'fp_basket_up', x: 16, y: 9, walkable: true, text: 'basket' },
     // A purse in the fallen flints, under the face.
-    { sprite: 'gold_pouch', x: 3, y: 11, text: 'head_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 11, text: 'head_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The last of the downs: turf in tufts, a pick somebody dropped, flakes by the shaft.
     { sprite: 'cl6_tuft', x: 6, y: 6, walkable: true, decor: true },
     { sprite: 'cl6_tuft_b', x: 21, y: 12, walkable: true, decor: true },

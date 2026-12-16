@@ -11,6 +11,7 @@ import { drawText, textWidth } from '../ui/text.js';
 import { animationFrame, DEFAULT_FRAME_SECONDS } from '../engine/animations.js';
 import { ITEMS, giveItem } from '../data/items.js';
 import { GEAR, giveGear } from '../data/gear.js';
+import { addTokens } from '../minigames/festivalState.js';
 import { ARMOR } from '../data/armor.js';
 import { WEAPONS } from '../data/weapons.js';
 import { HERO_STATE } from '../characters/heroState.js';
@@ -28,7 +29,9 @@ import { ACTS, actLength, actPose, poseOffset, drawPosed, startAct } from './act
 import { Stage } from './stageShow.js';
 import { promptName } from '../engine/input.js';
 import { gustFrame } from './gustFlutter.js';
+import { maskFrame, wearingMask } from './partyMasks.js';
 import { EditFx } from './editFx.js';
+import { FishLeap } from './fishLeap.js';
 
 // The acts an `act` step can play (see acts.js), for the Cutscene Maker.
 export { ACTS };
@@ -92,6 +95,7 @@ export const STEP_TYPES = {
   weather: "Fade the room's snow and fog",
   time: 'Set the time of day (0 sunrise, 0.25 noon, 0.5 sunset)',
   hold: 'Hold someone (they go where you go)',
+  game_over: 'The scene ends and the game is over, with these words (back to the last save)',
   goto: 'Go to another room',
   stage: 'Stage effects (spotlights, curtains, confetti, flicker, flare)',
   textbox: 'Move the text box to the top of the screen (or back)',
@@ -105,6 +109,9 @@ export const STEP_TYPES = {
   shot: 'Cut to a new shot: a wipe, then the camera and the time of day jump under it',
   grade: "Colour the shot for the hour ('dawn', 'noon', 'dusk', 'night'), sliding over `seconds`",
   clock: "Let a room's held hour go for the scene (so `time` and `shot` move the sun), or put it back",
+  vista: 'The white on the mountain creeps down (snow 0 to 1, over seconds)',
+  narrate: 'Words floating over the world, typed out with no box (narration.js)',
+  pay: 'Pay gold (`gold`); short of it, the `short` steps play instead and the scene ends there',
 };
 // 'sweat' isn't a bubble: drops of cold sweat run down beside their head.
 export const EMOTES = ['!', '?', '...', '<3', 'sweat'];
@@ -379,6 +386,8 @@ class Actor {
     // (draft, 28 Nov 2026) Someone in the party, in their own walking frames, blows about in a gust like they do
     // following you (gustFlutter.js: Ves's umbrella, Bramble's hair); any other picture is drawn as it is.
     if (this.frames && !this.animation && !low) sprite = gustFrame(sprite, this.plays === 'bramble' ? 2 : 1);
+    // (draft, 15 Dec 2026) In the parade, their festival masks on (partyMasks.js).
+    if (this.frames && !this.animation && wearingMask(this.plays)) sprite = maskFrame(sprite, this.plays);
     const off = poseOffset(pose, this.facing);
     const bob = this.bob(seconds);
     if (this.flies) {
@@ -558,6 +567,8 @@ export class ScenePlayer {
       this.standIns.push({ actor, prop });
     }
     this.emotes = [];
+    // (draft, 7 Dec 2026) Fish jumping (`leap` steps, fishLeap.js).
+    this.leaps = [];
     // Walks and tosses started with `wait: false`, still going.
     this.background = [];
     // Spotlights, curtains and confetti (stageShow.js), switched on by `stage` steps.
@@ -637,6 +648,13 @@ export class ScenePlayer {
       // `wields` (you own this weapon: the Fallen Star humming on the ghost ship) and `unarmed` (you don't).
       if (step.wields && !(HERO_STATE.weapons ?? []).includes(step.wields)) continue;
       if (step.unarmed && (HERO_STATE.weapons ?? []).includes(step.unarmed)) continue;
+      // (draft, 12 Dec 2026) `lever` / `noLever`: a room switch by its full key ('mt_11:show_clean', as
+      // WORLD_STATE.levers keeps them) is on / off: what an exhibition bout left behind (showBout.js).
+      // `test`: a function that has to say yes (the Moat's goldfish, all four spared: the journal's count).
+      const levers = WORLD_STATE.levers ?? [];
+      if (step.lever && ![step.lever].flat().every((key) => levers.includes(key))) continue;
+      if (step.noLever && [step.noLever].flat().some((key) => levers.includes(key))) continue;
+      if (step.test && !step.test()) continue;
       this.step = { ...step, t: 0 };
       if (!this.begin(this.step)) return;
     }
@@ -666,6 +684,25 @@ export class ScenePlayer {
         this.overworld.choiceBox.open(step.question ?? 'Where to?', step.options, asker?.portrait ?? null);
         return false;
       }
+      case 'pay': {
+        // (draft, 12 Dec 2026) Paying for something in a scene (Mother Sprat's rumours, the Moat): { do: 'pay',
+        // gold: 15, short: [...steps] }. With enough gold it comes off your purse (a coin sound) and the scene goes
+        // on. Short of it, the `short` steps play instead and the rest of the scene is skipped.
+        // (draft, 14 Dec 2026) `tokens: -6` gives Blossom Tokens instead (the festival night: Tuppence's mum).
+        if (step.tokens != null) {
+          addTokens(-step.tokens);
+          sfx('buy');
+          return true;
+        }
+        const price = step.gold ?? 0;
+        if ((HERO_STATE.gold ?? 0) >= price) {
+          HERO_STATE.gold -= price;
+          sfx('buy');
+        } else {
+          this.scene = { ...this.scene, steps: [...this.scene.steps.slice(0, this.index + 1), ...(step.short ?? [])] };
+        }
+        return true;
+      }
       case 'textbox':
         // { top: true }: the words go at the top of the screen from here on
         // (or a say step's own `top`), for when the people are down at the
@@ -681,6 +718,13 @@ export class ScenePlayer {
           return true;
         }
         return false;
+      case 'leap': {
+        // (draft, 7 Dec 2026) A fish jumping out of the water and back in (fishLeap.js). `wait: false` goes on at once.
+        const leap = new FishLeap(step);
+        this.leaps.push(leap);
+        step.leap = leap;
+        return step.wait === false;
+      }
       case 'toss': {
         // A throw: up in an arc to `to`, then `bounces` smaller hops on from
         // there (each a third as high and half as far), sliding to a stop.
@@ -838,6 +882,12 @@ export class ScenePlayer {
       case 'sound':
         if (step.name) sfx(step.name);
         return true;
+      case 'game_over':
+        // (draft, 7 Dec 2026) The scene ends and the game's over, with these words (`text`), back to the last save
+        // (the overworld's wrathfulEnd, as the heralds' wrath does it): the tea-house heron's kitchen.
+        this.overworld.gameOverWords = step.text;
+        this.overworld.wrathfulEnd = true;
+        return true;
       case 'sing':
         // A tune with nobody singing it (the ghost crew's shanty): `notes` (MIDI) one after another, `step`
         // seconds apart, on `voices` (sample sets, default a choir doubled low on cellos). It doesn't wait: put
@@ -860,6 +910,22 @@ export class ScenePlayer {
         if (this.overworld.gorgeWind) this.overworld.gorgeWind.blast(step.strength ?? 1, step.seconds ?? 2.6);
         else music.gustCue(step.strength ?? 1);
         return true;
+      case 'vista': {
+        // (draft, 11 Dec 2026) { do: 'vista', snow: 1, seconds: 5 }: the white on the mountain behind the valley
+        // creeps that far down over `seconds` (tsukiVista.js). The scene goes straight on.
+        const ow = this.overworld;
+        const vista = ow.roomData?.vista;
+        if (vista) ow.vistaSnowSlide = { room: ow.roomData.id, from: ow.vistaSnow?.(vista) ?? 0, to: step.snow ?? 1, start: ow.time, seconds: step.seconds ?? 4 };
+        return true;
+      }
+      case 'skyText':
+      case 'narrate': {
+        // (draft, 11 Dec 2026) { do: 'narrate', text: '* The sea. All of it.', at: { x, y } }: words over the world,
+        // no box (narration.js has the rest). Waits till typed and held, unless `wait: false`.
+        const shown = this.overworld.narration?.show(step);
+        step.untilDone = shown?.untilDone ?? 0;
+        return step.wait === false || !shown;
+      }
       case 'quake':
         // The screen shakes, `amount` pixels for `seconds` (the Warden coming down).
         this.overworld.shakeCamera?.(step.amount ?? 3, step.seconds ?? 0.5);
@@ -959,11 +1025,23 @@ export class ScenePlayer {
         this.practice = step;
         this.finish();
         return false;
+      case 'minigame':
+        // (draft, 15 Dec 2026) { do: 'minigame', game: 'pound', next: 'scene id' }: the scene ends here and that game
+        // (src/minigames/index.js, MOAT_GAMES) takes the screen; when it hands the room back, `next` plays (not `after`, which is the step's own condition) (the contest's rounds).
+        this.minigame = step;
+        this.finish();
+        return false;
       case 'go_on':
         // The end of a stinger that was played on its own (end_chapter's
         // `postCredits`): the scene ends and the game goes on to whatever was
         // waiting behind it, the title screen.
         this.goOn = true;
+        this.finish();
+        return false;
+      case 'sleep':
+        // (draft, 12 Dec 2026) { do: 'sleep', bed: { x, y }, dream: 'scene id' }: the scene ends and you go to bed
+        // in the bed at that tile, as if you'd used it (no words first): the dark, the dream and its wake scene.
+        this.sleep = step;
         this.finish();
         return false;
       case 'goto':
@@ -976,6 +1054,18 @@ export class ScenePlayer {
         // `section`: start the song at one of its sections (any song's named part).
         music.play(step.song || null, null, step.section ?? null);
         return true;
+      case 'parade':
+        // (draft, 15 Dec 2026) The festival parade (parade.js): { do: 'parade', pass: 9, seconds: 3.4 } rolls what's
+        // ahead of you on past; `hush: [tracks], seconds` drops instruments out of the song; `free: true` ends the float job.
+        this.overworld.parade?.command(step);
+        return true;
+      case 'fireworks':
+        // (draft, 15 Dec 2026) The festival's fireworks and the moat's freeze (fireworkShow.js): { do: 'fireworks',
+        // shell: 'ring', x: 22, y: 3, color: 'pink' }, { freeze: 1.6 }, { turn: 4 }. The scene goes straight on.
+        // `start: true` starts the show's clock (start the song in the step before); `at: 18` waits till the show is
+        // that many seconds in (by the song's own clock while it plays, so the bangs land on its gaps).
+        if (!this.skipping) this.overworld.fireworkShow?.command(step);
+        return step.at === undefined || this.skipping || !this.overworld.fireworkShow;
       case 'ambience':
         // The sounds of the place change for a while (`name`, one of AMBIENCES in
         // src/audio/music.js: the town hall full for the meeting), under the same
@@ -1067,6 +1157,12 @@ export class ScenePlayer {
         // off in the wave; somebody else keeps it now). Nothing is said: the
         // scene says it.
         if (HERO_STATE.gear) HERO_STATE.gear = HERO_STATE.gear.filter((id) => id !== step.item);
+        // (draft, 12 Dec 2026) `fromBag: [ids]`: the first of these in your bag goes (one bun for the Society's
+        // sleeping member, mt_11). Use a `test` on the steps that need you to have one.
+        if (step.fromBag) {
+          const at = HERO_STATE.items.findIndex((id) => [step.fromBag].flat().includes(id));
+          if (at >= 0) HERO_STATE.items.splice(at, 1);
+        }
         return true;
       case 'reforge':
         // { do: 'reforge', smith: 'orla_forge', marks: 'isles_star_held' }: that smith's
@@ -1176,6 +1272,8 @@ export class ScenePlayer {
     }
     this.background = this.background.filter((going) => !(going.do === 'toss' ? this.toss(going, dt) : this.walk(going, dt)));
     this.emotes = this.emotes.filter((emote) => emote.t < EMOTE_SECONDS);
+    for (const leap of this.leaps) leap.update(dt);
+    this.leaps = this.leaps.filter((leap) => !leap.done);
 
     let finished = false;
     switch (step.do) {
@@ -1200,14 +1298,33 @@ export class ScenePlayer {
       case 'toss':
         finished = this.toss(step, dt);
         break;
+      case 'leap':
+        finished = !step.leap.flying;
+        break;
       case 'emote':
         finished = step.t >= EMOTE_SECONDS;
         break;
       case 'act':
         finished = step.t >= actLength(step.act ?? 'hop');
         break;
-      case 'wait':
-        finished = step.t >= (step.seconds ?? 0.5);
+      case 'wait': {
+        // (draft, 12 Dec 2026) `song: true` counts the playing song's own seconds instead (a dream cut to its
+        // music); with no sound it counts as usual, and it never waits more than 20 s past its time.
+        const songAt = step.song ? music.songTime : null;
+        finished = songAt !== null && songAt !== undefined && !music.current?.ended
+          ? songAt >= (step.seconds ?? 0.5) || step.t >= (step.seconds ?? 0.5) + 20
+          : step.t >= (step.seconds ?? 0.5);
+        break;
+      }
+      case 'fireworks':
+        finished = this.skipping || !this.overworld.fireworkShow || this.overworld.fireworkShow.clock() >= step.at;
+        break;
+      case 'skyText':
+      case 'narrate':
+        // Z hurries the typing; skipping the scene takes the words away.
+        if (input.wasPressed('confirm')) this.overworld.narration?.update(0, true);
+        finished = step.t >= step.untilDone || !this.overworld.narration?.busy;
+        if (this.skipping) this.overworld.narration?.clear();
         break;
       case 'animate':
         finished = step.t >= step.seconds;
@@ -1429,9 +1546,10 @@ export class ScenePlayer {
     const dy = target.y - this.focus.y;
     const distance = Math.hypot(dx, dy);
     const stride = CAMERA_SPEED * dt;
-    // `ease`: the same pan in the same time, but it starts and stops gently.
+    // `ease`: the same pan in the same time, but it starts and stops gently. (draft, 6 Dec 2026) With `seconds`,
+    // it takes that long instead: a slow drift (a breather on a bench, breather.js).
     if (step.ease) {
-      if (!step.panning) step.panning = { x: this.focus.x, y: this.focus.y, seconds: distance / CAMERA_SPEED, t: 0 };
+      if (!step.panning) step.panning = { x: this.focus.x, y: this.focus.y, seconds: step.seconds ?? distance / CAMERA_SPEED, t: 0 };
       const p = step.panning;
       p.t += dt;
       const k = p.seconds > 0 ? Math.min(1, p.t / p.seconds) : 1;
@@ -1472,6 +1590,8 @@ export class ScenePlayer {
   // end) still happens.
   skipThrough() {
     this.skipping = true;
+    // (draft, 12 Dec 2026) A tune the scene had already started (`sing`) stops with it.
+    music.stopChimes?.();
     music.hushed = true;
     const { textbox } = this.overworld;
     const still = { isDown: () => false, wasPressed: () => false };
@@ -1678,6 +1798,7 @@ export class ScenePlayer {
   drawOverlay(ctx, camera) {
     if (this.step?.do === 'battle' && !this.done) this.drawEncounter(ctx, camera, this.step);
     this.stage.draw(ctx, camera, (id) => this.body(id));
+    for (const leap of this.leaps) leap.draw(ctx, camera);
     // (draft) The water lapping round the hero where he stands in it.
     const hero = this.overworld.player;
     if (this.heroSink && hero.sinking > 0.05 && !hero.hidden) {

@@ -30,6 +30,7 @@ import * as cullet from './cullet.js';
 import * as dandylion from './dandylion.js';
 import * as dowager_crab from './dowager_crab.js';
 import * as drillbug from './drillbug.js';
+import * as dud_shell from './dud_shell.js';
 import * as dummy from './dummy.js';
 import * as dunlin_dancer from './dunlin_dancer.js';
 import * as duskling from './duskling.js';
@@ -48,6 +49,7 @@ import * as glintling from './glintling.js';
 import * as gloamworm from './gloamworm.js';
 import * as gnawer from './gnawer.js';
 import * as great_bat from './great_bat.js';
+import * as grin_mask from './grin_mask.js';
 import * as grist from './grist.js';
 import * as gullion from './gullion.js';
 import * as gustling from './gustling.js';
@@ -87,6 +89,7 @@ import * as pugil_hare from './pugil_hare.js';
 import * as quartzling from './quartzling.js';
 import * as ration_rat from './ration_rat.js';
 import * as reed_stalker from './reed_stalker.js';
+import * as rimed_ridge_tile from './rimed_ridge_tile.js';
 import * as rimewing from './rimewing.js';
 import * as ringer from './ringer.js';
 import * as rumbold from './rumbold.js';
@@ -111,6 +114,7 @@ import * as slipjack from './slipjack.js';
 import * as slurry_pike from './slurry_pike.js';
 import * as smut_otter from './smut_otter.js';
 import * as soot_gull from './soot_gull.js';
+import * as spinning_top from './spinning_top.js';
 import * as step from './step.js';
 import * as stone_golem from './stone_golem.js';
 import * as storm_imp from './storm_imp.js';
@@ -129,7 +133,7 @@ import * as wisp from './wisp.js';
 import * as wobblepot from './wobblepot.js';
 import * as wrackeel from './wrackeel.js';
 
-const MODULES = { 'ashling': ashling, 'barnacle_bat': barnacle_bat, 'barrow_tortoise': barrow_tortoise, 'bell_moth': bell_moth, 'bellbuoy': bellbuoy, 'blind_crab': blind_crab, 'blindfish': blindfish, 'bog_toad': bog_toad, 'brickbat': brickbat, 'bunny': bunny, 'bunting': bunting, 'burrhog': burrhog, 'cairn_hound': cairn_hound, 'capbee': capbee, 'captain_tarry': captain_tarry, 'charcur': charcur, 'chough': chough, 'cinder_adder': cinder_adder, 'cinderford_engine': cinderford_engine, 'cinderwyrm': cinderwyrm, 'clinker': clinker, 'clinker_toad': clinker_toad, 'clover_snail': clover_snail, 'columneon': columneon, 'corrie': corrie, 'craghorn': craghorn, 'cullet': cullet, 'dandylion': dandylion, 'dowager_crab': dowager_crab, 'drillbug': drillbug, 'dummy': dummy, 'dunlin_dancer': dunlin_dancer, 'duskling': duskling, 'echo_shrimp': echo_shrimp, 'fairweather': fairweather, 'ferris': ferris, 'fiddler': fiddler, 'frostbite': frostbite, 'fug': fug, 'fulgurite': fulgurite, 'furzepig': furzepig, 'ghost_deckhand': ghost_deckhand, 'glasswing': glasswing, 'gleamsnail': gleamsnail, 'glintling': glintling, 'gloamworm': gloamworm, 'gnawer': gnawer, 'great_bat': great_bat, 'grist': grist, 'gullion': gullion, 'gustling': gustling, 'haybob': haybob, 'hayward': hayward, 'heath_hart': heath_hart, 'heralds_echo': heralds_echo, 'highflyer': highflyer, 'hob': hob, 'iceStep': iceStep, 'ice_moth': ice_moth, 'kelpie_foal': kelpie_foal, 'kindle_beetle': kindle_beetle, 'knapper': knapper, 'knotling': knotling, 'lamp_mite': lamp_mite, 'limpet_knight': limpet_knight, 'long_mare': long_mare, 'magpiemole': magpiemole, 'milestone': milestone, 'moonjelly': moonjelly, 'moth': moth, 'murk': murk, 'net_wraith': net_wraith, 'old_diver': old_diver, 'old_gulper': old_gulper, 'olm': olm, 'peatstack': peatstack, 'pinwheel': pinwheel, 'plumb_lead': plumb_lead, 'powder_monkey': powder_monkey, 'prismoth': prismoth, 'pudding': pudding, 'puffcap': puffcap, 'puffscale': puffscale, 'pugil_hare': pugil_hare, 'quartzling': quartzling, 'ration_rat': ration_rat, 'reed_stalker': reed_stalker, 'rimewing': rimewing, 'ringer': ringer, 'rumbold': rumbold, 'russet': russet, 'salt_shade': salt_shade, 'sandcastle': sandcastle, 'sapling': sapling, 'scorched_ashling': scorched_ashling, 'scorched_charcur': scorched_charcur, 'scorched_cinder_adder': scorched_cinder_adder, 'scorched_furzepig': scorched_furzepig, 'scorched_kindle_beetle': scorched_kindle_beetle, 'scorched_peatstack': scorched_peatstack, 'scorched_soot_gull': scorched_soot_gull, 'seed_sheep': seed_sheep, 'shellac': shellac, 'shellback': shellback, 'siltling': siltling, 'slagheap': slagheap, 'slagling': slagling, 'slipjack': slipjack, 'slurry_pike': slurry_pike, 'smut_otter': smut_otter, 'soot_gull': soot_gull, 'step': step, 'stone_golem': stone_golem, 'storm_imp': storm_imp, 'tally': tally, 'taper': taper, 'tatterwight': tatterwight, 'tektite': tektite, 'the_hush': the_hush, 'tidewight': tidewight, 'tinderwolf': tinderwolf, 'usurper': usurper, 'warden': warden, 'waxling': waxling, 'whelkling': whelkling, 'wisp': wisp, 'wobblepot': wobblepot, 'wrackeel': wrackeel };
+const MODULES = { 'ashling': ashling, 'barnacle_bat': barnacle_bat, 'barrow_tortoise': barrow_tortoise, 'bell_moth': bell_moth, 'bellbuoy': bellbuoy, 'blind_crab': blind_crab, 'blindfish': blindfish, 'bog_toad': bog_toad, 'brickbat': brickbat, 'bunny': bunny, 'bunting': bunting, 'burrhog': burrhog, 'cairn_hound': cairn_hound, 'capbee': capbee, 'captain_tarry': captain_tarry, 'charcur': charcur, 'chough': chough, 'cinder_adder': cinder_adder, 'cinderford_engine': cinderford_engine, 'cinderwyrm': cinderwyrm, 'clinker': clinker, 'clinker_toad': clinker_toad, 'clover_snail': clover_snail, 'columneon': columneon, 'corrie': corrie, 'craghorn': craghorn, 'cullet': cullet, 'dandylion': dandylion, 'dowager_crab': dowager_crab, 'drillbug': drillbug, 'dud_shell': dud_shell, 'dummy': dummy, 'dunlin_dancer': dunlin_dancer, 'duskling': duskling, 'echo_shrimp': echo_shrimp, 'fairweather': fairweather, 'ferris': ferris, 'fiddler': fiddler, 'frostbite': frostbite, 'fug': fug, 'fulgurite': fulgurite, 'furzepig': furzepig, 'ghost_deckhand': ghost_deckhand, 'glasswing': glasswing, 'gleamsnail': gleamsnail, 'glintling': glintling, 'gloamworm': gloamworm, 'gnawer': gnawer, 'great_bat': great_bat, 'grin_mask': grin_mask, 'grist': grist, 'gullion': gullion, 'gustling': gustling, 'haybob': haybob, 'hayward': hayward, 'heath_hart': heath_hart, 'heralds_echo': heralds_echo, 'highflyer': highflyer, 'hob': hob, 'iceStep': iceStep, 'ice_moth': ice_moth, 'kelpie_foal': kelpie_foal, 'kindle_beetle': kindle_beetle, 'knapper': knapper, 'knotling': knotling, 'lamp_mite': lamp_mite, 'limpet_knight': limpet_knight, 'long_mare': long_mare, 'magpiemole': magpiemole, 'milestone': milestone, 'moonjelly': moonjelly, 'moth': moth, 'murk': murk, 'net_wraith': net_wraith, 'old_diver': old_diver, 'old_gulper': old_gulper, 'olm': olm, 'peatstack': peatstack, 'pinwheel': pinwheel, 'plumb_lead': plumb_lead, 'powder_monkey': powder_monkey, 'prismoth': prismoth, 'pudding': pudding, 'puffcap': puffcap, 'puffscale': puffscale, 'pugil_hare': pugil_hare, 'quartzling': quartzling, 'ration_rat': ration_rat, 'reed_stalker': reed_stalker, 'rimed_ridge_tile': rimed_ridge_tile, 'rimewing': rimewing, 'ringer': ringer, 'rumbold': rumbold, 'russet': russet, 'salt_shade': salt_shade, 'sandcastle': sandcastle, 'sapling': sapling, 'scorched_ashling': scorched_ashling, 'scorched_charcur': scorched_charcur, 'scorched_cinder_adder': scorched_cinder_adder, 'scorched_furzepig': scorched_furzepig, 'scorched_kindle_beetle': scorched_kindle_beetle, 'scorched_peatstack': scorched_peatstack, 'scorched_soot_gull': scorched_soot_gull, 'seed_sheep': seed_sheep, 'shellac': shellac, 'shellback': shellback, 'siltling': siltling, 'slagheap': slagheap, 'slagling': slagling, 'slipjack': slipjack, 'slurry_pike': slurry_pike, 'smut_otter': smut_otter, 'soot_gull': soot_gull, 'spinning_top': spinning_top, 'step': step, 'stone_golem': stone_golem, 'storm_imp': storm_imp, 'tally': tally, 'taper': taper, 'tatterwight': tatterwight, 'tektite': tektite, 'the_hush': the_hush, 'tidewight': tidewight, 'tinderwolf': tinderwolf, 'usurper': usurper, 'warden': warden, 'waxling': waxling, 'whelkling': whelkling, 'wisp': wisp, 'wobblepot': wobblepot, 'wrackeel': wrackeel };
 
 // Every enemy, keyed by its file name. Rooms refer to enemies by this id.
 export const ENEMIES = Object.fromEntries(

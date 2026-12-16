@@ -80,7 +80,7 @@ playerStart: { x: 1, y: 4 },
     { sprite: 'fp_prop_smoulder', x: 6, y: 7, animation: 'fp_prop_smoulder', speed: 0.22, emberSource: true, text: 'smoulder_prop' },
     { sprite: 'fp_prop_smoulder', x: 8, y: 16, animation: 'fp_prop_smoulder', speed: 0.2, emberSource: true, text: 'smoulder_prop' },
     // The purse up on the shelf.
-    { sprite: 'gold_pouch', x: 32, y: 4, text: 'shelf_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 4, text: 'shelf_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'fp_flake_heap', x: 17, y: 12, flat: true, walkable: true, text: 'flake_heap' },
     { sprite: 'fp_flake_heap', x: 22, y: 10, flat: true, walkable: true, text: 'flake_heap' },
     { sprite: 'fp_antler_pick', x: 27, y: 19, flat: true, walkable: true, text: 'antler_pick' },

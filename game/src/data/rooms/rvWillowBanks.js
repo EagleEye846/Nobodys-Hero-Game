@@ -85,7 +85,7 @@ export const RV_WILLOW_BANKS = {
     { sprite: 'hd_soft_mound', x: 4, y: 16, dig: 'mound', text: 'holt', digSets: 'rv_holt_dug', dugText: 'holt_dug' },
     // (28 Nov 2026) The purse lies in the holt itself, on the mound's own tile. It was one tile south (4,17), the
     // spot you stand on to dig the holt from below, so it came up round you and you couldn't take a step.
-    { sprite: 'gold_pouch', x: 4, y: 16, after: 'rv_holt_dug', text: 'holt_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 4, y: 16, after: 'rv_holt_dug', text: 'holt_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'hd_soft_mound', x: 35, y: 17, dig: 'mound', text: 'holt', dugText: 'holt_empty' },
     { sprite: 'rv_reeds', x: 21, y: 4, walkable: true, decor: true },
     { sprite: 'rv_reeds_b', x: 26, y: 15, walkable: true, decor: true },

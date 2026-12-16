@@ -5,6 +5,8 @@ import { SCREEN_WIDTH, SCREEN_HEIGHT } from '../config.js';
 import { Prop } from './prop.js';
 import { WORLD_STATE } from '../state/saveGame.js';
 import { inParty } from '../characters/party.js';
+import { hasGear } from '../data/gear.js';
+import { HERO_STATE } from '../characters/heroState.js';
 import { isLamplit, PROP_GLOWS } from './lamplight.js';
 import { INTERIOR_DARK_LIGHTS } from './interiorLights.js'; // (draft) interior lighting pass
 import { checkBeams, restorePrisms, resetPrisms } from './beams.js';
@@ -14,6 +16,10 @@ import { RoomList } from './shipList.js';
 import { blendTiles } from './tileBlend.js';
 // (draft, 28 Nov 2026) Height for chapter 6's rock faces, tops and ledges (ch6Depth.js).
 import { ch6Depth } from './ch6Depth.js';
+// (draft, 13 Dec 2026) Depth for the Moat's and Whitewall's built stone (moatDepth.js).
+import { moatDepth } from './moatDepth.js';
+// (draft, 13 Dec 2026) Depth for the River Road: rounded edges, mounds, shore, contact shadows (riverRoadDepth.js).
+import { riverRoadDepth } from './riverRoadDepth.js';
 import { slagRiverPass } from './slagTiles.js';
 import { shipDecor } from './shipDecor.js';
 // (draft, 5 Dec 2026) Chapter 7's frost in the blossom valley's shade (blossomTiles.js).
@@ -39,8 +45,17 @@ function drawHole(ctx, x, y) {
 // Whether a prop is in the room right now. Props can come and go with the
 // story: `until` a cutscene has played (Taper waters her flowers until you meet
 // her), or only `after` one has (then she's at home).
-function showsUpNow({ until = null, after = null, join = null, afterAll = null, untilBeaten = null, afterBeaten = null }) {
+function showsUpNow({ until = null, after = null, join = null, afterAll = null, untilBeaten = null, afterBeaten = null, withGear = null, withoutGear = null, afterMet = null, untilMet = null }) {
   const seen = WORLD_STATE.seenScenes ?? [];
+  // (draft, 13 Dec 2026) `afterMet` / `untilMet`: only once / only until you have met this monster in a fight (its
+  // journal page: Billet's talk about kettles, once you've met a Kettle Badger).
+  const met = (id) => Boolean(HERO_STATE.journal?.[id]);
+  if (afterMet && !met(afterMet)) return false;
+  if (untilMet && met(untilMet)) return false;
+  // (draft, 12 Dec 2026) `withGear`: only while you carry every one of these (the washer twins, once their wash is found).
+  if (withGear && ![withGear].flat().every((id) => hasGear(id))) return false;
+  // (draft, 12 Dec 2026) `withoutGear`: only while you carry none of these (the mt_11 grate, until the Grate Key).
+  if (withoutGear && [withoutGear].flat().some((id) => hasGear(id))) return false;
   // (draft, 29 Nov 2026) `untilBeaten` / `afterBeaten`: room monsters by key ('room_id:index' in its npcs),
   // gone or here once every one of them is beaten (the sheepfold's gate: no snuffling from an empty fold).
   const beaten = (keys) => [keys].flat().every((key) => (WORLD_STATE.defeated ?? []).includes(key));
@@ -58,6 +73,9 @@ function showsUpNow({ until = null, after = null, join = null, afterAll = null, 
 }
 
 // Objects that give off light: [radius in pixels, strength].
+// (draft, 12 Dec 2026) Finished room pictures, newest last (see renderBackground).
+const BACKGROUND_CACHE = new Map();
+
 const PROP_LIGHTS = {
   fireplace: [56, 0.26],
   // The Hushwood's jars of glow-moss and the stump house's little window (round 3 life pass).
@@ -97,6 +115,22 @@ const STEP_ROCK_HEIGHT = 12;
 // How far light reaches in a dark room (`dark`, see overworldScene.js), for
 // lantern pillars and candle stands; props use PROP_LIGHTS, or their own `light`.
 const DARK_TILE_LIGHTS = { P: 64, C: 56, x: 46, w: 40 };
+
+// (draft, 8 Dec 2026) A leaning cherry (riverProps.js) is one tile of foot but its trunk climbs the tile above (and,
+// for the big ones, the next one up toward the lean): those are solid too, so you can't walk through the trunk. The
+// crown stays overhead. (Invisible one-tile bodies, `rvf_body_1`.)
+function withLeanTrunks(props) {
+  const out = [];
+  for (const info of props) {
+    out.push(info);
+    const m = /^rvf_cherry_lean(_small)?(_l)?$/.exec(info.sprite ?? '');
+    if (!m || info.walkable) continue;
+    const side = m[2] ? -1 : 1;
+    out.push({ sprite: 'rvf_body_1', x: info.x, y: info.y - 1, until: info.until, after: info.after });
+    if (!m[1]) out.push({ sprite: 'rvf_body_1', x: info.x + side, y: info.y - 2, until: info.until, after: info.after });
+  }
+  return out;
+}
 
 export class Room {
   constructor(data) {
@@ -144,9 +178,17 @@ export class Room {
     // Chapter 5: `tileLook: 'cliffcave'` paints the coast tiles in another palette than the
     // area's (coastTiles.js), keeping the area for everything else (backdrop, footsteps, songs).
     this.tileLook = data.tileLook ?? null;
+    // (draft, 11 Dec 2026) The Moat's look options (moatTiles.js): { water: 'canal' | 'moat', flow: 'down' | 'up' | 'left' | 'right', rime: 0 to 1 }.
+    this.moatLook = data.moatLook ?? null;
+    // (draft, 15 Dec 2026) The cherry town's floors over the Moat's (cherryTownTiles.js): `townLook: 'cherry'`, options in `cherryLook`.
+    this.townLook = data.townLook ?? null;
+    this.cherryLook = data.cherryLook ?? null;
     // (draft, 7 Dec 2026) Chapter 7: `town: 'petalford'` draws a blossom room as the valley town, and
     // `town: 'dojo'` / 'house' an indoor room as the dojo hall or a town house (petalfordTiles.js).
     this.town = data.town ?? null;
+    // (draft, 11 Dec 2026) Over a petal ride's own sky (petalFlight.js) the land's edges cast no box of shadow onto the air.
+    // (draft, 12 Dec 2026) A room can ask for the same (`skyEdges: true`): the bell at evening's ridge over the valley.
+    this.skyEdges = Boolean(data.skyEdges || data.petalSky?.look === 'morning');
     // Indoors, and `softEdges: false`, leave out the coast's soft-edge pass (tileBlend.js).
     this.indoors = Boolean(data.indoors);
     this.softEdges = data.softEdges ?? null;
@@ -166,16 +208,26 @@ export class Room {
     this.pixelHeight = this.height * T;
     this.playerStart = data.playerStart;
     // Every prop the room has; `props` is the ones here right now.
-    this.allProps = data.props.map((info) => {
+    this.allProps = withLeanTrunks(data.props).map((info) => {
       const prop = new Prop(info);
-      prop.showsUp = { until: info.until, after: info.after, join: info.join, afterAll: info.afterAll, untilBeaten: info.untilBeaten, afterBeaten: info.afterBeaten };
+      prop.showsUp = { until: info.until, after: info.after, join: info.join, afterAll: info.afterAll, untilBeaten: info.untilBeaten, afterBeaten: info.afterBeaten, withGear: info.withGear, withoutGear: info.withoutGear, afterMet: info.afterMet, untilMet: info.untilMet };
       // A quest's pieces (`pieces`: the binnacle) and a lever's scene (`scene`: the fog bell), see overworldScene.js.
       if (info.pieces) prop.pieces = info.pieces;
       if (info.lever && info.scene) prop.leverScene = info.scene;
       // A prop that plays a scene when pressed (`playScene`: the Bother's "Where to?" choice).
       if (info.playScene) prop.playScene = info.playScene;
+      // (draft, 15 Dec 2026) A marcher or a float in the festival parade, or a child who waves back (parade.js).
+      if (info.parade) prop.parade = info.parade;
+      // (draft, 6 Dec 2026) A bench to sit on (`breather: '<chat scene>'`): Z sits the three of you down for a
+      // breather, a chat the first time, and full HP every time (breather.js). `breatherSeat`: the seat's height.
+      if (info.breather) {
+        prop.breather = info.breather;
+        if (info.breatherSeat != null) prop.breatherSeat = info.breatherSeat;
+      }
       // (draft, 7 Dec 2026) A dojo dummy (`practice: 'dummy'` or 'course'): Z starts a practice bout (dojoPractice.js).
       if (info.practice) prop.practice = info.practice;
+      // (draft, 12 Dec 2026) One of the Moat's minigames (`moatGame: 'fishing'`, `castle`): src/minigames/index.js.
+      if (info.moatGame) { prop.moatGame = info.moatGame; prop.castle = Boolean(info.castle); }
       // (draft, 28 Nov 2026) A look that counts as seen (`sees: 'flag'`, kept with the seen scenes) the moment you
       // press Z on it: the clues on the kite's trail (src/data/scenes/kiteTrail.js).
       if (info.sees) prop.sees = info.sees;
@@ -189,6 +241,10 @@ export class Room {
       if ((info.gives || info.gold) && (WORLD_STATE.taken ?? []).includes(prop.key)) prop.markTaken();
       // Up on a block: drawn standing on top of it, and only in reach from up there.
       prop.raise = TILES[data.tiles[info.y]?.[info.x]]?.raise ?? 0;
+      // (draft, 14 Dec 2026) A boat's deck (`deck: <height>`, the festival's cook-boats in fn_4): a flat, walkable prop
+      // whose floor is that high, so you jump up onto it like a block; and `raise` puts a thing standing on one up there.
+      if (info.deck) { prop.deck = true; prop.stepHeight = info.deck; }
+      if (info.raise != null) prop.raise = info.raise;
       // Already read: no more "!" over it.
       // (`notice: 'stays'`: the "!" stays however often it's read, till the prop goes with the story: the binnacle.)
       if (info.notice && info.notice !== 'stays' && (WORLD_STATE.read ?? []).includes(prop.key)) prop.noticed = true;
@@ -198,6 +254,9 @@ export class Room {
       return prop;
     });
     this.ladders = this.allProps.filter((p) => p.ladder);
+    // (draft, 14 Dec 2026) The water under a boat's deck (`deck` props, fn_4's cook-boats) is no wall: you stand on the
+    // boards. Each deck prop covers its footprint's tiles on its own row.
+    this.deckTiles = new Set(this.allProps.filter((p) => p.deck).flatMap((p) => Array.from({ length: Math.round(p.width / T) }, (_, i) => `${Math.round(p.x / T) + i},${Math.round(p.y / T)}`)));
     // Prisms go back the way you left them; the eyes' switches that hold only
     // while a beam does (`beamSwitches`), and the light bridges' walkable tiles
     // (`spans`, "x,y"), are kept up to date by BeamField.
@@ -267,7 +326,16 @@ export class Room {
         pieces.push({
           x: tx * T + T / 2,
           sortY: (ty + 1) * T - 0.5,
-          draw: (ctx, camera) => ctx.drawImage(this.background, tx * T, top, T, ty * T - top, tx * T - camera.x, top - camera.y, T, ty * T - top),
+          draw: (ctx, camera) => {
+            const sx = tx * T - camera.x;
+            const sy = top - camera.y;
+            const h = ty * T - top;
+            ctx.drawImage(this.background, tx * T, top, T, h, sx, sy, T, h);
+            // A screen-wide tint laid over the floor before the strip was drawn (the blossom valley's depth haze,
+            // set each frame by OverworldScene as `stripTint`) goes over the strip again, so its top doesn't
+            // show as a lighter or darker band. Null everywhere else. (13 Dec 2026)
+            if (this.stripTint && h > 0) ctx.drawImage(this.stripTint, sx, sy, T, h, sx, sy, T, h);
+          },
         });
         return;
       }
@@ -416,6 +484,8 @@ export class Room {
 
   // Bog under (tx, ty) that would swallow you: nothing sunk into it.
   isBog(tx, ty) {
+    // (draft, 12 Dec 2026) The Moat's `%` is a lock's mud bed at low water, firm underfoot: never a bog.
+    if (this.tileLook === 'moat') return false;
     return this.tileAt(tx, ty) === '%' && !this.bridged.has(`${tx},${ty}`);
   }
 
@@ -640,6 +710,7 @@ export class Room {
     // (`blockedTiles`), and stepping stones in a paddy you can stand on only while the petals show them (`shownPaths`).
     if (this.blockedTiles?.has(`${tx},${ty}`)) return true;
     if (this.shownPaths?.has(`${tx},${ty}`)) return false;
+    if (this.deckTiles?.has(`${tx},${ty}`)) return false;
     return TILES[tile].solid && !this.bridged.has(`${tx},${ty}`) && !this.spans?.has(`${tx},${ty}`) && !this.ladderAt(tx, ty);
   }
 
@@ -677,6 +748,7 @@ export class Room {
   isStepping(prop) {
     // (draft, 24 Nov 2026) Or a dune step on the High Downs: a heap of ash piled two or three high (downs.js).
     if (prop.dune && prop.stepHeight > 0 && !prop.hidden) return true;
+    if (prop.deck && !prop.hidden) return true;
     return Boolean(prop.step && prop.rock && !prop.slide && !prop.hidden && !prop.sunk);
   }
 
@@ -745,11 +817,31 @@ export class Room {
     }
   }
 
+  // (draft, 12 Dec 2026) The finished picture is kept for the last few rooms, so walking back and forth between
+  // two rooms doesn't paint them again (Temple Woods' canopy pass takes over half a second). The key holds
+  // everything the picture depends on: the room, its tiles as they are now, and the props that throw light.
   renderBackground() {
+    const key = `${this.id}|${this.tiles.join('/')}|${this.lamplit ? 1 : 0}|${this.props
+      .filter((p) => p.save || PROP_LIGHTS[p.look]).map((p) => `${p.look}@${p.x},${p.y}`).join(';')}`;
+    const kept = BACKGROUND_CACHE.get(key);
+    if (kept) {
+      BACKGROUND_CACHE.delete(key);
+      BACKGROUND_CACHE.set(key, kept);
+      return kept;
+    }
+    const canvas = this.paintBackground();
+    BACKGROUND_CACHE.set(key, canvas);
+    while (BACKGROUND_CACHE.size > 10) BACKGROUND_CACHE.delete(BACKGROUND_CACHE.keys().next().value);
+    return canvas;
+  }
+
+  paintBackground() {
     const canvas = document.createElement('canvas');
     canvas.width = this.pixelWidth;
     canvas.height = this.pixelHeight;
-    const ctx = canvas.getContext('2d');
+    // (draft, 12 Dec 2026) Painted on the CPU: the blend passes read the whole picture back (getImageData), which
+    // off a GPU canvas cost a quarter second in a big room, and thousands of one-pixel fills are cheaper here too.
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
     for (let ty = 0; ty < this.height; ty++) {
       for (let tx = 0; tx < this.width; tx++) {
@@ -765,6 +857,10 @@ export class Room {
     paintBlossomExtras(ctx, this);
     // Chapter 6's rock given its height: shaded faces, broken lips, drifts, shadows (ch6Depth.js).
     ch6Depth(ctx, this);
+    // The Moat's and Whitewall's stone: quay faces, shadows on the water, worn streets, shaded walls (moatDepth.js).
+    moatDepth(ctx, this);
+    // The River Road: the trees' edges rounded, knolls as mounds, the pond's shore, contact shadows (riverRoadDepth.js).
+    riverRoadDepth(ctx, this);
     // Chapter 6's slag rivers: one flowing crust with ragged hot banks, not a grid of tiles (slagTiles.js).
     slagRiverPass(ctx, this);
     // The ghost ship's weathering: stains, moss, broken boards, shadow under the rail (ghostship only).

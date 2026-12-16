@@ -94,7 +94,7 @@ export const GLIMMER_GEODE = {
     // The prizes: the chest up a flight of blocks on the far side (past the
     // ridge), the purse up a flight in the near corner.
     { sprite: 'chest', x: 26, y: 5, text: 'geode_chest', gives: 'prism_canopy', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 2, y: 5, text: 'geode_purse', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 5, text: 'geode_purse', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The geode.
     { sprite: 'crystal_bloom', x: 8, y: 12, text: 'geode_bloom', animation: 'crystal_bloom', speed: 0.6 },
     { sprite: 'crystal_pink_l', x: 22, y: 6, text: 'geode_crystal' },

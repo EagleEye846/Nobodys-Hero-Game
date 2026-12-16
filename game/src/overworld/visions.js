@@ -13,6 +13,12 @@ import { HEARTH_VISIONS } from './hearthVisions.js';
 import { BASKET_VISIONS } from './basketVision.js';
 // (draft, 2 Dec 2026) Through the quiet bulb's clear pane at the kite (bulbVision.js).
 import { BULB_VISIONS } from './bulbVision.js';
+// (draft, 12 Dec 2026) The way down from the bell, under Ves's umbrella (petalVisions.js).
+import { PETAL_VISIONS } from './petalVisions.js';
+// (draft, 15 Dec 2026) The glide over the bay to the town from the sea meadows (bayVisions.js).
+import { BAY_VISIONS } from './bayVisions.js';
+// (draft, 12 Dec 2026) The dream in Petalford's inn, the night after the bell.
+import { INN_DREAM_VISIONS } from './innDream.js';
 
 // Visions: whole-screen pictures a cutscene can show in the dark, for dreams
 // (a scene step { do: 'vision', name: 'lantern' }; with no name, it goes).
@@ -480,6 +486,7 @@ function drawWell(ctx, t, mood, moodTime) {
 
 export const VISIONS = {
   lantern: drawLantern,
+  ...INN_DREAM_VISIONS,
   fall: drawFall,
   well: drawWell,
   // The fall into the Glimmering (shaftVision.js): moods 'drop' and 'rush'.
@@ -494,6 +501,10 @@ export const VISIONS = {
   ...BASKET_VISIONS,
   // Through the quiet bulb's clear pane (bulbVision.js): moods 'calm' and 'fog'. (draft)
   ...BULB_VISIONS,
+  // The way down from the bell to Petalford (petalVisions.js): moods 'lift', 'over', 'close', 'descent', 'cover'. (draft)
+  ...PETAL_VISIONS,
+  // The glide over the bay to the town (bayVisions.js): moods 'leap', 'skim', 'near', 'town', 'street', 'cover'. (draft)
+  ...BAY_VISIONS,
 };
 
 // Draws vision `vision` ({ name, mood, start, moodStart }) at time `now` (seconds).

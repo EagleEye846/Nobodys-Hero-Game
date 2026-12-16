@@ -144,3 +144,41 @@ Pim's hollow, by the warm rock.
 # (draft, 3 Dec 2026) The Quiet Bulb, high in the glass spire.
 [looking_glass]
 A bubble of glass high in the spire. The wind can't get in, and it's very quiet.
+
+[tea_house]
+The little tea house on the Petal Road, halfway down from the ash.
+
+[petalford]
+The town square by the prophecy stone, near the inn and the dojo.
+
+[the_mill]
+Mr Kip's mill, halfway up the Paddy Steps.
+
+[stilt_tea_house]
+Mrs Osier's tea house on its stilts over the river, between the two ferry crossings.
+
+[temple_steps]
+The foot of the temple steps, by the stall, below the old gate.
+
+[knocker_court]
+The moss outside the knocker court's south gateway, up the side stair.
+
+[pagoda_foot]
+The clearing in front of the old pagoda, by the apron.
+
+[moss_garden]
+The moss garden below the bell house ridge, in the corner by the gravel.
+
+[upper_gate]
+The last clearing on the ridge, below the upper gate.
+
+# (draft, 11 Dec 2026)
+[screen_courtyard]
+The temple courtyard at the top of the woods, across the gravel from the wish board.
+
+[roadside_tea]
+The tea stall on the River Road, where the carts are stuck in the mud and the ox is lying down.
+
+# (draft, 13 Dec 2026)
+[whitewall_gate]
+The gate square in Cherrywick, by the old stone trough with the cat asleep on it.

@@ -72,7 +72,7 @@ export const CITY_AQUEDUCT = {
     ...(R3B_PROPS.city_aqueduct ?? []),
     { sprite: 'gate_narrow', x: 15, y: 11, text: 'aqueduct_gate', opensWith: ['span'], openText: 'aqueduct_gate_open' },
     { sprite: 'lever', x: 18, y: 3, text: 'aqueduct_lever', lever: 'span' },
-    { sprite: 'gold_pouch', x: 12, y: 2, text: 'aqueduct_purse', gold: 240, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 12, y: 2, text: 'aqueduct_purse', gold: 190, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'sign', x: 4, y: 9, text: 'aqueduct_sign' },
     { sprite: 'street_lamp_dead', x: 9, y: 13, text: 'dead_lamp' },
     { sprite: 'street_lamp_dead', x: 20, y: 13, text: 'dead_lamp' },

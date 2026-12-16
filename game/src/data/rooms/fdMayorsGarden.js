@@ -54,7 +54,7 @@ export const FD_MAYORS_GARDEN = {
 
   props: [
     { sprite: 'fd_fountain', x: 13, y: 12, text: 'fountain' },
-    { sprite: 'gold_pouch', x: 12, y: 11, text: 'fountain_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 12, y: 11, text: 'fountain_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'fd_topiary', x: 2, y: 4, text: 'topiary' },
     { sprite: 'fd_topiary_b', x: 25, y: 4, text: 'topiary' },
     { sprite: 'fd_topiary', x: 2, y: 19, text: 'topiary' },

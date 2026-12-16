@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "1.0.1",
  "files": {
   "assets/audio/ash/rapids.ogg": {
    "size": 582497,
@@ -1320,6 +1320,26 @@
   "assets/audio/samples/gtrPower/53.ogg": {
    "size": 37419,
    "sha256": "c9541c86c8973a650cfc4ebc5780f67831e89ddf8d1861107a69050a5f20906f"
+  },
+  "assets/audio/samples/gulls/60.ogg": {
+   "size": 13688,
+   "sha256": "3b4fe06148dad3d27c86983489034c7e01cc92dff99b0e0a03b5ee67f863d023"
+  },
+  "assets/audio/samples/gulls/61.ogg": {
+   "size": 10581,
+   "sha256": "8cdef8cfd4371bdf0844b93c8f90825e2fb61fb3b6c80824b677343dcdbd7bde"
+  },
+  "assets/audio/samples/gulls/62.ogg": {
+   "size": 16891,
+   "sha256": "6fef38645ba90bb510026eb74644e2fbb3489a09d79e5e3994b3d5dc0c73dcce"
+  },
+  "assets/audio/samples/gulls/63.ogg": {
+   "size": 13098,
+   "sha256": "3881112e610435c647f9b0722023d5d6212f3c2e685e45627f6bccd6f7a7234d"
+  },
+  "assets/audio/samples/gulls/64.ogg": {
+   "size": 12217,
+   "sha256": "9b3d28cdbcba3e8e25d68b327b4de88e11d738fce3fc3463c691ff56215c478f"
   },
   "assets/audio/samples/harp/101.ogg": {
    "size": 32086,
@@ -3802,20 +3822,24 @@
    "sha256": "14d7c4f106bb76f05ceab62882076d786d09376f7bcb8057a2a4d53615294fc2"
   },
   "src/audio/finaleSounds.js": {
-   "size": 24759,
-   "sha256": "d2ffadc4ade94721a18c501fc5b52675ff087d8d38f99b037cedaadc547bd4bc"
+   "size": 26764,
+   "sha256": "287e1aec11dbbb4e9e3799ac439f001b34147784486883e84ae85254f1ea89ff"
   },
   "src/audio/instruments.js": {
    "size": 8321,
    "sha256": "5e8ffe990d3fb1ff4f2e309e36bfd28388d418c558ab4d64a43c38da4926c367"
+  },
+  "src/audio/kettleWhistle.js": {
+   "size": 1860,
+   "sha256": "4518c1420236c8ff2590a6cf371c578108b0afbfdb4c6366f4a3ef04608dbbed"
   },
   "src/audio/moveSounds.js": {
    "size": 2670,
    "sha256": "f3cc5c59b6c5109a1d645786b4f2ead814d198d00511d9e68aebe724e9cddec4"
   },
   "src/audio/music.js": {
-   "size": 231940,
-   "sha256": "0fbfd3408764e83a5ee0aace26beddb32b3e03e2ee6906ccdc40c2f0b79b9116"
+   "size": 232258,
+   "sha256": "db95a79752bd17539f8be07c3f42c20e162a64ee3ad9f0d221db6e09c8e6bcb8"
   },
   "src/audio/notation.js": {
    "size": 4886,
@@ -3830,8 +3854,8 @@
    "sha256": "0c88aee1fad3e6a54c16e9dc979e3f5344644e2a9fb3e9b424fa37a49f0b42f6"
   },
   "src/audio/sampleSets.js": {
-   "size": 11642,
-   "sha256": "5e9d60f198eb16e1c751c6feb8913604242caf8cd9a4a2876bc21fc5b219c3d7"
+   "size": 12001,
+   "sha256": "659ee1eea92c6a2c2551b421b6d21fea81243286c28217cee2be7dedd53b5142"
   },
   "src/audio/songBuilder.js": {
    "size": 3272,
@@ -3872,6 +3896,10 @@
   "src/battle/attacks/ashwater.js": {
    "size": 333,
    "sha256": "653e5efe931634c724479c9e7114aa7517ca349f03e0103bccc1539f1d44f5cf"
+  },
+  "src/battle/attacks/attackKinds.js": {
+   "size": 6737,
+   "sha256": "e27ffc5e240f226cb59c2c3f6f6c1624e05977ee29eeab16d135c2d8debd1c53"
   },
   "src/battle/attacks/barnacle_bat.js": {
    "size": 13042,
@@ -3928,6 +3956,10 @@
   "src/battle/attacks/captain_tarry.js": {
    "size": 79905,
    "sha256": "a68b7dbf4026106b822a713f7438fcb5b005f772c434799253a70c7c12286973"
+  },
+  "src/battle/attacks/castleWallsMonsters.js": {
+   "size": 15009,
+   "sha256": "8a30f2c4172660014976f731c26a337e1812d552777bb3348f3891f6ed0dabbf"
   },
   "src/battle/attacks/charcur.js": {
    "size": 10170,
@@ -4037,6 +4069,10 @@
    "size": 16981,
    "sha256": "40817b200483f47c0a57a908930bf10868c30ad62131cc737db424462e2820a0"
   },
+  "src/battle/attacks/festivalShake.js": {
+   "size": 72125,
+   "sha256": "dcf9185d3966e6bc555dd7974b67803cbf03c061cdf6440c955aef2db2d9fca9"
+  },
   "src/battle/attacks/fiddler.js": {
    "size": 12415,
    "sha256": "d7fd9d5cc5e30f61228fbe556cc472221434d1e04f9f21e9d25dc37a0ecf5558"
@@ -4056,6 +4092,10 @@
   "src/battle/attacks/furzepig.js": {
    "size": 9713,
    "sha256": "3521b2585816d63284bc54b7b3f6a6781e1d1262047db13504ea4e95a10a0fbf"
+  },
+  "src/battle/attacks/gate_twins.js": {
+   "size": 63614,
+   "sha256": "a8294049a3fb76c6cd5c68b7bcfc03c297bd05ffd91ef68f1b8b59890ad11694"
   },
   "src/battle/attacks/ghost_deckhand.js": {
    "size": 10752,
@@ -4080,6 +4120,14 @@
   "src/battle/attacks/gnawer.js": {
    "size": 17306,
    "sha256": "9edf48353705e6383ee739a6cdefdf32f26facf4902a6e4732bdb861f3794219"
+  },
+  "src/battle/attacks/grand_prize.js": {
+   "size": 67362,
+   "sha256": "2a06b75473277158d08353494eb954006be63ee905cbbd82782e55c602c8206a"
+  },
+  "src/battle/attacks/grandPrizeFinale.js": {
+   "size": 27161,
+   "sha256": "a2ad2ee83aff0fe10087a71064a90e0b5c10124dc9854b50f5cceae100d00e09"
   },
   "src/battle/attacks/great_bat.js": {
    "size": 24476,
@@ -4146,8 +4194,8 @@
    "sha256": "c2c6d888c20969fad58422376f2b5e41d6e04a020d6413304f4a4396f2ccefd8"
   },
   "src/battle/attacks/index.js": {
-   "size": 10201,
-   "sha256": "70531f514c02eb2dc7cb553a805ac42c5340204a6895b34b52a1e9cd67d15b14"
+   "size": 13031,
+   "sha256": "c87e96ddc0ad8185f70b1c74b43a907bf668e785ffc26ec996b1c62eee5003c7"
   },
   "src/battle/attacks/kelpie_foal.js": {
    "size": 10855,
@@ -4273,6 +4321,10 @@
    "size": 13902,
    "sha256": "ee5decd8230504dd084adf956feceabf902fdde3c0e04ed1aed1262b7eef1430"
   },
+  "src/battle/attacks/riverRoadMonsters.js": {
+   "size": 39881,
+   "sha256": "f59a81e916d2088bdfed18ee4b230be751924d62837a451f8d20352f7d960a33"
+  },
   "src/battle/attacks/rumbold.js": {
    "size": 49233,
    "sha256": "fe28584b8bcd77c1885fe2c64c6bd35eec1b6e2e03a64236a91469cfa2a89cb6"
@@ -4324,6 +4376,10 @@
   "src/battle/attacks/scorched.js": {
    "size": 47444,
    "sha256": "97287c9d6c476ce593b6973c359b2e03af32c8b79c81d051b35ff534c21303c9"
+  },
+  "src/battle/attacks/screen_tiger.js": {
+   "size": 94108,
+   "sha256": "7488dedd538e96af75d5cb64c5c0049fcd14ef600f30a0f7121d7548460049a7"
   },
   "src/battle/attacks/seed_sheep.js": {
    "size": 9940,
@@ -4405,9 +4461,13 @@
    "size": 15309,
    "sha256": "18caf4dc8a947f8a0c0a165998df3f6badf954eaea4a39e42cb784bf91733b7b"
   },
+  "src/battle/attacks/templeMonsters.js": {
+   "size": 48787,
+   "sha256": "8b077e5175f558b44eece4f5385b66818fa3eb37f75bb549fd57fe4c0a128e9c"
+  },
   "src/battle/attacks/the_hush.js": {
-   "size": 38031,
-   "sha256": "63efe4ee6d289c4db6c72d5075698aa5dafb8ab8603e5ef728100f120bdcb095"
+   "size": 38133,
+   "sha256": "1aebaade0711b6200196212e343f03d4d4075070a972b5db55b318c64dfa2dbd"
   },
   "src/battle/attacks/the_lum.js": {
    "size": 26167,
@@ -4432,6 +4492,10 @@
   "src/battle/attacks/usurperFinale.js": {
    "size": 48021,
    "sha256": "3403ee4061de44ffe208ebde4d99f8d0acc2e10f26b69c845fb0592e546f0829"
+  },
+  "src/battle/attacks/valleyKit.js": {
+   "size": 7365,
+   "sha256": "622423a24344c302aa8db28bed4ea0fe065697b791fdd011f199467ad7d52889"
   },
   "src/battle/attacks/warden.js": {
    "size": 95426,
@@ -4458,20 +4522,20 @@
    "sha256": "18f2abe537883f3f4d91795ff302ea29e7369cebfde61eda06aa105e6775a44a"
   },
   "src/battle/backdrops.js": {
-   "size": 93997,
-   "sha256": "a9ba1d9c70e7dd1eb667f22f5e83fade37d1417dcb0a315d9c9648eb3a51bb9c"
+   "size": 96286,
+   "sha256": "d035bebf36a8c74562dba54d331f0063443bfa30fd97357c0ea9c787ab5e4ffe"
   },
   "src/battle/battleFeel.js": {
    "size": 24635,
    "sha256": "314cf37893508a13bcc9d063b5fed504989cdbd5759b25a545da6e8427ec334a"
   },
   "src/battle/battleScene.js": {
-   "size": 273106,
-   "sha256": "40f601c169311650425b4439c06c47687fdb34fdf3853a5da6c3e01e111fc1a7"
+   "size": 291472,
+   "sha256": "108d0239f932f259e09a106f8b98c273a924992f8a10685e03edff103b80798f"
   },
   "src/battle/boxHelpers.js": {
-   "size": 885,
-   "sha256": "bf0d6e29d5e9b6c450ab94b56d4cf03fb5aa93786082449be230850cdcc4a2cd"
+   "size": 15863,
+   "sha256": "d225531ecb48013182530af4d8811c9389af87b874a68eb3590ef87c76fb768a"
   },
   "src/battle/brightBackdrops.js": {
    "size": 33165,
@@ -4529,9 +4593,17 @@
    "size": 19030,
    "sha256": "431a3dd9597282cd69fc32fe829534882ecc493ba5e488d384a25cd7295e0367"
   },
+  "src/battle/gateTwins.js": {
+   "size": 19005,
+   "sha256": "b90ede4dce6ce3085ed43302f510b4cc931494a0d1deba58f42849ab3c84019a"
+  },
   "src/battle/glassBackdrop.js": {
    "size": 17191,
    "sha256": "853e56d03451a28cb0770c8a9fee47b89e08e4311e5f9a540546b29705353f9a"
+  },
+  "src/battle/grandPrize.js": {
+   "size": 8284,
+   "sha256": "741862505a4f19f5b693d5201fd5499a8a6c9e02f656ea55284bcacf9b9241b1"
   },
   "src/battle/gulperStage.js": {
    "size": 6942,
@@ -4566,8 +4638,8 @@
    "sha256": "726edb8a0689a4e54371b72591fbd3c33587256e522b3027ea9266398d342a26"
   },
   "src/battle/partyMoves.js": {
-   "size": 63759,
-   "sha256": "64248d0970eaef2668e2c0d631e548fd4c3863577262656fba210d46d50f954d"
+   "size": 80943,
+   "sha256": "149e73eee845986a1f755a6eb0a507baec7b2c08aa3b8a0e7a9434f318d758ec"
   },
   "src/battle/patternTools.js": {
    "size": 3194,
@@ -4576,6 +4648,10 @@
   "src/battle/poolBackdrop.js": {
    "size": 6547,
    "sha256": "31509506cb4471d68af1c9a9268336a1f61487a7cdc0ed55df4ceeb60940f4d9"
+  },
+  "src/battle/prizeStage.js": {
+   "size": 10413,
+   "sha256": "7b49e58c3512190836cc4ddd4470fc585b7df5677386c6db3b9d1f6de8ed9610"
   },
   "src/battle/projectiles.js": {
    "size": 16349,
@@ -4589,41 +4665,57 @@
    "size": 1485,
    "sha256": "2c028a28ca43d16e5f513c658243f4993be6907b6c867a61673c834a1415df42"
   },
+  "src/battle/screenHallBackdrop.js": {
+   "size": 8314,
+   "sha256": "56ab0bba6aceaf2cabbe24c1023de536d1146d286795bd6d26c95abd39a01969"
+  },
+  "src/battle/screenTiger.js": {
+   "size": 9684,
+   "sha256": "a2a131931453a53eb058f28e7c246e0c1a212d1b5f6abb103147da3242207496"
+  },
   "src/battle/shellStage.js": {
    "size": 7769,
    "sha256": "b444e651c884d96e25e46e3a04afe119326904bdeb12e0f10cefe1cd72890755"
+  },
+  "src/battle/showBout.js": {
+   "size": 4303,
+   "sha256": "88097fab177323e0d0b6610159d89cf1731de7b58dc6def87113191b4c1027c2"
   },
   "src/battle/soul.js": {
    "size": 6733,
    "sha256": "38364486c2d1cb3289af64bc1f14779623dfc56eeae7234b4a2fbac2edc6a8e8"
   },
   "src/battle/soulAbilities.js": {
-   "size": 22902,
-   "sha256": "7cc0a6710d7d3bb26a6af3a00c100bff8d415933e076276006aad7092f187210"
+   "size": 22944,
+   "sha256": "920f8850c0cd16031a38fc3aec3da8195c10e02f324529b9ac9093384feb7161"
   },
   "src/battle/soulModes.js": {
    "size": 3696,
    "sha256": "7e610e205f5b56f3fd6e236667b759797f4bee2084812e489d8f2d2ca80355c7"
   },
   "src/battle/spellEffects.js": {
-   "size": 32272,
-   "sha256": "923b724eab3f89d750db5c5203b512fd62540f6efed487b0d0226841a285fd96"
+   "size": 33265,
+   "sha256": "db4e30d772b673d97c519f32337d71fb1306dd21594793c836a86589bc6f30fb"
+  },
+  "src/battle/spellEffects7.js": {
+   "size": 47568,
+   "sha256": "76d5d0f064c415f8651bb524806e25e0b80a39cc4b2a7466ae8e0129dda7d5d8"
   },
   "src/battle/spells7.js": {
-   "size": 827,
-   "sha256": "a16592159b74d472eac66754ed7b07e83f39964408cab468498b7ce36d8de812"
+   "size": 56508,
+   "sha256": "c5087ae81b9eb37188b31a0c2ebbd2af2a4ff72e3887d32ad5729b9e765e2dac"
   },
   "src/battle/stageBits.js": {
    "size": 13290,
    "sha256": "b4eea68b5211cd48894f3d34b02d3a28cc46c3076fbc9e09076c92634d17248e"
   },
   "src/battle/stageEffects.js": {
-   "size": 6382,
-   "sha256": "5a0f87131e3ec6de1b5e723a7803121b465ef80fa50a6a6bbaed566157861cf0"
+   "size": 7137,
+   "sha256": "a2132519d0051778b798d9fa58e47881e4d756fb4953809e5d1444c1ab8cae23"
   },
   "src/battle/steals.js": {
-   "size": 1711,
-   "sha256": "52dd136bef6b5f0f288ccb421654b6af6988daf78ef091ce166dc3099adef323"
+   "size": 2036,
+   "sha256": "0a470286d9bec2ec7d28d21cc2ed6d4c61348db8d5d9b66b9a75e5994169a449"
   },
   "src/battle/strikeBar.js": {
    "size": 9036,
@@ -4637,21 +4729,33 @@
    "size": 18127,
    "sha256": "7001d68cfefd983e9023649703130824ed358c7ba7b6c88a0aed0e7f45ac2e65"
   },
+  "src/battle/teamUpFx.js": {
+   "size": 101244,
+   "sha256": "23ef51f32613824dcbb6ba19ff5e3ccffbd73d1aa2882ffa58a8730d6cec863c"
+  },
   "src/battle/teamUps.js": {
-   "size": 1967,
-   "sha256": "c294479b1524c39ed8416ec2355c1b727d197cbbf3f5c95d724a7a394e43420a"
+   "size": 64624,
+   "sha256": "ec568347a233da205cf3b8eea12b3de2906cb715aeb3e70d241dc663860db692"
   },
   "src/battle/theatreBackdrop.js": {
    "size": 10713,
    "sha256": "2da564bf7bc437c1675e9921200a82434e70e084cd7550ab3d0b436e49ffeabd"
+  },
+  "src/battle/tigerStage.js": {
+   "size": 14957,
+   "sha256": "d5efc1587c6ea4ee73d9f77a7fa083c54fc7863daef954c60ff1968a8a083d02"
   },
   "src/battle/tortoiseStage.js": {
    "size": 9635,
    "sha256": "30388ec65963bfdd318b4a8c81c36514f6c6b564b284a5fda0bdf1cb4175f3f1"
   },
   "src/battle/tricks.js": {
-   "size": 878,
-   "sha256": "295e5428825b9f64982567e2ad14d39ce0d37225ffe0627dafc38c25b3d0cd24"
+   "size": 29241,
+   "sha256": "08258bc27c50b2e4030043b7c85f0f1270663163e3a9c590e58cfef618575f2c"
+  },
+  "src/battle/twinsStage.js": {
+   "size": 8379,
+   "sha256": "abe2f7101cc205d80921f0e0c6b23d152f09a66e415f3c1dff93877388f8d538"
   },
   "src/battle/usurperStage.js": {
    "size": 12138,
@@ -4661,9 +4765,17 @@
    "size": 8993,
    "sha256": "97027c8c66f2672a07a8f3712149b61de86cc837d2e63d83dc38a598338e6abb"
   },
+  "src/battle/weaponLook.js": {
+   "size": 10507,
+   "sha256": "9babcba0d21b13b138dca7d7478e83da7ac331718f00bfb7369c58703e584e82"
+  },
+  "src/battle/weaponMoves.js": {
+   "size": 73548,
+   "sha256": "774891eb35e64df8a88e44b85faea3a798ccc0c4ed17af26c0a18c80073fee4b"
+  },
   "src/battle/weather.js": {
-   "size": 705,
-   "sha256": "927836a108db96b834c506142631b0f773bf3da5ed57c2180673b314763e618b"
+   "size": 11370,
+   "sha256": "4da15e5da894a1fabb05ebee37a736fa0ab56b85e5d38b06961445c1f4cd69b4"
   },
   "src/battle/wyrmArt.js": {
    "size": 3325,
@@ -4682,8 +4794,8 @@
    "sha256": "42e06f58807a5fc00b3bd81c305f1d061fc546899ff690bc65383e6f36794524"
   },
   "src/characters/equipment.js": {
-   "size": 6810,
-   "sha256": "bdd11347a6ea0463fefd92c527604c27027ac744c9bf78ed4d7be7ae03d075cc"
+   "size": 8417,
+   "sha256": "fd2e53827441af8d094240d05220b672a9d0bc65499d7d35f1168da0a7ba5707"
   },
   "src/characters/hero.js": {
    "size": 4546,
@@ -4694,12 +4806,12 @@
    "sha256": "8d6c8fc6289f0d11c1a8aedfa7ba0ef4f8d7d3e3c84020a9ca601216883132a2"
   },
   "src/characters/learnable7Bramble.js": {
-   "size": 414,
-   "sha256": "3bb16b7a0a99d6eb9007c225accf82f008133b45813dbc3b5f0cab1fc55495b0"
+   "size": 5296,
+   "sha256": "671bc26ba7ac02ca3d03aef9058e90c5a3310dec3b1dc0ba41cb3e00d3818f4a"
   },
   "src/characters/learnable7Ves.js": {
-   "size": 509,
-   "sha256": "49d659ce6e4054d8fc285048c8564bf5a93b31897b0625dda62bcae52ba3ab52"
+   "size": 6512,
+   "sha256": "8661297e8346347ae5a14058411e0834be7134565cf97f7bd7e4c92ae53259b2"
   },
   "src/characters/notches.js": {
    "size": 11297,
@@ -4710,8 +4822,8 @@
    "sha256": "62514e58c4ea5758da172a78692bfa31cf987805f548f07d82b4b80aeae88bf1"
   },
   "src/characters/progress.js": {
-   "size": 9326,
-   "sha256": "648d43f594e2c1c50cd8ec6550fb1deddbf7fbc89c87c998a18b0fc036c0d057"
+   "size": 10662,
+   "sha256": "8f7ca254145e918e69de1f498ae75fe2a5bc3ed9ce40c8c0b65f6955e6de79d0"
   },
   "src/config.js": {
    "size": 434,
@@ -4721,17 +4833,29 @@
    "size": 5116,
    "sha256": "e80d2ea6449f57de833e9f044a668a01d32f7370ea6b473917272f3f54eee403"
   },
+  "src/data/achievementKinds.js": {
+   "size": 3596,
+   "sha256": "1d9944f62088db7e6d21d9629d8ea91e9c2b5bb0f708a80035a3d3e736ad3986"
+  },
+  "src/data/achievements.js": {
+   "size": 15846,
+   "sha256": "cae48a41f82d2b78ca1aa3a377e85ccb2127d9c06103b7bb0f5d6f20ea86c152"
+  },
   "src/data/areaMap.js": {
    "size": 15953,
    "sha256": "041692b74ea502e0626e2852482e9582c40e9a5c04cca1eee73ac05055dcf09e"
   },
   "src/data/areas.js": {
-   "size": 8702,
-   "sha256": "6f3f49ed9333f50bf4c6f9d04d8d587dafc0a579e2dd6384b10432252be3096a"
+   "size": 10877,
+   "sha256": "795081a9ceed0c44bc7ef491b0801a91157cf2d503b2d3401b1e206fd3081899"
   },
   "src/data/armor.js": {
-   "size": 21453,
-   "sha256": "1b86eadd169d9e0bd779e9ee4107a6adb215788d4befc1f302c9406bf99162e5"
+   "size": 25372,
+   "sha256": "59daf98073676a36ccf8d73e24b98dbbcc252de76ca08007d048b27fc0a4a156"
+  },
+  "src/data/art/_tigerConcepts.js": {
+   "size": 17127,
+   "sha256": "7b8060ef4f96b2f7aa0994b99fc3f7db4055ff02c9e4b785cce9c30a8b1a7c35"
   },
   "src/data/art/animKit.js": {
    "size": 2023,
@@ -4765,6 +4889,10 @@
    "size": 26072,
    "sha256": "c611a929cb48631758275fdad4f04823e8f05ac8a6bb04a158db30b4fe5cf5da"
   },
+  "src/data/art/battleWeapons.js": {
+   "size": 9734,
+   "sha256": "dfd55777f92499925907cc9d14d1ec74b8e9be5f9e620d542bbfd9d210253f5e"
+  },
   "src/data/art/beams.js": {
    "size": 6104,
    "sha256": "10ecd915d75516312e9e1bee88071bf70fd21265296f5009503c3f42b35104d5"
@@ -4789,6 +4917,10 @@
    "size": 19064,
    "sha256": "d67df61c0bb5eb5b4154e1977c2555dc1c4bbacc8de771fb64ef671006b0431d"
   },
+  "src/data/art/benchSit.js": {
+   "size": 4267,
+   "sha256": "35d5cdef96b32cc18b19655d62e0f6551b8d100cb042ef8d5c219f3e5d03f1d6"
+  },
   "src/data/art/blind_crab.js": {
    "size": 9791,
    "sha256": "2cdbebaec93502e0f4f359961df04b60774fc1f503708319a15ba178f18f3660"
@@ -4802,8 +4934,8 @@
    "sha256": "85ddaf8329e89b4e09c438879fd778595e6b7bb56939b57bf3fba62f22525b80"
   },
   "src/data/art/bramble.js": {
-   "size": 35541,
-   "sha256": "c6acb07f34e070acf230ddb0a032228269f9833a7026026f72ea2d99523486c8"
+   "size": 36931,
+   "sha256": "6c7ca0f17fd68cf45203c5adacfbaf4e32500526fb99564b498ceb6cb49f2db3"
   },
   "src/data/art/brickbat.js": {
    "size": 6880,
@@ -4849,6 +4981,14 @@
    "size": 11257,
    "sha256": "e0f47cda5612c6dffdbb8208b51a2d01897ed7640e5423bff094fb630581684a"
   },
+  "src/data/art/castleWallsFolk.js": {
+   "size": 6751,
+   "sha256": "1aebe8de712284d555340c906a4271b893576bb558f09e8649cd55b5a18c19fe"
+  },
+  "src/data/art/castleWallsProps.js": {
+   "size": 38529,
+   "sha256": "a7fadd0348459776143fa09cbd699828715bf225c0ae4987571e245403cacc3f"
+  },
   "src/data/art/caveLife.js": {
    "size": 23539,
    "sha256": "4dbc8e70df53346121610695d84c1e006205a5b13507f7c8bdd2004d8d1c9f5a"
@@ -4881,21 +5021,101 @@
    "size": 15664,
    "sha256": "7a4b780250b572fca3eba08ce77025217a43f847499dad3dc2c7c58843eabf31"
   },
+  "src/data/art/ch7BossKit.js": {
+   "size": 9881,
+   "sha256": "86a2eb89b9b17cc53600d3b373b618466f54c60ae7da3546d54407ca56d4e555"
+  },
   "src/data/art/ch7Faces.js": {
-   "size": 32395,
-   "sha256": "bd2f4a29863e2276be3726e4bbf8586eb650575ab44d4969b0abfeb2bd555cc3"
+   "size": 49959,
+   "sha256": "d618d093d5d05877231173f87e75d945ed7c98a06a0baf627b25243c11c36cb7"
+  },
+  "src/data/art/ch7Folk.js": {
+   "size": 156465,
+   "sha256": "980becc3a2d6ec1ec5feb2b743b25703ca627ddeef2c4ae73263b1eb086ea7ee"
+  },
+  "src/data/art/ch7GateTwins.js": {
+   "size": 19566,
+   "sha256": "c6bf56e4c44a22d3d97b4dd637a003f4c805d3ba772d15b003f0e6e44f9ecb90"
   },
   "src/data/art/ch7Kit.js": {
    "size": 2686,
    "sha256": "bd614574f9277221e73c7f74af6068dfda6a29e085839d9a1304785c4c4c2bfb"
   },
+  "src/data/art/ch7MoatFolk.js": {
+   "size": 53736,
+   "sha256": "dc7f50660ea6c83e214b40114596482cfb42b54d52dc8d6adf77117d80d535e0"
+  },
+  "src/data/art/ch7MoatHeron.js": {
+   "size": 9537,
+   "sha256": "a1ec033f24d041b909e1a537d3156e522385358e21a501d96f87dd4417ee1c3e"
+  },
+  "src/data/art/ch7MoatMonsters.js": {
+   "size": 26236,
+   "sha256": "0cda14c82c7916ca01d5dd1765092d72c6b0e523340bbbedc9749f038d04ea5a"
+  },
+  "src/data/art/ch7ScreenTiger.js": {
+   "size": 73588,
+   "sha256": "f4f37d10112dfa949c7b9a459586a9bb3eb84f48b07bdd68dbff62c88b00f78f"
+  },
+  "src/data/art/ch7TownMonsters.js": {
+   "size": 42155,
+   "sha256": "26f4792e5d8ca886923edfb3dd7f57f6188d0a5b93c93b71fad7beb09aceb6cd"
+  },
   "src/data/art/ch7ValleyMonsters.js": {
-   "size": 24425,
-   "sha256": "861c610fe4f4cacebd723b9562604ee2db2ea4bf35ad275e3cbe67ae8bd7fcf6"
+   "size": 21416,
+   "sha256": "8b720a22230d9c621eee274f96ea4c67df947d2cfa472ac5f6801edd2c745d13"
+  },
+  "src/data/art/ch7Variants.js": {
+   "size": 4529,
+   "sha256": "85662a27111ce0a290fb1ca99f46347d8a16f1617103e4b1993890a3e28192c2"
+  },
+  "src/data/art/ch7WallsMonsters.js": {
+   "size": 3143,
+   "sha256": "c19969597f3c16fb8baebea2126dc325a63827f96f0240cce7b2e0d4cfb3e692"
   },
   "src/data/art/charcur.js": {
    "size": 5968,
    "sha256": "a517c0288c326da3a513f79edb715bd3710a4eaf4e3c73df22bfe632aca0e92e"
+  },
+  "src/data/art/cherrywickConcept.js": {
+   "size": 57442,
+   "sha256": "7a4a4118faab7c5cdb1969bcbbcae7a9de21d2a8cfbbbc52ab5d10cdeaef3bd4"
+  },
+  "src/data/art/cherrywickProps.js": {
+   "size": 63428,
+   "sha256": "dce33e09e2f6429a9da026cbf7dcf51f09d53a7601722f961d628857f432ddab"
+  },
+  "src/data/art/cherrywickPropsA.js": {
+   "size": 38814,
+   "sha256": "c17e09d43b067f9fce63252cb599f7f130866d14b27f9a9c026341647ec248d0"
+  },
+  "src/data/art/cherrywickPropsB.js": {
+   "size": 51627,
+   "sha256": "7492a151125bf367acf66ab52c2c66dbbfe6256dbccb2dc78dd4aa93d920a464"
+  },
+  "src/data/art/cherrywickPropsC.js": {
+   "size": 75317,
+   "sha256": "266126f7dd6a4e3526d793418605790d76190c9d972a5666665b2b44caa77e16"
+  },
+  "src/data/art/cherrywickPropsD.js": {
+   "size": 74202,
+   "sha256": "decf12adffba7fb82a192695167051fb798bd44e18895f036ea835fda2ba5f65"
+  },
+  "src/data/art/cherrywickPropsE.js": {
+   "size": 54346,
+   "sha256": "2eff0c1c314a09baf5e2b1645b971c012819e5f3bddedf6901078ab4aab92667"
+  },
+  "src/data/art/cherrywickPropsF.js": {
+   "size": 60401,
+   "sha256": "e13199660634429beae1ad5428117bb7215931356eddf037f5eded000ee2a619"
+  },
+  "src/data/art/cherrywickPropsG.js": {
+   "size": 60697,
+   "sha256": "c58bcb62f5109e5d73fae5dfde20dd07a11ea2f97ef09c9e1a6b6c33b8a940f6"
+  },
+  "src/data/art/cherrywickPropsH.js": {
+   "size": 60042,
+   "sha256": "3d04112783fbb4a064874e5348f2f4992c85fcad7dd8d99b8dbe00f1db5b6f39"
   },
   "src/data/art/chough.js": {
    "size": 951,
@@ -5033,6 +5253,34 @@
    "size": 11073,
    "sha256": "e6f9b1bc939389843a9f8da3b789fa4b15fe92a04763a7ae5f55be43801885d1"
   },
+  "src/data/art/festivalFolk.js": {
+   "size": 16888,
+   "sha256": "d9afd48e553dd85a848a19cc6581cc9b7ef02ea66b80216cfe0ec933c7248b6b"
+  },
+  "src/data/art/festivalMasks.js": {
+   "size": 3031,
+   "sha256": "f56748bcc5a3e345d178ae353fdc9905781e5cbb2da0b0653fd92e79893b1781"
+  },
+  "src/data/art/festivalProps.js": {
+   "size": 21800,
+   "sha256": "ec0cfa52d089a1c3f5c316a2636c2599d487bc8f4543855e0ec1a4c7664adc52"
+  },
+  "src/data/art/festivalPropsC.js": {
+   "size": 22082,
+   "sha256": "41fcfb069d0a46a21a1584f549e17f51717df72a3ce0fb06b51fdd7f7d99736b"
+  },
+  "src/data/art/festivalPropsD.js": {
+   "size": 35474,
+   "sha256": "603eba0bcd15fd9ae257919b954d4cc79a7b94f5e217cdf04347e6735cd11942"
+  },
+  "src/data/art/festivalPropsF.js": {
+   "size": 25912,
+   "sha256": "e13aafec1cc9545559e8504ad035e170930ac1ec82bd453249e37646c181c1fc"
+  },
+  "src/data/art/festivalPropsI.js": {
+   "size": 17990,
+   "sha256": "539f5fd231d0e211424a9445a24032dd609426c6d66540813f3c10cd0a299cb7"
+  },
   "src/data/art/fiddler.js": {
    "size": 44669,
    "sha256": "b24fcf023fbb04cd9093a3b80f85f0fa5351b55a35560c7440745494f34abc8d"
@@ -5104,6 +5352,10 @@
   "src/data/art/gnawer.js": {
    "size": 69100,
    "sha256": "176c4cd149c69b5f445ccc2417a5d302e8f2318185686b14a999ae2c09031574"
+  },
+  "src/data/art/graftCrest.js": {
+   "size": 4516,
+   "sha256": "d19e75e68a030319fb5e3ebfcd3f75f07de48a8ed9a93f3cf60246f6ee6aef88"
   },
   "src/data/art/greatBat.js": {
    "size": 3101,
@@ -5194,8 +5446,8 @@
    "sha256": "377649b5ca865bf53ba2d55ca2681f0df5355f32279ce5e3bf9ab13b2c39b43c"
   },
   "src/data/art/icons.js": {
-   "size": 2152,
-   "sha256": "d3cffc0176f00989166ae52e804e49f1961e838f62d5509a6aef5bb29a3735d0"
+   "size": 2888,
+   "sha256": "dccf7d8505f5a2c7bb1912fa6e1a2e5a87048c5c2aba884c348205e518a55338"
   },
   "src/data/art/interiorProps.js": {
    "size": 29652,
@@ -5289,9 +5541,17 @@
    "size": 6156,
    "sha256": "5cd11e5cba01aaf0738d1df11cebb214173af84ab46bb20284714eea35db8d0b"
   },
+  "src/data/art/moatProps.js": {
+   "size": 118812,
+   "sha256": "613708c48b8074acea090bbc827ef80922c0aeabe53833e0c187951d44a219d4"
+  },
   "src/data/art/moonjelly.js": {
    "size": 8230,
    "sha256": "26bf1c42546f43b8739a7811571061c94b36c6d8b96eb757a029b2f81f1dc345"
+  },
+  "src/data/art/moreFaces.js": {
+   "size": 24682,
+   "sha256": "f5a047f53286f2f4570bc781c176affe43da230be255572a348b3787bd8ec775"
   },
   "src/data/art/moth.js": {
    "size": 676,
@@ -5318,8 +5578,8 @@
    "sha256": "3530ed4c5ccaf06fbfb10242789fabd6e2041f9efe50a41764cf12a697341471"
   },
   "src/data/art/paddyProps.js": {
-   "size": 52252,
-   "sha256": "4e15fcafd882b8db3520f18bd86589481e8f0e1c9188aa83286efef697567913"
+   "size": 54076,
+   "sha256": "d71c3d971663e77743d9b562ac9ffde7cba7d7d7c160769c1e347e3565746349"
   },
   "src/data/art/partyBattle.js": {
    "size": 4834,
@@ -5337,9 +5597,13 @@
    "size": 29814,
    "sha256": "7f72488223909ebb50e3d2b82a78c7a4372edc34d92efb3f41d024b3d20f3232"
   },
+  "src/data/art/petalfordInside.js": {
+   "size": 42881,
+   "sha256": "007fec3e1ed96e9c310ff156978aa6d375dfbad6b6d42d7c658acee7cc75c120"
+  },
   "src/data/art/petalRoadProps.js": {
-   "size": 13681,
-   "sha256": "10d357bf019dd10cfd998178474a75c1284b6f9771e67c317ddd768877148ea1"
+   "size": 19205,
+   "sha256": "ba02addaacaab1279edc6d9315d8e40748eaeeaedd494957d1adc7d065d70174"
   },
   "src/data/art/pinwheel.js": {
    "size": 7444,
@@ -5358,16 +5622,16 @@
    "sha256": "d91438936def04ea76c957503e90fce504b6f3dc31fb01de2475a0cd73bfd199"
   },
   "src/data/art/portraits.js": {
-   "size": 35800,
-   "sha256": "9ae32d9d959832739ef50a3b2d2ed12d6037bade9983097cba1f5a73559cfd0a"
+   "size": 37558,
+   "sha256": "d1a134b7f5e4adde5a034907cf2dd9e3335ed5d3cc55a7184a210bbe7f844667"
   },
   "src/data/art/prismoth.js": {
    "size": 41364,
    "sha256": "ee5e08285187c73435d1cdd06d6410424ba2e880edd0d2e8da0114872808aab0"
   },
   "src/data/art/props.js": {
-   "size": 117807,
-   "sha256": "9d4e73d7f95b3f3646fb4115165ea7eea14225fbb4f3173052573fb5e9181c59"
+   "size": 127127,
+   "sha256": "ca34924f4c275b6d04de0ee6caa5e06cfe22e49c392827698d3928d183d52532"
   },
   "src/data/art/pudding.js": {
    "size": 21676,
@@ -5402,8 +5666,8 @@
    "sha256": "d84d8a164429d736e7d59b7a632818057029001e10042052404d0c808a3d70d9"
   },
   "src/data/art/r3pLife.js": {
-   "size": 72040,
-   "sha256": "f24291e30da56cb96ca83d5935a79f6b9f7d60322008368d559e77e5369262b0"
+   "size": 73118,
+   "sha256": "044f6e4c9053e4502ccd839aa22d442b9b7f0e51dc1806527eb74ee05de1831f"
   },
   "src/data/art/ration_rat.js": {
    "size": 11543,
@@ -5424,6 +5688,14 @@
   "src/data/art/ringer.js": {
    "size": 2006,
    "sha256": "11b5fe36946d3672673df76d4ccf18475cf309854307f44b01ac25ff3979ce1c"
+  },
+  "src/data/art/riverFerryProps.js": {
+   "size": 9035,
+   "sha256": "343ea6b0df3a6c7596076591d60f55bb8248b6f69ca5e72415d164bbceb0688f"
+  },
+  "src/data/art/riverProps.js": {
+   "size": 41628,
+   "sha256": "dee3bbc358f3053a95ae09e95353be587ab6e174275117d4ae9d2214f7910d1e"
   },
   "src/data/art/ruinsLife.js": {
    "size": 32732,
@@ -5460,6 +5732,14 @@
   "src/data/art/sapling.js": {
    "size": 1930,
    "sha256": "4544752493eefcafc9a29a61ca755c2a75ecd2afde1de6edd40148e3811c5757"
+  },
+  "src/data/art/screenHallProps.js": {
+   "size": 67502,
+   "sha256": "281fbbb9dfba1171979cdeb7e99111bff1e3461d39a41f129e49831bec8a642c"
+  },
+  "src/data/art/screenTigerWorker.js": {
+   "size": 822,
+   "sha256": "65d289bb014217caee09dfb17da0fea408dd4eb157f6438bd323b514940396d0"
   },
   "src/data/art/seaStair.js": {
    "size": 17589,
@@ -5597,6 +5877,10 @@
    "size": 9510,
    "sha256": "cde0f80a4c9186a7ac18894fe56f176c234688db2e874216dcf781fa7ab373df"
   },
+  "src/data/art/templeWoodsProps.js": {
+   "size": 140581,
+   "sha256": "134b1b38c938f0f4064c8e94f1d179040a65647bbe17d39261fd8c9300a582ad"
+  },
   "src/data/art/the_lum.js": {
    "size": 10846,
    "sha256": "7706320a6e15f5c7a04187dba64e088b440fc1b32ddef9496d4546c7d29f05ec"
@@ -5649,6 +5933,10 @@
    "size": 8204,
    "sha256": "8c78f143bf996b93f9ac66d980067d19dea104a1509a49d02a8f207c0014ea6c"
   },
+  "src/data/art/whitewallProps.js": {
+   "size": 96111,
+   "sha256": "2fceffc816a79128267fc2d9112963f3701c30239360b5eb53b25d1812f7436f"
+  },
   "src/data/art/wisp.js": {
    "size": 4476,
    "sha256": "15e3eaedabc203de8bde1e2882c0086d5b493931b6e601d119ce6e4aff9fbacf"
@@ -5666,8 +5954,8 @@
    "sha256": "8ecdc540aa24ae21296bebf8dc201fc1de9baf97df1828b80fed9df9f39f1a0d"
   },
   "src/data/artManifest.js": {
-   "size": 17219,
-   "sha256": "52e8b3b820899aa9244151a12602d248f4e380465e45bf0b33506ee0f126c284"
+   "size": 21065,
+   "sha256": "6587a2b55034b599d8ca76eb52c203879e9f6d929414724e67e677193ea7b888"
   },
   "src/data/ashwaterTouches.js": {
    "size": 2508,
@@ -5688,6 +5976,10 @@
   "src/data/collections.js": {
    "size": 10821,
    "sha256": "e578ab9c96a4f01ba2a48fac339b8ea5c8dea5effd1dda0c2c4d2150dbb69cde"
+  },
+  "src/data/contestSongs.js": {
+   "size": 849,
+   "sha256": "c1c918382a6dfd62573479e5a52da39a8978f91cdb1e616d06d614de8eee86b7"
   },
   "src/data/diggingsDressing.js": {
    "size": 2742,
@@ -5817,6 +6109,10 @@
    "size": 2168,
    "sha256": "648a8ef6e285ab80f01e5e49c540ce5b13ed8a5ce2d80bfda7498d6775d3fa19"
   },
+  "src/data/enemies/dud_shell.js": {
+   "size": 2012,
+   "sha256": "9d8b430448572c419b93782a7c39bb1f2657e87d150223a89c855e0ad48542d5"
+  },
   "src/data/enemies/dummy.js": {
    "size": 2128,
    "sha256": "e16b67130a2ae4dd8f778059cc4005036d4878755108105bcd572cbddbce179b"
@@ -5889,6 +6185,10 @@
    "size": 4544,
    "sha256": "3279d1c54f21dbcd69fd920d18a9ab45ee86c6e7e9553ac1206f58d96c26e169"
   },
+  "src/data/enemies/grin_mask.js": {
+   "size": 2175,
+   "sha256": "a842544f7b133846609461380203a8775acc7f6943be2f400e26dab9c73e5c66"
+  },
   "src/data/enemies/grist.js": {
    "size": 1692,
    "sha256": "28aeaa920db5fa3b6b9bb1c8d46a3a8402ec2cd98f7561e215a48a128b6f7da3"
@@ -5934,8 +6234,8 @@
    "sha256": "bfc54a12ff15c5cd5facc85c4e18d237267718fc057f0e42980a482e66ea783c"
   },
   "src/data/enemies/index.js": {
-   "size": 9298,
-   "sha256": "e1aa692fa09460ab6c3bb336807ad66b7c57a69390ba896cba739ed2c987d49c"
+   "size": 9614,
+   "sha256": "8b3723d7b362a6387e0de0abe1de17275f57722355d83e212478a91d9cf073ba"
   },
   "src/data/enemies/kelpie_foal.js": {
    "size": 2811,
@@ -6049,6 +6349,10 @@
    "size": 2441,
    "sha256": "9479f7f08b34e677673dc4c8c277ab11cd8ac0f3fef8813b463569a5dbf97ba1"
   },
+  "src/data/enemies/rimed_ridge_tile.js": {
+   "size": 2095,
+   "sha256": "bc0e389a77c4ae966d9c277adad48ffc30013ac6ca1823c30a03fa7b44bd0c75"
+  },
   "src/data/enemies/rimewing.js": {
    "size": 1859,
    "sha256": "2afc6ebb327f3c2c5fd6ec6eaf6a0c99d725f2d012b78e794786ffc6cd644f80"
@@ -6145,6 +6449,10 @@
    "size": 2777,
    "sha256": "61287a2c0b5f7fae7b5885d66ea8d6d2224523526599f6037602f9831e91fa8e"
   },
+  "src/data/enemies/spinning_top.js": {
+   "size": 2053,
+   "sha256": "60efba91feaf602a4b8adc674b4a3429c5f059f703c488f9fdc89cacee0d4bd0"
+  },
   "src/data/enemies/step.js": {
    "size": 2018,
    "sha256": "a029ad6bc599b37e9bc5df6200237e4bdcf1458f43e6435283cc10c74e62910d"
@@ -6217,6 +6525,10 @@
    "size": 5372,
    "sha256": "2d36fb0da1d8866a59f08802d0aaf781fd0d6cd26314c6f980a0b4f4167c5d3c"
   },
+  "src/data/festivalNight.js": {
+   "size": 1885,
+   "sha256": "d163425620fd28a2564d5418cb103f31f4177c8cf96d4265f5456cd41131b6da"
+  },
   "src/data/floodStages.js": {
    "size": 3347,
    "sha256": "06dc1fe01042c29400c1c29978b872875990e3354017bb1c57789a7ba4ce3ef5"
@@ -6226,8 +6538,8 @@
    "sha256": "9cb6424eaeb875a8b376993eaf10e810cd16e6c2f985d56c44a191da17e65ad7"
   },
   "src/data/gear.js": {
-   "size": 23066,
-   "sha256": "44e339fb91bfe000c523f3e6dd51833d0b592f1ecfaa8794b3799e4e0e3b3d87"
+   "size": 27622,
+   "sha256": "f96e290224bc87d4b3dfc58888e79c03d80f90cdccd36dfde9faf631e8b67a6b"
   },
   "src/data/healLadder.js": {
    "size": 2039,
@@ -6246,12 +6558,12 @@
    "sha256": "04c52d10bda74969fd6d637585e2eaf34eb3c4a4775903e32d401dccda39681b"
   },
   "src/data/items.js": {
-   "size": 29519,
-   "sha256": "e3158ce013bac2cbd54d8291c12faeff2d76079ebca04bc9b845572411c70d01"
+   "size": 44922,
+   "sha256": "b25f1e46e067be5f7e401a4b71f9389ad6a5f90c8a84724b6536f61e74238563"
   },
   "src/data/journal.js": {
-   "size": 9008,
-   "sha256": "3a69760b021bf6405d5c04e4b2efb8f070a5e8509713c3e80a89d0a7e2483dde"
+   "size": 10121,
+   "sha256": "23210f888c5bd2e572de13b4fddf72f0110dc266eea2f26100f35a0f143501a4"
   },
   "src/data/lanesTouches.js": {
    "size": 4952,
@@ -6377,6 +6689,18 @@
    "size": 7473,
    "sha256": "9703ee11404712fe1a9e8556d7c195006a1744823d7815f0b1af74f4e82494c4"
   },
+  "src/data/music/castleWallsBattleTheme.js": {
+   "size": 11600,
+   "sha256": "6467c9aad79093a569c24a8741122565305395d219585706f8c336f84b2e5cd9"
+  },
+  "src/data/music/castleWallsGardenTheme.js": {
+   "size": 1908,
+   "sha256": "4023cdfa3b5d4b07b0f766531fe3fc9450f225db6e27b8575dbd30ab731acd6e"
+  },
+  "src/data/music/castleWallsTheme.js": {
+   "size": 11597,
+   "sha256": "22241295f64fb4fdc03731862a6e79808cd65957b14292d21764c0f08b51809f"
+  },
   "src/data/music/caveBattleTheme.js": {
    "size": 11487,
    "sha256": "a6dfc8be5697eff9ad161e074ac41dca0f1369952ee97d23f1ac7a7d3e4a9430"
@@ -6385,9 +6709,17 @@
    "size": 2193,
    "sha256": "6ea07c58365f163a226977007f8e1816fbdc2cb982956816114b892c98b2f0b3"
   },
+  "src/data/music/cellarsBattleTheme.js": {
+   "size": 13422,
+   "sha256": "2beeeb02e1c63c835020cad24009efd6b9966cf4f8d3847d982ed08512f210c9"
+  },
   "src/data/music/chapelTheme.js": {
    "size": 14314,
    "sha256": "118b461785d2cc32a64ea54d6fc0b567d8d2e4910af7a768595386faeab4e25c"
+  },
+  "src/data/music/cherrywickTheme.js": {
+   "size": 18581,
+   "sha256": "946a78265a1ceb009d033ad7e32f3a49014be69512e9cecce0082636bcfeab7f"
   },
   "src/data/music/cinderfordTheme.js": {
    "size": 12399,
@@ -6400,6 +6732,14 @@
   "src/data/music/cliffCaveBattleTheme.js": {
    "size": 12945,
    "sha256": "3ea38a55f64957f80c6e7f17673f3114d0b2af45de0b34112d7c56e3cd86b955"
+  },
+  "src/data/music/comingUpAgainTheme.js": {
+   "size": 16861,
+   "sha256": "bdcc275198e79f7bff7f217658d60a0b0356e4d63ec98927032864329d2089e1"
+  },
+  "src/data/music/contestTheme.js": {
+   "size": 10472,
+   "sha256": "b5f405d2713dce0ef06ca2516194fa26718e6b7bff93b117d7c938bf6305b2ea"
   },
   "src/data/music/corrieBattleTheme.js": {
    "size": 29768,
@@ -6481,9 +6821,21 @@
    "size": 15619,
    "sha256": "0c3432a1c064b28c22a9dfeae50e24c808a1cf45be804a5925cf29dc2481f78e"
   },
+  "src/data/music/festivalBattleTheme.js": {
+   "size": 12722,
+   "sha256": "a94307938b8270df56f408d54f4d3557d4af3912843a00eaac6e84ea936a6e06"
+  },
+  "src/data/music/festivalNightTheme.js": {
+   "size": 21520,
+   "sha256": "8c30ca029528d0df8ea60371580aba7475132ca8817a0ddc2b0f9a0e83ada2d7"
+  },
   "src/data/music/figureheadBattleTheme.js": {
    "size": 55647,
    "sha256": "632984febf4a89e884233093fd809b8700db28979f75466f8a976fb0cae6cc47"
+  },
+  "src/data/music/fireworksTheme.js": {
+   "size": 13006,
+   "sha256": "97f8845b4186a1f958527150cacae1a22147e80ba79c611df9ce732ae8d35b9b"
   },
   "src/data/music/firstSeaTheme.js": {
    "size": 14252,
@@ -6528,6 +6880,10 @@
   "src/data/music/glimmerTheme.js": {
    "size": 10010,
    "sha256": "50bcddc7749ea1eccba02c290ff8111563d4873ef96bf71a5ac48d7756dfa400"
+  },
+  "src/data/music/grandPrizeTheme.js": {
+   "size": 25946,
+   "sha256": "32df879b76bbd22e9860b74d45d119e8c6aa30d741f81341fae6214010a67ea2"
   },
   "src/data/music/gubbTheme.js": {
    "size": 9104,
@@ -6594,8 +6950,8 @@
    "sha256": "f81a559c9612a0596513dff4f46dc8822cbf6d79d60e9cad60191ba23fc0b79a"
   },
   "src/data/music/index.js": {
-   "size": 16015,
-   "sha256": "2c98d4e5964eaf93eeeb59621ef6012c3552afd0210d4153e8dfe55c28fac0a8"
+   "size": 19203,
+   "sha256": "c2bbc72dd1bc8cf21907a0c3bd21651140559ffc04e50ead93eac5993e564454"
   },
   "src/data/music/islesTheme.js": {
    "size": 13196,
@@ -6637,6 +6993,10 @@
    "size": 6358,
    "sha256": "ca298ded4ac1998ba48547d9ebdb4c5dfea4ce2d3a96b009310f656c0adb3137"
   },
+  "src/data/music/lastFrostTheme.js": {
+   "size": 28398,
+   "sha256": "c64e8ef8faaf2fac8847165785a4a080cd9465bf7cba47c6b87e45782f14d8bb"
+  },
   "src/data/music/lasthomeTheme.js": {
    "size": 7516,
    "sha256": "011e092512df40c740485305a8b47d15d6186410d9e8ae4a664f8bd1bccbdadc"
@@ -6652,6 +7012,10 @@
   "src/data/music/longMareTheme.js": {
    "size": 17613,
    "sha256": "a70f132f1de85f86f3a5e8594e778426369f582c6bc89a51deb763e748539f13"
+  },
+  "src/data/music/longRiseTheme.js": {
+   "size": 46962,
+   "sha256": "b11d2ed873f8887a83d3d1ad9f5101b5cf7bb91dff920c7eb2fee8d9f288a58e"
   },
   "src/data/music/longRopeTheme.js": {
    "size": 14745,
@@ -6669,6 +7033,10 @@
    "size": 17355,
    "sha256": "8571ea6bfcb5e6434e88822ff395bffdaa70e5ebe65b76f40a02270d869f4989"
   },
+  "src/data/music/moatBattleTheme.js": {
+   "size": 14436,
+   "sha256": "a1b38c988048f7080981f6d95748feff033c8b7f19277b0c0390bfbcf50e8595"
+  },
   "src/data/music/mountainBattleTheme.js": {
    "size": 16379,
    "sha256": "84fe56bfa84bcbe23d8c4676c175045d53de33ae2f553508a5c6abf53c1c1947"
@@ -6681,6 +7049,10 @@
    "size": 25543,
    "sha256": "af1f946673edc07c941fb67818e9d763a76b38ba75af84e49ec4ddabb3fc55b5"
   },
+  "src/data/music/oldCatfishTheme.js": {
+   "size": 16890,
+   "sha256": "8ed2a31962c5d4475eb1434b89099b1987ac0d10ab451333584a5a67ebbfe32f"
+  },
   "src/data/music/oldGulperBattleTheme.js": {
    "size": 29720,
    "sha256": "74051b0571b8f829274bdc637905b4e08734647cf475d14d493fa4755618a503"
@@ -6692,6 +7064,38 @@
   "src/data/music/openBookTheme.js": {
    "size": 8587,
    "sha256": "d9595b973af0cbeb92c9ab90eca07316a593679bb922239cc56093dadbe4e377"
+  },
+  "src/data/music/openingAshTheme.js": {
+   "size": 2847,
+   "sha256": "84512590a3f43d62ac2f2605c37a4974dc18ea1473f29dd2e1f9e1873ff6caa6"
+  },
+  "src/data/music/openingCandleTheme.js": {
+   "size": 3036,
+   "sha256": "280053c09dbb674e063040ad26d09468aca29185d1414accde0e9f8f6498c0ea"
+  },
+  "src/data/music/openingFirstTheme.js": {
+   "size": 2885,
+   "sha256": "9ce05db1bb0961575561c451ff2e9010fbf90aa0cb3df333ff5dd18db1270a1d"
+  },
+  "src/data/music/openingPetalTheme.js": {
+   "size": 2726,
+   "sha256": "a9bd816ecbec3524d29748e0f37c62c05947665a438edb151ebc2d61b4c63d1a"
+  },
+  "src/data/music/openingSearchTheme.js": {
+   "size": 2362,
+   "sha256": "e248c98396c8f36fdbdb61ca8de4251e8df53ea3903b240b02d13ce136d55ffc"
+  },
+  "src/data/music/openingTideTheme.js": {
+   "size": 2962,
+   "sha256": "71c8208a16d3144ea12ff8226e1fa681d8b8f938f17e7097a059c68d50cfdef0"
+  },
+  "src/data/music/openingVigilTheme.js": {
+   "size": 2760,
+   "sha256": "7f45fbeed487c66366144a04e93dcc35f95b872b05493ee832fd1d14cbb67dac"
+  },
+  "src/data/music/paradeTheme.js": {
+   "size": 9783,
+   "sha256": "4c67aa33c715dfd4af21b096b6f5cf782aa3493b343f8aaf902859735e783b8f"
   },
   "src/data/music/parts/chapter3.js": {
    "size": 7950,
@@ -6709,9 +7113,17 @@
    "size": 2549,
    "sha256": "1cb28488bd4ca5ea1454dd7ffceb468d2f2145c4f91aebf6b9c981994d67020f"
   },
+  "src/data/music/parts/chapter7.js": {
+   "size": 3367,
+   "sha256": "ef6f74123426e315204e367473b3a60fa7324da043e73aa1adb0772c5d5ec9fa"
+  },
   "src/data/music/parts/ghostShip.js": {
    "size": 4666,
    "sha256": "e5c8dbe8155cba85bf3547cc84180300d9200dc09fa9709b9221637754d8fc9c"
+  },
+  "src/data/music/parts/openingStings.js": {
+   "size": 2165,
+   "sha256": "8f5fdf4ff238ab0c1437ff727e983fd6616c7fee135f6e83b1cc02921d972124"
   },
   "src/data/music/parts/starGuardians.js": {
    "size": 3583,
@@ -6724,6 +7136,10 @@
   "src/data/music/peptupTheme.js": {
    "size": 10721,
    "sha256": "21adb0fd3b99f03066111aebbe2738af5039631cb2641ad105170967d8cb364a"
+  },
+  "src/data/music/petalRoadTheme.js": {
+   "size": 10333,
+   "sha256": "c24cce4445f5c655c363a828ebc5bcca30e7b849d6d87924c7a31f8335ab2679"
   },
   "src/data/music/pinefallBattleTheme.js": {
    "size": 15302,
@@ -6740,6 +7156,10 @@
   "src/data/music/pirateBattleTheme.js": {
    "size": 21349,
    "sha256": "4c3b135552b02fbc60f60a337fb90ec64fee0afba1c5007bb1defa85455ffe68"
+  },
+  "src/data/music/placeSetTheme.js": {
+   "size": 15678,
+   "sha256": "0b2521f33846f2e04ec349c902d6853a2afc1b9845ccf2f751ff8736df9ac16d"
   },
   "src/data/music/prophecyOrchestraTheme.js": {
    "size": 11333,
@@ -6784,6 +7204,14 @@
   "src/data/music/restTheme.js": {
    "size": 13644,
    "sha256": "627f9716bdaf03039db2740f5898be51820581c520405b2d8f84e29a22345f8c"
+  },
+  "src/data/music/riverRoadBattleTheme.js": {
+   "size": 13556,
+   "sha256": "93f329df4365ba4e9bd87d89ff03872c0648dcf075b066cee72d89f0ff214e7a"
+  },
+  "src/data/music/riverRoadTheme.js": {
+   "size": 11745,
+   "sha256": "f591b6d1b908acaea38ac6b166daaacb946c801b7aa07a78b508c449578962b6"
   },
   "src/data/music/ruinsTheme.js": {
    "size": 2254,
@@ -6849,6 +7277,10 @@
    "size": 1562,
    "sha256": "09c41458573457d02993859bc0e878bcbf022a5912580417b3504c6d5f5f0b8a"
   },
+  "src/data/music/skyBossTheme.js": {
+   "size": 53595,
+   "sha256": "e208c94f305c1e61420d2ca07adf1385323a830378cbed182f1bc118a129fbe2"
+  },
   "src/data/music/soundingsBattleTheme.js": {
    "size": 16606,
    "sha256": "0337fa6d15eac0aa840fab4744371ccdd5051fb19dd7254744869a30cfc89c4e"
@@ -6861,9 +7293,17 @@
    "size": 2828,
    "sha256": "85c14f43ce860d6999a65fd5f106de8c3d0cbde818c3d871071899e5b854665f"
   },
+  "src/data/music/stallGamesTheme.js": {
+   "size": 7123,
+   "sha256": "65ab506fb118c63ee7c8d63045369be9663ff200008060d19766dbfb715ac017"
+  },
   "src/data/music/starSeamTheme.js": {
    "size": 15158,
    "sha256": "9319cde26ba0da292f1443ed5a0fcbd90836e6f23ee2660e0d9bc6366583c899"
+  },
+  "src/data/music/staysUpBattleTheme.js": {
+   "size": 41626,
+   "sha256": "6fbdd6c9668f24a61205b3cde435c5a8afac851fa2a07b3568e0b9980c10c9c9"
   },
   "src/data/music/stillwaterBattleTheme.js": {
    "size": 10938,
@@ -6900,6 +7340,14 @@
   "src/data/music/taperTheme.js": {
    "size": 2422,
    "sha256": "ad02110b1d431380018085793bf06e6e1b10d7c83d663dbb70885a2f9440cc06"
+  },
+  "src/data/music/templeWoodsBattleTheme.js": {
+   "size": 11790,
+   "sha256": "1c3242b13c3f0bb306251c0f010a33503fb836d97dfc157cc4e14a8ed80a7b6a"
+  },
+  "src/data/music/templeWoodsSpringBattleTheme.js": {
+   "size": 12296,
+   "sha256": "59a111a9bff6a4fe2854132f3ca6f9ea6884b48ae7a35cc8693f0551350703a6"
   },
   "src/data/music/throneHallTheme.js": {
    "size": 9214,
@@ -6944,6 +7392,10 @@
   "src/data/music/tuckTheme.js": {
    "size": 8711,
    "sha256": "4454265d01997bf1d618752ec32f2e396ed032b7ba451fceaeec2ea05dfe865b"
+  },
+  "src/data/music/twoStairsTheme.js": {
+   "size": 18443,
+   "sha256": "dd9ccf4048b66a5dd32354433aceec9ee7e9335f95ff6250fea233d46b5fbd11"
   },
   "src/data/music/usurperBattleMixTheme.js": {
    "size": 2470,
@@ -7013,6 +7465,10 @@
    "size": 12976,
    "sha256": "e98dd496d0e88eb5b1b2bfc3eff5bc6f2da967eace9eeed83986e66af2b197d4"
   },
+  "src/data/music/whitewallTheme.js": {
+   "size": 11735,
+   "sha256": "eb1f80d45a9c11b484870ab61aa0c39bc4dcbd1173e4bf7aeded1d596519f08a"
+  },
   "src/data/music/wrackIndoorTheme.js": {
    "size": 948,
    "sha256": "d3b0c484b3dad9e7c7769cb8a3ed0b4b923de00d158762ef4e5c28bb8dd6ae46"
@@ -7074,32 +7530,32 @@
    "sha256": "e4e368fb83040fa40d57d280b236e155bfe2d644dbfbb076d6eaa8f5ad5a589f"
   },
   "src/data/rooms/ashBuriedRoad.js": {
-   "size": 7153,
-   "sha256": "c620077bf43141579e628e436a9b2f383087733e35e32f6d7319591d029aab3e"
+   "size": 7039,
+   "sha256": "6418ac4b670b667598abb7e0cc9d26ebb5f11a6230453f1617ee2f6014fc7aa7"
   },
   "src/data/rooms/ashCinderField.js": {
    "size": 8263,
-   "sha256": "e1210361341f4ae797e2289740e7084bec50dca63369fafbfaa3b3e9a3bd43c3"
+   "sha256": "3492fb6ce877d61e9dee9bcc88d7a4ee6a1bef0992a4fcd10f5f3d3e69da0083"
   },
   "src/data/rooms/ashDriftCut.js": {
-   "size": 9179,
-   "sha256": "2fbfc633345ab37b0e6f7b368b8b08a73b2cfb059612bb4b3f93ed9f798f1883"
+   "size": 9048,
+   "sha256": "d18beeec1d446e80828b4444fe8c2aa43e614d0670aa9f9e8fa632ff66ab9402"
   },
   "src/data/rooms/ashOrchard.js": {
-   "size": 7689,
-   "sha256": "0d231b515fdce0517416f8fe1d3d5b85487565c258f61e4406c4232b1ae6f6e1"
+   "size": 7570,
+   "sha256": "fd094cff3c0a0dfe3bda8480c4aa3f0c48de585d2819e7431ec63dde9958e8f9"
   },
   "src/data/rooms/ashSeabed.js": {
-   "size": 6047,
-   "sha256": "19a9dbbef79cba038688180bcb67129b289e58e5fc73fbd245056810bd521bf3"
+   "size": 5945,
+   "sha256": "5147d4f6ba998a202cafe6fc336b7b242e5180ef99fc700eeb74d9eb50d34226"
   },
   "src/data/rooms/ashStormFlats.js": {
    "size": 9561,
-   "sha256": "260e88f48f94a31979d079e3ed86a0310f50747ce2d8145f4be71666ac435ea3"
+   "sha256": "d5042659bda5ef3a7f311804c3574a3c0c79a296be3cc2e021b4273e7ce1ac9d"
   },
   "src/data/rooms/ashTideline.js": {
-   "size": 6634,
-   "sha256": "2bc6f7d9c0f768a91f2d1f67a0146e1727998559d36ccdedbb2ec07bbc5f0a2d"
+   "size": 6524,
+   "sha256": "acebbe319583c251493afdc78cf78b8e461c170f70fc6990f042a9bd471cad59"
   },
   "src/data/rooms/ashTownGate.js": {
    "size": 7828,
@@ -7111,23 +7567,23 @@
   },
   "src/data/rooms/awBlackHedges.js": {
    "size": 10632,
-   "sha256": "57c7b8a011cbe86d9f88d30221b8f670d88a004d940214341ab7bce021923c38"
+   "sha256": "31ed6510fd593e1ebcda57642fcca75f5b5bf6229292649a01ef1e6925908447"
   },
   "src/data/rooms/awCharcoalRing.js": {
    "size": 6445,
-   "sha256": "845c0173a9dd98eb56ed1afb6a451fa08cb42596f74ba5505ccfbea50b6aeed4"
+   "sha256": "17f6906dd4ae2a409ccfa3a801ae62c6e29b51c6732bc221911129cc5f04a69d"
   },
   "src/data/rooms/awGreyMeadow.js": {
    "size": 11397,
-   "sha256": "ce7ccbf9f521b9f96240571aa06798948d3b6cd2124c99c6cb4f4aeb83af6931"
+   "sha256": "89c71f03405f13853021a91bb8df7bc977b3f4d0812c1f7fd8ce658543158f8e"
   },
   "src/data/rooms/awLastLane.js": {
-   "size": 4846,
-   "sha256": "9dbd46f7ea54f8fc75b8f8732000da5443dca1a2ca8612cd3ae753cbe2f57ca2"
+   "size": 4845,
+   "sha256": "2ca92010e1f4d07ded9fb035a95e424270b2530ddd55fca21c8dfd23cbc494e1"
   },
   "src/data/rooms/awMarkedOak.js": {
    "size": 5089,
-   "sha256": "fc0e9b7f2d76d6ec7108194c46d23832db358538e5bf1d2830f2eef35fa371c6"
+   "sha256": "06d4be0efe07003bf48f9a806c978333b42986c5233513a860128f79df6e99f4"
   },
   "src/data/rooms/awMillRace.js": {
    "size": 5143,
@@ -7135,19 +7591,19 @@
   },
   "src/data/rooms/awRoofFarm.js": {
    "size": 5879,
-   "sha256": "a2f4a7b3aad846b9a65f59ecb792c689e80fba7b6198f7e589a6d6133cbff818"
+   "sha256": "2b77b8bd5ce9ba370d1eee695eb18e7074920cf2cac4b1299427bf32d9cc3c66"
   },
   "src/data/rooms/awThreshingFloor.js": {
    "size": 5697,
-   "sha256": "967b0a46691aeddbc0788f36a15d36eaea7446f91aeab34f4f83e24eb779ac4f"
+   "sha256": "9fcd715cc978f30bd8fd5d6e53c6ef9ac6a5ae092c9f2758cb35f0c52ae510a7"
   },
   "src/data/rooms/awWoodEnd.js": {
    "size": 5541,
-   "sha256": "74c4baa41a1622206f1885bbe73af1f66de19b5cd28f27239bd9252b6e9bbe16"
+   "sha256": "18f774c8b892b2a5a05d433c82b04cf073cc05f9ab7d9bdd743bc6a491a3c29e"
   },
   "src/data/rooms/awWoodwardsWay.js": {
-   "size": 7957,
-   "sha256": "b022eb091f8d21f06b29f395672f9b3f2f415b24640247f0e8f2632977dacfd0"
+   "size": 7832,
+   "sha256": "02e2eb17f636a4a3c780eb5708f5ac1615cf7ca4b86abdf0616d99f534de17ed"
   },
   "src/data/rooms/bathsStokehold.js": {
    "size": 4081,
@@ -7162,16 +7618,16 @@
    "sha256": "f5936b07fca560e334abad1f295fb1da964524ac038a78004f0a02e2f54a583b"
   },
   "src/data/rooms/belowtownGate.js": {
-   "size": 6689,
-   "sha256": "b673c3bc33a5bc50231f3f75a8d22c83de9ef6fc6f0276c550ee3060b494ebad"
+   "size": 6585,
+   "sha256": "cae6b33ad127e5909195d792256d4f35dbc51209d01974f60e06b40c986dc513"
   },
   "src/data/rooms/belowtownHallOfTheVisit.js": {
    "size": 4371,
    "sha256": "f6cc06ff84b8fcb424b1956f81e0c4259838aaf1fe96fb9d2b60b5d87082b0b1"
   },
   "src/data/rooms/belowtownInn.js": {
-   "size": 3631,
-   "sha256": "b416e07a5ae8f2b8bf12f0b8a515ea0acfa518fc2b1f9cf6be8196f8c7ed3941"
+   "size": 3557,
+   "sha256": "ccef749123a84e857e7b19a42f8a4b8ca1f65d1662af78cb641fee3b67710bb7"
   },
   "src/data/rooms/belowtownLongRope.js": {
    "size": 5155,
@@ -7187,11 +7643,11 @@
   },
   "src/data/rooms/belowtownSquare.js": {
    "size": 12609,
-   "sha256": "63dea67a81af67abe2563f7bda961405f57a1c91bcc4c5db5da775f1484b6d6c"
+   "sha256": "b773ec98f11d03c28623e19ab6e5011f0eab56af160d868def4b8cdb9e65e2d4"
   },
   "src/data/rooms/belowtownThrone.js": {
    "size": 8401,
-   "sha256": "e92f7e041985597e472837662e14bcb601bc712f4f2cf995f87f2e299c8785c4"
+   "sha256": "a2175aae1d265d3eba10735c4bfeb977deabe61ee3634f676931da7aa487fb2f"
   },
   "src/data/rooms/beyondRuins.js": {
    "size": 4056,
@@ -7199,23 +7655,23 @@
   },
   "src/data/rooms/bhBellowsPass.js": {
    "size": 5244,
-   "sha256": "42ecf000f264dd7f3efea5a56582337720aeefe9c75a9da55c9b2edef9a8c726"
+   "sha256": "c533ab6f427937e1d869e358b9a9a99ddae78d67aef9db906547f39667e70068"
   },
   "src/data/rooms/bhBreathVents.js": {
    "size": 8556,
-   "sha256": "a045bf131721d551b24197434e3af9b489a0ea451c1b1700fb961aaf73480b33"
+   "sha256": "149d07f456b9ead6165f5addadc49d0ff675370caa349649dfd5faa458e04c1c"
   },
   "src/data/rooms/bhDroveRoad.js": {
    "size": 4640,
-   "sha256": "1e8c336ea2a8d62beb3619c76c053473fff1c330e10b03eed5effe5438ae6a29"
+   "sha256": "8fe3ca7276bb46e81b69f98eaf2dc44d7a71d8d4f218237ca835f2edf862209d"
   },
   "src/data/rooms/bhEmberRidge.js": {
    "size": 5438,
    "sha256": "77c4f535bc17e293bb68bde98aff939d4afb075edcf5d35adac2a334ce466409"
   },
   "src/data/rooms/bhFirstBreath.js": {
-   "size": 5035,
-   "sha256": "9cf7d07aa1dfd6c8205c2000a077f07df53711bbe212602db4679c71f344f110"
+   "size": 5034,
+   "sha256": "af1c9bd52efad59b621d28bdbced30690dcc69a94d93c00416469873f1914f21"
   },
   "src/data/rooms/bhLastShelter.js": {
    "size": 5017,
@@ -7231,15 +7687,15 @@
   },
   "src/data/rooms/bhShelterRun.js": {
    "size": 6035,
-   "sha256": "e969fb2d9ecc0eb2047b35a8b639ff832f8cfc330c83bdb1779b926a349508a6"
+   "sha256": "6fb04188f7db6e8d77a1fb07569640f793d361603bf3c85902cfcada156bc396"
   },
   "src/data/rooms/bhTheCracks.js": {
    "size": 6693,
-   "sha256": "1c63b1fb4b560a7463c834b40bffa45e4f90ad61af835b035f06d5e8267e5ba4"
+   "sha256": "26a9ea37b0ae0d0edb89fc9cf129d1648fe69e5ca2cdcb8a306b55656677b7fd"
   },
   "src/data/rooms/bhTheTor.js": {
    "size": 5335,
-   "sha256": "d9d13de60f8d2742e6d94187a80910e611e553110d62c81d547587c8802cbe25"
+   "sha256": "81d64247064a829c457b127e5e8caa300a660234967569e3cc3010f5eec38589"
   },
   "src/data/rooms/bhWallow.js": {
    "size": 4851,
@@ -7247,15 +7703,15 @@
   },
   "src/data/rooms/bhWolfHollow.js": {
    "size": 4682,
-   "sha256": "6f89624ebf31260f645fa5d9b9829b5d86767bc154656b571faf0bcbb936ac0b"
+   "sha256": "45a73430df9868857aac400f80f3660151a347f9ecf2af1e7b0b0e70d65a09dd"
   },
   "src/data/rooms/campsCairn.js": {
    "size": 6553,
    "sha256": "82cc240cf06e12d345287f584b200e65c4ec7df859c5888592a00aa186687ada"
   },
   "src/data/rooms/campsGoatCrag.js": {
-   "size": 7634,
-   "sha256": "d6e616872f562e3bd4978f8bdbcaba333803b8d6010c6afb08d30a045f7006d3"
+   "size": 7503,
+   "sha256": "d822a2a8ba3cbf1f07b4a05c71934fed091eef7a41d2858a052d0661010b1921"
   },
   "src/data/rooms/campsLastFire.js": {
    "size": 5882,
@@ -7263,7 +7719,7 @@
   },
   "src/data/rooms/campsScholar.js": {
    "size": 7462,
-   "sha256": "7c177240b038a3a6c3b6a0463df6d572c88f9d827d743a144776c65b32405850"
+   "sha256": "6b2797f96c43992d4d3314402ca5665915e363c9237bd0c36d023d6e30c352a6"
   },
   "src/data/rooms/campsSingingBowl.js": {
    "size": 4319,
@@ -7281,9 +7737,13 @@
    "size": 5426,
    "sha256": "cbc773e5a8aaec43e43b8d1f24c770e81135d6f91eaa4c6de7f7cd77bd4295c6"
   },
+  "src/data/rooms/chwKit.js": {
+   "size": 1919,
+   "sha256": "f6439c03e9128c574080aff0e0bffd8e61f9ac6158a8661fadb1fbec8961e601"
+  },
   "src/data/rooms/cityAqueduct.js": {
-   "size": 5272,
-   "sha256": "254aef5b333cc05b5d5a3c406e495cb60973287e3551b7a6d009c4b8e665a79b"
+   "size": 5173,
+   "sha256": "0855a8c9fc4d925999a47fc55f49b8a8e320ad992bcdd3b8a1c4f68988c76dd8"
   },
   "src/data/rooms/cityBaths.js": {
    "size": 3434,
@@ -7295,11 +7755,11 @@
   },
   "src/data/rooms/cityCrierSquare.js": {
    "size": 4856,
-   "sha256": "f8688d09c5dbb3762b3d5560d47e0984d306fc45179a1ccf2b75078c1eca38cc"
+   "sha256": "c6b4d4ffc3e40dbb00e4e7666492e94c1a673184ef1766c0032077c8de36d62d"
   },
   "src/data/rooms/cityForum.js": {
    "size": 5426,
-   "sha256": "9f07115536a209bc698a675e67d1c099df6ef6e730e7b3117e51d6dd9327f770"
+   "sha256": "41d9d05a7045dae83f4dd935a8bab026554a4ca5ed02c5271bfa5749065bc24e"
   },
   "src/data/rooms/cityGateFoot.js": {
    "size": 4627,
@@ -7311,139 +7771,159 @@
   },
   "src/data/rooms/cityLibrary.js": {
    "size": 4798,
-   "sha256": "f50b8bd1fd2d7779c0129640c907508a813ce943a70212fab9d8f780cf6b135a"
+   "sha256": "08e95e4b9e9c4d261d919903694bbec2852aa3d6b3d04fe6233530e7e277fe45"
   },
   "src/data/rooms/cityOldStreet.js": {
-   "size": 6395,
-   "sha256": "d79a99df1e05ccf29845df4ffa5510452092a866ed52c9a197d3e6a7e3265f98"
+   "size": 6286,
+   "sha256": "90602a2bfceca1e865ad6efc3d9b42702dc2d0c2fca94f5709a9b9cf118b75fe"
   },
   "src/data/rooms/cityReadingRoom.js": {
    "size": 2828,
-   "sha256": "57304d3c9d5b7b33faa40f627d9a8d6f6d52355aafac38d522b7bc7759907ff4"
+   "sha256": "7db3884be38139495ba2c002c7abbef41ecc3a6f4fca2fa9c2153f844b94c789"
   },
   "src/data/rooms/citySculptorsYard.js": {
-   "size": 2629,
-   "sha256": "c748275ba8439c225eb6d10b14d8119ef4bfca011daddea54e16796900847175"
+   "size": 2564,
+   "sha256": "9a42f5af7a53467de76ee06a761d8d82c266b09f8eff697ebbeb261467865624"
   },
   "src/data/rooms/cityStacks.js": {
-   "size": 2871,
-   "sha256": "da7e4463584627ef4bfce1b135c536573cfa76a2d3cdda2959ea50b9b18a2e7d"
+   "size": 2803,
+   "sha256": "d9586bd3869f84b7d1d0fd132361a15ed87caacbb77019bcd05a0880bdaaf803"
   },
   "src/data/rooms/cityStatueCourt.js": {
-   "size": 5383,
-   "sha256": "cd3d5a755815682ff80da08e1b5ae9aa4230d5139159a00028de9cb59a7b9d2c"
+   "size": 5282,
+   "sha256": "cd4cfb7607dc08acd03d03bc27776a3034e5a3c71e7c521c09e5b44114c78948"
   },
   "src/data/rooms/climbStart.js": {
    "size": 4691,
    "sha256": "80ceb86c253c415febe289465236a802a4d4c09b57604e978c258daeccc77903"
   },
+  "src/data/rooms/cwFrozenMoat.js": {
+   "size": 7037,
+   "sha256": "43c158e693a262b52178312db21ccc70af2b4268863b48f7eea335c2b1faf1dd"
+  },
+  "src/data/rooms/cwKit.js": {
+   "size": 2343,
+   "sha256": "0d2fef7da2c12d1abcdf7cb595a78acd0d0445f8cfed02641bfe562a85a8733e"
+  },
+  "src/data/rooms/cwPlumGarden.js": {
+   "size": 6825,
+   "sha256": "8e49d2674d8991d45eb8482a26558ccfe6be162dbab2a0befd2d7da6711f2210"
+  },
+  "src/data/rooms/cwWallFoot.js": {
+   "size": 6324,
+   "sha256": "e9328a0646fa4edf4fc43353688867676ad331979b6442e712c7e57f96f336f7"
+  },
+  "src/data/rooms/cwWallTop.js": {
+   "size": 6382,
+   "sha256": "0dabc325e0626cf46b1830706f8b502cd95c5f544c27cf9f3bf953a6bed56f54"
+  },
   "src/data/rooms/deepCrawl.js": {
-   "size": 9178,
-   "sha256": "722c749497ed4c0e266d05cf9a43ac03efa6145bfb952b9873d7fa770622053e"
+   "size": 9020,
+   "sha256": "ca7fe80884853badafd2625411dfa0a2a078678d00eea9efc49813731f83a548"
   },
   "src/data/rooms/deepFirstDark.js": {
-   "size": 9685,
-   "sha256": "26c0be937e427b6be87d022362c866bfc722032315ed64220228bb9c1358d5c1"
+   "size": 9535,
+   "sha256": "c2cb90be566a9d93bf69b1ea415f278fd28611c3f788e508b3853f337912f1dc"
   },
   "src/data/rooms/deepHerosCamp.js": {
-   "size": 6418,
-   "sha256": "b0e3cc787fd1774346bea0764fd196921710c019814ed28bbfa6d02d82201901"
+   "size": 6306,
+   "sha256": "99703c25cc3d634686ac55661d3202769f0deaa6b57ef2fa3b6d30a301d1cf2e"
   },
   "src/data/rooms/deepHiddenVug.js": {
    "size": 3012,
    "sha256": "df0f8a539208f875d1cc30ec86dc73aad53e485dee79114fb436cfdc30eb898a"
   },
   "src/data/rooms/deepKeepersFire.js": {
-   "size": 4489,
-   "sha256": "afcc7a125fcc4e3753ae2ef9cbf02f70427f2b7ecf0424b331eb74375f6d8ebc"
+   "size": 4398,
+   "sha256": "06e36910031277acf051cc2f95efc26807602335dbcd1bf9aa7b4f5097b5f158"
   },
   "src/data/rooms/deepLastFlight.js": {
    "size": 7989,
    "sha256": "99031d5eb7d6c8d0849ace48defdf9029be1a8ca55d9722ea3310901df053609"
   },
   "src/data/rooms/deepRoot.js": {
-   "size": 11521,
-   "sha256": "06ce84c9d928f64ec7f19a4b65b61b639d5d6ec07e4516aa8e9cc9def36638f9"
+   "size": 11339,
+   "sha256": "48773986271951ad36b67eb916b36de0ebefa4c5d0f492bab9716c686281288c"
   },
   "src/data/rooms/deepWayUp.js": {
-   "size": 8071,
-   "sha256": "5ab98f7246e4c570b4897345ed5d0f470db5c9a73857840bab3333ba665b38ba"
+   "size": 7921,
+   "sha256": "012f25770150c762445f96c8d2949f394595fa537a7e3175acd3a68fe42bfb04"
   },
   "src/data/rooms/diggingsAirShaft.js": {
    "size": 6763,
    "sha256": "0ce7720fe26ca2da329914c1c1b40f6a1e1ad479fe3053c0e25c18d1c2e9a338"
   },
   "src/data/rooms/diggingsCartYard.js": {
-   "size": 10965,
-   "sha256": "e70f9ad815417c8357c4868238b5b03eed29ca4c2c60653709c2c0b023b99d0e"
+   "size": 10782,
+   "sha256": "08ca166cafecde1d31a846801254244f4b20b3b9d4e8829e315e5b97491074b8"
   },
   "src/data/rooms/diggingsCaveIn.js": {
-   "size": 10197,
-   "sha256": "7d92a9178edebbdb1b864846320f87a6ac11991a2992f1e9c14ea19094d5e576"
+   "size": 10195,
+   "sha256": "d8b55553985d7943ec02b50720384f1e7dfb285d21adfbb94e5d99d54bc72867"
   },
   "src/data/rooms/diggingsFloodedDrift.js": {
    "size": 15820,
-   "sha256": "d6dbbcf086a17c59ffc0f10f38bba8fdfd678267c6a3d1357249b9306919414b"
+   "sha256": "9cfa32f902c8a42d4e38d1072f639bbb1615f43e1cb5e6dff5ad2c18c57dc104"
   },
   "src/data/rooms/diggingsLift.js": {
-   "size": 10760,
-   "sha256": "c7c56d1e9c92280363bf6c833e8c29553b4ab7ba9bee8f3c52ad4cab8ba09c2f"
+   "size": 10572,
+   "sha256": "aaa239aca2fb7e9c03bd68aff0b6d9f373ea7d8e9e692e1e2f448451fc1d45ac"
   },
   "src/data/rooms/diggingsLostSeam.js": {
-   "size": 10036,
-   "sha256": "6f463740167f534e0d9ddb915c88147931e4aa58c0fd804fe44646f53230d060"
+   "size": 9865,
+   "sha256": "ce2a96cc1745acae5e4289ae0392f151837bd4c737122ea7ffbe3c9d3a5f600f"
   },
   "src/data/rooms/diggingsOldSeam.js": {
-   "size": 10531,
-   "sha256": "05a7fad3c0a76a58202798e29d6e60b1281ee31b1640d12fb47eca076ff45bac"
+   "size": 10350,
+   "sha256": "38b3127b17450262c44d7a20f03c404ad2dfa1aeff6c7129508880326c490896"
   },
   "src/data/rooms/diggingsPithead.js": {
    "size": 9807,
-   "sha256": "5f78f1d5b356eee2fb9bed4ca5232757577894d4424eb0afc11d7029696d56c0"
+   "sha256": "ff3f02f0d185a2de386a9133a8800940e587952a605febb1a3a0954d10133e85"
   },
   "src/data/rooms/diggingsStarCamp.js": {
    "size": 4186,
-   "sha256": "4541cfb6bfdbed519c823dc7fd447d216a3c3c01077848ad9381602e1dbad1a0"
+   "sha256": "c55688ee8fb016f5ffe7c090cf3f13a8d577d6e52bd35019f476168e3296156a"
   },
   "src/data/rooms/diggingsStarGallery.js": {
    "size": 6060,
-   "sha256": "e7ca777d10a8c8478e4410cb5bc8b0a7e2e21e6d3c898d1bb9c0efe80365a347"
+   "sha256": "fa4fae740631fb69b0817b997d900c574f58fcfe90660d8b889f0bf2c2cdc4be"
   },
   "src/data/rooms/diggingsStarGlass.js": {
    "size": 6555,
-   "sha256": "1aeeb34aee1385404da7d0bb18b6b5c822d4a317891ea0128543b16bdd742b11"
+   "sha256": "c568df31269225f1fe1e07579216ffb338478b15e701115290f6a14ea92d7b73"
   },
   "src/data/rooms/diggingsStarPool.js": {
-   "size": 4578,
-   "sha256": "c522be4a3f8ca90f714488558c784ba228799773e1a2934e65ff29c842a2b03b"
+   "size": 4487,
+   "sha256": "a4f275a251056534d73091961c2442ad0b734e7879b7717663482d0382e722dd"
   },
   "src/data/rooms/diggingsStarScorch.js": {
-   "size": 7877,
-   "sha256": "e4ea77edd8ed5a7e5a73751159f2d41155a5b29db9ebc3d9181313b84fed3ee7"
+   "size": 7734,
+   "sha256": "c41cf85adec36fbf9dadabe575958b14ed415c4c82b3bdc31ffb9a8da7b13b9b"
   },
   "src/data/rooms/diggingsStarSiding.js": {
-   "size": 7124,
-   "sha256": "c3657e393295f1c663612497ca7655d58c9a34083eddb4529671e8bd7641bdf3"
+   "size": 6996,
+   "sha256": "f5f0268f996f2580954e038ad9286ba9414c7fa727e3df63f8d8d9b2cc6c419c"
   },
   "src/data/rooms/diggingsStarSpill.js": {
-   "size": 5577,
-   "sha256": "9c11428624564dc23e6201001fd1cfb5e917e56f2966a6bb39a8c29f832ed09b"
+   "size": 5474,
+   "sha256": "4fab73a209eb669beec8e7ec7ee7d5737b18437628b6b7ef81b2a55f732827f3"
   },
   "src/data/rooms/diggingsSwitchback.js": {
-   "size": 10836,
-   "sha256": "4eea149f60045ae73e7ec0546a0254b80d50d08f4e3e91c3b93b230411e2b9cf"
+   "size": 10649,
+   "sha256": "408653d4db23f716f51e17368f07e314fc6e8828fe27d5ab92b4c69ca862fb88"
   },
   "src/data/rooms/diggingsTrestle.js": {
-   "size": 9290,
-   "sha256": "44caf438f7efb77f2868daefc78852fcd4dda1de4055645562cf600548494b9b"
+   "size": 9289,
+   "sha256": "80dfefcc5c539432fd730dd6a832d6fa0cddbc343139384105f78b8765c050a3"
   },
   "src/data/rooms/dnBeaconHill.js": {
-   "size": 7189,
-   "sha256": "999af4c8b8946bc3be1fd1092c1c7693419e35f7770fe723d9f8424539ca804c"
+   "size": 7075,
+   "sha256": "d80d4c622c8e5aae0beaa644990bf4691df00c9e12400360f6879b36c267d26f"
   },
   "src/data/rooms/dnChalkTrack.js": {
    "size": 4913,
-   "sha256": "3ddb58b14eb59078045918c8edefcc5241807329e2ea894e2f340e257a7d271a"
+   "sha256": "7cc3f244f96009cab5995fa242774763e4ff014b79e9d251535ddc0f733adf63"
   },
   "src/data/rooms/dnDewPond.js": {
    "size": 4437,
@@ -7451,7 +7931,7 @@
   },
   "src/data/rooms/dnDuneValley.js": {
    "size": 4837,
-   "sha256": "bf2cd8954d56cfefc989d195115cb3544224df909d72c1aabff7afbaff52329c"
+   "sha256": "cf394c4536cecf7dde8892bc811577ad8b519e50c9679f1adeedb6f1064982f5"
   },
   "src/data/rooms/dnEastScarp.js": {
    "size": 4466,
@@ -7459,7 +7939,7 @@
   },
   "src/data/rooms/dnHillFort.js": {
    "size": 7022,
-   "sha256": "ce5f0eef0c15d9bbbc3ae5afd6a99cc0634185e29de6aa400c5f3c074393315f"
+   "sha256": "d6a14b344204cd8278903e60e94c666996c0fb51bf6ab23a738ebbe69ed3b29b"
   },
   "src/data/rooms/dnHorseHill.js": {
    "size": 5066,
@@ -7471,15 +7951,15 @@
   },
   "src/data/rooms/dnSheepfold.js": {
    "size": 5487,
-   "sha256": "c9a156530900fa310fc87e996cf9936aeefd11b437d15f0db8a2cd4649f84fc2"
+   "sha256": "615f78a3811e9fdf72d32b5e8c6620a30c9b0d73078be03d93bf3d4716d3f701"
   },
   "src/data/rooms/dnShepherdsHut.js": {
-   "size": 4223,
-   "sha256": "4fe67bf665c63bae76e7151361ae497d839959d5cb70722ff141dd671d8fb05d"
+   "size": 4222,
+   "sha256": "51f185eb7055e94fa3de9ec1cc3704558f149cb327ef155af4441d998ea35feb"
   },
   "src/data/rooms/dnTwinBeacons.js": {
    "size": 6680,
-   "sha256": "e947fd67ef9531a00fe63aafa53f1ea02d518f727526911a7974344e1fc98efa"
+   "sha256": "84815c8b19244058709886733aad367d2fbbac10dba6b6f281877a79f40cf2f1"
   },
   "src/data/rooms/dnWhiteout.js": {
    "size": 5153,
@@ -7487,55 +7967,55 @@
   },
   "src/data/rooms/dnWindGap.js": {
    "size": 6864,
-   "sha256": "5f5935becbc5548872f144248f412ffad89ce6e993c9a944eb5f9697950f2d46"
+   "sha256": "e5934f38e705291d5952545bd7449ac89fcf485c07e9423eadd1b8b03f670616"
   },
   "src/data/rooms/drainsCistern.js": {
-   "size": 11027,
-   "sha256": "c731f11c7659d957517a7825bdc6ba723cede474938cabe2dc685b28aea95400"
+   "size": 11026,
+   "sha256": "e85c271b792df36b6a50c7ebdbabcad3fd5c50141cfb459cad594a2eaf1457d1"
   },
   "src/data/rooms/drainsConduit.js": {
    "size": 34479,
-   "sha256": "9a1e2bf0bf23364fab2d8b9c430f4968d3624add42aa5e4e4429dfbf2ec01df2"
+   "sha256": "9fc998d5e7b583b6bffb66e6da3c377accd4aae7ce3371fb995b9526e23ff29c"
   },
   "src/data/rooms/drainsCulvert.js": {
    "size": 18823,
-   "sha256": "d3d8b7c4581aadcd82c7197407a1e38b8cc90a793389c7dc63d5beff95dbbfb8"
+   "sha256": "7946d835937bc6ada84e8ed0571fb86c80a35d3757488c9fa264b564077c7bcb"
   },
   "src/data/rooms/drainsGratings.js": {
    "size": 12748,
-   "sha256": "7976d39ece60fc39dcd8ef09bb1db75eef6bde04c3665b17613468be6b194364"
+   "sha256": "b9f74ed957553cb044e84b0005a337868ca9603949813aa388a4a1f1e0917cc2"
   },
   "src/data/rooms/drainsLadle.js": {
    "size": 4061,
    "sha256": "fc5db7a6794ca6ea67d495636fef8be4bcf175b123a1c1a8ac778b26fa3a980b"
   },
   "src/data/rooms/drainsOutfall.js": {
-   "size": 4790,
-   "sha256": "4dd070416f10f37cbea493c3bf9fe754d0323523879864d8357a4e4a4665aecf"
+   "size": 4689,
+   "sha256": "0b56e9b5b3c3f216c61c96a4ca0903847784de9bc6e66a06e3cea8f2609c99c4"
   },
   "src/data/rooms/drainsStair.js": {
    "size": 4405,
-   "sha256": "0edfc219eaededb751802aaf94d306c37c6eeca3348c1f408cf492580b4aa2f1"
+   "sha256": "58df9fbafa1db56a265a7de02d2a8b557f028bd35101c93c8c6178e27a6dc0c9"
   },
   "src/data/rooms/drainsSumps.js": {
    "size": 3666,
-   "sha256": "9ec3ab3f0696b29e812b59393189dd0f540777f4ef5c7016e2d145e37d4f8ba3"
+   "sha256": "935ddff7811bced4f5de634e5083ee9ee56a11ba0720ad83b4332c746be57080"
   },
   "src/data/rooms/drainsVault.js": {
    "size": 2734,
-   "sha256": "bf3444c2b3453874593e11e40d28b1e144efe1112bf768a1d983e12c7ff01f69"
+   "sha256": "cbcff6d8a9f62c69587b84894338fd147cdb29aa3a96fc12e2475f2917587287"
   },
   "src/data/rooms/drainsWeir.js": {
    "size": 10647,
-   "sha256": "6c513d0362cf703b40297ba640efb760a6d348d126d71d4bf87262ca73d1f6e9"
+   "sha256": "c910e3068662efb9130f33224a28a117701773951d9409b76e4b0d14775ac787"
   },
   "src/data/rooms/elAshLine.js": {
    "size": 7504,
-   "sha256": "baf8280e28fc03f5509c21eebd4cfe62c6e41c958a55d3ccef04d885e98d50db"
+   "sha256": "c55597ee5d03f60793594492908cbb74ba870612de63c34f7ea4337b43a348dc"
   },
   "src/data/rooms/elBellows.js": {
-   "size": 11317,
-   "sha256": "66e794a616234e4763c360cf778078b60fbcc47a952f63b300ca38a17d21a8ab"
+   "size": 11316,
+   "sha256": "53858dafff7e54e84621ac0bc94252d398e2ee9529f21d4fcb8edbbe2a7431e4"
   },
   "src/data/rooms/elCaveMouth.js": {
    "size": 6335,
@@ -7547,11 +8027,11 @@
   },
   "src/data/rooms/elClawStair.js": {
    "size": 9734,
-   "sha256": "9c1f375f4b3dc52b88c039053f0145c5091069c50ed0ab852b421d8c85989749"
+   "sha256": "ec85ce677d4a7231f121e50ad7f06be5192a4c6c3eda0365194a82c58a297ae4"
   },
   "src/data/rooms/elGlowingFlats.js": {
    "size": 7688,
-   "sha256": "cee6e84aced45ad1ab36405e5a171bb274383636c7a4f54d9d34a223ceffb69d"
+   "sha256": "b0626059eaec1459c8c03267e91c6d0d83357efa6435ca8f2052d921c107d7cb"
   },
   "src/data/rooms/elPimsHollow.js": {
    "size": 8225,
@@ -7559,11 +8039,11 @@
   },
   "src/data/rooms/elScaleField.js": {
    "size": 7531,
-   "sha256": "c48f9db8b2cf008812bf7253028dfc843e2cead3784bdbd199859641ac18f6ab"
+   "sha256": "74d6f36dfe3cd235fcb287c140df87fd08aa320cc2408a972f0ffdb4e099fff6"
   },
   "src/data/rooms/elWindBridge.js": {
    "size": 7309,
-   "sha256": "ea3d118db9b20652e22c43f663a9d2a5c5d3aef27c83a3acadb36f864f0cb885"
+   "sha256": "6589e4672d53df2a4cbd58520747a19b9fc3b9f04ddf0cd49a10deb66b2ae115"
   },
   "src/data/rooms/fdBackstreets.js": {
    "size": 5486,
@@ -7571,7 +8051,7 @@
   },
   "src/data/rooms/fdBellTower.js": {
    "size": 3861,
-   "sha256": "987f4998072f8833bf8115f0047e528ee37dc8e27455ff5af4ab957fba9e086a"
+   "sha256": "639636c3a9d81dc35c805ded75d468547b12bb85bc0e218a8d68e0d1e040b05d"
   },
   "src/data/rooms/fdDriftLane.js": {
    "size": 4960,
@@ -7594,16 +8074,16 @@
    "sha256": "8af96f3f8d370db4ec151e09f1f89a5a59df987b298c60f2f11494e4735a4b06"
   },
   "src/data/rooms/fdGuildhall.js": {
-   "size": 4028,
-   "sha256": "ad9d403819a36edae240db71262e615bc07c1718aa46de2826f8f87287cb24ae"
+   "size": 4027,
+   "sha256": "507b5d62b8b773bc49156d38b901a5cb1e3c66bd0cf17b17603e35c39489e802"
   },
   "src/data/rooms/fdMarketCross.js": {
-   "size": 8600,
-   "sha256": "fc7d680d471b7fdca627c7599fb5f52bb7fbf1df2c4c3b3ebabf283e7866dae1"
+   "size": 8466,
+   "sha256": "87b7ea261a405d561a84fba9eb238343136f7baff3996c5b11d072ecef10e5ef"
   },
   "src/data/rooms/fdMayorsGarden.js": {
    "size": 3782,
-   "sha256": "d416ea1768dcdddaa026dace98194aa7ce9bdb5e6d29d555f1a628c1f6a80b6d"
+   "sha256": "c3775f78ae10cbd57b2716594982839d79a7c6b5dcd1c3ed5819aec1a229436a"
   },
   "src/data/rooms/fdPostOffice.js": {
    "size": 2463,
@@ -7615,11 +8095,11 @@
   },
   "src/data/rooms/fdStrongroom.js": {
    "size": 2507,
-   "sha256": "830f2efd2cf70145d62018771ebce71ba0d0c9983d21a92d7cb54572fa4054c5"
+   "sha256": "2ab1aa400bb0b1f8ac78186016d83e46d36baf71a3755b4b6677caf1b15b29dc"
   },
   "src/data/rooms/fdTerraces.js": {
    "size": 5339,
-   "sha256": "4ee73801184e4079034b5d0b9a62a2ebe784faea36dc1a87f2e5a97b3646cac9"
+   "sha256": "2cc56b40d8297dcd28db1829b5174787427c723da684a21713f1313db71b27e1"
   },
   "src/data/rooms/fdWaterGate.js": {
    "size": 7151,
@@ -7627,11 +8107,19 @@
   },
   "src/data/rooms/fdWharf.js": {
    "size": 4062,
-   "sha256": "ab884ec9798211df648bd0ef3c902a374d1093337ca5d9be1fff195eddfc1e95"
+   "sha256": "72189aa49b060488ac6b2327bd79dbd987dfca0a7ad4ed32484f0348cd71874c"
   },
   "src/data/rooms/flowerRoom.js": {
    "size": 3199,
    "sha256": "db322d9cc06ed23e4c0bf1b05644c93b8486f6a118bbe51a369f337d280d49ef"
+  },
+  "src/data/rooms/fnKit.js": {
+   "size": 3885,
+   "sha256": "0a1f48f0ff3dfe2910472f4f48e2f02aaa0853f8b1c9cf820f2d16a853b2afc3"
+  },
+  "src/data/rooms/fnStage.js": {
+   "size": 7187,
+   "sha256": "5647f231597f42ba042453f94b6009daf157e630ca3f533ffc1aa148ca475626"
   },
   "src/data/rooms/fpAdit.js": {
    "size": 3483,
@@ -7646,8 +8134,8 @@
    "sha256": "dc8c9796d7a02f589aa839c9decf5a980ed58a6d13133bf8b3ca0aef1823ce25"
   },
   "src/data/rooms/fpDeepShaft.js": {
-   "size": 4869,
-   "sha256": "b874714ff8cf2ca98919e49b3cfb76acd949a317bf09494c5bc8ede0ea437c93"
+   "size": 4766,
+   "sha256": "731544e40d9f39aa4a0641c161d0a49810e66d72fc36838913fe7dc1b4ff4a4f"
   },
   "src/data/rooms/fpEchoGalleries.js": {
    "size": 6561,
@@ -7655,15 +8143,15 @@
   },
   "src/data/rooms/fpFlintCathedral.js": {
    "size": 5663,
-   "sha256": "be6bf230ebfeb530d3f3816ee02d4743ffb7c02b76caa343f71fd6be518b813c"
+   "sha256": "7dbfd2e1817f12d97fe828c82b0218be98eaffbcc8742c11730f9b26b03fcf6f"
   },
   "src/data/rooms/fpKnappingFloor.js": {
    "size": 5396,
-   "sha256": "380ea580af441a0d2270378d8945ce37c3516f3b50c8625de21d4d318df44919"
+   "sha256": "71e91147ee17616b3b50390f0c39f90073f2ce1484c30a71a4b8e1d3e929cc8d"
   },
   "src/data/rooms/fpLostLevel.js": {
    "size": 6379,
-   "sha256": "8422891fecd1800d60b7fb79618191e82b20075181dbeab696bbca87cb31ebb1"
+   "sha256": "312eb7a9346d8489c57c609a9500197afde8435e25f317d686355f8e5f988a6b"
   },
   "src/data/rooms/fpMinersRest.js": {
    "size": 4503,
@@ -7671,11 +8159,11 @@
   },
   "src/data/rooms/fpPropGallery.js": {
    "size": 5877,
-   "sha256": "62eb123e2f2cf3dfccbf115d33f70b4d5f03d503e73b760e24687ec7e786174d"
+   "sha256": "98b29e2ea0a9cb9bdc104ef52e64eed606c6879c6a66e0dd01ff7f3b6b74b31a"
   },
   "src/data/rooms/fpShaftHead.js": {
    "size": 4793,
-   "sha256": "3b042d35e345596388b9d14260dc9688f54fe9af06135c8a1301e77d10ef0c06"
+   "sha256": "0163a2dc02c3dd1187ac4cbe63fd65fa764b32557fd3564fd7ca2440d5ca4841"
   },
   "src/data/rooms/fpSingingChamber.js": {
    "size": 3031,
@@ -7687,11 +8175,11 @@
   },
   "src/data/rooms/ghChokedTube.js": {
    "size": 7654,
-   "sha256": "15be49566cb17a6692af99502ca9a704a557eb14fbbb5be1b38cad613be03c50"
+   "sha256": "b1cc251d028e2433426b2968d0fe0b7e609284a473a5b2aab2a5ce7a9c008bfc"
   },
   "src/data/rooms/ghHollowRim.js": {
    "size": 7538,
-   "sha256": "97bb195fa86ad06fadd14620bef2b4b73773349f301dd3dbc2f61520ed5d07aa"
+   "sha256": "38b19f3f68cb3c896a73f04ace11dff82fa43e399abdfb5c015df22a00dc5cb8"
   },
   "src/data/rooms/ghQuietBulb.js": {
    "size": 4270,
@@ -7710,40 +8198,40 @@
    "sha256": "1e6bcda14fbcba9077224e1e1cbf93303edfbedceb504db09b298095263b668c"
   },
   "src/data/rooms/glimmerCrystalBridge.js": {
-   "size": 10324,
-   "sha256": "d33b037d6d529f644a87b990c085e90941fb3c6465bb50eded77721c6aede65d"
+   "size": 10156,
+   "sha256": "372d4256407cf4fa4162f08bf12270be977badd77a3d4c4b58352493a12c69a7"
   },
   "src/data/rooms/glimmerEchoFalls.js": {
-   "size": 9234,
-   "sha256": "8bc218b36819885227dafd76e819340a428562bdc1880ec747a2baa80eb4d7dc"
+   "size": 9078,
+   "sha256": "a02c3bc9830f1aa464b51146c36d0ae6e35c4776c1622216c3d90dfb7d60e273"
   },
   "src/data/rooms/glimmerGeode.js": {
-   "size": 8635,
-   "sha256": "4d38a87f7d86f9b19ce393e13d23e37ce074d8894c0c787da29547ae6616edd8"
+   "size": 8496,
+   "sha256": "00dcdd58ba44d1404ea7856b04c13c25059432418fc77a5c66d9ec2992ffd309"
   },
   "src/data/rooms/glimmerKingsRoad.js": {
-   "size": 7693,
-   "sha256": "6d3812758446572fa8bea9062fe046a95d82caf249646b93a4c7e338358ced32"
+   "size": 7567,
+   "sha256": "c20c22af59c6f9cbefb2f08a9e3ef66c4b7cbcb0ab17ae1497f0550b6e4c2701"
   },
   "src/data/rooms/glimmerLanding.js": {
-   "size": 6807,
-   "sha256": "2183bfd963c8b06a4e53a922c6ea4a6ae4f21b91dcf461f3477b64f8859b699c"
+   "size": 6679,
+   "sha256": "1dad5d6991dd0a984b7a5d3923faffa303e20377be7f4db179d9043821a40d48"
   },
   "src/data/rooms/glimmerPrismHall.js": {
-   "size": 7788,
-   "sha256": "7e30348ed5b57dabc31e8a89cd4dd87e5f1dc216d5af784c2039e35d22288078"
+   "size": 7658,
+   "sha256": "d8992a6aade0a2e7a22ec386e1dbbe1088d4bb6a5485fc803f2921d20e39046f"
   },
   "src/data/rooms/glimmerShelf.js": {
-   "size": 6776,
-   "sha256": "1aa73e782cc0de0280322ca2ffd94d16613aa4b43937519b9f359d4085a50108"
+   "size": 6652,
+   "sha256": "48c3f8ae022ef30749781b2fd20e5974e5aa24b5780c22ecb8bd899a24bbb974"
   },
   "src/data/rooms/glimmerTuck.js": {
-   "size": 5426,
-   "sha256": "cfcb6b0d511f5e08f44cf4d8ceeaadd56614a3facd546cbccda0bb8c14c82791"
+   "size": 5327,
+   "sha256": "f8e0209bbc63bf85c7ebc442d258167c87bdaa237acfd495bd85e9a5f9c453d7"
   },
   "src/data/rooms/glimmerVug.js": {
-   "size": 3743,
-   "sha256": "fd75a218cd4f2350ba9cbe4c068e454677f939f8f9cfeeb16c5a01d372741cfc"
+   "size": 3666,
+   "sha256": "cdd5b7e253aea7efc9f337c6f59683864e7d420c2f045cccb86bf63494c52213"
   },
   "src/data/rooms/goatTrack.js": {
    "size": 4199,
@@ -7791,7 +8279,7 @@
   },
   "src/data/rooms/hearthGateTrench.js": {
    "size": 6190,
-   "sha256": "2702c38b3213b2393d43328480c506ac80ec482b2ae2e57a91bf11bd65742f41"
+   "sha256": "446288b9619f5127c64769d789afbc79b5490c308b05f9ee8119f640c76486fb"
   },
   "src/data/rooms/hearthInn.js": {
    "size": 4409,
@@ -7807,7 +8295,7 @@
   },
   "src/data/rooms/hearthPotGarden.js": {
    "size": 7464,
-   "sha256": "df8ea09201670733f1cf2b18becf7e9b7e1f200f291ec1e0892a4e8e6e2a33b8"
+   "sha256": "571d09551552e84a6d4c78e6b99a3775f1ee7308f3e070b3da05e0f66d1922cc"
   },
   "src/data/rooms/hearthSmithy.js": {
    "size": 3195,
@@ -7819,11 +8307,11 @@
   },
   "src/data/rooms/hearthThimblesKitchen.js": {
    "size": 4488,
-   "sha256": "97e7c945be35b1c6e567596190cae865cfa1e35d614ff817d6b895de36a99de9"
+   "sha256": "5b27c1cec9e2afa74fbb1314b6273b5cc2390622175a6a0dcfc50777c686de90"
   },
   "src/data/rooms/hearthTrayRun.js": {
    "size": 6263,
-   "sha256": "cc2b1c06bdf8f1dc1da1d6c566cc365771aa568c6c08dbab11ff5d1f436a463b"
+   "sha256": "6863b256c9e71fbaa10462bcd2f71ba311d9401e6275082fa48f59d2ef49a719"
   },
   "src/data/rooms/highDowns.js": {
    "size": 825,
@@ -7835,19 +8323,19 @@
   },
   "src/data/rooms/hollinGate.js": {
    "size": 6353,
-   "sha256": "8aedcdbbc4a255a6fe5cf367b42d7470c7e38ed945cb45c559e726266d64900d"
+   "sha256": "b31d19adb0935f3420f1c39da4228d9eb58f8354cbb8ab3565266bf119762e43"
   },
   "src/data/rooms/hollinLane.js": {
-   "size": 6531,
-   "sha256": "c941ad3f56e04bae8d831cf47570ce9b27fa3ffbf0a3707fb623bee4006015f8"
+   "size": 6407,
+   "sha256": "74b40a83ca951e6eda3b187b6475814c5a2473760fa1cf4f39048bdb509f15a2"
   },
   "src/data/rooms/hollinLookout.js": {
    "size": 3625,
-   "sha256": "8814857b4655890646cbdced08d1813b9cf33937f2324ceafc512d81e44215f3"
+   "sha256": "152449f2d3608449e47229bfd16282c74e46957a8c06bd1b1fdbe17fa23b1fc1"
   },
   "src/data/rooms/hollinMill.js": {
-   "size": 5772,
-   "sha256": "a6118ef63d1a04fda157cbe721465f3881543b5132b7373bc729bb023e3e3cca"
+   "size": 5654,
+   "sha256": "77c950d7a5c7aa38a2cd658aa9210bc29dc4a97958afa496ba065b261abc459b"
   },
   "src/data/rooms/hollinStores.js": {
    "size": 3788,
@@ -7871,75 +8359,75 @@
   },
   "src/data/rooms/hushClawedBridge.js": {
    "size": 5304,
-   "sha256": "ed1fb2bf220bc6886f61460b0aa72f819b0d0a936172cc52e10a63872746f7ea"
+   "sha256": "9e99355395e942c503689e25428cfcbcc434e3e4dd2d3f7963a8087290adb6a4"
   },
   "src/data/rooms/hushFelledRun.js": {
    "size": 4486,
    "sha256": "9f9e74c92b23ae2a7f90110fcb23790ff93607c7f15ddbc843f55626d5659153"
   },
   "src/data/rooms/hushGorge.js": {
-   "size": 6018,
-   "sha256": "ee3cd54d4f54d9e24ee1dc68fce691434d8f97b5627043c0c4df0c03010519b5"
+   "size": 6017,
+   "sha256": "9371603312f25b0361eeb4136459e2536ae43f86bfe0eddbdb0388b45ae434b6"
   },
   "src/data/rooms/hushHollowOak.js": {
    "size": 5212,
    "sha256": "a311d594eaacb7cd3c9724e6769175344fb86145f58f5d749dfaae2094127610"
   },
   "src/data/rooms/hushKidGap.js": {
-   "size": 5299,
-   "sha256": "f8674e61c13dd09d6c2364a1725df2209e8b257efc051f4488487538e169f08f"
+   "size": 5193,
+   "sha256": "5a0b56d1f985d56b9570104537f72074dbb4373a536d6a1f00b9b0fe637ae923"
   },
   "src/data/rooms/hushKiln.js": {
    "size": 4079,
    "sha256": "85c87b344ed3b066f5a96c176390e578a6daac0259016030418fe5944aa48d55"
   },
   "src/data/rooms/hushLeaningPines.js": {
-   "size": 5167,
-   "sha256": "5095f81bf7072b60c1769de945f7a9d227ad0fa5fd6baf7c7a6a52fa7ee827d2"
+   "size": 5065,
+   "sha256": "4ade421697b5d5b8749cb7f56feafd7623c0c4aa4822eba348c1d03512b3aacc"
   },
   "src/data/rooms/hushMillrace.js": {
-   "size": 11876,
-   "sha256": "c439d63c888208830032fe5840c92bdac2fe85b1e0f226c55da41cc276fdaa0b"
+   "size": 11710,
+   "sha256": "499e3bc5cf1b84416149819334544b2aabf980c420ccacc8375ecf6975a2e423"
   },
   "src/data/rooms/hushMistEdge.js": {
    "size": 5852,
-   "sha256": "5076197f2fc20020801f1c73968513b3ac43fb5aee587793b3cbccc3c8f54c26"
+   "sha256": "fbb8a4a410e7a580521b5990e2d82277f954250604fa7d982609671a2fdbb6af"
   },
   "src/data/rooms/hushNotched.js": {
-   "size": 5518,
-   "sha256": "40d023248f5b54a556678dc7240de4ef0d2226a0a63cf09dab73643c6927b666"
+   "size": 5404,
+   "sha256": "7918d637a627e174dfad5ce3d4eb4709c579964db987c52b3772a968b1b2fe50"
   },
   "src/data/rooms/hushQuiet.js": {
-   "size": 5308,
-   "sha256": "aea6e9d7bed78ba2aece2cb8050f81ab77bfdde1ea778055355f89e5aefa1ed7"
+   "size": 5197,
+   "sha256": "722c8ae8aa1e5cafeaf74f164d0e6d57a582b921f9038e299296309fc0e889c7"
   },
   "src/data/rooms/hushRummage.js": {
    "size": 2906,
    "sha256": "96221188590e6ce09024694d4a7dbed7e932fd71623ae6203100dba7208a4cf0"
   },
   "src/data/rooms/hushSawpit.js": {
-   "size": 4665,
-   "sha256": "cde9973563fa0f8c16bc923731e171cc476184c1450a16d7d4c47e865fcfd82e"
+   "size": 4564,
+   "sha256": "d8fdfe8f847468e1fed0bbe3c52e9e226e3fb4897bcdedd6ef3e11ddd8408a81"
   },
   "src/data/rooms/hushSprungTrap.js": {
-   "size": 5470,
-   "sha256": "64540b2f51031f6cca99e8b3be31d33d8ed1097e39894989728bc193fe0594d2"
+   "size": 5358,
+   "sha256": "627805ec3e28fbf8c738b4fb31dfcc573f00ac1f0363e0896cae9ad721fe732d"
   },
   "src/data/rooms/hushStarfall.js": {
-   "size": 3987,
-   "sha256": "47ad784dd50284b8852fd9f3d52b3b88035bdec3fb4be867257bef5baec874bb"
+   "size": 3902,
+   "sha256": "2f2c29644d48dfd28f1b37fb77fcd734d383bdc45335d216e5bbc3371c0bcc7a"
   },
   "src/data/rooms/hushTreadles.js": {
-   "size": 4920,
-   "sha256": "b1d525875185cb3511ccbeee983d81bab87649ed1660bc6716be7bdfc51bf0d8"
+   "size": 4813,
+   "sha256": "081c1f7955f3abde0da854dd229da41e5e6258e73766387ca7076687c9b06883"
   },
   "src/data/rooms/hushUnderroot.js": {
-   "size": 4958,
-   "sha256": "1ad80062ba9956f3695ef4c20af3e92a7184834e45dad6442784f9261c864207"
+   "size": 4858,
+   "sha256": "1abcace5d308ecc92c9bc22b2eb7d98c5ac95f48fe1018bbf87a1b2ef81029a4"
   },
   "src/data/rooms/hushWindfall.js": {
-   "size": 5522,
-   "sha256": "6188abbd250c09ba0298af0353be4339b6f574465111c3969a314b710f32d12b"
+   "size": 5412,
+   "sha256": "91ad0f58bc436eaef3f917138ef060af7c16f79ee56c22065ba9f242b0134e1a"
   },
   "src/data/rooms/iceCaveGrotto.js": {
    "size": 5546,
@@ -7958,8 +8446,8 @@
    "sha256": "ae6a3fa968ce36d3c6360b5a5bac04e1a18437b0d18df44c1d9c0b55ebbf8b29"
   },
   "src/data/rooms/index.js": {
-   "size": 32227,
-   "sha256": "52fa773c9886d27a45cfcba64259d9949442373276c638afa5926720cbe6d1bb"
+   "size": 32657,
+   "sha256": "e9103a3bbe48bf783b081312d54c99b2ddbfeaf2a40be7889610f886f9657f7c"
   },
   "src/data/rooms/islesBridge.js": {
    "size": 10109,
@@ -7995,35 +8483,35 @@
   },
   "src/data/rooms/kwBottleKilns.js": {
    "size": 5253,
-   "sha256": "3aabea3b223936b960080291dcf81441457dd5653ccc7e8aa3c2914ccbe9943e"
+   "sha256": "9b122501cf370fcae9839f5c239bfe0cb219e980b45942b72eed13e90658711e"
   },
   "src/data/rooms/kwChimneyField.js": {
    "size": 6364,
-   "sha256": "149d19683c2fb322dfd97c9649e0ca3f22baf31d905017b22ab9dca3c71ca8b7"
+   "sha256": "482c642d28f8e004f24ad03cf89f891a5525f22893c23c0a3b1caa914fd0a9a4"
   },
   "src/data/rooms/kwClayPits.js": {
    "size": 6539,
-   "sha256": "00637582d533a58de6fec646ae3eed3b7dbab18b0b4bb689bf0da0be3dd25f8f"
+   "sha256": "61436b6da4d738b5d5a749bc668fb5204b1cc513f4f7ccdbe7682ac0bd6455de"
   },
   "src/data/rooms/kwClayRoad.js": {
    "size": 5323,
-   "sha256": "6d6ff2d6a49cb40962ef8065a085bdcf3346729cc9433df19df435a0411a0630"
+   "sha256": "3a96b3c048c6f96afda1e258418c2e306ada53e48d6123d17df8680ff1873d30"
   },
   "src/data/rooms/kwDryingSheds.js": {
-   "size": 4822,
-   "sha256": "93e83d06c3da5e996fd153ba053c71064bc3c82441f551188e398342f3ed09c4"
+   "size": 4821,
+   "sha256": "915bcf9317bbed905cf5b1c9d078947a3603df7987d0686b0d9ed904f8e2dbff"
   },
   "src/data/rooms/kwGreatKiln.js": {
    "size": 5938,
    "sha256": "333ac7653a827b93bd457f243171305bf448dbf59cfc22a81a9e128a39c78219"
   },
   "src/data/rooms/kwHotKiln.js": {
-   "size": 5110,
-   "sha256": "ec7f9649d48c37d14c128da577359f97844e52143bf5a93dbeb8117b3138476b"
+   "size": 5109,
+   "sha256": "d608a69056fae9c9d42b67e54db04552a99776f96a21a90f9ad88e63bc82ab0f"
   },
   "src/data/rooms/kwLastFiring.js": {
    "size": 3090,
-   "sha256": "1c7c7dd07a31acd375c598549e200bd4356c1a2eca43eddfa16b555d9514e5e2"
+   "sha256": "29560b8b072285223e174359153c69fd0f33b9424dbb27c5cd89527847d76329"
   },
   "src/data/rooms/kwPottersHouse.js": {
    "size": 3780,
@@ -8031,11 +8519,11 @@
   },
   "src/data/rooms/kwPugMill.js": {
    "size": 4033,
-   "sha256": "92794956a0defecc2d3517d260fff1b0af0e387fecccabe35d1d65dcaa465f62"
+   "sha256": "9fb1edcf1e42d08783ec1cea99cae4071a74e0515c27ef34976e480ed7f48486"
   },
   "src/data/rooms/kwSpoilHeaps.js": {
    "size": 6448,
-   "sha256": "158bd6eccee24a1faa150850eaccbe1f85df131862523de330b9fa55c12ad644"
+   "sha256": "acdaedb24a2c3861643539b610712fc417910c0bda29d3a2ab376f752eb9c0d3"
   },
   "src/data/rooms/lanesBubble.js": {
    "size": 8126,
@@ -8126,8 +8614,8 @@
    "sha256": "0ddf39c43b6f25f0bd613c28184518c6276bfff82822ea3ee7729d4e4243ef0e"
   },
   "src/data/rooms/marshFallsFoot.js": {
-   "size": 4416,
-   "sha256": "94860ef513bdab258c76c01fa1eebf6034ef8f4746d6aa93e66834dd0b04d995"
+   "size": 4415,
+   "sha256": "bd55a4cef031fd901c5e119fd33c08e02a1a9c7ee07d54c85c9d8571354d7365"
   },
   "src/data/rooms/marshFarShore.js": {
    "size": 4388,
@@ -8147,11 +8635,11 @@
   },
   "src/data/rooms/marshJetty.js": {
    "size": 3613,
-   "sha256": "5baac04ee1e592f51a3dd9f0d703851fa0c2d8f0fc985685aafd9312f8063b67"
+   "sha256": "035e0eaeb88d3c97769c329e1933e480822efac2db053143e0452c0e71cd2997"
   },
   "src/data/rooms/marshLanternPath.js": {
    "size": 5564,
-   "sha256": "fdec41e638767a4b930ece8e2ca35f93bffe9bf6764041505e861f145c4981f9"
+   "sha256": "ecaaff06f56e4faca07d6e8f4c3461100df27a646cd0ab50dfc7edf8f496e33e"
   },
   "src/data/rooms/marshRushes.js": {
    "size": 4056,
@@ -8159,19 +8647,19 @@
   },
   "src/data/rooms/marshSunkenRoad.js": {
    "size": 4413,
-   "sha256": "a29cfd8762654833282750d263df37d3ef84e2b5c805f23aa256f773b167a741"
+   "sha256": "d21af0e9b8117a83520017b160def1e563903190625b1457d43dee2c96f6d58e"
   },
   "src/data/rooms/marshTollhouse.js": {
    "size": 2987,
-   "sha256": "b83632abec4d79ce86e09a64668294cfed611e8b7e11559026abc4118560156a"
+   "sha256": "81658ddbeb71d29d4da47178c4855d1c94130d4701f0387692ee538326f2ddee"
   },
   "src/data/rooms/marshWatergate.js": {
    "size": 3740,
-   "sha256": "f343bae1fe15624f340825f4ad723e1db304ac121f121a8508e73df35cc7fbd2"
+   "sha256": "dedb2e45d79a9ceef24061766734477ddd415b2563c60a74e5d643b89abe1019"
   },
   "src/data/rooms/marshWispHollow.js": {
    "size": 5316,
-   "sha256": "531ae7f66371350ce9947e86e7049c6f0fc958aabf15dfde7675baf88097d5df"
+   "sha256": "8b55eba5a536b28c616e8fee9f1e9494478e5655d070b34f88f16a8bf541da3c"
   },
   "src/data/rooms/merrowBelfry.js": {
    "size": 9375,
@@ -8205,6 +8693,14 @@
    "size": 12016,
    "sha256": "3d566d6104f9ffcda7944e5ad720a1f4e6236b21587f6573f0f4fb486341b2e2"
   },
+  "src/data/rooms/notes/_x.err": {
+   "size": 509,
+   "sha256": "51952a48d7aac562643749f77d9210d6f4e7742e7705d31ebaeaa28cf7546fe9"
+  },
+  "src/data/rooms/notes/_x.txt": {
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
   "src/data/rooms/pillarRoom.js": {
    "size": 3798,
    "sha256": "5ce0f5b40dd062244f64e9d0dbf52a7d3be4a358d59c20ae27ed77444e2a0c31"
@@ -8227,7 +8723,7 @@
   },
   "src/data/rooms/pinefallLanding.js": {
    "size": 4344,
-   "sha256": "a3ab06a790f6cca7e0e03d3b0daf71cfbb93250a61979c9af7019dcdce30c48f"
+   "sha256": "0aa221ff264d54bc8378b49546d5ee34985dc098a4fe55b9806611c3fa9801fe"
   },
   "src/data/rooms/pinefallMaze.js": {
    "size": 3424,
@@ -8278,20 +8774,20 @@
    "sha256": "7bdd5e8db02618b25642be0a92c5abf946ef9ae3dfb063559b6b147bf4201dff"
   },
   "src/data/rooms/registryCellar.js": {
-   "size": 4730,
-   "sha256": "37789d37315b968d8d9aa4c1ebec8b1fcb51754d090e355d2deec661d9461857"
+   "size": 4638,
+   "sha256": "9809cf6d72a9e3af11d5714fb6c7dfd6505d37b1298d0b6ec0d5a1d05997566a"
   },
   "src/data/rooms/registryCleft.js": {
-   "size": 3795,
-   "sha256": "da32536475c9ee8d6ce03ef1737f2e30362ae4c35d992fa5d22ae13981775bac"
+   "size": 3713,
+   "sha256": "160bba892430726d901260e5896b1fa679a9b3c438b43569a26cac0a78cd4dce"
   },
   "src/data/rooms/registryCounting.js": {
-   "size": 4192,
-   "sha256": "d0fab09afd88f3fef72a0f3e9628140fc6353b39731cb9c93c62a45b0c843886"
+   "size": 4103,
+   "sha256": "e882554b903f6cbacab47d7c436e4a3962f66d0037043654eebabd8f71bc87be"
   },
   "src/data/rooms/registryLair.js": {
    "size": 5426,
-   "sha256": "f94d4162d057ade8c3e21fe330f188404337d460f9e66b3c49119f3e97937c36"
+   "sha256": "58b2732d9ad779c2288596e2d9c84ef9a5001f3dc41bb2f5341f0843313f30ef"
   },
   "src/data/rooms/registryStacks.js": {
    "size": 4625,
@@ -8355,7 +8851,7 @@
   },
   "src/data/rooms/rvFallingRoad.js": {
    "size": 5564,
-   "sha256": "72314d3b3c5c8cf27b87c7f6e0685f6e7929b6f13686e7651ba55241d05fbcaa"
+   "sha256": "42dd202b92c0511b1f7a7fdfbb7d8dfaf5d3d75d679319385b72d09d1874f91d"
   },
   "src/data/rooms/rvFerrySteps.js": {
    "size": 5643,
@@ -8363,7 +8859,7 @@
   },
   "src/data/rooms/rvFordMeadows.js": {
    "size": 5987,
-   "sha256": "335003f917748587845e36f7515e7c5683f2ac0ba7624d38b3f25c38590d0f6d"
+   "sha256": "73e175a1ac51ab2dc65245b5264d6aa9bd2f015044803d7231d1e61aefcf9878"
   },
   "src/data/rooms/rvGorgeRun.js": {
    "size": 6386,
@@ -8371,19 +8867,19 @@
   },
   "src/data/rooms/rvGreyShallows.js": {
    "size": 5508,
-   "sha256": "9bb200cc48fcb94473fea1d4d8646f6e7e3a127df91dc1eecdd8d580f0d41699"
+   "sha256": "6a685590761531ca16a568536ad7d145152297a297358306811f6838c48957d5"
   },
   "src/data/rooms/rvLockCut.js": {
    "size": 6389,
-   "sha256": "93b5ac1685ad4abf0871500452bc8ef1523a777a67e1fb67cd53c934d1298de7"
+   "sha256": "e01a0ff12a94306b677003986be61c3398279f62b544bed51655bc0142afa3e2"
   },
   "src/data/rooms/rvLongReach.js": {
    "size": 6710,
-   "sha256": "d2c4523a8a9c89c430de49a84b299b8b94bdade766762fd9bf3d4f648dbb1d4f"
+   "sha256": "3dbe209bac070126d0f520b5fa2eb3bca92de34221c4f21afae6d30cb2671c9a"
   },
   "src/data/rooms/rvTheFord.js": {
    "size": 6260,
-   "sha256": "6c8584644efa83059ba5da0671ae6fe75627b628667a17df917c4cfaf1679761"
+   "sha256": "2cbcfb978a8cb8e3efa56f48687f011be3b6a23fce01f2542b3ffbdab831ff99"
   },
   "src/data/rooms/rvViaduct.js": {
    "size": 6069,
@@ -8395,11 +8891,11 @@
   },
   "src/data/rooms/rvWeir.js": {
    "size": 7096,
-   "sha256": "c976821bb7f260cfca56f37b68aeb857a71b5ee3705cc47ef442584eaa6f7a70"
+   "sha256": "12af16e8bff958628344da061c01fb84c3841dac24230ace76012e42fc45a32b"
   },
   "src/data/rooms/rvWillowBanks.js": {
-   "size": 7554,
-   "sha256": "86a3935dda19c97e8063a3c8ffd6dc2505b62ebb26942bceeb6cb076572d3426"
+   "size": 7553,
+   "sha256": "ae47e5308af3b20ac9a6021702a9d46a346c9975fa6317478578301b45ed4d57"
   },
   "src/data/rooms/saltcombeChandlery.js": {
    "size": 4701,
@@ -8478,8 +8974,8 @@
    "sha256": "bf61b6c1d0a5050078f6468f67652abbb8cc8b98300acfec10f7ff4017ce6501"
   },
   "src/data/rooms/secretOrchardCellar.js": {
-   "size": 4078,
-   "sha256": "1560f01316dc8fd23742fed9c0a9e3fdf2b788dd6e756cf10b3d0bd8f9d45427"
+   "size": 3996,
+   "sha256": "863935e88f16f868dadd3394266a341406caad6883f4b11a7199e3d34900247f"
   },
   "src/data/rooms/secretSaltcombeUnder.js": {
    "size": 4768,
@@ -8499,7 +8995,7 @@
   },
   "src/data/rooms/secretSunnyBurrow.js": {
    "size": 2929,
-   "sha256": "faa11ca622e12770b3a5681f1f8e6ff2519438dd92e3bd014eb8e343a3c14ede"
+   "sha256": "1a8870e2412826bbf0a5ef067195da4f27593c77523c41e6270553573d35d6be"
   },
   "src/data/rooms/secretSweepsHouse.js": {
    "size": 3675,
@@ -8595,11 +9091,11 @@
   },
   "src/data/rooms/srCoolingGap.js": {
    "size": 6500,
-   "sha256": "44dd216437401d23eef800168015b9ac957ea87bb975605bc708f79dcee2b269"
+   "sha256": "bbb385026a7fedfb70fb05bf38cfb7c08de21fe7316b12a2c20b13543807ae89"
   },
   "src/data/rooms/srCrustFloes.js": {
    "size": 6668,
-   "sha256": "2b7889d1d527ff9da968cf5c6466f471a2340794a048a79fed6a8e5b3a6f795e"
+   "sha256": "b5e8d3d995e076565ee89f459cfd8df4ba4ce1f9337a71c57993e23efce96275"
   },
   "src/data/rooms/srFirstKiln.js": {
    "size": 2923,
@@ -8607,7 +9103,7 @@
   },
   "src/data/rooms/srFloeMaze.js": {
    "size": 7867,
-   "sha256": "4da9efbd2265c116ae7ec537626f3a8da1c08660fc5e89f43fc2397d54c7836c"
+   "sha256": "c1cc67ecdacd60fc7c904dd8f778d895ff339732b1d12e1e1ed3853d5244e4bb"
   },
   "src/data/rooms/srHermitsPool.js": {
    "size": 4335,
@@ -8619,35 +9115,35 @@
   },
   "src/data/rooms/srLadleBridge.js": {
    "size": 7660,
-   "sha256": "d16b39fd3262eb948cadc544188cb41a42f7961a5089cf9e76289e24bf6fcac0"
+   "sha256": "5bcb7f6ab9d3a216288f03ebf7250589eba19f3d55fc904f54c699e380d3c782"
   },
   "src/data/rooms/srOldSmelter.js": {
    "size": 6117,
-   "sha256": "cc8d6c93b8520b0f6a2fbc1459447dc87e7a5ee9b734de34d80d7affee842521"
+   "sha256": "3cf0687773427209dbf08a8009d73e8f8158ff291c908c255c98b83713912326"
   },
   "src/data/rooms/srRedSteps.js": {
    "size": 4712,
-   "sha256": "9f26fc525d4aeb41e990325aebea7842fe8e6073699143b2f78320ef4a0731fd"
+   "sha256": "ddd953ae77cfd820c66e783d1278089c1be9e70801ae0e132a4d1325e3fe5d99"
   },
   "src/data/rooms/srScaleRide.js": {
    "size": 6433,
-   "sha256": "cb095c094bff5e9fd59123df0fbfae74a2f13294795199222d40fb2b979f5607"
+   "sha256": "1ce73cffe7be00e453ee81aa923e45b3d00ed0f333dd0fc9d9c0dabf07ff70e7"
   },
   "src/data/rooms/srSlagFalls.js": {
    "size": 6269,
-   "sha256": "b1a0de37831959709ff50e16245f7f438c2564b0458914aacd5abb35f9c8f350"
+   "sha256": "0ca98ce69d77d84ca20054e0bcd327e22e6ad4c5f1ff7777ad55c81232d811e9"
   },
   "src/data/rooms/srTheKettle.js": {
    "size": 8944,
-   "sha256": "e87ff62636b4492f4e28188e2ce4962cb16d107f902660a11cd454d8b73f9f65"
+   "sha256": "82c77f91fb441084fd6a30b42352c19efda7db546e41304dd23c9f50743c8f7c"
   },
   "src/data/rooms/srThinCrust.js": {
    "size": 8649,
-   "sha256": "3bcbf3bea9585f4654103ee018b59df1ccc717b8c6c421b4582fa13947acbafc"
+   "sha256": "b5fb895b2e0a00db748c2c191dc917017ee3af7782ccd84fd48d5eb2cf611755"
   },
   "src/data/rooms/srToadFlats.js": {
    "size": 5753,
-   "sha256": "f1f7d1035e3b509868a5e651878868a0995e13bcd1af42f2d06825353920762a"
+   "sha256": "ffffc23fb6f2e1102ee07a34e40cafbe65545d6c79c721f2ed3dc116144e701d"
   },
   "src/data/rooms/ssCoolCellar.js": {
    "size": 2091,
@@ -8674,84 +9170,84 @@
    "sha256": "3023e131cfc5bf237f8b23ed91476256fb59ab589471b675694ea923ec3e468a"
   },
   "src/data/rooms/stillwaterFarShore.js": {
-   "size": 8368,
-   "sha256": "072a18457c3fe09819e986eda1ee59ad4ba5e5c4735c28c040ba83e3b8b61d9d"
+   "size": 8233,
+   "sha256": "c59bb186759a7bb4582d6b145c41f80b0eb4f814d18ac1785743408fd8b5f5ef"
   },
   "src/data/rooms/stillwaterIsles.js": {
-   "size": 9200,
-   "sha256": "8303055c4b022eea4bee27b57402d8befa753fb4a0941f17a9c18bed0a3c5139"
+   "size": 9058,
+   "sha256": "48cdce33dabfa110970270673f96e377c7c7c0135005fe04542639de9b7eae2d"
   },
   "src/data/rooms/stillwaterReeds.js": {
-   "size": 15978,
-   "sha256": "78c703c0526317cc21ae66968b600d1b307be874263af972cdc426fd0b4e4c8a"
+   "size": 15775,
+   "sha256": "f5bc64383d82b6522bf2dd01c74895f18e04aad1156c204f2e9c0af19b05f9f7"
   },
   "src/data/rooms/stillwaterShore.js": {
-   "size": 8939,
-   "sha256": "ac32c3d8ad3a10f02e455846416ab619a625a358703fca3135b2fa2bd7e5c844"
+   "size": 8804,
+   "sha256": "d42da73b56bc634134bbcb2d3dd8fc3da9b9e77869d78b65763d841b5318516e"
   },
   "src/data/rooms/stillwaterStairDown.js": {
-   "size": 4501,
-   "sha256": "8d54c0b93e9f8173a469f47c42d33b1d055dc1f0e4b5d56659230005e83058de"
+   "size": 4403,
+   "sha256": "d48429dfdb74ecb1776c404a6f317c84f24c9cd19919d6fddeb62bf7ce992f21"
   },
   "src/data/rooms/stillwaterSunkenHall.js": {
-   "size": 9970,
-   "sha256": "1bc6adde4e4ca9d555aeef75a62b93b08b32da82a35bbf422ea5f8e41fc28a80"
+   "size": 9811,
+   "sha256": "14e27231fe3a30fea8708325927b6a4aa0e53086325a98f5fb5bf6230352d715"
   },
   "src/data/rooms/sunnyBrook.js": {
-   "size": 8836,
-   "sha256": "637f51f44909dcb03215b76ad1d0a25aecff12faaf924c7d1f91bcae362ac598"
+   "size": 8692,
+   "sha256": "c87ef1b17eb433069004940af4dcee27d1026b6007bea79ff75ac84f39ebf417"
   },
   "src/data/rooms/sunnyCliffCave.js": {
    "size": 8809,
    "sha256": "b246a349de8937d150abc9b71af93a4abfb8398f7e2d644694e9874f1b9b9519"
   },
   "src/data/rooms/sunnyCliffHollow.js": {
-   "size": 6300,
-   "sha256": "8374822af989a45d2e4932967211684c6bdf545d7611bb7e2bff9b4d120cdc57"
+   "size": 6190,
+   "sha256": "67b5bcc5bb94b814be7eaff9863f79c9c868ea6c0fa9beb6279781b462e874fe"
   },
   "src/data/rooms/sunnyCliffMeadow.js": {
    "size": 8007,
-   "sha256": "72b9fc0129b05ababfa3a38f9df982dcb34e2c20ef4e7e360ddc9e4e0ee7227a"
+   "sha256": "cb7394f67873a46f19f8401ea1c88ba9cc3c5bc70c0948074af5b30301ba1ca4"
   },
   "src/data/rooms/sunnyDandelionHill.js": {
-   "size": 9409,
-   "sha256": "339c95fbe851e9b21b78460c2348741e59772dd3e1dcc57a18b7734f61897510"
+   "size": 9267,
+   "sha256": "ce8bb14c8038fb923964800116e92efe169e9b8ac464ed5a71cecae4d45cba12"
   },
   "src/data/rooms/sunnyGateField.js": {
    "size": 8682,
-   "sha256": "1cdddcac4f765eaabc873deb95094fdfe2eedf35abbcc518ed79ca4dd67dd3fe"
+   "sha256": "93d9c0c93f5a037707dcf44adfd35023a4fdf1139ccd1214732c22dc574050a3"
   },
   "src/data/rooms/sunnyHayfields.js": {
-   "size": 8207,
-   "sha256": "2d18ea86b09b3ecf825c1ba49cc630f60920402db6669a70a192db3d8c4a6c89"
+   "size": 8079,
+   "sha256": "bf6e975da46ffc99ccb959ceaf9060260d7c06d8571f51e249875e4ab5e7cfce"
   },
   "src/data/rooms/sunnyLane.js": {
    "size": 9625,
-   "sha256": "fcd7b4af8b5202a5a6c54f863e58e374ce325c419fc21fe5b6a9590dd4e951e3"
+   "sha256": "b4bcc97dbabebfe807e06fdccca0a9427fdb6bb87f281b81751488b6a948fe24"
   },
   "src/data/rooms/sunnyLastFarm.js": {
    "size": 6398,
-   "sha256": "17f9beab3ad50578187e4d311d2001e6dfe9f7b61a734cecf8e10bb50d5f2172"
+   "sha256": "40eceeeb7df8f61bcc6fcb5a5068dc9ab0f535c7db664a73d3a691aeff0104e0"
   },
   "src/data/rooms/sunnyMillPond.js": {
    "size": 6958,
-   "sha256": "b7d40898cf1ccdafe6a192a637508b54ba2669280f6aff9f3ff17ce387d52bdc"
+   "sha256": "8e68260071a7415b23261c61cfb60d0ab8afa67ea10a9d19729676881f8ece97"
   },
   "src/data/rooms/sunnyOrchard.js": {
-   "size": 6970,
-   "sha256": "1d6b096e30c5bc721fa3c4208c84dd02540d82a15affc693bec019e78475d7fd"
+   "size": 6856,
+   "sha256": "4dd8c3db4d7453007cadc264c31219b4705c15f1083ee9804662b9458eabf979"
   },
   "src/data/rooms/sunnySeaView.js": {
    "size": 7749,
-   "sha256": "191a5aad2b1b834683e7fe25c8d5db493740819f1c5a8f5ef28d25d4771289ab"
+   "sha256": "c4959db5960f90574c014156f297044c2e83259b95a3c10820320dc14c6cdab3"
   },
   "src/data/rooms/sunnySoftField.js": {
-   "size": 13744,
-   "sha256": "5ca92750e9480fc9ca5cf0e482c63a4f3f95ead1c33adf78e193fafc781cfc48"
+   "size": 13743,
+   "sha256": "c5adf778ae76c919eb04d2b5263129b86339902a5f7c41ffbb4bd6493764c12f"
   },
   "src/data/rooms/sunnyWindmill.js": {
    "size": 8020,
-   "sha256": "a3378c94f8b83753a7c0b90b350aa4381a9040306accd8469746802ffaa66dd5"
+   "sha256": "48e8e860129cdf69cd0e0553f560a990223cf8a71f13ea13b2f30dd773085819"
   },
   "src/data/rooms/taperHall.js": {
    "size": 3741,
@@ -9029,6 +9525,10 @@
    "size": 4400,
    "sha256": "81d61dbaf0d78cccd2db2b56536f77ff2aad6f0ac364090adc27a8eccf8ba2ef"
   },
+  "src/data/scenes/breathers.js": {
+   "size": 127,
+   "sha256": "0a88df20106004407789d0e6f768ed662d2e37db0b2958f0239370b3674d0a6d"
+  },
   "src/data/scenes/captainBeaten.js": {
    "size": 3937,
    "sha256": "bd26acc191042ce55c6f21e911a807b2f41c784f7e776b5892211b50da4e46c1"
@@ -9044,6 +9544,10 @@
   "src/data/scenes/cardMemory.js": {
    "size": 1912,
    "sha256": "c581db4cdd10c4c6d13ee3acfe4be71cd5bbd95b01b7fe2a87c10fd4cc75420f"
+  },
+  "src/data/scenes/castleWalls.js": {
+   "size": 9586,
+   "sha256": "0f9bf8ab09c616c1295fd0e96ed6cc7c8de70296af526079bebb8839e5986cbd"
   },
   "src/data/scenes/ch6Banter.js": {
    "size": 72947,
@@ -9314,8 +9818,8 @@
    "sha256": "16ab6303157078e6b33d0c8d72bdb0084317fd118e80ce4b1bca591e65d197ff"
   },
   "src/data/scenes/index.js": {
-   "size": 19686,
-   "sha256": "cfb244f5d836ddf64087cab7a2b2e5e4991926dcdbdb5f6c5eb7927d53e0e4c7"
+   "size": 19804,
+   "sha256": "a1198125ddbc52ecabf26bdb9f79de5b5c6f90eff998f4cf71d0d6c9dd2e00d9"
   },
   "src/data/scenes/innHallFirst.js": {
    "size": 1695,
@@ -10126,36 +10630,40 @@
    "sha256": "53a457a2fa7c215cc44f81919821c527f0ce40f17e2651e3c39ab043af980986"
   },
   "src/data/shops.js": {
-   "size": 35413,
-   "sha256": "3ac45b09ca87a1de2308fb9453e7d38b6a34560900ab161564aa6d39b8ef7a3f"
+   "size": 40537,
+   "sha256": "1fc295cdfba4c8ae42c8bd0acb53ddab7d50a17aeb1ed21c6f28681c6e0646c3"
   },
   "src/data/shoreTouches.js": {
    "size": 4365,
    "sha256": "2c121257606a1f4ac6c33ed4b71738fb132dd79120d336d1bd9aae0d9c83cdaa"
   },
   "src/data/skills.js": {
-   "size": 109971,
-   "sha256": "657595be893fa23f8d99d031cf2d900e84d61f47008d96453fde7b800dc17803"
+   "size": 108552,
+   "sha256": "c43514e11f89e8623e3e9573d49dec2f731e1c8fea56f2bec4379a10ea80d4b5"
   },
   "src/data/skills7/bramble.js": {
-   "size": 1569,
-   "sha256": "258e8b77f92a94ebb8770954f09da535d958fc98394b3ab5cbb723d9c1ca9333"
+   "size": 7523,
+   "sha256": "568d8aaf4bc9a2940d8e60057690a9c90c536a9f3a78c6ad532ecf4d518de54b"
+  },
+  "src/data/skills7/branches.js": {
+   "size": 15522,
+   "sha256": "dfd56860c5582a6741a65159b43ae238d78828269d5a3379933d14f3b6a85d0d"
   },
   "src/data/skills7/graft.js": {
-   "size": 1093,
-   "sha256": "483b610a14d7218ffa5e32de1f34e55aab4b12b694ad7ec4eb5fb32fc98a1919"
+   "size": 4816,
+   "sha256": "6905c1f1cc10a5d64af3a0b7ee5f0e320aba3957fae1fd009921a809125eba52"
   },
   "src/data/skills7/hero.js": {
-   "size": 1572,
-   "sha256": "907c8792bd14d1f0df78a2933e37fde9f1967f3ded43fc7ca57a19eff3e41963"
+   "size": 11983,
+   "sha256": "d0d7b53f996bbca384b051d46d318536eecbec0bbdaff45b3374cfc72cb71f15"
   },
   "src/data/skills7/ves.js": {
-   "size": 1570,
-   "sha256": "662b9c0b080d9e357d3db8873bcbe335577baea1f3937b029e3cc492f7aee50c"
+   "size": 10101,
+   "sha256": "9b44a5a7ff2c39be9561c6dbe5938d75382d8fe88034b52715a513378d80f597"
   },
   "src/data/spells.js": {
-   "size": 11492,
-   "sha256": "bb68d3bb81e316d217183308fab2d0af53a0019ab69367dc10b33010e77c07bf"
+   "size": 14868,
+   "sha256": "d2ce31be80f62b89530985abe6b8132a204f55689e9e0729efec3eeae7d5e543"
   },
   "src/data/sunnyLifeProps.js": {
    "size": 7107,
@@ -10165,21 +10673,25 @@
    "size": 5235,
    "sha256": "a7668cd074b4789d27a4907a590315696959ae48c4e14646eb0eddd61bf214f3"
   },
+  "src/data/teamUps.js": {
+   "size": 9123,
+   "sha256": "2c73f5f0f052c2397a05d5e1c14ce3694857578962a0fa48ef46d59c1266df04"
+  },
   "src/data/textManifest.js": {
-   "size": 12076,
-   "sha256": "171af774994471a0a42415d3c7c50c62c5851f49cb204a9ed79600dd8d330f90"
+   "size": 12858,
+   "sha256": "fe3fbb0c6ab965e0993422a08365c6c3ffe4469e685e2ed514ac2042771bbd41"
   },
   "src/data/touches.js": {
    "size": 17416,
    "sha256": "05fc7bec3f96295aabcc265c99fdd6dc77195ececb7c2c4ef16cdb1d9dd5d90e"
   },
   "src/data/townTouches.js": {
-   "size": 1911,
-   "sha256": "17996874cea3676ffe40ed21bbc9554e1df448e0e9a200264cbf102f9f1cc7ca"
+   "size": 2094,
+   "sha256": "18e14bccf412397fe5e56dbb46ceb3495d8d3ab686443b4ffe081e0def61d09f"
   },
   "src/data/travel.js": {
-   "size": 15955,
-   "sha256": "305114cc5423108732800864db4e4a7c3a89ef326b26a0874808ce6837ac83e0"
+   "size": 17795,
+   "sha256": "544a3989acb3be23ddea0aff2305208932c23db7fb2fe3f305aed10838e9948d"
   },
   "src/data/vigilLifePass.js": {
    "size": 7672,
@@ -10190,36 +10702,36 @@
    "sha256": "970202f16f5d726a1ec0abbfb9b34445ea27083723a78f238449643b5eb7d677"
   },
   "src/data/weapons.js": {
-   "size": 23164,
-   "sha256": "65a3c726db731f44179a116ccb15f84afef81c81ffe58a6be0bd0c3e63502d54"
+   "size": 26967,
+   "sha256": "655f99a4db2a5353975456281c2df5f50bc1a590bfb158b5bdac19ae0bd37008"
   },
   "src/engine/animations.js": {
    "size": 2737,
    "sha256": "5f9a92714fde93d734ee487b90564ded197ef79308caedd73614e5b8ac184b47"
   },
   "src/engine/game.js": {
-   "size": 4461,
-   "sha256": "51ee008de6d7b3420a71d147ecc5840995b0f8b2649d9e8ed791524a7accff7c"
+   "size": 4650,
+   "sha256": "9527c497017eb1789c2f15c3812d8a8fed3e60f27c08e0dcca9f2f3bf6a29e81"
   },
   "src/engine/input.js": {
-   "size": 18948,
-   "sha256": "68cc7884a30d871f0e2fe34663ab3a32eb247dbd65f6536646b8f294b42d218b"
+   "size": 19125,
+   "sha256": "68d32679e0d3383e64b6cfe8e77cd4c33c5c99ca451db60743446bcdcaf53c54"
   },
   "src/engine/noise.js": {
    "size": 674,
    "sha256": "5df175bd5eb2c34ac543ce89ae411e22e4d4e67f4678c2a80b9cc7a7c0474967"
   },
   "src/engine/presence.js": {
-   "size": 2738,
-   "sha256": "9d9b10b0027f9cea8d1488833e4f3fbdb3d146909c2a85972b9ba6603ffc220e"
+   "size": 2761,
+   "sha256": "8addaf3e285cb0d1ce947fafa297a3826ad4b7ec5ca780d2b5ac889dd903cfc0"
   },
   "src/engine/screen.js": {
    "size": 1098,
    "sha256": "c87d152612df1ccf247b0c85fd8625dd4ef312e9347dc3a156b826dc207deb5a"
   },
   "src/engine/sprite.js": {
-   "size": 1001,
-   "sha256": "0aa7a2c689ebc9d95d36aea1de2c3101f0dc1128fd415d9e9bead312e9f8374c"
+   "size": 4043,
+   "sha256": "da21271dae6fdaa9356fbb65045fcc200d5c40f7f7b8038b0f1101f9117a7e19"
   },
   "src/engine/textLoader.js": {
    "size": 4783,
@@ -10230,8 +10742,112 @@
    "sha256": "9bd1ef16edc11fc4893a4f0e8ffa1de0d81a9c2adcfb5ea0ddeeb09e819ef940"
   },
   "src/main.js": {
-   "size": 1851,
-   "sha256": "4b8cf0c8b743518f8e9048d99d67e0970d1560d2a4473e72b7eabaf371fc6316"
+   "size": 2698,
+   "sha256": "5b3563f988688cb85c0d77008347692625d76257152e7afb4f2a97f1f5a7435f"
+  },
+  "src/minigames/boxFishing.js": {
+   "size": 29554,
+   "sha256": "467ddf2dbeb3f5c7650067633bfe897e1a991ed49dd156c16bc840e865f2ef4b"
+  },
+  "src/minigames/contestKit.js": {
+   "size": 8212,
+   "sha256": "a70b62a3390886b423db23da182c64aade7a1c9ab98c88a567d9cb45b8b08cb0"
+  },
+  "src/minigames/corkGallery.js": {
+   "size": 15959,
+   "sha256": "71169554ab3bb636dbd90fdbd5e7515d728615255a3d691adafe151b366f5184"
+  },
+  "src/minigames/crabRace.js": {
+   "size": 12844,
+   "sha256": "e79e2546b083f8505c7b5350dedf2a30ea1b54fee161bfa4314cb5e8fd0ef9f4"
+  },
+  "src/minigames/dangoStack.js": {
+   "size": 4880,
+   "sha256": "b39b183f31f53c20a10a9bce927c73c68600f318b206378eabf14af2ddcb3ce8"
+  },
+  "src/minigames/dayKit.js": {
+   "size": 3329,
+   "sha256": "c077bd7912257101ba44cedfd0dd64dfcf31f973881c8269edc09e32cee617ca"
+  },
+  "src/minigames/drumAlong.js": {
+   "size": 11000,
+   "sha256": "1fd1c3600948b2a3489992db7dcbd36c23477499f0334cd4fdfb155ba915547f"
+  },
+  "src/minigames/festivalState.js": {
+   "size": 2070,
+   "sha256": "5802bc61641816310b41c9a6cc1a06c39d5b15619b886ccf7259ed84e05a323d"
+  },
+  "src/minigames/fuseLight.js": {
+   "size": 20290,
+   "sha256": "4bcbc40a9d76f146fa52f1056c26401fe3d510718491a7e457978de615bb3d9c"
+  },
+  "src/minigames/goldfishScoop.js": {
+   "size": 17255,
+   "sha256": "62599eabd3ce22def8c8a726d3904f0330be479642b24bc7a77124528a9f841b"
+  },
+  "src/minigames/gullCatch.js": {
+   "size": 13466,
+   "sha256": "84bc6a7d543b4ce9b895054d571d84fa841a80ad65c2f1b3ddaaf28c7492fba9"
+  },
+  "src/minigames/index.js": {
+   "size": 3635,
+   "sha256": "f65be2cd51d4ab99712add8d5f5fc62e8e1c544f49eb3b1ff0dd6ec3b8d9a55b"
+  },
+  "src/minigames/kiteFlying.js": {
+   "size": 5000,
+   "sha256": "14b4d5d1321ac1832ee4129fd34d348978637cf2bc8a9b3e0d2237936eac765b"
+  },
+  "src/minigames/lockRace.js": {
+   "size": 11970,
+   "sha256": "07e8066ad5b4dfd01ac2eaf6932afe499d591becbc4114e3d712a4227e732197"
+  },
+  "src/minigames/maskMatch.js": {
+   "size": 15350,
+   "sha256": "0f50aebb2da77603c6618072c3a07f4ace096c9f2d0a8683613ca4dbd86416a9"
+  },
+  "src/minigames/moatGameKit.js": {
+   "size": 9702,
+   "sha256": "07ab4a8895044b6d5668236821c1886eaea9e20df466d870767e831911b1dc7c"
+  },
+  "src/minigames/paperBoats.js": {
+   "size": 6413,
+   "sha256": "d701caf541c39122651d3a42851ebe710c52748599e18660d8bff0205bb1955d"
+  },
+  "src/minigames/petalCatch.js": {
+   "size": 11753,
+   "sha256": "e80e3d243eb777233757985cfa4dfc9884dd0680994f025e0862a28553c801a8"
+  },
+  "src/minigames/prizeTray.js": {
+   "size": 2666,
+   "sha256": "6829eefee3e0f111618a1b58a2e1d927b6e1194bae38a97a21a045f4d4043f17"
+  },
+  "src/minigames/quietRound.js": {
+   "size": 8792,
+   "sha256": "af931f8a747beb321392cba36e57c96ebf77291655fa4b0b141731b3f5a961f2"
+  },
+  "src/minigames/ricePound.js": {
+   "size": 9394,
+   "sha256": "b064ed954f33a2b1366af5023141543328df6533de4cf1e766bc6c2cc271eeea"
+  },
+  "src/minigames/ringToss.js": {
+   "size": 11639,
+   "sha256": "e828de5ea3058e6630f4c15ba8b659670f47a83e2b6a5d54ab45696664080e8f"
+  },
+  "src/minigames/stallKit.js": {
+   "size": 15082,
+   "sha256": "aa5070108327e942446daa1688e26839d3703b655059bf0de963f806e17fd5dc"
+  },
+  "src/minigames/threeLegged.js": {
+   "size": 8840,
+   "sha256": "4121d2441560d20915fd63546962f829cc3eaab267b8010af0d9cff817d1f401"
+  },
+  "src/minigames/topDuel.js": {
+   "size": 13716,
+   "sha256": "fad560131ee1414aee5f969b62e12ffcdd8f6d4ccc2c66e958bf5e94338f86e4"
+  },
+  "src/minigames/umbrellaTwirl.js": {
+   "size": 9762,
+   "sha256": "98af89ad9580930b08a9fe6ef4cc79857a0470df2580917a2ed7ff215dffef71"
   },
   "src/overworld/acts.js": {
    "size": 7249,
@@ -10273,6 +10889,10 @@
    "size": 10911,
    "sha256": "e54ac1d99a59696ce3ec6a91f0fe494de85a41cd24c439602556bcd07e26d18f"
   },
+  "src/overworld/bayVisions.js": {
+   "size": 66239,
+   "sha256": "dbdb1c82de109cc19ee940be2e937af8305fd95be2e19af43d45bff2e9f597f2"
+  },
   "src/overworld/beams.js": {
    "size": 27635,
    "sha256": "f259e417c555f6a5d954e6135ab34651e8f6cecff73622561b7ce9f09139b675"
@@ -10285,17 +10905,25 @@
    "size": 3724,
    "sha256": "88da4e9675c54223d6a254987387a80f26f84d476fadbbc94a67251317ef6bc1"
   },
+  "src/overworld/blossomNight.js": {
+   "size": 18626,
+   "sha256": "65ab6d6e385e70a4fcb16979e922afc00df2da34c73cd2b29f16e3daf2fc712f"
+  },
   "src/overworld/blossomTiles.js": {
-   "size": 40797,
-   "sha256": "b0374639e7bcc1f621d289fdfe42aef24e554892a7f29a294ef7d3f04ae8c040"
+   "size": 53354,
+   "sha256": "4f3c95d97a80418d2bd49f855847c0a4daecb54e4fc4bb90b019d99b625a9d33"
+  },
+  "src/overworld/breather.js": {
+   "size": 9114,
+   "sha256": "fc0b6cb05088c7123d8627affddc0cc5bf694205dc403300b8c55960e07b32db"
   },
   "src/overworld/breathingHills.js": {
    "size": 7056,
    "sha256": "22b9c844da030ba7ea21a3364058f12c7262710f62a632265fe7c7d9b2087f94"
   },
   "src/overworld/bridges.js": {
-   "size": 8697,
-   "sha256": "c9f5e757941ab7123b27b4cb30d116a3ba93aaed70eda38fcadc98f357ba099b"
+   "size": 8859,
+   "sha256": "da1dc5939253153a478b8d5bb9af22703ac5eb3df63a2637f0ae04f578e250bd"
   },
   "src/overworld/brightTiles.js": {
    "size": 82148,
@@ -10316,6 +10944,10 @@
   "src/overworld/carts.js": {
    "size": 45189,
    "sha256": "2f8ced2337f6b5394c93889d45c58ba003ecf6aae01815b453c9c188323d2240"
+  },
+  "src/overworld/castleWalls.js": {
+   "size": 24107,
+   "sha256": "c82e346cb68716ec125190238009b3e6bc9b9a781566f3155a040fb15fa0ae27"
   },
   "src/overworld/caveBlend.js": {
    "size": 7631,
@@ -10341,6 +10973,18 @@
    "size": 2155,
    "sha256": "3630017f8518a48da8ea78ff76d8bf2ea8efea2a701882aebb2a3f6977b6d685"
   },
+  "src/overworld/cherrySky.js": {
+   "size": 15891,
+   "sha256": "a4c0571b629a5a20fc901493880147ff416b75134073d2a4883f8eee026235df"
+  },
+  "src/overworld/cherryTownTiles.js": {
+   "size": 8718,
+   "sha256": "2d5ffa3ed117018248d0ddf9e05618dbfc5f1abe6233c053d9c05dff2b1efc53"
+  },
+  "src/overworld/cherrywickTiles.js": {
+   "size": 6816,
+   "sha256": "6d8ff779919eaa0648e21978a909d7825d02e1202ef5deb160c04a26fd553220"
+  },
   "src/overworld/chimes.js": {
    "size": 10715,
    "sha256": "6739527cd361d81a127bed4c4f182fdfaa2e885db04f64ea52a39e60c4dc77bf"
@@ -10353,9 +10997,13 @@
    "size": 14520,
    "sha256": "416251668c64edda614f13d228c147ffaf541d20dc21e6b6afbb4c246b2c5ada"
   },
+  "src/overworld/climbFace.js": {
+   "size": 50324,
+   "sha256": "a0bd1f93465e2a9e90faa20db07e91aaec9fa88b1bfc73db0d3c9d9a6e46c999"
+  },
   "src/overworld/climbing.js": {
-   "size": 23836,
-   "sha256": "fb8d09a8c6b0c084abf4e1a2534768fdee2270704c9aaa778bd57f25b638b5d7"
+   "size": 25964,
+   "sha256": "20aa3cf070f698ba4d7e45f045f12c4088d83154859ba008ef60b9fbb8820ffa"
   },
   "src/overworld/coastTiles.js": {
    "size": 167952,
@@ -10364,6 +11012,10 @@
   "src/overworld/coastTouches.js": {
    "size": 23363,
    "sha256": "183a6cf933a69d9692089d1da25c4fbee1413111b6efc4cb87a086c6f9159bd3"
+  },
+  "src/overworld/coastVista.js": {
+   "size": 32161,
+   "sha256": "fbe4f7acd0c7cb318350b5bc2fb4b53f7a1d1f252c261c057f79652c47ad8150"
   },
   "src/overworld/collecting.js": {
    "size": 2964,
@@ -10378,20 +11030,20 @@
    "sha256": "1612261a7bd9576fa5c03ca2a08e84312237e8b2ef36adb41fcaa484c5cd478d"
   },
   "src/overworld/crumble.js": {
-   "size": 18133,
-   "sha256": "8e2953c189acd0e0caee82440b797ebbe5a4cbe0db9944d9b8a881957393a303"
+   "size": 20710,
+   "sha256": "1fc98abc0d8e04ed3d0c630602ed997cbdab2c0d25e09530df9184e36224b2d8"
   },
   "src/overworld/daylight.js": {
-   "size": 6628,
-   "sha256": "3541ec681b1786070d1cbb8126e9b6742b04c1c5d797b638915964d55e067194"
+   "size": 7767,
+   "sha256": "867c4dd24f6802b42dbb97771a17c16e0a336f2787f2a98773b787a24e2c213d"
   },
   "src/overworld/deepTiles.js": {
    "size": 51872,
    "sha256": "8909ebc19b5c52376dcc8c3ea52dab6de5b45f0a2f0c584402ba16c4e4ae0f27"
   },
   "src/overworld/digging.js": {
-   "size": 11857,
-   "sha256": "b92b2093912bdbb1bdb60f5fe7ff51c40530aeb79e1216e4ab6816816e6849dc"
+   "size": 12609,
+   "sha256": "83cd6becb5fc0a985297077fabd629be41ed9f5504828feb305fb79b79809c2b"
   },
   "src/overworld/diggingsLife.js": {
    "size": 14714,
@@ -10414,12 +11066,12 @@
    "sha256": "52b469662b6d3ea6d43de5bf261b20691e2baecdeecf03e880c04e5f84dd433d"
   },
   "src/overworld/dynamicLight.js": {
-   "size": 24248,
-   "sha256": "997c6505f6c5ee0ac27cdb307bcb77971d7a1af2e7ae68481ceaefdd24a5e007"
+   "size": 24319,
+   "sha256": "182767647a8a3fba81acfde1c309b78e94ff152d601f11236551cf952cf29814"
   },
   "src/overworld/editFx.js": {
-   "size": 20211,
-   "sha256": "f1dd13a9743033c3edb3137f16761d4d3f182c3961c4136f2b98760e2fd017a2"
+   "size": 20387,
+   "sha256": "0ae3bc03d8ec4d39fcb81954cf9829df3cecb5fe8b33ddff755155d0d2bf5047"
   },
   "src/overworld/emberLands.js": {
    "size": 26407,
@@ -10433,9 +11085,25 @@
    "size": 24327,
    "sha256": "9c066e9aedbbbee490cef2a022b3ddb03cafb8e9c2d32e6c80161b54f90d8eaf"
   },
+  "src/overworld/exitMarks.js": {
+   "size": 7290,
+   "sha256": "0307539ff31d7fc45a8ec3ea7ac494d15b094d2dace21ac47f7404b27c1f5c91"
+  },
   "src/overworld/farShip.js": {
    "size": 5575,
    "sha256": "4577d1316b725a0f340655f61df49af1dc0346736de92364b51e704eefb8e045"
+  },
+  "src/overworld/ferryRoute.js": {
+   "size": 17204,
+   "sha256": "e1b094898f04f9f095150dac14526ea48c48363b4750adb6ac364fe2315f4b9c"
+  },
+  "src/overworld/fireworkShow.js": {
+   "size": 30745,
+   "sha256": "2df8eeba7252f240ad376bf61e2342f3d550c7a4ba5e1841fdcd1881b87e385f"
+  },
+  "src/overworld/fishLeap.js": {
+   "size": 5866,
+   "sha256": "2256b5071e4d9f1130bf29b0290cc642f6584ccbbe689820fd09661a09930089"
   },
   "src/overworld/flintPits.js": {
    "size": 28076,
@@ -10454,12 +11122,16 @@
    "sha256": "f36b8cd121cc113b9a7b257cfa3690a6c0a42a9488b4ca577d444a4a804b6d22"
   },
   "src/overworld/follower.js": {
-   "size": 16225,
-   "sha256": "a010d5b16de4ee6ad845a1b7b47077fd9f6704f202b5ccacb272f133ee1e73f2"
+   "size": 16164,
+   "sha256": "d5a8270b9a2f52871689b337dfe5c5a171a2639ddaea112e5af25aabcb9a2f25"
   },
   "src/overworld/footfall.js": {
-   "size": 15027,
-   "sha256": "c637cb4e5c3ba49f2bcee355855cb786cc92516926321f3bb265638d5462167d"
+   "size": 17508,
+   "sha256": "7edbd50ff4e7f0e27f984dd473e31675950fab4c349577d9a109a1bdff706d52"
+  },
+  "src/overworld/frozenPetals.js": {
+   "size": 3128,
+   "sha256": "0edefee8242bb9ca04ec8738a27e43734a0735f8bb8c9490d79e67f9141bcc3b"
   },
   "src/overworld/glassTiles.js": {
    "size": 9409,
@@ -10470,8 +11142,8 @@
    "sha256": "b2014b1d62f5fd4f4b3879752f50fd7146e5f2397cd316397abf87e3fea4e3cf"
   },
   "src/overworld/gustFlutter.js": {
-   "size": 10978,
-   "sha256": "50cc41d7d175e057daf3b057df4d5a3d6f1c8c7126e3ccb92efe1c7e66fc8ada"
+   "size": 11438,
+   "sha256": "8ee34ff9067148a5ea165948df9e537afb0e02f341b2978f5e9ed4ab1c1f0f1b"
   },
   "src/overworld/hallFlood.js": {
    "size": 25360,
@@ -10497,6 +11169,10 @@
    "size": 10828,
    "sha256": "8890b3766cf8bc76dac597169e80bfff1f68d3aa15f8b22067deac7fd74f2e46"
   },
+  "src/overworld/hookLines.js": {
+   "size": 57044,
+   "sha256": "0c1dbead62bc5976b645e47739ad324eb55949961e90c70c9443d69c8a8b029c"
+  },
   "src/overworld/hushLife.js": {
    "size": 13768,
    "sha256": "c3796c28908771d26e3ba1a8583340084a7f9f114b224220f1831c8a47587f83"
@@ -10508,6 +11184,10 @@
   "src/overworld/idles.js": {
    "size": 6000,
    "sha256": "3b68549298e4ba63c0895816fda340f7e52fb412ba5c7752512ff0a8e8108828"
+  },
+  "src/overworld/innDream.js": {
+   "size": 18198,
+   "sha256": "d3f3b6508e6ff29fb0bd4edba179e6d020a3e36151a38a067cbd4a3276336aa7"
   },
   "src/overworld/interiorLights.js": {
    "size": 2332,
@@ -10534,8 +11214,8 @@
    "sha256": "3db6d9f8480d8e82bf955607fa7e8d8af932b21971930e915d031e7486915151"
   },
   "src/overworld/lamplight.js": {
-   "size": 21975,
-   "sha256": "87a75163cdc0764381435d0ffaeeacd935f1f585d4b2dba083839adf7c5035ef"
+   "size": 24408,
+   "sha256": "d28a1434636990e23611d33c4756f45c645e87e21a8d51b883beb693d10ab19e"
   },
   "src/overworld/lamps.js": {
    "size": 12005,
@@ -10561,6 +11241,14 @@
    "size": 25175,
    "sha256": "01e38e7b6d9f9fb59f2529efdc568db52b4f722ebef5cf8cbd9f64efba1009ab"
   },
+  "src/overworld/moatDepth.js": {
+   "size": 29154,
+   "sha256": "3f6b8ac02424a3644f2818cd0344aa304e7bf43b906e0d5fa3b2e52c7f5fe762"
+  },
+  "src/overworld/moatTiles.js": {
+   "size": 109443,
+   "sha256": "085500d91d6967f23b654879a8b60121f9797765c5ff69129f962a3c7447f60f"
+  },
   "src/overworld/monsterFlavour.js": {
    "size": 20475,
    "sha256": "15ef45ddad2b528cd676f151a5da06a7bffd34781e7e405e44dd3ef25d79dcd0"
@@ -10572,6 +11260,14 @@
   "src/overworld/monsterMoves.js": {
    "size": 29516,
    "sha256": "ac7a7231020422bfebfbd940dc6ef528f9b0ce75a0c09584815c2732d75649c1"
+  },
+  "src/overworld/mudTouches.js": {
+   "size": 2866,
+   "sha256": "001229dd4a6b70d2a9aeb7b4c474c79d58ef2694146dc7563ef9673244ce3d13"
+  },
+  "src/overworld/narration.js": {
+   "size": 17383,
+   "sha256": "5285c5a30d264bf39f33012fc215943f3c459a62781a611daf8749a1ec577350"
   },
   "src/overworld/npc.js": {
    "size": 36022,
@@ -10586,40 +11282,56 @@
    "sha256": "c4b9610d23dd31992cc1fdf38b2c40fa4e30525a6bf2436f3d93aad70c1153b5"
   },
   "src/overworld/overworldScene.js": {
-   "size": 208990,
-   "sha256": "636a9117dc9b16ceb52c45d5ce78268efc698c38d7f02f06394d1d29257571e7"
+   "size": 234863,
+   "sha256": "e00c400b5a54625495d35244f568b8f7490b08b937f569223fde9694ca11e4c3"
   },
   "src/overworld/paddySteps.js": {
-   "size": 40018,
-   "sha256": "c08139e44e679e2432d50aacd5fac0e21298e060361379454e7e991e73774f78"
+   "size": 44282,
+   "sha256": "72b0053baef41c39226ca78815739194e5ecfb83d86d59733a8cec4177afaa37"
   },
   "src/overworld/paddyTiles.js": {
-   "size": 28954,
-   "sha256": "a18505b4a3b9f4719190ad5ca1aaa1684ddf086b92b4ff080000676ce9806723"
+   "size": 30446,
+   "sha256": "f94b293ffe11a1416266f6cf34d4140e323104a68159dabd611059a9e2b29afb"
+  },
+  "src/overworld/parade.js": {
+   "size": 21871,
+   "sha256": "9bf78ecaaa035c19bf904b8a4681c03efcd178c4666f00a178b0fc542f0e9b6c"
+  },
+  "src/overworld/partyMasks.js": {
+   "size": 6466,
+   "sha256": "d9b290894daa79d697945832c57ee56c91ba34bdc5c8748f9f9fb400177f690c"
   },
   "src/overworld/petalFlight.js": {
-   "size": 46586,
-   "sha256": "3c7b17a0cb1747de3f6a94b98fa4634126ec4ec15e7ff224abf12199c1921dd7"
+   "size": 69906,
+   "sha256": "3370adccb05b3d0826a3fdb154cec41ec921708fabba5c72509efbe5b71bf5ae"
   },
   "src/overworld/petalfordTiles.js": {
-   "size": 39040,
-   "sha256": "11e57119c7981b04263ec0f6b5afe92984211850d02fbc5aaa19637c2990ab7a"
+   "size": 41738,
+   "sha256": "3811eccc7b6b7e9d893c37c220b68b8361a0e6b8d287650871cb2e9ecc181f8b"
   },
   "src/overworld/petalGlide.js": {
-   "size": 26322,
-   "sha256": "1cccb6934fcfe6cc6edac052220084d36e38b4c7401ed2f5c070c0c8366231da"
+   "size": 32407,
+   "sha256": "b654b8c4471f3970850cf60f25b2110df61370c5ee5e616e57f82ff2b3da52eb"
   },
   "src/overworld/petalSurf.js": {
-   "size": 38589,
-   "sha256": "114059616ef5f0c6be4d387eeaf9bb1d9f5b5e4bf56e1e97e9468aa7d23afb9e"
+   "size": 39844,
+   "sha256": "d80e39fe41bbc73515294252c387760d61dc91515ddca3a2ced1cd042d410c84"
+  },
+  "src/overworld/petalTrio.js": {
+   "size": 28714,
+   "sha256": "bba74714394b8588cd5c9ebf480e685fcdc0708adb999e369b850ee6880ca7b5"
+  },
+  "src/overworld/petalVisions.js": {
+   "size": 59201,
+   "sha256": "0fd770ffdff89458cb84dbd5ab930b6a2d8a614acc9dc8c7ad8dc8fc91d54ce1"
   },
   "src/overworld/petalWeather.js": {
-   "size": 9575,
-   "sha256": "0bacdcb6850923055abaf4c7fbffa4c08b0f58f55fe995eb9ef5f79a862691d3"
+   "size": 11444,
+   "sha256": "2c8739ff993512904145420354ac56fae42725f4b0b85f76b4571fa5322093a1"
   },
   "src/overworld/player.js": {
-   "size": 27532,
-   "sha256": "8d8f1b102f95fc64ee39938a454fdf4650db87b612a95beed260ea04651b42c2"
+   "size": 27243,
+   "sha256": "904aa03f6858cb2c9a61d39c1d63e91aa370e0bfd9ae885067a17d30d4cb4235"
   },
   "src/overworld/porchCutaway.js": {
    "size": 1464,
@@ -10638,8 +11350,8 @@
    "sha256": "fc640938644743be3c8fb2b5d0d64eb468e19318b9ff6990408d82ca2bcd7868"
   },
   "src/overworld/reflections.js": {
-   "size": 20160,
-   "sha256": "cf8bf0ca1b0affb2706e791dc0ddbf1faa66ec36a57293a4117fa79e3f31d4f8"
+   "size": 20288,
+   "sha256": "99985745a880e08a80d4218c84b341f7c3e2f35d93888a70a69a2c197c80ee35"
   },
   "src/overworld/reforgeShow.js": {
    "size": 64683,
@@ -10649,9 +11361,25 @@
    "size": 15576,
    "sha256": "7d320af5a3702b80344c88249e0f7968a3260bbbb0bbbec6d99cb088d3c89657"
   },
+  "src/overworld/riverFerry.js": {
+   "size": 56936,
+   "sha256": "1f13d1925f274d4528cf999b5c2f6c1f52ebe56c8e9431abcfc68c1411155088"
+  },
+  "src/overworld/riverLife.js": {
+   "size": 12586,
+   "sha256": "07fd5833567367dbc9dea5f5474f8f7f6c15a5d2e2204fb332bca386808b057e"
+  },
+  "src/overworld/riverRoadDepth.js": {
+   "size": 50882,
+   "sha256": "9b80b9808df0c1fd9d301a54ee020b2adc21ece492b410ad4b1f17225a5b8a8a"
+  },
+  "src/overworld/riverTiles.js": {
+   "size": 32773,
+   "sha256": "0d3a8c035849c46c15a23f51b92157c9a4ff52ed934538dfa7d8cf09ea263642"
+  },
   "src/overworld/room.js": {
-   "size": 45169,
-   "sha256": "f31996a897712a8c5105cbe8bc8c4b06b48569d47cbc51d0af1643ebe78e1d32"
+   "size": 52032,
+   "sha256": "97bc96a4d7b278ed22634f39e0c64d54b2fb59c999a9b7743efb2b587bdc42af"
   },
   "src/overworld/ropeClimb.js": {
    "size": 9229,
@@ -10662,8 +11390,8 @@
    "sha256": "45df789b638813700afd9709b64d8c28f9a23a01bfc6735a7fa7d16f3b3ea709"
   },
   "src/overworld/scenePlayer.js": {
-   "size": 86649,
-   "sha256": "174b5582dc23ea8c3fe0050dc56fa069b14c211061da6a99a80dc9c2edfd4f59"
+   "size": 92298,
+   "sha256": "170395924d240562c9a04df7a8190c52c7cae9bd91f872c903ccae351a468b11"
   },
   "src/overworld/seaVista.js": {
    "size": 26988,
@@ -10674,8 +11402,8 @@
    "sha256": "618af95ca72f0fe6afa7e9f139700009ee56a28c63017c7c75244efdb8fa0782"
   },
   "src/overworld/shadows.js": {
-   "size": 7929,
-   "sha256": "598b43c36ffb8cc688ec01c2178e22ac4b2373758f9de942eaa1713aaaae286f"
+   "size": 8111,
+   "sha256": "8192bdcef5815675f0ffd2954c182bdf01438afbd9bbf8a0d3c9ff1b8a2a892b"
   },
   "src/overworld/shaftVision.js": {
    "size": 11866,
@@ -10718,8 +11446,8 @@
    "sha256": "ffa90304ce0bdac19e257ed0fd765fbace409613e006287e7383251bf7951d06"
   },
   "src/overworld/stageShow.js": {
-   "size": 46620,
-   "sha256": "3b4a597e74d6187d340e3749e284a7bec9c7612346344c06f1e00f3704a1c4c0"
+   "size": 46977,
+   "sha256": "032b212b169284e73fd75a727c099de661a00f7e53d50672f18bbeaa58def553"
   },
   "src/overworld/starPull.js": {
    "size": 4388,
@@ -10729,61 +11457,73 @@
    "size": 26190,
    "sha256": "496edb40f61319fcd7d32b66d01ffebb7c157af2c4fb2e0f29d5d0671fb2d39e"
   },
+  "src/overworld/templeWoods.js": {
+   "size": 61097,
+   "sha256": "a92c82cda0518617b3406d9c46537dcbea5b3c1f5bfc38731441069d6e133f79"
+  },
+  "src/overworld/templeWoodsStyle.js": {
+   "size": 1794,
+   "sha256": "5387e06fa1087df9f3ca33c93fd9980181396fa239bb530bb27460e12d8879ca"
+  },
+  "src/overworld/templeWoodsTiles.js": {
+   "size": 125874,
+   "sha256": "70d5fe3f569b44a987441708db0c201c226f8cee6aa5d0852931e1c6eead3468"
+  },
   "src/overworld/tideFx.js": {
    "size": 31868,
    "sha256": "3214e38825cb606f28deda53fad18809674cc2114efc182835fea145858619a9"
   },
   "src/overworld/tides.js": {
-   "size": 31464,
-   "sha256": "1dcb2327729e4bc1af9831ccd61ff7f37d4357901514e998ebfb5cb441f537f6"
+   "size": 31279,
+   "sha256": "381a466a5fdb7a126f541d98c79a0d92dd88fdfe5a8f5e82d06551211023ed20"
   },
   "src/overworld/tideVisions.js": {
    "size": 23956,
    "sha256": "eb3beb013dcee224e302ff5b886403082647de9a2c9c14076b8a41c01358b2e2"
   },
   "src/overworld/tileBlend.js": {
-   "size": 53994,
-   "sha256": "a64dabd82957bdc9a89301add35609cae86b3587438985af30610b01a771f077"
+   "size": 54156,
+   "sha256": "82322132aeaaa3527d316bb3c3739c456695b047d5ce55ae860585955de78cec"
   },
   "src/overworld/tileset.js": {
-   "size": 139659,
-   "sha256": "8b171fbf42ba7bfaeb81d6c2cd8c53fa74767da0d604d9485224acc64de50aac"
+   "size": 149426,
+   "sha256": "56d6abe20d12583afb0f45ec8bb29c41c68276f8cededc66a3a15cc65ebfc719"
   },
   "src/overworld/touches.js": {
    "size": 39464,
    "sha256": "c82568c56fcd47651ebb58fa208cd3677ce3ed7a0395936ca47a0ed4a448057c"
   },
   "src/overworld/townLife.js": {
-   "size": 11406,
-   "sha256": "c3b08a4c296562719e324a73bbea0177a4bc404b33060cb6d681e0596794d969"
+   "size": 11742,
+   "sha256": "bb30c584acc629a42af6ba8fc65ec8454998a972fef4d1dd17b4653c4268b10b"
   },
   "src/overworld/treasureGlint.js": {
-   "size": 3323,
-   "sha256": "3621617ac606ca02929129177a6d5fb9ecc42b8575d587ee8d207d91c7b715a8"
+   "size": 3725,
+   "sha256": "16e3f35f30bb9b19ddaef83afe964be1627f1767f078b9d5ed89752711a97925"
   },
   "src/overworld/treeClimb.js": {
-   "size": 34491,
-   "sha256": "3808bc9e22aa07df91a0ae8650c1c738d30269b7ed43498bf835871833896efa"
+   "size": 46008,
+   "sha256": "720c735c7283bb3d9a2218f2bd1462216ce4c757369e998f1fb76e4829e55bc5"
   },
   "src/overworld/trioFloat.js": {
    "size": 5831,
    "sha256": "58cd8ad1f4a99438f4cef6e60ecd452fa6451a7ba62d1700981bea5d01406fcb"
   },
   "src/overworld/tsukiVista.js": {
-   "size": 11820,
-   "sha256": "b97b605c106ce2d3539bd3790432e50d9292cb3135e1be4c955d58a3a04bae56"
+   "size": 28797,
+   "sha256": "c4c819b9001a12e788193cba5df52b30df0e1791c3b81948eb45c708d98256f4"
   },
   "src/overworld/vigilLife.js": {
    "size": 23950,
    "sha256": "f7ac941afad377a63efeb1a5a6605af210eb1be38d319ec94619464fca08fdc8"
   },
   "src/overworld/visions.js": {
-   "size": 22799,
-   "sha256": "cfbbca022dea1005deaf59b85830407d76bedba74c6aba59351e1318e36c9db8"
+   "size": 23015,
+   "sha256": "647b67138ea2e9eee6bfdbb9d23f9a726524d0fbbe996859cf84588357639827"
   },
   "src/overworld/vista.js": {
-   "size": 16345,
-   "sha256": "97926e090dd4c54050cec7472cebb0b92e013bff4aa6fb5b2f7241344c3a6d5a"
+   "size": 16675,
+   "sha256": "f6437f25919beab0a61dee751fcfea223d524b57c828b75adb9eb292238f1678"
   },
   "src/overworld/weather.js": {
    "size": 9337,
@@ -10798,8 +11538,8 @@
    "sha256": "8a8b5805a24288af8fe44b3f9334d043d3e85e1ef74930341aa628a24763aea3"
   },
   "src/overworld/windGeyser.js": {
-   "size": 16842,
-   "sha256": "bcd4a0ea8e055905a7dfd6fa8de9de60302ebd03a58de8017ef5fc6ec06b478f"
+   "size": 18411,
+   "sha256": "d7c8ae92e182cb07ca6c15b40c491697beddeba40ddb9f83cff24d3d9c53e0d2"
   },
   "src/overworld/wreckVisions.js": {
    "size": 12355,
@@ -10810,16 +11550,20 @@
    "sha256": "992a53a59c506c84203394e605ceeec904e8c9314de905f3b9d7d755b564b44a"
   },
   "src/shop/shopScene.js": {
-   "size": 30729,
-   "sha256": "ef6366961dfda2a6706d02929233686e072489ab986c2dab3a7d58ec19bb8f46"
+   "size": 34436,
+   "sha256": "c6df6147d59ae7459bf63e08ab2ed7fad748bb57d95a6e49cfa85ea96df6baf4"
+  },
+  "src/state/achievements.js": {
+   "size": 11996,
+   "sha256": "29e98ac5a4d06e33dc88bc10aaf0f9168943bc5ae9c3920ef0f13ec78d772454"
   },
   "src/state/chapters.js": {
-   "size": 28517,
-   "sha256": "df0bd87d4ed29532c3f1156ecd188d7320aa3d2ca9df2e4caea940b676be5bc1"
+   "size": 29456,
+   "sha256": "b2fd5dacfa56b771f76f533fd79e69d22c7902d0cae31f4199f18dc8d96236d2"
   },
   "src/state/saveGame.js": {
-   "size": 10731,
-   "sha256": "42f8beb3890060e54c382bd7492c8363b3cf2343cd075421fc5133f4cd8643c4"
+   "size": 11039,
+   "sha256": "9f56296a62168c8c14372c56ff774d10e94fad2c2bb61138aebdcd4f1916957c"
   },
   "src/state/saveTransfer.js": {
    "size": 6697,
@@ -10833,13 +11577,49 @@
    "size": 2300,
    "sha256": "a5f50825e81932acc83804b6cdc61049e1cc969c0f560413e9b1d009f04bf315"
   },
+  "src/title/chapterOpenings.js": {
+   "size": 13251,
+   "sha256": "c919ab56ee76d87a07a738d131174bfa5dceb44f355064ada09aac481208f501"
+  },
   "src/title/chapterSelectScene.js": {
-   "size": 7070,
-   "sha256": "781d6dbe7374bbad8198dd23ea26fd98f4cb5ad1d90719a50aff680c4431eb24"
+   "size": 8022,
+   "sha256": "fba402090956cdc4330fe660569893cd557845af8909499d7fb36e73cfbb2de5"
   },
   "src/title/creditsScene.js": {
    "size": 21481,
    "sha256": "a2a9a1ebf8a05b4a18f983e53c20fc4f31b9ad050ef98758984e9069dfd0a7ad"
+  },
+  "src/title/openings/candlehollow.js": {
+   "size": 8145,
+   "sha256": "17cb453dfffde23d599898e04ce27e4cb362d96037ba9e2ea4a52084fd55d874"
+  },
+  "src/title/openings/index.js": {
+   "size": 570,
+   "sha256": "603a425dae5d859fa3dfbd168a658fb78b06a3060f28dae0944f138e53fcd532"
+  },
+  "src/title/openings/mountVigil.js": {
+   "size": 5060,
+   "sha256": "12653ece96654d25de2ae0e4cbbfcd8175d0b023cb507b08b0b19880cdbb94d9"
+  },
+  "src/title/openings/petalfall.js": {
+   "size": 5075,
+   "sha256": "78a8b2dcdc4628084b1cf1cc93fc61a472c4c580de0441c7b3ecd888608d6c66"
+  },
+  "src/title/openings/theFirst.js": {
+   "size": 10098,
+   "sha256": "182c9522a27b8cfd6dbb209cde3906eebb21b0ad3e43f0521a24a7537f6d1cb5"
+  },
+  "src/title/openings/theSearch.js": {
+   "size": 5766,
+   "sha256": "169d579508036b36b298b00def6fd302eece5b15ef995b517d2ed3db2bc35b13"
+  },
+  "src/title/openings/tideHeld.js": {
+   "size": 5847,
+   "sha256": "b75a12a637de69ac33fb636c1999b01169cba8cee85dc7a2d07013dc0d066fb1"
+  },
+  "src/title/openings/whatBurned.js": {
+   "size": 6360,
+   "sha256": "13c2efe746b5561e971ba073b4d5126d3f577524c444e379b0d412b6dd1b3131"
   },
   "src/title/titleDrafts.js": {
    "size": 18937,
@@ -10849,29 +11629,41 @@
    "size": 20580,
    "sha256": "dae29a2d92a95a1fac209a0e0e17949d71c69f96079b465465eb5399da1b4cf3"
   },
+  "src/ui/achievementPopup.js": {
+   "size": 3082,
+   "sha256": "48084769ff65f55aebb3f973d51c259fc0e880518f1970866d58d0c02496e46f"
+  },
+  "src/ui/achievementsMenu.js": {
+   "size": 7383,
+   "sha256": "2f56e5f593bef9b0ca8d5ded6dd3f5d4874514469db0a7fc1f014196c4e8fca4"
+  },
   "src/ui/candleMenu.js": {
    "size": 4238,
    "sha256": "b805fb602f095a6350abcf0b4ec3782a39dcab6a089778948856b3636774ac29"
   },
   "src/ui/choiceBox.js": {
-   "size": 5302,
-   "sha256": "402883a93e6ca6033120340a43405c1f2f6da6cb67b688539c63ec59a83dfbec"
+   "size": 5784,
+   "sha256": "2a29ca78df012490bd63e4af4e03f265d664cbe340be7bec0e59890116f8ef77"
   },
   "src/ui/equipMenu.js": {
-   "size": 5901,
-   "sha256": "199ab9bd89c509e417b9c66394bf8fb03c73f2c2468b53d5337205a5e0748785"
+   "size": 26696,
+   "sha256": "65243ef43b753b7acdebcee1c6e62c28f72f1ae69b29b7b5c999ff1c986b2f8c"
   },
   "src/ui/fishingScene.js": {
    "size": 31394,
    "sha256": "e55ead52a029394bb69867f7470c76ffa86398f7efd91b6f6d5c0e4812d3e09b"
+  },
+  "src/ui/gearFamilies.js": {
+   "size": 2899,
+   "sha256": "520340422138b52b11444cebde2f325cbe49aec4eebb81140670028751508244"
   },
   "src/ui/goalLine.js": {
    "size": 5070,
    "sha256": "dbd125433224a9feb0d37c90700de19a529ba94a96a1f33ef5ce8cb3559fb69f"
   },
   "src/ui/graftStars.js": {
-   "size": 1080,
-   "sha256": "622e77e972e79e47c673073f1ed7c4994ef810d3f85bf011b26936f60a375ba3"
+   "size": 6314,
+   "sha256": "8c2c9756d6bb7589ccdca3bc04c45d136abc379a6d8d8a28feb52395063dcacc"
   },
   "src/ui/itemsMenu.js": {
    "size": 14643,
@@ -10881,13 +11673,17 @@
    "size": 11475,
    "sha256": "e11de6d842b558d4ed77527167c98de1597744e9cffb65940c98404f8b2accdf"
   },
+  "src/ui/keyBadge.js": {
+   "size": 1400,
+   "sha256": "ba02454304940c50e71638ed60c1d5f51b1cb4c986093cbf67eb9cfe94f87839"
+  },
   "src/ui/mapMenu.js": {
-   "size": 19672,
-   "sha256": "94655ad1c393b14e4b809151193808cafd65aa42a1036a8d9f510066fe3e527b"
+   "size": 21712,
+   "sha256": "73e8b62608707caad2af595e1a34cda6aa9b26397f781683d3e295a223b2d7f9"
   },
   "src/ui/menuFrame.js": {
-   "size": 18513,
-   "sha256": "e8a7b8d01e3645adcf1afa6efeab8e020f786ff1c3f855805b0724aa9c9df446"
+   "size": 20204,
+   "sha256": "c58a07996be224dd5552d65d7a16aca445b282a28f9548316924f8e6b2313a44"
   },
   "src/ui/notchMenu.js": {
    "size": 15700,
@@ -10906,8 +11702,8 @@
    "sha256": "7b132feb2225f7b05a8848bff86db1c273eb6f4ac357a1fef8e2c08943187441"
   },
   "src/ui/pauseMenu.js": {
-   "size": 9697,
-   "sha256": "35072504d30e0a7ffd9f51134214ed04bc6fd7ef41914cc0b38babdbdb3c4a5e"
+   "size": 10394,
+   "sha256": "909bf99d57906c322f2c7ea63423942d463b638befc91b4d01c530a568cda84e"
   },
   "src/ui/scream.js": {
    "size": 759,
@@ -10918,20 +11714,24 @@
    "sha256": "2fef852e0c37fe03a477dc5606c8ca0cb9d2a39d305cff1815b20396dddba064"
   },
   "src/ui/skillsMenu.js": {
-   "size": 25509,
-   "sha256": "40655b55eafbb2fe786e1c4440accf22f7abeb9d025bb7a4149ecf76e936f2b6"
+   "size": 26799,
+   "sha256": "03eaa000bc1fd04e6085e7d8cecdc7a717b19c1e2fd73d57fb2a7aed76cefc99"
+  },
+  "src/ui/statsMenu.js": {
+   "size": 12544,
+   "sha256": "f6442c39ad70d45bc184825f4b1ee1dc1767786b4d9ff661054d30ae41dd2f93"
   },
   "src/ui/storageMenu.js": {
-   "size": 7273,
-   "sha256": "bb3f978eb8f3ee15361bed00e733a8a9fdf707d5a1fc4e3f76056086f2fcbf4f"
+   "size": 16264,
+   "sha256": "ffd3eef2541f7d822fd083e2872f92a54ef5167207e55114ca6c21569f372ffe"
   },
   "src/ui/text.js": {
    "size": 10592,
    "sha256": "442a5105a3e00f62df955fe3f7ba39612d8c180a8cd43b1ec4cafc44ca99c912"
   },
   "src/ui/textbox.js": {
-   "size": 14758,
-   "sha256": "37b256d4cf5ba121c407810a9037d4e1cc6c823b581318c9d28397333f9c5add"
+   "size": 15056,
+   "sha256": "3ca2454d21ff6f817873366a42e02ef43a0799d2a114154fa595074c7712497a"
   },
   "src/ui/travelMenu.js": {
    "size": 3355,
@@ -11037,9 +11837,17 @@
    "size": 105689,
    "sha256": "846c7808b84339dc266c52ba1d6907b45db9c86fa99c7c999140fcab0bbabe81"
   },
+  "text/achievements.txt": {
+   "size": 8566,
+   "sha256": "a144202c14338d4b8ead7e58d7479e59822dbac86c54e589df8214cf58c9da23"
+  },
   "text/battle.txt": {
    "size": 7920,
    "sha256": "dd72b3b036039492bf1eb9c02df05a8ea2bc23044f42880a3ef77979be5fccaa"
+  },
+  "text/battle_teamups.txt": {
+   "size": 8123,
+   "sha256": "e6e8c3f6132c79e7f95dd8f3f6a653ee93684c09b00530190709c298576b405a"
   },
   "text/chapter_end.txt": {
    "size": 499,
@@ -11064,6 +11872,10 @@
   "text/chapter_end_vigil.txt": {
    "size": 247,
    "sha256": "3b596ccdb3dd70604e31a7173e69ebe158973fc9bc0968a65dfe6fd915f82b16"
+  },
+  "text/chapter_openings.txt": {
+   "size": 869,
+   "sha256": "f8cf3d73c2a053d2f15713ea673a3feef37a4be9dec25255a0f0db4ff5485da5"
   },
   "text/chapter_start_ash.txt": {
    "size": 449,
@@ -11113,6 +11925,10 @@
    "size": 4200,
    "sha256": "211595bd25700496ad11c786aeee3c54cd8ce0b1350b861db1f6b3abb98eaca2"
   },
+  "text/enemies/barnacle_crab.txt": {
+   "size": 3888,
+   "sha256": "01c8aa5fddf86d91fb7f500b080af6abe45de6fd98bf40850ad7ea38768d780c"
+  },
   "text/enemies/barrow_tortoise.txt": {
    "size": 6103,
    "sha256": "35fb353a749166d3ef2e0e1c81a608c0c3f3db322687caad52d3e453a399bd63"
@@ -11136,6 +11952,10 @@
   "text/enemies/bog_toad.txt": {
    "size": 3012,
    "sha256": "63abe6dbe96780b1a9fbaf06e4af2bd90bf914bfec2139d3cba9af15cce37131"
+  },
+  "text/enemies/bowl_goldfish.txt": {
+   "size": 3777,
+   "sha256": "97b33357721bd6575892bfdcb95e921a715ebbb6c1e3fcc29b0e09867add9a25"
   },
   "text/enemies/brickbat.txt": {
    "size": 2913,
@@ -11221,6 +12041,10 @@
    "size": 3478,
    "sha256": "677898a690ce5d0974a070b8a4d6cf023c1f3c505ee84f130ddc69daf904c706"
   },
+  "text/enemies/dud_shell.txt": {
+   "size": 3690,
+   "sha256": "2ac662580c58808e85c0285b49bc05f9393d1563de6be48b151a8d10f7d34f35"
+  },
   "text/enemies/dunlin_dancer.txt": {
    "size": 3682,
    "sha256": "0f9321b20f5cf48a5be1733ce02961638d259af94f20d640eba7daa458393d84"
@@ -11297,6 +12121,10 @@
    "size": 5825,
    "sha256": "498a803f998e80f54e069cf908f3d4d7899c2694bc811a4450f9d7d14e613852"
   },
+  "text/enemies/grin_mask.txt": {
+   "size": 3653,
+   "sha256": "c1d8623de9534e895878e2b67d6e30aa6a3331b584a34e73efe0b5ac0ef5810b"
+  },
   "text/enemies/grist.txt": {
    "size": 2432,
    "sha256": "a748b1fe58099fc362e752864058d30cb880f90ee4d4332db4f2e4c6c05482a5"
@@ -11361,6 +12189,10 @@
    "size": 1350,
    "sha256": "5d1a0dcc288a1a081733fef6fbd380131fd8ae898a3d4adf6314119122d93198"
   },
+  "text/enemies/lantern_squid.txt": {
+   "size": 3921,
+   "sha256": "189499f7d277eb2fc663d64b19c47862a7c9422e330d78d6d33f2d770f4a7037"
+  },
   "text/enemies/limpet_knight.txt": {
    "size": 4088,
    "sha256": "6c50f156d8b98c068b5d01e3edc854c8c89307e81598ec4428b8953bbb0c89df"
@@ -11388,6 +12220,10 @@
   "text/enemies/murk.txt": {
    "size": 3107,
    "sha256": "84cd34bdb206865503dbe194adc51f7960e1123acc7c411169c4f79a772fff03"
+  },
+  "text/enemies/net_ghost.txt": {
+   "size": 3802,
+   "sha256": "9f3afd797f3875a85bc4fb835512148f9c8c1c61f1677ec3f739c80662188249"
   },
   "text/enemies/net_wraith.txt": {
    "size": 4217,
@@ -11452,6 +12288,14 @@
   "text/enemies/reed_stalker.txt": {
    "size": 3038,
    "sha256": "b013faca5f31a1c75b6b45af98672df0f8d0e380bdf108cd6ea49eea8d11bc8a"
+  },
+  "text/enemies/ridge_tile.txt": {
+   "size": 3907,
+   "sha256": "88e49a18015e56ca326a3f87a5a899b2b0cc4a1b22efa67cb152a0e2cced1aec"
+  },
+  "text/enemies/rimed_ridge_tile.txt": {
+   "size": 4091,
+   "sha256": "44f96a7ab25deb75331696861f85ddad9e9dddb4a6c8c680f3cade4e4bfb26ee"
   },
   "text/enemies/rimewing.txt": {
    "size": 1842,
@@ -11553,6 +12397,10 @@
    "size": 3876,
    "sha256": "f09964022d589725a18e4785e6763d2840bb8f6ad0faebc2a6309759d60fb9f9"
   },
+  "text/enemies/spinning_top.txt": {
+   "size": 3680,
+   "sha256": "f504a49be388624244a6fa0630a598894ddca0be73e9182c2c4b634c5a4aa1ed"
+  },
   "text/enemies/stone_golem.txt": {
    "size": 1947,
    "sha256": "471b8480f3a51d96a4fff810599dd2151d8b53b29b5116fd5bf295860089b389"
@@ -11626,8 +12474,8 @@
    "sha256": "9a958e5317c82f8ddbb45e413330f4a24c0c8c0aca46dafcd08d2fe8d32ac102"
   },
   "text/goals.txt": {
-   "size": 12709,
-   "sha256": "d8f23f1994faccb8379920357ea691bfa2064fa0ee25409e8354d27d50283645"
+   "size": 14182,
+   "sha256": "73cb3dcbdeb2a2483690b0dedb1d17935250405cee412499dea532102319aa72"
   },
   "text/interactions/ashroad.txt": {
    "size": 25496,
@@ -11649,9 +12497,17 @@
    "size": 31244,
    "sha256": "34c801917edaa36bd74493ff758cbab6fcbc12101e52d3bf3cfccd921dd203f9"
   },
+  "text/interactions/castle_walls.txt": {
+   "size": 7648,
+   "sha256": "ded464403e05ebf790a0fb1b23a4ce6467f85fa68ac24088d8250650dc8132b8"
+  },
   "text/interactions/ch6_secrets.txt": {
    "size": 5995,
    "sha256": "ad1aa2ad11a891890c6d92ea28b5ba1dcf5527997230aeb7015fbc7e94f634ec"
+  },
+  "text/interactions/cherrywick_games.txt": {
+   "size": 3865,
+   "sha256": "bf188743f44a074030e510ee4fec8fe33f6009d0d3dfec41eb44ea51c7a7ff80"
   },
   "text/interactions/cinderford.txt": {
    "size": 10578,
@@ -11693,6 +12549,30 @@
    "size": 1688,
    "sha256": "9f98795cf64c3f8772a977c783ed93a20c021212d73b3eadf2b3fc4b78243ef8"
   },
+  "text/interactions/ferry.txt": {
+   "size": 2993,
+   "sha256": "96b96831d2bd081268bf9e60e5cb13d10b0d7dddf4297289d2202061da6a90dc"
+  },
+  "text/interactions/festival.txt": {
+   "size": 17758,
+   "sha256": "c0e9d5ea543a68274b688a5ddae0c6adffddea49995512f0149bd91447d6d47a"
+  },
+  "text/interactions/festival_f.txt": {
+   "size": 10074,
+   "sha256": "bf1858839fe45b6330c7c11c9219d558e686da19d871767768ca915c2346326f"
+  },
+  "text/interactions/festival_games.txt": {
+   "size": 8767,
+   "sha256": "8e5108935326b34dcfc9666bb7abe0ac703d208d109a6f94e401a9d6ddc58ab6"
+  },
+  "text/interactions/festival_games_c.txt": {
+   "size": 9904,
+   "sha256": "ba56f33be1553a38d10458e41add7249f545b318028b8cf456d1227f3d65e5e9"
+  },
+  "text/interactions/festival_games_d.txt": {
+   "size": 3439,
+   "sha256": "e371e810f8a1abc1145e5d60782e3659c2d062517852e2439e56005d05c7f01d"
+  },
   "text/interactions/fishing.txt": {
    "size": 3703,
    "sha256": "2fef582e3e912093d43f30da6818c0ebe194b0d89125b72ea7dd8ba7c69100e1"
@@ -11702,8 +12582,8 @@
    "sha256": "4a937923b5df047d807be45fdec97a1be1a2609caeb2cc08de3876e05cdca939"
   },
   "text/interactions/gear.txt": {
-   "size": 54094,
-   "sha256": "8078884381d9f16715b70686e3bad504684bfdfd6291a64b7f59124ddd6ea66b"
+   "size": 58343,
+   "sha256": "d8c0396763d3d3886350d2ce94eeaea0441f3dc92925955e33e590e8264ce965"
   },
   "text/interactions/ghostship.txt": {
    "size": 58851,
@@ -11738,8 +12618,8 @@
    "sha256": "5bdc9df4e743d783935cd5e5458dec04ed80a8546c645e5df74f3ec5b7961761"
   },
   "text/interactions/hearth.txt": {
-   "size": 21052,
-   "sha256": "4098243f334f7e73e9b54647de7165d1b89f27e5c4d3ffb5cb4bee6de621ac1e"
+   "size": 21882,
+   "sha256": "5f71205b05ad9694316e9d9683f5b18da1e54b3d55892b3caaf6255359fafa9c"
   },
   "text/interactions/heralds_rest.txt": {
    "size": 31350,
@@ -11752,6 +12632,10 @@
   "text/interactions/home_again.txt": {
    "size": 3416,
    "sha256": "11acee4476830416c2e1574e77f47b359a5659d7cfa79142c47d9a194d06a047"
+  },
+  "text/interactions/hooklines.txt": {
+   "size": 882,
+   "sha256": "449be1430d6a28058ccb07339aa88fd4209063556217e401e310e57080b10469"
   },
   "text/interactions/hushwood.txt": {
    "size": 57259,
@@ -11797,6 +12681,10 @@
    "size": 18726,
    "sha256": "1152c28391edfd0ab8a4fc1a5e8ccf6bbd50e6fb35a90449645e979544917ff7"
   },
+  "text/interactions/moat_games.txt": {
+   "size": 9630,
+   "sha256": "8adbfdc411114a5c1a0d2ff21a5b8be6fcb0f978a6765cc40a151de35dbb2f31"
+  },
   "text/interactions/mount_vigil.txt": {
    "size": 16485,
    "sha256": "637b8d6ffa0b55da86ad87aca7c2ab4850d5ce8bb601f4106fe7af78860775c2"
@@ -11841,6 +12729,10 @@
    "size": 10238,
    "sha256": "3aee32138abebd91635a4a662b6774d2d3061c50504076e27e34f11b847235b3"
   },
+  "text/interactions/temple_woods_systems.txt": {
+   "size": 3170,
+   "sha256": "87513ebb1b5156be90e08969233ccb073231478b90f240793787c8f1cb3b73d2"
+  },
   "text/interactions/the_ruins.txt": {
    "size": 7600,
    "sha256": "62ac93b1d2b5667d49ca5ed8ee96892be86d46f9459f99817f1d1144ee7cf6ee"
@@ -11850,8 +12742,8 @@
    "sha256": "36ed1eab2966bacc13bd77e24f3430d7ab99a1ba13d0754e9fa358704fb8bf32"
   },
   "text/interactions/travel.txt": {
-   "size": 4416,
-   "sha256": "8e3d36c5abdb893311bd974c549ddb6d86819bfff6bbcfeea6bc3bb0550eeb71"
+   "size": 5491,
+   "sha256": "f116c71fbc1deec60b6927c7fc7e2c27dd857c2f838117cbb2d612e8b1d0458f"
   },
   "text/interactions/treeclimb.txt": {
    "size": 1253,
@@ -11874,24 +12766,24 @@
    "sha256": "0b471dc9b6bde4fe6b78dbcbe99be302d4823c27e8f4474bc2f7ebbf9c5cede3"
   },
   "text/items/armor.txt": {
-   "size": 19646,
-   "sha256": "d6776c3f0bb55b59e287658a96dec79ce1c691b3a09427a152ac2b8a26a1f2c6"
+   "size": 21780,
+   "sha256": "8b9265d14ba10c46e05495a449c570a9ef58f27057603fe8e0c9c57cde189de4"
   },
   "text/items/items.txt": {
-   "size": 43744,
-   "sha256": "cfb33767b882fc6e6ded7d8b380cbdb5250d9f4688cc8ea39ff122bbc2031037"
+   "size": 59671,
+   "sha256": "c27b0268dc8721b99be98004d5c71fb0a7e481ac157e6e074bb180dfb241de8a"
   },
   "text/items/materials.txt": {
    "size": 1534,
    "sha256": "688f72ba67bd2f1343b102da5b0853638aed363c9298f23101f5f2f5ff92ac87"
   },
   "text/items/weapons.txt": {
-   "size": 24237,
-   "sha256": "c80c218fa716427da3b5ff5084a1d3490db0d5eb17d3ab63c79269af900f8bc3"
+   "size": 26990,
+   "sha256": "8ecd4e3406b93959164e31a552a85433a726537ccba84cac1deea6c6ef791f6b"
   },
   "text/journal.txt": {
-   "size": 19432,
-   "sha256": "f4224b82a266d2d962d6bbdf6a155610a04c9d6fbc08a5a45ae31a45bbd01e3a"
+   "size": 23407,
+   "sha256": "f8ef064133941b08c841df38fe8a421f2b8cba618c16e09ef3e0f0c319083425"
   },
   "text/npcs/breaker_chair.txt": {
    "size": 1121,
@@ -12697,6 +13589,10 @@
    "size": 4429,
    "sha256": "c86c571e26f442780aa388a53fdca295f4f745a297c5386a51a608ecdb1ac273"
   },
+  "text/shops/roadside_tea.txt": {
+   "size": 2462,
+   "sha256": "8f0d8230467e07d294a7754f79379ad27e17a0c7fb0e167a994535eacd948527"
+  },
   "text/shops/ruins_shop.txt": {
    "size": 3403,
    "sha256": "30dc97c2da0848a968e46abb2e972838fe66d9c34a5f42ea63512611e0f311fe"
@@ -12717,29 +13613,33 @@
    "size": 3486,
    "sha256": "ea3c6ee6741cba35a7e26ab3823d80b87ed2ed6673866823b12ff1056f8964f7"
   },
+  "text/shops/ww_armourer.txt": {
+   "size": 1892,
+   "sha256": "301d8bcaeed9ddb560d6d46acdc841c4a4ae1415331747ecc9abae2a11a4540a"
+  },
   "text/skills/ch7_field.txt": {
-   "size": 351,
-   "sha256": "fbbf5d9d22d15e795e06af8b18f02f64ddc673352808e94f71dc8db3da110f3b"
+   "size": 3591,
+   "sha256": "41dd538a8da330657db9092a0c7220cd4d77fa7aa6fe464086eec64f582c8ece"
   },
   "text/skills/ch7_graft.txt": {
-   "size": 359,
-   "sha256": "32f25a3fc597fe28a8fc8d312f05ea67a37d765334d32f09d8a9365d185d5632"
+   "size": 11450,
+   "sha256": "5b592d005bdde8d55b39fe3b7fd8c930fcdadb71a1ee4653bfb67f7c9c27b3b9"
   },
   "text/skills/ch7_spells.txt": {
-   "size": 351,
-   "sha256": "cff0bddf05cea8ebcc9e0d3b3c78dd1168652dc923d296005371a3e5840b1c0c"
+   "size": 5570,
+   "sha256": "7b2d01d90345756a3734bb39455280170c212a030f0d6e9cfed166868d4646e4"
   },
   "text/skills/ch7_tricks.txt": {
-   "size": 382,
-   "sha256": "6786b93589f3758f8d4b7147fdd98d34ccf402a585e9cd189b8e0b5ee4900ec5"
+   "size": 13310,
+   "sha256": "8e538575a073825c8abaf4085949796c6dcb40b299a46747f90fa869743a6d7c"
   },
   "text/skills/skills.txt": {
    "size": 52523,
    "sha256": "eb31efa3f4b2706aee371c88c1b82ab5a4929f0c55a7d0dbc254f8daf700ac47"
   },
   "text/spells/spells.txt": {
-   "size": 13586,
-   "sha256": "b24f8536ada89d1d70d1a12af2f1bb3961495ba058236e019d002be418956d00"
+   "size": 17466,
+   "sha256": "a6674232a3a77e2f33b7ca165079f93a97701834cc80284083bd1542ea4b1243"
   },
   "text/title.txt": {
    "size": 1263,

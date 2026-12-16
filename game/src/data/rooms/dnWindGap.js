@@ -89,7 +89,7 @@ export const DN_WIND_GAP = {
     { sprite: 'gh_tail_snag', x: 31, y: 4, animation: 'gh_tail_snag', speed: 0.22, text: 'kite_tail', sees: 'kite_clue_tail', notice: true, after: 'midges_kite' }, // (draft, 29 Nov 2026) only once Midge has asked
     { sprite: 'dn_harebells', x: 4, y: 3, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true },
     // Up on the shelf, out of the wind behind its lip: a purse.
-    { sprite: 'gold_pouch', x: 2, y: 4, text: 'shelf_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 4, text: 'shelf_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 6 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'al_snag', x: 18, y: 2, decor: true },
     { sprite: 'al_trough', x: 28, y: 3, decor: true },

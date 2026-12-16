@@ -57,7 +57,7 @@ export const CITY_READING_ROOM = {
     { sprite: 'bookshelf', x: 2, y: 2, text: 'reading_shelves' },
     { sprite: 'bookshelf', x: 10, y: 2, text: 'reading_shelves' },
     { sprite: 'lamp', x: 9, y: 3, text: 'reading_lamp' },
-    { sprite: 'gold_pouch', x: 11, y: 7, text: 'reading_purse', gold: 260, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 11, y: 7, text: 'reading_purse', gold: 210, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'armchair', x: 5, y: 4, text: 'reading_chair' },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['city_reading_room'] ?? []),

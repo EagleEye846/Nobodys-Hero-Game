@@ -73,7 +73,7 @@ export const BH_FIRST_BREATH = {
     { sprite: 'el_scale_standing', x: 14, y: 6, text: 'scale_standing' },
     { sprite: 'el_scale', x: 24, y: 13, text: 'scale_lying' },
     { sprite: 'el_skin_b', x: 30, y: 16, text: 'shed_skin_small' },
-    { sprite: 'gold_pouch', x: 37, y: 4, text: 'first_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 37, y: 4, text: 'first_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 8, y: 12, walkable: true, decor: true },
     { sprite: 'cl6_obsidian', x: 18, y: 15, decor: true },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 7 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.

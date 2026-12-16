@@ -3,6 +3,7 @@ import { SONGS } from '../data/music/index.js';
 import { HOLD, HIT } from './notation.js';
 import { SAMPLE_SETS } from './sampleSets.js';
 import { EXTRA_AMBIENCES, EXTRA_EXTRAS, EXTRA_SFX, EXTRA_FEEL, EXTRA_ECHO } from './roomAmbience.js';
+import { KETTLE_SFX } from './kettleWhistle.js'; // (draft, 7 Dec 2026) the tea-house heron's whistle
 import { FINALE_SFX } from './finaleSounds.js'; // (draft) the bosses' ultimates: stingers and big moments
 
 // Songs are synthesised live with the Web Audio API, chiptune style, from the
@@ -129,6 +130,17 @@ const SFX = {
   slash: [{ midi: 91, wave: 'sawtooth', length: 0.07, volume: 0.035, slide: -30 }],
   heal: [72, 76, 79, 84].map((midi, i) => ({ midi, wave: 'triangle', length: 0.1, volume: 0.07, delay: i * 0.06 })),
   levelUp: [72, 76, 79, 84, 88].map((midi, i) => ({ midi, wave: 'square', length: 0.12, volume: 0.04, delay: i * 0.07 })),
+  // (draft, 15 Dec 2026) An achievement pops: a bright little four-note rise and a sparkle on top.
+  achievement: [
+    { midi: 79, wave: 'square', length: 0.09, volume: 0.035 },
+    { midi: 84, wave: 'square', length: 0.09, volume: 0.035, delay: 0.08 },
+    { midi: 88, wave: 'square', length: 0.09, volume: 0.035, delay: 0.16 },
+    { midi: 91, wave: 'triangle', length: 0.4, volume: 0.06, delay: 0.24 },
+    { midi: 103, wave: 'sine', length: 0.35, volume: 0.025, delay: 0.3 },
+    { noise: 'highpass', frequency: 7000, q: 0.8, length: 0.25, volume: 0.025, delay: 0.26 },
+  ],
+  // (draft, 15 Dec 2026) Flicking between the achievement tabs.
+  achievementTab: [{ midi: 86, wave: 'triangle', length: 0.05, volume: 0.04 }, { midi: 93, wave: 'sine', length: 0.06, volume: 0.025, delay: 0.03 }],
   save: [
     { midi: 88, wave: 'sine', length: 0.5, volume: 0.08 },
     { midi: 95, wave: 'sine', length: 0.6, volume: 0.06, delay: 0.12 },
@@ -327,6 +339,26 @@ const SFX = {
     { clip: 'tideRush', volume: 0.3, rate: 1.05 },
     { noise: 'bandpass', frequency: 900, sweep: 0.7, q: 0.9, length: 1.2, volume: 0.07, attack: 0.15 },
   ],
+  // (draft, 8 Dec 2026) The Temple Woods (templeWoods.js). A wooden shutter swung open (the latch, the leaves on
+  // their pegs) and banged shut; the draught getting up through a floor once two line up; the ice round the bell
+  // house's log cracking under the stone ball; the freed log swinging on its ropes; Bramble slipping on an iced rope.
+  shutterOpen: [{ clip: 'doorWood', volume: 0.3, rate: 1.35 }, { clip: 'timber', volume: 0.12, rate: 1.6, delay: 0.05 }],
+  shutterShut: [{ clip: 'woodKnock', volume: 0.42, rate: 0.85 }, { clip: 'doorWood', volume: 0.18, rate: 1.5 }],
+  draught: [
+    { noise: 'bandpass', frequency: 600, sweep: 2.2, q: 0.8, length: 1.4, volume: 0.1, attack: 0.3 },
+    { clip: 'umbrella', volume: 0.18, rate: 0.7, delay: 0.2 },
+  ],
+  iceCrack: [
+    { clip: 'chopHit', volume: 0.5, rate: 1.6 },
+    { noise: 'highpass', frequency: 3200, sweep: 0.5, q: 0.7, length: 0.35, volume: 0.12 },
+    ...[96, 91, 100, 88].map((midi, i) => ({ midi, wave: 'triangle', length: 0.08, volume: 0.03, delay: 0.04 + i * 0.05 })),
+    { midi: 36, wave: 'sine', length: 0.4, volume: 0.16, slide: -8 },
+  ],
+  logSwing: [{ clip: 'rope', volume: 0.45, rate: 0.7 }, { clip: 'timber', volume: 0.2, rate: 0.6, delay: 0.3 }],
+  ropeSlip: [
+    { clip: 'rope', volume: 0.5, rate: 1.4 },
+    { noise: 'highpass', frequency: 2400, sweep: 0.4, q: 0.6, length: 0.45, volume: 0.06 },
+  ],
   chop: [
     { midi: 52, wave: 'square', length: 0.06, volume: 0.07, slide: -10 },
     { midi: 40, wave: 'triangle', length: 0.18, volume: 0.1, slide: -6, delay: 0.05 },
@@ -426,6 +458,14 @@ const SFX = {
     { midi: 72, wave: 'sawtooth', length: 0.08, volume: 0.025, slide: -18 },
     { midi: 38, wave: 'triangle', length: 0.16, volume: 0.09, delay: 0.05, slide: -7 },
   ],
+  // (draft, 11 Dec 2026) The hook lines (hookLines.js): a wooden tock at each knot, and a rising note for each
+  // good jump in a chain (a run of five plays a little tune).
+  lineTock: [{ clip: 'woodKnock', volume: 0.14, rate: 1.9 }],
+  lineJump1: [{ midi: 79, wave: 'triangle', length: 0.16, volume: 0.045 }, { midi: 91, wave: 'sine', length: 0.1, volume: 0.015, delay: 0.02 }],
+  lineJump2: [{ midi: 81, wave: 'triangle', length: 0.16, volume: 0.045 }, { midi: 93, wave: 'sine', length: 0.1, volume: 0.015, delay: 0.02 }],
+  lineJump3: [{ midi: 84, wave: 'triangle', length: 0.16, volume: 0.045 }, { midi: 96, wave: 'sine', length: 0.1, volume: 0.015, delay: 0.02 }],
+  lineJump4: [{ midi: 86, wave: 'triangle', length: 0.16, volume: 0.045 }, { midi: 98, wave: 'sine', length: 0.1, volume: 0.015, delay: 0.02 }],
+  lineJump5: [{ midi: 88, wave: 'triangle', length: 0.3, volume: 0.05 }, { midi: 91, wave: 'triangle', length: 0.3, volume: 0.03, delay: 0.12 }, { midi: 100, wave: 'sine', length: 0.4, volume: 0.02, delay: 0.12 }],
   hook: [
     { midi: 79, wave: 'triangle', length: 0.18, volume: 0.05, slide: 14 },
     { midi: 100, wave: 'square', length: 0.05, volume: 0.04, delay: 0.26 },
@@ -469,6 +509,11 @@ const SFX = {
   cough: [
     { noise: 'bandpass', frequency: 700, q: 1.1, length: 0.16, volume: 0.16, attack: 0.01 },
     { noise: 'bandpass', frequency: 520, q: 1.1, length: 0.2, volume: 0.13, attack: 0.01, delay: 0.3 },
+  ],
+  // (draft, 11 Dec 2026) One drop of wet ink landing on polished boards in a silent hall: a small plip and its echo.
+  inkDrip: [
+    { midi: 81, wave: 'sine', length: 0.06, volume: 0.07, slide: 7 },
+    { midi: 88, wave: 'sine', length: 0.05, volume: 0.025, slide: 5, delay: 0.16 },
   ],
   // A gasp: a sharp breath in, out of the water.
   gasp: [{ noise: 'bandpass', frequency: 1500, q: 0.9, length: 0.45, volume: 0.12, sweep: 1.8, attack: 0.05 }],
@@ -1541,6 +1586,7 @@ const VOICE_DUCK = 0.55;
 const PLACE_SOUNDS = new Set(['crowdCheer']);
 
 // The sound effect names, for the Studio's pickers.
+Object.assign(SFX, KETTLE_SFX); // (draft, 7 Dec 2026) see kettleWhistle.js
 export const SOUND_NAMES = [...Object.keys(SFX), 'farCheer'];
 
 // --- Echo: sounds in the world ring a little in a cave or a hull. ---
@@ -2009,6 +2055,7 @@ function playSample(ctx, channel, instrument, midi, time, seconds) {
   }
   source.start(time, offset);
   source.stop(stopAt);
+  return source;
 }
 
 const DRUMS = {
@@ -2289,6 +2336,8 @@ class SongPlayback {
   }
 
   play(event, time) {
+    // (draft, 15 Dec 2026) Instruments dropped out for a moment (`hush`: the parade's drum, one bar).
+    if (this.hushed && time < this.hushed.until && this.hushed.tracks.includes(event.track)) return;
     let instrument = this.song.instruments[event.track];
     const channel = this.channels[event.track];
     // `humanize` { time, volume }: each note lands a touch late and a little
@@ -4309,12 +4358,25 @@ class MusicPlayer {
   // `delay` seconds from now, `octave` shifts it, `seconds` is how long it's
   // held before it lets go. The recordings load the first time (see `warm`).
   chime(sample, midi, { volume = 0.2, seconds = 1.6, release = 1.2, delay = 0, octave = 0, attack = 0 } = {}) {
-    if (!this.ctx) return;
+    if (!this.ctx || this.hushed) return;
     const instrument = { sample, volume, release, octave, attack };
-    const play = () => playSample(this.ctx, this.sfxBus, instrument, midi, this.ctx.currentTime + delay, seconds);
+    // (draft, 12 Dec 2026) Kept until they end, so a skipped scene can stop a tune it had queued (stopChimes).
+    this.chimeVoices ??= new Set();
+    const play = () => {
+      const source = playSample(this.ctx, this.sfxBus, instrument, midi, this.ctx.currentTime + delay, seconds);
+      if (!source) return;
+      this.chimeVoices.add(source);
+      source.onended = () => this.chimeVoices.delete(source);
+    };
     const loading = loadSamples(this.ctx, { title: 'chime', instruments: { chime: instrument } });
     if (loading) loading.then(play, () => {});
     else play();
+  }
+
+  // (draft, 12 Dec 2026) Every chime still playing or queued stops now (a scene being skipped: its `sing` tune).
+  stopChimes() {
+    for (const source of this.chimeVoices ?? []) { try { source.stop(); } catch { /* not started */ } }
+    this.chimeVoices?.clear();
   }
 
   // A breath of air through a bellows (the Fair Return's harmonium): soft noise in a reedy band, swelling in and
@@ -4386,6 +4448,11 @@ class MusicPlayer {
     SETTINGS[kind] = Math.max(0, Math.min(1, value));
     const bus = kind === 'music' ? this.musicBus : kind === 'ambience' ? this.ambienceBus : this.sfxBus;
     bus?.gain.setTargetAtTime(SETTINGS[kind], this.ctx.currentTime, 0.03);
+  }
+
+  // (draft, 15 Dec 2026) These instruments of the song that's playing sit out for `seconds`, then come back in.
+  hush(tracks, seconds) {
+    if (this.current && this.ctx) this.current.hushed = { tracks, until: this.ctx.currentTime + seconds };
   }
 
   // The music (and the sounds of the place) dips to `depth` of its volume

@@ -93,7 +93,7 @@ export const EL_SCALE_FIELD = {
     { sprite: 'el_scale_standing_b', x: 37, y: 9, text: 'scale_standing' },
     // Propped on a stone, and something kept dry under it.
     { sprite: 'el_scale_leanto', x: 33, y: 15, text: 'leanto' },
-    { sprite: 'gold_pouch', x: 35, y: 15, text: 'leanto_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 35, y: 15, text: 'leanto_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lc_glow', x: 13, y: 5, walkable: true, flat: true, glow: [{ dy: -4, pool: 70, strength: 0.3, flicker: 0.14, color: '255, 70, 24' }] },
     { sprite: 'lc_glow', x: 31, y: 17, walkable: true, flat: true, glow: [{ dy: -4, pool: 70, strength: 0.3, flicker: 0.14, color: '255, 70, 24' }] },
     { sprite: 'lc_glow', x: 41, y: 3, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.36, flicker: 0.14, color: '255, 70, 24' }] },

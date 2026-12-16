@@ -100,7 +100,7 @@ export const GH_CHOKED_TUBE = {
     { sprite: 'gh_updraft', x: 11, y: 14, animation: 'gh_updraft', speed: 0.12, walkable: true, flat: true, decor: true },
     // A soft mound, and what's under it.
     { sprite: 'hd_soft_mound', x: 22, y: 15, dig: 'mound', text: 'soft_mound', digSets: 'gh_choked_mound' },
-    { sprite: 'gold_pouch', x: 22, y: 15, after: 'gh_choked_mound', text: 'choked_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 22, y: 15, after: 'gh_choked_mound', text: 'choked_pouch', gold: 55, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The glass, the heat. (The two loose drifts that stood about as decor are gone: they looked just like the
     // heaps you blow.)
     { sprite: 'gh_bulge', x: 16, y: 12, text: 'glass_bulge' },

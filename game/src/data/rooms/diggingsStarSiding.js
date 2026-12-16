@@ -103,7 +103,7 @@ export const DIGGINGS_STAR_SIDING = {
     { sprite: 'rock_stump', x: 13, y: 12, text: 'sd_stump', rockReset: true },
     { sprite: 'sign', x: 3, y: 6, text: 'sd_sign' },
     { sprite: 'warning_sign', x: 20, y: 5, text: 'sd_warning' },
-    { sprite: 'gold_pouch', x: 21, y: 5, text: 'sd_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 21, y: 5, text: 'sd_pouch', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing.
     { sprite: 'mine_lamp_hung', x: 8, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },
     { sprite: 'mine_lamp_hung', x: 29, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },

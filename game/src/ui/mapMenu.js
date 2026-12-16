@@ -7,6 +7,8 @@ import { roomForChapter } from '../overworld/chapterRooms.js';
 import { drawMenuFrame, drawControls, MENU, FOOTER_Y, MENU_COLORS } from './menuFrame.js';
 import { drawText, textWidth } from './text.js';
 import { opening } from './uiMotion.js';
+import { skillBonus } from '../characters/progress.js';
+import { WORLD_STATE } from '../state/saveGame.js';
 
 // MAP (draft): the area you're in, sketched in ink on a sheet of paper, the
 // way someone walking it would draw it. The layout comes from the rooms'
@@ -35,6 +37,7 @@ const INK = {
   save: '#d9a21b',
   shop: '#b5532e',
   draft: '#3f9a52',
+  chest: '#c07a2c',
 };
 
 // The marks, as tiny pictures: a star, a coin purse, a curl of wind.
@@ -42,7 +45,18 @@ const MARK_ART = {
   save: ['..#..', '.###.', '#####', '.###.', '.#.#.'],
   shop: ['.#.#.', '..#..', '.###.', '#####', '.###.'],
   draft: ['.##..', '#..#.', '#.##.', '#....', '.###.'],
+  chest: ['.###.', '#####', '##.##', '#####', '#####'],
 };
+
+// (draft, 6 Dec 2026) MAP SENSE (the hero's field move, `mapChests`): a room you've been in that still holds a
+// chest you haven't opened gets a little chest drawn in its middle. Only chests that are simply there (not ones
+// that only turn up after something happens), so it reminds you without giving a secret away.
+function roomHasUnopenedChest(room) {
+  const taken = WORLD_STATE.taken ?? [];
+  return (room.props ?? []).some((prop) => /chest/.test(prop.sprite ?? '') && !prop.storage && (prop.gives || prop.gold)
+    && !prop.after && !prop.afterAll && !prop.afterBeaten && !prop.join
+    && !taken.includes(`${room.id}:${prop.sprite}:${prop.x},${prop.y}`));
+}
 
 function seeded(n) {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -392,6 +406,16 @@ export class MapMenu {
       ctx.drawImage(art, sx(mark.x) - Math.floor(art.width / 2), sy(mark.y) - Math.floor(art.height / 2));
     }
 
+    // Map Sense: a chest in the middle of each room you've been in that still has one unopened.
+    if (skillBonus('mapChests')) {
+      const art = markPicture('chest');
+      for (const id of shown) {
+        if (!roomHasUnopenedChest(layout.rooms[id])) continue;
+        const box = layout.boxes[id];
+        ctx.drawImage(art, sx(box.x + box.w / 2) - Math.floor(art.width / 2), sy(box.y + box.h / 2) - Math.floor(art.height / 2));
+      }
+    }
+
     // You, standing where you are: your head, bobbing, with a ring that blinks round it.
     if (hereId && layout.boxes[hereId] && mapAreaOf(this.room) === this.area) {
       const box = layout.boxes[hereId];
@@ -481,6 +505,10 @@ export class MapMenu {
   drawLegend(ctx) {
     const y = FOOTER_Y + 4;
     const items = [['save', 'SAVE'], ['shop', 'SHOP'], ['draft', 'UPDRAFT']];
+    // (Map Sense adds the chest, a little closer together so it all fits.)
+    const chests = skillBonus('mapChests') > 0;
+    if (chests) items.push(['chest', 'CHEST']);
+    const gap = chests ? 18 : 28;
     let x = MENU.x + 40;
     // You.
     ctx.strokeStyle = '#e2402a';
@@ -489,12 +517,12 @@ export class MapMenu {
     ctx.arc(x + 4, y + 11, 6, 0, Math.PI * 2);
     ctx.stroke();
     drawText(ctx, 'YOU', x + 16, y, { size: 22, color: MENU_COLORS.description });
-    x += 16 + textWidth(ctx, 'YOU', 22) + 28;
+    x += 16 + textWidth(ctx, 'YOU', 22) + gap;
     for (const [kind, label] of items) {
       const art = markPicture(kind);
       ctx.drawImage(art, x, y + 4, art.width * 2, art.height * 2);
       drawText(ctx, label, x + art.width * 2 + 8, y, { size: 22, color: MENU_COLORS.description });
-      x += art.width * 2 + 8 + textWidth(ctx, label, 22) + 28;
+      x += art.width * 2 + 8 + textWidth(ctx, label, 22) + gap;
     }
   }
 }

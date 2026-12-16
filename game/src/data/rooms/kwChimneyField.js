@@ -82,7 +82,7 @@ export const KW_CHIMNEY_FIELD = {
     { sprite: 'kw_chimney_tall', x: 24, y: 17, chimney: 'four', text: 'tall_chimney' },
     // The heap in the alcove, and the purse on its ledge.
     { sprite: 'ar_drift', x: 21, y: 12, heap: 1, text: 'alcove_heap' },
-    { sprite: 'gold_pouch', x: 5, y: 3, text: 'field_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 5, y: 3, text: 'field_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The wind post by the road: everything back as it was.
     { sprite: 'ar_windpost', x: 17, y: 15, ashReset: true, text: 'windpost', animation: 'ar_windpost', speed: 0.4 },
     // The rest of the forest of chimneys (all standing, none of them joined to anything you can reach).

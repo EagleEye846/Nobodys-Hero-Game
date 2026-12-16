@@ -18,6 +18,12 @@ import { skillBonus } from '../characters/progress.js';
 // it; for one straight above, as you pass the bottom. Mistime it, or let go
 // with X, and you fall back to where you started. The last ring is the
 // clifftop's `grapple_ring`, which hauls you up over the edge.
+//
+// (draft, 11 Dec 2026) A face can also have things on it (climbFace.js, which has the data formats): hazards
+// that knock you back down to the start if you swing or fling into them (`climbHazards`: gulls, crabs, nets, net
+// ghosts clinging on a ring so it can't be caught), the wall's life (`climbLife`: shutters that open as you pass,
+// someone leaning out with a word, washing on a line, a broom poked out on a beat), and things that happen as
+// you catch a ring (`climbEvents`: floating narration, narration.js). A room without them climbs as it always did.
 
 // The hook flying up and catching, or the rope being tied off to go down.
 const HOOK_SECONDS = 0.35;
@@ -161,6 +167,8 @@ export class Climb {
     // Where a fall lands you: where you started.
     this.start = { x: player.x, y: player.y };
     this.done = false;
+    // (draft, 11 Dec 2026) The face's hazards and events (climbFace.js), if the room has any.
+    this.face = room.climbFace ?? null;
     player.moving = false;
     sfx('hook');
     if (plan.kind === 'haul') this.haul(plan.ring, plan.to, plan.up, plan.up ? HOOK_SECONDS : TIE_SECONDS);
@@ -270,9 +278,31 @@ export class Climb {
       player.y = Math.round(state.from.y + (state.dest.y - state.from.y) * progress);
       if (progress < 1) return;
       player.moving = false;
-      if (state.name === 'reel') this.hang(state.ring, 0, this.carry ?? MIN_SWING);
+      if (state.name === 'reel') {
+        this.face?.reached(state.ring);
+        this.hang(state.ring, 0, this.carry ?? MIN_SWING);
+      }
       else this.finish(state.dest, state.up ? 'up' : 'down');
       return;
+    }
+
+    // (draft, 11 Dec 2026) Knocked off by something on the face: a moment's tumble, then the fall.
+    if (state.name === 'knocked') {
+      state.t += dt;
+      player.x = Math.round(state.from.x + state.dir * 10 * Math.min(1, state.t / 0.3));
+      player.y = Math.round(state.from.y - Math.sin(Math.PI * Math.min(1, state.t / 0.3)) * 5);
+      if (state.t >= 0.3) {
+        this.fall();
+        this.state.knocked = true;
+      }
+      return;
+    }
+    if (this.face && (state.name === 'hang' || state.name === 'leap')) {
+      const hit = this.face.hits(player.x, player.y);
+      if (hit) {
+        this.knock(hit);
+        return;
+      }
     }
 
     // (draft, 30 Nov 2026) Molten drips down the face, on a room with `climbDrips`.
@@ -312,6 +342,7 @@ export class Climb {
       player.y = Math.round(state.from.y + (to.y - state.from.y) * k - Math.sin(Math.PI * k) * LEAP_ARC * state.scale);
       if (k < 1) return;
       // The clifftop ring: over the edge. Any other: hang on and keep swinging.
+      this.face?.reached(state.ring);
       if (state.ring.swing) this.hang(state.ring, state.phase, state.swing);
       else this.haul(state.ring, tileOf(state.ring), true, 0);
       return;
@@ -364,6 +395,8 @@ export class Climb {
     const next = this.room.climbRoute ? rings[rings.indexOf(ring) + 1] : null;
     for (const prop of rings) {
       if (prop === ring || (this.room.climbRoute && prop !== next)) continue;
+      // (draft, 11 Dec 2026) A net ghost clinging on it (climbFace.js): it can't be caught just now.
+      if (this.face?.blocked(prop)) continue;
       const to = anchor(prop);
       const dx = to.x - from.x;
       const dy = to.y - from.y;
@@ -400,6 +433,16 @@ export class Climb {
       ctx.fillRect(x, sy > 0 ? y - 2 : y, 1, 3);
     }
     ctx.restore();
+  }
+
+  // (draft, 11 Dec 2026) Swung into something on the face: a knock, the rope comes loose, a tumble away from
+  // it, and then the fall back to the start (no harm done).
+  knock(hit) {
+    sfx('thud');
+    sfx('knockDry');
+    const side = Math.sign(this.player.x - (hit.x ?? this.player.x)) || (Math.random() < 0.5 ? -1 : 1);
+    this.state = { name: 'knocked', t: 0, dir: side, from: { x: this.player.x, y: this.player.y } };
+    this.drips = [];
   }
 
   fall() {
@@ -507,7 +550,7 @@ export class Climb {
   // `project` turns a world x into a screen x (round a spire, it bends).
   drawRope(ctx, camera, project = (x) => x - camera.x) {
     const { state, player } = this;
-    if (state.name === 'fall') return;
+    if (state.name === 'fall' || state.name === 'knocked') return;
     const ring = anchor(state.ring);
     const end = { x: project(ring.x), y: ring.y - camera.y };
     const hands = { x: project(player.x), y: player.y - HANDS_TO_FEET - camera.y };

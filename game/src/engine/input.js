@@ -35,6 +35,10 @@ const EXTRA_KEYS = {
   Tab: ['swap'],
   // The ghost ship's lantern, out and lit again (src/overworld/haunt.js).
   KeyL: ['lantern'],
+  // (draft, 13 Dec 2026) Menu shortcuts: S puts on the best piece (EQUIP), 1 and 2 are STORAGE's quick moves.
+  KeyS: ['best'],
+  Digit1: ['quick1'],
+  Digit2: ['quick2'],
 };
 // Keys that start a shortcut (with another key) rather than doing anything
 // themselves. Ctrl tapped alone still opens the menu (on the way up).

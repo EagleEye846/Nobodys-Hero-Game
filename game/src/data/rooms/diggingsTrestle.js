@@ -138,8 +138,8 @@ export const DIGGINGS_TRESTLE = {
     { sprite: 'mine_lamp', x: 8, y: 12, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp_hung', x: 32, y: 3, text: 'd_lamp', animation: 'mine_lamp_hung', speed: 0.35 },
     { sprite: 'mine_lamp', x: 34, y: 8, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 1, y: 14, text: 'tr_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
-    { sprite: 'gold_pouch', x: 34, y: 14, text: 'tr_pouch_east', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 1, y: 14, text: 'tr_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 34, y: 14, text: 'tr_pouch_east', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing: shoring timbers on the walls, and loose stones, spilled
     // ore and a drip or two on the floor (walkable: in nobody's way).
     { sprite: 'wall_shoring', x: 5, y: 2, text: 'd_post' },

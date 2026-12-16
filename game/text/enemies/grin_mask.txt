@@ -1,0 +1,96 @@
+# GRIN MASK (draft, 15 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/grin_mask.js. The shake (fn_29), then the castle walls.
+
+[intro]
+A mask on a stick sits up in the wreck of a stall and turns its grin on you. It has been worn all night. Now it would like a turn at wearing somebody. GRIN MASK!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+GRIN MASK turns itself over to a scowl, then back to the grin, to check you were watching.
+
+GRIN MASK's tassels swing. It thinks this is the funniest thing that has happened all night.
+
+GRIN MASK tries to wear Bramble's face. Bramble's face is already being worn.
+
+GRIN MASK laughs at its own joke. Nobody heard the joke. Possibly there wasn't one.
+
+Smells of old paint, paper and a hundred festivals' worth of other people's breath.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+GRIN MASK is hanging off its stick at an angle. The grin is holding on.
+
+[flavor: spareable]
+GRIN MASK turns itself round to a face you haven't seen yet. It's just a face. It looks quite relieved.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Hee hee!
+
+Ha!
+
+Smile!
+
+Guess
+which face.
+
+Got your
+nose!
+
+# Before a particular attack (sometimes).
+[taunts: maskFaces]
+Pick
+a face!
+
+[taunts: maskRibbons]
+All
+tied up!
+
+[taunts: maskLaugh]
+Ha...
+HA...
+
+[hurt]
+Oof!
+
+[mercy_high]
+...hee.
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/grin_mask.js.
+[talk: Inspect]
+GRIN MASK - HP 80400
+An old festival mask on a stick that nobody ever bought. Four faces ring the box and lash ribbons at you, all but the sulking one: stand in front of the sulk, and follow it when they turn over. Cords hang, then snap tight; crossed ones knot and get thrown. Its laugh gets bigger until it fills half the box: the other half.
+
+[talk: Laugh at its joke]
+You laugh. GRIN MASK has no idea what at, but it's thrilled. It tells the joke again to find out. You laugh again. It nearly falls off its stick.
+
+[talk: Pull a face back]
+You pull the worst face you can. GRIN MASK flips through all its faces looking for one to beat it, can't find one, and bows.
+
+[talk: Say it looks friendly]
+You tell GRIN MASK it looks friendly. It has been trying to look frightening all night. It flips to the scowl and holds it there, very hard, until its stick creaks.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+GRIN MASK slides down its stick and lies face up on the cobbles, still grinning. Its cord comes loose and curls up beside it.
+
+[pacified]
+GRIN MASK hops off into the wreck of the stalls, turning its faces at everything it passes. A cat sees the scowl and runs. GRIN MASK laughs all the way down the street.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} its grin is lopsided. {foe} straightens it. Ves says now the other side is. {foe} spends the rest of the turn straightening.
+
+Ves holds her umbrella open in front of her face like a mask and pulls it away with a straight face. {foe} laughs so hard its tassels tangle.
+
+Ves asks {foe} which face is the real one. {foe} turns over and over, and goes very quiet.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble tries {foe} on. It fits. He wears it for the rest of the turn and won't take it off. {foe} has never been so happy.
+
+Bramble pulls a face at {foe}. {foe} pulls one back. Bramble's is better. {foe} takes notes.
+
+Bramble shouts HA at {foe}. {foe} shouts HA back, bigger. They go on until the HAs are the size of carts.

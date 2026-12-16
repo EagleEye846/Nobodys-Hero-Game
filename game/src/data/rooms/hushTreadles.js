@@ -85,7 +85,7 @@ export const HUSH_TREADLES = {
     // saving.
     { sprite: 'kid_gap', x: 24, y: 15, text: 'den_gap', gap: true },
     { sprite: 'old_pack', x: 27, y: 14, text: 'den_box', gives: 'twin_hatchets', taken: { text: 'den_box_empty' } },
-    { sprite: 'gold_pouch', x: 28, y: 18, text: 'den_jar', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'den_jar_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 18, text: 'den_jar', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'den_jar_empty' } },
     { sprite: 'leaf_pile', x: 26, y: 17, text: 'den_bed' },
     { sprite: 'notched_post', x: 2, y: 5, text: 'notched_post' },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.

@@ -88,6 +88,32 @@ const SHALLOW = '#93c2c0';
 // The blossom on the far bank, upside down in the water.
 const BLOSSOM_IN_WATER = ['#e9b4cc', '#dca0bc', '#f2c8da'];
 const TRUNK_IN_WATER = '#7a8a9e';
+// Where rice grows: clumps a few shoots across (a coarse grid of patches, about a third of them planted,
+// their shoots thinning toward the patch's edge so it isn't a square), and a stray shoot here and there.
+function riceHere(X, Y) {
+  const cw = 30;
+  const ch = 25;
+  const cx = Math.floor(X / cw);
+  const cy = Math.floor(Y / ch);
+  if (n2(cx, cy, 65) < 0.32) {
+    // How near the middle of its patch (0 at the middle, 1 at the edge).
+    const dx = Math.abs((X % cw) / cw - 0.5) * 2;
+    const dy = Math.abs((Y % ch) / ch - 0.5) * 2;
+    const edge = Math.max(dx, dy);
+    return n2(X, Y, 61) > edge * edge * 0.9;
+  }
+  return n2(X, Y, 66) < 0.04;
+}
+// (6 Dec 2026) Lotuses float in the paddies (lotusProps.js, the `lotus_*` props): no rice is planted under or
+// round them, so each one sits in clear water.  Boxes in pixels, worked out once per room.
+const LOTUS_BOXES = new WeakMap();
+function lotusBoxes(room) {
+  if (!LOTUS_BOXES.has(room)) {
+    LOTUS_BOXES.set(room, (room.allProps ?? []).filter((p) => String(p.baseLook ?? '').startsWith('lotus_'))
+      .map((p) => ({ l: p.x - 6, r: p.x + p.width + 6, t: p.y - 30, b: p.y + T + 5 })));
+  }
+  return LOTUS_BOXES.get(room);
+}
 // Rice: young shoots in rows.
 const RICE = ['#4e9a3c', '#62ac46'];
 const RICE_TIP = '#a6dc74';
@@ -170,7 +196,8 @@ function basinShape(room, tx, ty) {
 }
 
 // The sky in the water at world pixel (X, Y): soft clouds drawn out sideways, ripples, a glint now and then.
-function skyAt(X, Y) {
+// (The river, riverTiles.js, mirrors the same sky.)
+export function skyAt(X, Y) {
   const n = smooth(X * 0.5, Y * 1.4, 18, 21) * 0.7 + smooth(X, Y, 7, 22) * 0.3;
   let col = n < 0.36 ? SKY[0] : n < 0.6 ? SKY[1] : SKY[2];
   const cl = smooth(X * 0.35, Y * 1.2, 22, 23);
@@ -239,11 +266,13 @@ function paddy(ctx, x, y, tx, ty, room, drained) {
     }
   }
   blit(ctx, x, y, cells);
-  // The rice: young shoots in rows (planted on a grid through the field, a few missing), each with its
-  // reflection in the water (or a dark wet foot in the mud).
+  // The rice: young shoots in rows (planted on a grid through the field), each with its reflection in the
+  // water (or a dark wet foot in the mud). (6 Dec 2026, Patrick) Not on every tile: in clumps dotted about
+  // the water, ragged at their edges, and the odd stray shoot between them; open water in between.
   for (let Y = Math.ceil(y / 5) * 5 + 2; Y < y + T; Y += 5) {
     for (let X = Math.ceil(x / 6) * 6 + 1; X < x + T; X += 6) {
-      if (n2(X, Y, 61) < 0.08) continue;
+      if (!riceHere(X, Y)) continue;
+      if (lotusBoxes(room).some((q) => X >= q.l && X < q.r && Y >= q.t && Y < q.b)) continue;
       const jx = X + (n2(X, Y, 62) < 0.3 ? 1 : 0);
       const i = jx - x;
       const j = Y - y;

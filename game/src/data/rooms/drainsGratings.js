@@ -68,7 +68,7 @@ export const DRAINS_GRATINGS = {
     { sprite: 'valve_wheel', x: 15, y: 7, text: 'gratings_wheel_ledge', lever: 'ledge' },
     { sprite: 'valve_wheel', x: 26, y: 7, text: 'gratings_wheel_far', lever: 'far' },
     { sprite: 'gate_narrow', x: 5, y: 3, text: 'gratings_gate', opensWith: ['ledge', 'far'], openText: 'gratings_gate_open' },
-    { sprite: 'gold_pouch', x: 13, y: 2, text: 'gratings_purse', gold: 170, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 13, y: 2, text: 'gratings_purse', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 23, y: 2, text: 'gratings_chest', gives: 'ash_candle', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'rubble_heap', x: 28, y: 4, text: 'rubble' },
     // The channels' currents (a prop's `flow`).

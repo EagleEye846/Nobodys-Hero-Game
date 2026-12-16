@@ -131,7 +131,7 @@ export const DEEP_WAY_UP = {
     { sprite: 'little_cairn', x: 18, y: 11, text: 'wu_cairn' },
     { sprite: 'smooth_stone_a', x: 4, y: 3, text: 'wu_top' },
     { sprite: 'chest', x: 21, y: 36, text: 'wu_chest', gives: 'glowworm_honey', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 3, y: 5, text: 'wu_purse', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 5, text: 'wu_purse', gold: 75, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     // --- end life pass ---
     // (draft, 27 Nov 2026) A secret: a shelf cut in the face of the fourth flight (`B` at 9-10,10), too high to jump to.

@@ -67,7 +67,7 @@ export const DRAINS_OUTFALL = {
     { sprite: 'light_shaft', x: 14, y: 5, text: 'outfall_light', walkable: true },
     { sprite: 'light_shaft', x: 15, y: 10, text: 'outfall_light', walkable: true },
     { sprite: 'sign', x: 15, y: 8, text: 'outfall_end' },
-    { sprite: 'gold_pouch', x: 3, y: 2, text: 'outfall_purse', gold: 200, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 2, text: 'outfall_purse', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'rubble_heap', x: 13, y: 12, text: 'rubble' },
     { sprite: 'rubble_heap', x: 6, y: 2, text: 'rubble' },
     // The life pass (15 November 2026): see src/data/lifePass3m.js.

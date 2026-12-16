@@ -91,7 +91,7 @@ export const HUSH_NOTCHED = {
     { sprite: 'chalk_rock_up', x: 13, y: 16, text: 'notched_chalk' },
     { sprite: 'notched_post', x: 29, y: 19, text: 'notched_ma' },
     { sprite: 'chest', x: 2, y: 2, text: 'notched_chest', gives: 'charcoal_toffee', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 3, y: 15, text: 'notched_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 15, text: 'notched_pouch', gold: 105, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_notched ?? []),
   ],

@@ -5,6 +5,7 @@ import { VES_PALETTE, VES_SIT_SPRITES } from '../data/art/vesper.js';
 import { memberFrames, inParty } from '../characters/party.js';
 import { WORLD_STATE } from '../state/saveGame.js';
 import { sfx } from '../audio/music.js';
+import { skillBonus } from '../characters/progress.js';
 
 // (draft, 27 Nov 2026) PETAL SURFING: chapter 7's showpiece. Where the wind is
 // squeezed the blossom blows in a thick stream, a pink river in the air. Step
@@ -40,6 +41,9 @@ import { sfx } from '../audio/music.js';
 // can't show a stream.
 
 const REACH = 36;        // how near two streams must run for a hop
+// (draft, 6 Dec 2026) STREAM HOP (the hero's field move, `hopReach`: tiles): riding, you can hop that much further.
+// The room check above still uses REACH, so no stream ever needs it.
+const hopReach = () => REACH + T * Math.max(0, skillBonus('hopReach'));
 const STEP = 2;          // pixels between the points a stream is worked out at
 const BOARD_SECONDS = 0.5;
 const HOP_SECONDS = 0.24;
@@ -655,11 +659,12 @@ export class PetalRide {
   findOptions() {
     const options = [];
     if (!this.stream.hops) return options;
+    const reach = hopReach();
     for (const other of this.streams.streams) {
       if (other === this.stream || !other.hops) continue;
       const near = other.nearest(this.x, this.y);
       // (Not onto the last scrap of one, and not while the two are still one stream.)
-      if (near.d > REACH || near.d < 7 || other.length - near.s < 40) continue;
+      if (near.d > reach || near.d < 7 || other.length - near.s < 40) continue;
       const at = other.at(near.s, {});
       const ox = at.x - this.x;
       const oy = at.y - this.y;

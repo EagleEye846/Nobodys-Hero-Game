@@ -53,6 +53,21 @@ const STORM_FIGHT = { coastBattleStorm: 'drownedBattle', pirateBattle: 'drownedB
 const AREA_SONGS = {
   diggings: { belowBattle: 'diggingsBattle' }, stillwater: { belowBattle: 'stillwaterBattle' }, deep: { belowBattle: 'deepBattle' },
   gullrest: { coastBattleStorm: 'gullrestBattle' },
+  // (draft, 9 Dec 2026) The Temple Woods' own fight song while it is still spring, "Heartwood"
+  // (templeWoodsSpringBattleTheme.js). "Frost on the Steps" (templeWoodsBattleTheme.js, backed up in
+  // notes/music-backup-2026-12-09/) is for when the woods are snowy: swap the name back to 'templeWoodsBattle'.
+  templewoods: { valleyBlossomBattle: 'templeWoodsSpringBattle' },
+  // (draft, 11 Dec 2026) Act two's road has its own fight song, "Slipped the Pole" (riverRoadBattleTheme.js).
+  riverroad: { valleyBlossomBattle: 'riverRoadBattle' },
+  // (draft, 12 Dec 2026) The Moat's own fight song, "Hook, Line and Scarper" (moatBattleTheme.js). Its monsters
+  // ask for 'moatBattle' themselves; a monster from the road or the valley met here gets it too.
+  moat: { valleyBlossomBattle: 'moatBattle', riverRoadBattle: 'moatBattle' },
+  // (draft, 12 Dec 2026) The moat cellars (mc_) have their own fight song, 'cellarsBattle'; until it is registered the
+  // swap falls through and the Moat's monsters keep 'moatBattle'.
+  moatcellars: { moatBattle: 'cellarsBattle', valleyBlossomBattle: 'cellarsBattle', riverRoadBattle: 'cellarsBattle' },
+  // (draft, 15 Dec 2026) The Castle Walls' own fight song, "Cold Feet" (castleWallsBattleTheme.js): the shake's three
+  // and the road's monsters met up here get it instead of the festival's or the road's.
+  castlewalls: { festivalBattle: 'castleWallsBattle', riverRoadBattle: 'castleWallsBattle' },
   // The cliff cave (its own backdrop, coastBackdrops.js) has its own dark fight song,
   // "Echoes Back" (cliffCaveBattleTheme.js): the cave song's hook in E minor, the bats' echoes.
   cliff_cave: { coastBattleStorm: 'cliffCaveBattle' },
@@ -88,14 +103,18 @@ import { HERO_ANIMATIONS } from '../characters/hero.js';
 import { MEMBERS, partyIds, memberSprites, memberMaxHp, memberHp, setMemberHp, memberGrowth, hurtState, isHurt, setHurt } from '../characters/party.js';
 import { memberGearBonus, memberFightPower } from '../characters/equipment.js';
 import { HERO_STATE } from '../characters/heroState.js';
+import { ARMOR } from '../data/armor.js';
 import { ITEMS, giveItem, healLabel, ITEM_BOOST_CAP, HEAL_BOOST_CAP } from '../data/items.js';
 import { MATERIALS, giveMaterial } from '../data/candles.js';
 import { WORLD_STATE } from '../state/saveGame.js';
 import { battleSpells, battleCommands } from '../characters/notches.js';
+import { ENEMIES } from '../data/enemies/index.js';
+import { achievementEvent } from '../state/achievements.js';
 import { gainExp, heroMaxHp, heroHp, setHeroHp, healHeroFully, memberCommands, skillBonus, memberSkillBonus, heroDefense, spellPotency, armorSpGain, spellSharpening } from '../characters/progress.js';
 import { WEAPONS } from '../data/weapons.js';
 import { SPELLS, SPELL_WEAPON_CAP, novaGrowth } from '../data/spells.js';
 import { starfallPower, starForging } from '../data/fallenStar.js';
+import { gearFamily } from '../ui/gearFamilies.js';
 import { Soul, SOUL_RADIUS, GRAZE_RADIUS } from './soul.js';
 import { SOUL_ABILITIES } from './soulAbilities.js';
 import { createPattern } from './bullets.js';
@@ -113,6 +132,7 @@ import { SETTINGS, whiteScale } from '../state/settings.js';
 import { noteMet, noteLeft } from '../data/journal.js';
 import { ladderHeal } from '../data/healLadder.js';
 import { stealCheck, giveBack } from './steals.js';
+import * as showBout from './showBout.js';
 import { feelHit, feelWindup, feelDefeat, feelTick, exitPose } from './foeFeel.js';
 import * as feel from './battleFeel.js';
 import { hasGear } from '../data/gear.js';
@@ -128,7 +148,11 @@ import * as spells7 from './spells7.js'; // the new spells' own mechanics
 import * as boxHelpers from './boxHelpers.js'; // things that sit in the bullet box
 import * as teamUps from './teamUps.js'; // GRAFT team-ups, the TEAM button and the name card
 import { EDGE_CAP, ALLY_EDGE_CAP } from './edgeCap.js';
-const WAVE2 = [weather, tricks, spells7, boxHelpers, teamUps];
+import { clash, isTight } from './attacks/attackKinds.js'; // (draft, 7 Dec 2026) never two attacks to thread at once (untangle)
+import * as gateTwins from './gateTwins.js'; // (draft, 6 Dec 2026) the Gate Twins: two bodies, the manners board
+import * as screenTiger from './screenTiger.js'; // (draft, 11 Dec 2026) the Screen Tiger: in and out of the paint
+import * as grandPrize from './grandPrize.js'; // (draft, 14 Dec 2026) the Grand Prize: the crowd, the three bars
+const WAVE2 = [weather, tricks, spells7, boxHelpers, teamUps, gateTwins, screenTiger, showBout, grandPrize];
 
 // The party fights from the left. Only the hero for now; max HP and level come
 // from their progress (src/characters/progress.js).
@@ -151,7 +175,10 @@ const BASE_IFRAMES = 1;
 // chapter after the first (x1.5 in chapter 1, x2.25 in 2, x3 in 3).
 const GOLD_REWARD = 1.5;
 const GOLD_PER_CHAPTER = 0.5;
-const goldReward = () => GOLD_REWARD * (1 + GOLD_PER_CHAPTER * ((WORLD_STATE.chapter ?? 1) - 1));
+// (8 Dec 2026, Patrick: gold should be a real choice) Fight gold is cut by chapter so the chapter's income sits near its shops'
+// (python tools/headless.py "http://localhost:8000/tools/goldCensus.html" 90).
+const GOLD_CHAPTER_SCALE = { 3: 0.8, 4: 0.75, 6: 0.85, 7: 0.8 };
+const goldReward = () => GOLD_REWARD * (1 + GOLD_PER_CHAPTER * ((WORLD_STATE.chapter ?? 1) - 1)) * (GOLD_CHAPTER_SCALE[WORLD_STATE.chapter ?? 1] ?? 1);
 // EXP for beating an enemy. One met again in a later chapter (Sunnyside's
 // chapter 4 monsters in chapter 5) can pay that chapter's rate instead:
 // `rewards.laterExp` maps a chapter to the EXP from then on.
@@ -297,6 +324,7 @@ const GRAZE_HEAL_TURN_CAP = 40;
 // gear and skills stack high enough to fill the bar every enemy turn, and a
 // big spell every round would leave FIGHT nothing to do.
 const GRAZE_SOFT_CHAPTER = 5;
+const CH7_GRAZE_SCALE = 0.5;
 const GRAZE_SOFT_FROM = 2;
 // (29 Nov 2026, Patrick: grazing skills too strong) From chapter 6, past double counts only a third.
 const softenGraze = (bonus) => {
@@ -327,6 +355,11 @@ const RUN_MAX_CHANCE = 0.9;
 // thinned out, and the second one starts a moment later, so it stays fair.
 const MAX_ATTACKERS = 2;
 const COMBINED_DENSITY = 0.8;
+// (draft, 7 Dec 2026) Two at once, one of them an attack you have to thread (attacks/attackKinds.js): the other
+// comes in this much lighter still, so what it throws or stamps at you doesn't crowd you while you find the gap.
+// (Chapter 7's attacks keep their own time and only read density as `heat`: koiCoins and clogWalk have a lighter
+// version for it. Not bosses: the Gate Twins keep their own numbers.)
+const PAIR_LIGHT = 0.75;
 const SECOND_ATTACKER_DELAY = 0.6;
 // How long an enemy turn lasts, in seconds of dodging, by chapter:
 // [regular, boss]. Deltarune's turns are about 5-6 s in its first chapter,
@@ -397,6 +430,11 @@ const GUST_SPEED = 0.45;
 // After Bramble HIDES, his next FIGHT or attack spell is a sneak attack: this
 // many times as hard (plus his `sneak` from skills and gear).
 const SNEAK_POWER = 2;
+// (draft, 6 Dec 2026) The most an enemy's set-ups together (resist) can multiply one hit.
+const SETUP_CAP = 2.5;
+// (draft, 12 Dec 2026, Patrick: HIDE + Pressed Petal + Pinned + Spit on Hands, then Pyramid, did 131k.) A team-up
+// already spends the whole party's turns and is priced against them, so set-ups lift its hits this much at most.
+const TEAM_SETUP_CAP = 1.5;
 const SNEAK_SPELL_CHAPTER = 5;
 // A friend's SP gifts: their skills' and gear's allySp counts as its square
 // root, times this (allySpGift, 3 Dec 2026).
@@ -618,6 +656,8 @@ const SHAKE_SECONDS = 0.25;
 // How long two letters of an `anagram` name take to trade places.
 const NAME_SWAP_SECONDS = 0.9;
 const SPARK_SECONDS = 0.35;
+// (draft, 6 Dec 2026) The numbers on a spell's line that a hard hide (`guard`) cuts: `amount` first (left out for a heal).
+const GUARDED_KEYS = ['amount', 'damage', 'most', 'frozen', 'bloom', 'sap'];
 
 // A boss's lantern flame (a phase with `flame`, the Usurper's): how close a
 // snuffer must come to your shadow to be caught, and to the flame to reach it,
@@ -644,12 +684,18 @@ export class BattleScene {
   // always works, and afterwards everyone's HP and bag are as they were. With `noHit` (the dummy course),
   // the first hit on anyone ends the bout there: onEnd hears 'hit'.
   constructor(enemies, onEnd, area = 'ruins', { noRun = null, stormOver = false, songs = null, practice = null } = {}) {
-    const list = (Array.isArray(enemies) ? enemies : [enemies]).map((data) => enemyForChapter(data));
+    const given = Array.isArray(enemies) ? enemies : [enemies];
+    const list = given.map((data) => enemyForChapter(data));
+    // (draft, 15 Dec 2026) Each enemy's id (its file name), for the achievements.
+    this.enemyIds = given.map((data) => Object.keys(ENEMIES).find((id) => ENEMIES[id] === data) ?? null);
     this.noRun = noRun;
-    this.practice = practice;
+    // (draft, 12 Dec 2026) An exhibition bout (an enemy with `show`, showBout.js) is a practice bout too.
+    this.practice = showBout.practiceFor(list, practice);
     // A big boss fought alone can stand somewhere of its own (`battlePos`, its
     // top-left), to fit sprites wider or taller than the usual spot allows.
-    const layout = list.length === 1 && list[0].battlePos ? [list[0].battlePos] : FOE_LAYOUTS[list.length];
+    // (draft, 6 Dec 2026) A pair fought together (the Gate Twins) can each have a spot of their own (`pairPos`).
+    const paired = list.length > 1 && list.every((data) => data.pairPos);
+    const layout = paired ? list.map((data) => data.pairPos) : list.length === 1 && list[0].battlePos ? [list[0].battlePos] : FOE_LAYOUTS[list.length];
     if (!layout) throw new Error(`A battle needs 1 to 3 enemies, not ${list.length}`);
     this.onEnd = onEnd;
     this.area = area;
@@ -661,7 +707,7 @@ export class BattleScene {
     // The theatre's boards start lower than other floors: the one at the back
     // of the line (you) steps down onto them rather than stand on the wall.
     this.backRowDrop = list.some((data) => data.backdrop === 'theatre') ? 9 : 0;
-    this.foes = list.map((data, i) => this.makeFoe(data, list.length > 1 ? fitFoe(data, layout[i], i, list.length) : layout[i]));
+    this.foes = list.map((data, i) => this.makeFoe(data, list.length > 1 && !paired ? fitFoe(data, layout[i], i, list.length) : layout[i]));
     // (In a group, a regular enemy has a share of its HP: see groupHpShare.)
     const share = groupHpShare(list.length);
     for (const foe of this.foes) if (!foe.data.boss && share < 1) foe.hp = foe.maxHp = Math.round(foe.maxHp * share);
@@ -749,7 +795,8 @@ export class BattleScene {
       return { id, ...SPELLS[id], sp: Math.max(1, Math.round(SPELLS[id].sp * (1 - Math.min(0.9, discount)))) };
     });
     this.fightPowerBonus = 1 + skillBonus('fightPower');
-    this.grazeRadius = GRAZE_RADIUS + skillBonus('grazeRadius');
+    // (draft, 12 Dec 2026) A piece to wear can widen it a touch (`grazeRadius` on armour: the Wind-Reader's Cap).
+    this.grazeRadius = GRAZE_RADIUS + skillBonus('grazeRadius') + (ARMOR[HERO_STATE.armor]?.grazeRadius ?? 0);
     // Friends' gear (src/characters/equipment.js) looks after you too: more
     // SP from grazes, and a little HP back after every enemy turn.
     const allies = this.party.filter((member) => member.ally);
@@ -758,6 +805,9 @@ export class BattleScene {
     // e.g. Corrie's 0.25): its bullets are so thick that a full bar every
     // turn would make a big spell free. The lowest in the fight counts.
     this.grazeSpBonus *= Math.min(1, ...this.foes.map((foe) => foe.data.grazeSp ?? 1));
+    // (8 Dec 2026, Patrick: one attack fills the bar in chapter 7) From chapter 7 grazing earns about half as much (the
+    // bonus is past double and is cut harder too), so a normal attack gives a modest slice and what you spend SP on matters.
+    if ((WORLD_STATE.chapter ?? 1) >= 7) this.grazeSpBonus *= CH7_GRAZE_SCALE;
     // The armor: DEF takes something off every hit, MAG strengthens spells.
     this.defense = heroDefense();
     this.potency = spellPotency();
@@ -842,7 +892,12 @@ export class BattleScene {
 
   // The command bar of the hero or a friend, with TEAM in it when they can lead a team-up.
   heroCommands() {
-    return withTeam(COMMANDS, teamUps.showTeam?.(this, this.hero));
+    // (draft, 13 Dec 2026) FIGHT's icon follows the weapon in hand: a star-tipped sword for the Fallen Star, a fist for gauntlets.
+    if (!this.heroCommandList) {
+      const fightIcon = HERO_STATE.weapon === 'fallen_star' ? 'fightStar' : gearFamily('weapon', HERO_STATE.weapon) === 'FISTS' ? 'fightFist' : 'fight';
+      this.heroCommandList = COMMANDS.map((c) => (c.label === 'FIGHT' ? { ...c, icon: fightIcon } : c));
+    }
+    return withTeam(this.heroCommandList, teamUps.showTeam?.(this, this.hero));
   }
 
   allyCommandBar(ally = this.ally) {
@@ -1311,6 +1366,16 @@ export class BattleScene {
       this.shake = Math.max(this.shake ?? 0, SHAKE_SECONDS * 2);
       this.stageFlash = Math.max(this.stageFlash ?? 0, STAGE_FLASH_SECONDS);
     }
+    // (draft, 6 Dec 2026) A pair moves on together (the Gate Twins: gateTwins.js sets the other's phase).
+    if (index > 0) this.hook('phaseEntered', { foe, index });
+  }
+
+  // (draft, 6 Dec 2026) The share of its HP a boss has left. A `pair` (the Gate Twins) counts the bars of all of
+  // it still in the fight together (one spared drops out), so its phases and finale go by both.
+  hpShare(foe) {
+    const pair = foe.data.pair ? this.foes.filter((other) => other.data.pair === foe.data.pair && other.state !== 'pacified') : [foe];
+    const max = pair.reduce((sum, other) => sum + other.maxHp, 0) || 1;
+    return pair.reduce((sum, other) => sum + Math.max(0, other.hp), 0) / max;
   }
 
   // After each of its turns: tends the flame, then goes on to the next phase
@@ -1388,7 +1453,7 @@ export class BattleScene {
     const next = foe.data.phases[foe.phase + 1];
     if (!until || !next) return false;
     const met = (until.turns && foe.phaseTurns >= until.turns) || (until.flame && this.flame?.stage >= this.flame.stages)
-      || (until.below && foe.hp <= foe.maxHp * until.below) || (until.calm && foe.calm >= until.calm);
+      || (until.below && this.hpShare(foe) <= until.below) || (until.calm && foe.calm >= until.calm);
     const done = force || (met && foe.phaseTurns >= (until.atLeast ?? 0));
     if (!done) return false;
     this.enterPhase(foe, foe.phase + 1);
@@ -1498,11 +1563,15 @@ export class BattleScene {
 
   // A phase with `smoke` lets only that share of a hit through (`kind` is
   // 'fight' or 'spell'), and the panel says so after.
-  resist(foe, damage, kind) {
+  resist(foe, damage, kind, { team = false } = {}) {
     // `guard` on the enemy (a superboss's hard hide): {fight, spell} shares of a hit that get through,
     // so FIGHTs land for less and spells (STARFALL among them) matter more. Never below 1.
     const guard = foe.data?.guard;
     if (guard && damage > 0) damage = Math.max(1, Math.round(damage * (guard[kind] ?? guard.spell ?? 1)));
+    // (draft, 6 Dec 2026, Patrick: Pressed Petal + HIDE + Spit on Hands + Clean Split did 90k in one hit.) Everything
+    // below that makes THIS enemy take more (LOW WATER, Pressed Petal, wedges, marks, soaks, glares, frost...) is
+    // capped together at SETUP_CAP times what got past its guard, so set-ups can't multiply without end.
+    const beforeSetups = damage;
     // LOW WATER: its weak spots show, and every hit lands harder.
     if (foe.exposed && damage > 0) damage = Math.round(damage * (1 + foe.exposed.bonus));
     // (draft, 6 Dec 2026) Ves's PRESSED PETAL: the next hit on it lands (1 + pressed) times as hard, once.
@@ -1513,6 +1582,7 @@ export class BattleScene {
     }
     // (draft, 6 Dec 2026) Wave 2: every hit on an enemy, anyone's (soaked, wedged, frozen, marked...).
     if (damage > 0) damage = Math.max(0, Math.round(this.adjust('foeDamage', damage, { foe, kind, striker: this.actor ?? this.hero })));
+    if (beforeSetups > 0) damage = Math.min(damage, Math.round(beforeSetups * (team ? TEAM_SETUP_CAP : SETUP_CAP)));
     // A phase with a `floor` can't be brought below that share of its max
     // HP: there's more of the fight to come (the Hush, before the umbrella's free).
     // A `finale` with a `hold` is a floor too, until it's played, so a big hit
@@ -1680,11 +1750,19 @@ export class BattleScene {
         // A new round: every ally gets a turn after yours.
         this.pendingAllies = this.party.filter((member) => member.ally && member.hp > 0);
         this.hook('roundStart', { turn: this.turn });
+        // (draft, 12 Dec 2026) An exhibition bout's bell, once its turns are done (showBout.js).
+        if (showBout.bell(this)) return;
+        // (draft, 7 Dec 2026) Whoever paid for Bramble's team-up last round (teamUps.restTurn) sits this one out.
+        const resting = teamUps.restTurn?.(this);
         this.selected = Math.min(this.selected, this.heroCommands().length - 1);
         // Knocked down, you sit it out and your friends act without you.
         if (this.hero.hp <= 0) {
           this.drained = false;
           this.setPhase('taunt');
+          return;
+        }
+        if (resting?.hero) {
+          this.showMessage(resting.line, 'taunt');
           return;
         }
         // Still seeing white after a Nova: this turn's lost, and your friends act without you.
@@ -1700,6 +1778,9 @@ export class BattleScene {
         this.flavor = flavor[Math.floor(this.turn / active.length) % flavor.length];
         // Unless one of them is worn out or ready to be spared, and says so.
         this.flavor = this.wornFlavor(active) ?? this.flavor;
+        // (draft, 6 Dec 2026) Or news a module has for the panel (the Gate Twins' manners board).
+        this.flavor = this.adjust('flavor', this.flavor);
+        if (resting) this.flavor = resting.line;
         break;
       }
       case 'talk':
@@ -1750,7 +1831,11 @@ export class BattleScene {
         for (const foe of this.attackers) foe.nextPattern = this.pickPattern(foe);
         // (draft, 5 Dec 2026) Two that tag-team may make it one attack for both (pickTeamUp): the lead says why.
         const lead = this.pickTeamUp();
+        // (draft, 7 Dec 2026) Two attacks that clash (two to thread at once): one picks again (untangle).
+        if (!lead) this.untangle();
         this.speaker = lead ?? this.attackers[Math.floor(Math.random() * this.attackers.length)];
+        // (draft, 6 Dec 2026) A module can pick who speaks (the Gate Twins: the loud one, when it's been set off).
+        this.speaker = this.adjust('tauntSpeaker', this.speaker) ?? this.speaker;
         // (draft, 7 Dec 2026) Something that can't talk (`silent`: the dojo's straw dummies) goes straight to its attack.
         if (this.attackers.every((foe) => foe.data.silent)) {
           this.taunt = null;
@@ -1759,7 +1844,7 @@ export class BattleScene {
           return;
         }
         // A taunt written over several lines is said one bubble at a time.
-        const taunts = this.tauntLines(this.speaker);
+        const taunts = this.adjust('taunts', this.tauntLines(this.speaker), { foe: this.speaker });
         this.setBubbles([taunts[Math.floor(Math.random() * taunts.length)]]);
         this.nextBubble();
         this.tauntStart = 0;
@@ -1808,8 +1893,10 @@ export class BattleScene {
   pickTeamUp() {
     for (const foe of this.foes) foe.teamWith = null;
     for (const lead of this.attackers) {
-      const team = lead.data.team;
+      // (draft, 6 Dec 2026) A boss's phase can have its own (the Gate Twins'); never in place of its finale.
+      const team = this.bossPhase(lead)?.team ?? lead.data.team;
       if (!team?.patterns?.length) continue;
+      if (lead.nextPattern && lead.nextPattern === this.bossPhase(lead)?.finale?.pattern) continue;
       const partner = this.attackers.find((other) => other !== lead && !other.teamWith && other.data.name === team.partner);
       if (!partner || Math.random() >= (team.chance ?? 0.5)) continue;
       const fresh = team.patterns.filter((p) => p.name !== lead.lastTeam);
@@ -1822,6 +1909,50 @@ export class BattleScene {
       return lead;
     }
     return null;
+  }
+
+  // (draft, 7 Dec 2026) TWO AT ONCE. Patrick, of a River Koi pair: "two enemy team-up attacks should be doable".
+  // Its whirlpool (rings with two gaps, pulling you in) under the other koi's splash rings left no way through: the
+  // gaps never lined up. So two attacks that CLASH (attacks/attackKinds.js: both ones you have to thread, a gap, a
+  // pull, a safe half of the box; or the whirlpool's pull with anything but things crossing on a path) never come
+  // in the same turn. One of the two picks again from those that don't clash (the second, if it can, else the
+  // first; weighted, not its last if it has another); if neither can, the second sits this turn out (the Knocker's
+  // four are all tight). A finale is never changed.
+  untangle() {
+    const solo = this.attackers.filter((foe) => !foe.teamWith);
+    if (solo.length < 2) return;
+    const listOf = (foe) => this.bossPhase(foe)?.patterns ?? foe.data.patterns;
+    const entry = (foe, name) => listOf(foe).find((p) => p.name === name);
+    const clashes = (f1, n1, f2, n2) => Boolean(n1 && n2) && clash(n1, n2, entry(f1, n1), entry(f2, n2));
+    const finale = (foe) => Boolean(foe.nextPattern) && foe.nextPattern === this.bossPhase(foe)?.finale?.pattern;
+    // Its attacks that go with the other's (not its last, if it has another).
+    const goesWith = (foe, other) => {
+      if (finale(foe)) return [];
+      const ok = listOf(foe).filter((p) => (p.weight ?? 1) > 0 && !clashes(foe, p.name, other, other.nextPattern));
+      return ok.length > 1 ? ok.filter((p) => p.name !== foe.lastPattern) : ok;
+    };
+    const repick = (foe, options) => {
+      let roll = Math.random() * options.reduce((sum, p) => sum + (p.weight ?? 1), 0);
+      foe.nextPattern = (options.find((p) => (roll -= p.weight ?? 1) <= 0) ?? options[options.length - 1]).name;
+    };
+    const kept = [];
+    for (const foe of [...solo.filter(finale), ...solo.filter((f) => !finale(f))]) {
+      const other = kept.find((k) => clashes(k, k.nextPattern, foe, foe.nextPattern));
+      if (!other) {
+        kept.push(foe);
+        continue;
+      }
+      const mine = goesWith(foe, other);
+      const theirs = mine.length ? [] : goesWith(other, foe);
+      if (mine.length) repick(foe, mine);
+      else if (theirs.length) repick(other, theirs);
+      else {
+        this.attackers = this.attackers.filter((one) => one !== foe);
+        foe.nextPattern = null;
+        continue;
+      }
+      kept.push(foe);
+    }
   }
 
   // Up to MAX_ATTACKERS of the enemies still standing, in a random order.
@@ -1838,7 +1969,7 @@ export class BattleScene {
     // with `musicFrom`, at one of its sections, even if it's already playing:
     // the Pale Olm's shatter.)
     const finale = this.bossPhase(foe)?.finale;
-    if (finale && !foe.finaleDone && foe.hp < foe.maxHp * finale.below) {
+    if (finale && !foe.finaleDone && this.hpShare(foe) < finale.below) {
       foe.finaleDone = true;
       if (finale.music) music.play(finale.music, null, finale.musicFrom ?? null);
       return finale.pattern;
@@ -1850,15 +1981,26 @@ export class BattleScene {
       foe.copyNext = null;
       return copy;
     }
-    const all = this.bossPhase(foe)?.patterns ?? foe.data.patterns;
+    // (draft, 12 Dec 2026) An attack marked `once` (the Gull Bandit's SNATCH) comes at most once a fight.
+    // (draft, 15 Dec 2026) An attack with `below` (a share of its HP) is only in the draw once it's worn that low,
+    // and it comes the first turn it is (Old Brolly's ENCORE in its festival rematch).
+    const low = (p) => p.below == null || this.hpShare(foe) < p.below;
+    const all = (this.bossPhase(foe)?.patterns ?? foe.data.patterns).filter((p) => low(p) && !(p.once && foe.onceDone?.has(p.name)));
+    const saved = all.find((p) => p.below != null && !foe.belowDone?.has(p.name));
+    if (saved) {
+      (foe.belowDone ??= new Set()).add(saved.name);
+      return saved.name;
+    }
     const options = all.length > 1 ? all.filter((p) => p.name !== foe.lastPattern) : all;
     const total = options.reduce((sum, p) => sum + (p.weight ?? 1), 0);
     let roll = Math.random() * total;
+    let chosen = options[options.length - 1];
     for (const option of options) {
       roll -= option.weight ?? 1;
-      if (roll <= 0) return option.name;
+      if (roll <= 0) { chosen = option; break; }
     }
-    return options[options.length - 1].name;
+    if (chosen.once) (foe.onceDone ??= new Set()).add(chosen.name);
+    return chosen.name;
   }
 
   // How long this foe's turn should be, in seconds (TURN_SECONDS).
@@ -1889,11 +2031,16 @@ export class BattleScene {
       const all = (this.bossPhase(foe)?.patterns ?? foe.data.patterns).filter((p) => p.layer !== false && (p.weight ?? 1) > 0);
       const seen = used.get(foe);
       const fresh = all.filter((p) => !seen.includes(p.name));
-      const options = fresh.length ? fresh : all.filter((p) => p.name !== seen[seen.length - 1]);
+      let options = fresh.length ? fresh : all.filter((p) => p.name !== seen[seen.length - 1]);
       if (!tuning || !options.length) return;
+      const start = last.delay + last.pattern.duration * TURN_FILL_AT;
+      // (draft, 7 Dec 2026) Nothing that clashes with another monster's attack still going (untangle).
+      const listOf = (who) => this.bossPhase(who)?.patterns ?? who.data.patterns;
+      const going = attacks.filter((a) => a.foe !== foe && a.delay + a.pattern.duration > start);
+      options = options.filter((p) => !going.some((a) => clash(p.name, a.name, p, listOf(a.foe).find((q) => q.name === a.name))));
+      if (!options.length) continue;
       const name = options[Math.floor(Math.random() * options.length)].name;
       seen.push(name);
-      const start = last.delay + last.pattern.duration * TURN_FILL_AT;
       const more = createPattern(name, hud.BOX, { ...tuning, density: tuning.density * TURN_FILL_DENSITY });
       // (Not a special soul-mode attack: that takes a whole turn to itself.)
       if (more.mode !== 'normal') continue;
@@ -1911,6 +2058,15 @@ export class BattleScene {
       feelWindup(this, foe);
     }
     const crowd = this.attackers.length > 1 ? COMBINED_DENSITY : 1;
+    // (draft, 7 Dec 2026) Two at once with one to thread: the other is lighter (PAIR_LIGHT).
+    const lighter = new Set();
+    {
+      const solo = this.attackers.filter((foe) => !foe.teamWith && foe.nextPattern);
+      const tightOne = (foe) => isTight(foe.nextPattern, (this.bossPhase(foe)?.patterns ?? foe.data.patterns).find((p) => p.name === foe.nextPattern));
+      if (solo.length === 2 && !solo.some((foe) => foe.data.boss)) {
+        for (const [one, other] of [solo, [...solo].reverse()]) if (!tightOne(one) && tightOne(other)) lighter.add(one);
+      }
+    }
     // A TALK with `soothe` (Haddock's bell) makes this attack gentler.
     const soothe = this.calmNext ?? null;
     this.calmNext = null;
@@ -1941,6 +2097,10 @@ export class BattleScene {
       const tuning = {
         density: density * crowd * kindness * (soothe?.density ?? 1), speed: speed * (soothe?.speed ?? 1), flame: this.flameInBox() ? this.flame : null, sea,
       };
+      // (draft, 6 Dec 2026) This turn only, a module's push or pull on it (`turnDensity`: the Gate Twins taking
+      // offence, or calmed by a manner). Not on a finale, which keeps its own.
+      if (foe.turnDensity && name !== finale?.pattern) tuning.density *= foe.turnDensity;
+      if (lighter.has(foe)) tuning.density *= PAIR_LIGHT;
       const attack = { foe, pattern: createPattern(name, hud.BOX, tuning), delay: i * SECOND_ATTACKER_DELAY, name, tuning };
       const phase = this.bossPhase(foe);
       const isFinale = name === finale?.pattern;
@@ -2113,7 +2273,26 @@ export class BattleScene {
     }
     const phase = this.bossPhase();
     const gameOver = result === 'death' && phase?.gameOver ? textSection(this.phased.data.textFile, phase.gameOver)[0] : undefined;
+    this.noteAchievements(result);
     this.onEnd(result, this.foes.map((foe) => ({ enemy: foe.data, state: foe.state })), gameOver);
+  }
+
+  // (draft, 15 Dec 2026) What this fight counts for in the achievements (src/data/achievements.js).
+  noteAchievements(result) {
+    if (result !== 'won') return;
+    const gone = this.foes.filter((foe) => foe.state === 'defeated' || foe.state === 'pacified');
+    if (!gone.length) return;
+    achievementEvent('win');
+    this.foes.forEach((foe, i) => {
+      if (foe.state === 'pacified') achievementEvent('spare');
+      const id = this.enemyIds?.[i];
+      if (id && (foe.state === 'defeated' || foe.state === 'pacified')) achievementEvent('beat', id);
+      // (draft, 15 Dec 2026) Which way it went, for the spare-it / beat-it pairs ({ spared } / { killed }).
+      if (id && (foe.state === 'defeated' || foe.state === 'pacified')) achievementEvent('beat', `${foe.state === 'pacified' ? 'spared' : 'killed'}:${id}`);
+    });
+    if (this.foes.some((foe) => foe.data?.boss) && !this.hitsTaken) achievementEvent('flawlessBoss');
+    const hero = this.hero;
+    if (hero && hero.hp > 0 && hero.hp <= Math.max(1, Math.floor(hero.maxHp * 0.05))) achievementEvent('closeWin');
   }
 
   update(dt, input) {
@@ -3390,6 +3569,8 @@ ${foe.name} MERCY ${amount}%`;
     // The Check line's "NAME - HP n" always shows the HP it really has in
     // this fight (chapter strength, party size), not the number typed in the text file.
     let text = this.foeLine(foe, `talk: ${option.name}`).replace(/ - HP \d+/, ` - HP ${foe.maxHp}`);
+    // (draft, 6 Dec 2026) A module can say what else came of it (the Gate Twins: Bramble back in the mud).
+    text = this.adjust('talkText', text, { foe, option });
     // A TALK that spares it, like Pacify.
     if (option.spare) {
       this.spareFoe(foe, text);
@@ -4123,6 +4304,8 @@ ${foe.name} MERCY ${amount}%`;
   // the battle carries on (to `next`, a phase name or a function) or is won if
   // it was the last one.
   foeLeaves(foe, how, next, prefix = '') {
+    // (draft, 12 Dec 2026) The star of an exhibition bout never leaves it: it bounces up again (showBout.js).
+    if (showBout.keepUp(this, foe, how, next)) return;
     foe.state = how;
     foe.leftAt = this.time;
     this.earned.coins += foe.data.rewards.coins;
@@ -4265,6 +4448,8 @@ ${foe.name} MERCY ${amount}%`;
     this.stageFx?.input?.(this, input, dt);
     for (const attack of this.attacks) {
       if (this.dodgeTime < attack.delay) continue;
+      // (draft, 6 Dec 2026) Knocked out in the middle of its own attack: it stops (attackStopped).
+      if (this.attackStopped(attack)) continue;
       // An encore or a layered attack coming in is a new beat: the monster
       // winds up again and the box swells out once (battleFeel.js).
       if (attack.beat && !attack.begun && attack.foe.state === 'active') {
@@ -4280,6 +4465,7 @@ ${foe.name} MERCY ${amount}%`;
       for (let i = before; i < this.bullets.length; i++) {
         const bullet = this.bullets[i];
         if (bullet.dmg === null) bullet.dmg = this.bossPhase(attack.foe)?.damage ?? attack.foe.data.damage;
+        bullet.firedBy ??= attack;
         // Stared down, he forgets the flame and comes for you.
         if (bullet.snuffs && (this.provokedTurn || !this.flameInBox())) {
           bullet.snuffs = false;
@@ -4302,6 +4488,35 @@ ${foe.name} MERCY ${amount}%`;
     this.checkBullets(dt);
 
     if (this.phase === 'dodge' && this.dodgeTime >= this.turnLength) this.endEnemyTurn();
+  }
+
+  // (draft, 6 Dec 2026) A regular monster knocked out in the middle of the enemies' turn (by a thorns hit, a reflect,
+  // a wave-2 trick: its HP reaches 0 then, though it only leaves after the turn) stops attacking there and then, and
+  // its bullets go; so does a tag-team it's the partner in (its partner's `teamWith`, pickTeamUp). Till now its
+  // attacks ran on to the end of the turn: a Knocker knocked out mid-turn kept pouring. If nobody's left attacking,
+  // the turn ends a moment later. (Not a boss: their turns can run the music and the stage, and end their own way.)
+  attackStopped(attack) {
+    if (attack.stopped) return true;
+    // (draft, 6 Dec 2026) A boss in a `pair` (the Gate Twins) stops too, the moment it falls or sits back on its
+    // plinth (`sitting`, gateTwins.js); never in its own finale.
+    const out = (foe) => (!foe.data.boss || (foe.data.pair && !attack.finale)) && (foe.state !== 'active' || foe.hp <= 0 || foe.sitting);
+    const teamUp = (this.bossPhase(attack.foe)?.team ?? attack.foe.data.team)?.patterns?.some((p) => p.name === attack.name);
+    if (!out(attack.foe) && !(teamUp && this.foes.some((other) => other.teamWith === attack.foe && out(other)))) return false;
+    attack.stopped = true;
+    // (Its other attacks this turn too, the top-ups still to come.)
+    for (const other of this.attacks) if (out(other.foe)) other.stopped = true;
+    this.bullets = this.bullets.filter((bullet) => !bullet.firedBy?.stopped);
+    // (If what's left hasn't started yet, a top-up of the other's own, it comes in now rather than after a wait.)
+    const left = this.attacks.filter((other) => !other.stopped);
+    if (!left.length) this.turnLength = Math.min(this.turnLength, this.dodgeTime + 0.4);
+    else if (left.every((other) => !other.begun)) {
+      const early = Math.min(...left.map((other) => other.delay)) - (this.dodgeTime + 0.4);
+      if (early > 0) {
+        for (const other of left) other.delay -= early;
+        this.turnLength = Math.max(...left.map((other) => other.delay + other.pattern.duration));
+      }
+    }
+    return true;
   }
 
   endEnemyTurn() {
@@ -4392,7 +4607,8 @@ ${foe.name} MERCY ${amount}%`;
     // A weapon ability can knock an enemy out during its own turn.
     const fallen = this.activeFoes().find((foe) => foe.hp <= 0);
     // A thief takes something from the bag if it landed a hit (see steals.js).
-    const stolen = this.hitThisTurn ? this.attackers?.map((foe) => stealCheck(this, foe, true)).find(Boolean) : null;
+    // (draft, 12 Dec 2026) ...or, after an attack it steals with for sure (`steals.sure`), whether it hit or not.
+    const stolen = this.attackers?.map((foe) => stealCheck(this, foe, this.hitThisTurn)).find(Boolean) ?? null;
     this.hitThisTurn = false;
     if (fallen) this.foeLeaves(fallen, 'defeated', 'command');
     else if (stolen) this.showMessage(stolen, () => this.afterEnemyTurn());
@@ -4594,6 +4810,8 @@ ${foe.name} MERCY ${amount}%`;
     // Whoever this turn is aimed at, or whoever's still standing once they're down.
     let victim = this.victim?.hp > 0 ? this.victim : this.party.find((member) => member.hp > 0);
     if (!victim) return;
+    this.hitsTaken = (this.hitsTaken ?? 0) + 1;
+    if (!this.practice) WORLD_STATE.fullTurkey = false;
     // Bramble's WADE IN: he steps in front, and takes the hit for his friend (halved).
     const wader = this.wading ? this.party.find((member) => member.ally && member.id === this.wading && member.hp > 0) : null;
     const waded = Boolean(wader && wader !== victim);
@@ -4728,7 +4946,8 @@ ${foe.name} MERCY ${amount}%`;
     const { exp } = this.earned;
     // Every fight pays better than the enemies' own `coins` (goldReward, more
     // each chapter), and Lucky Pockets pays more again.
-    const coins = Math.round(this.earned.coins * goldReward() * (1 + skillBonus('goldBonus')));
+    // (draft, 12 Dec 2026) The Paddock Pass (three crab-race winners in a row, the Moat) adds 5% to a fight's gold.
+    const coins = Math.round(this.earned.coins * goldReward() * (1 + skillBonus('goldBonus') + (hasGear('paddock_pass') ? 0.05 : 0)));
     HERO_STATE.gold += coins;
     let text = `You won!\nGot ${exp} EXP and ${coins} gold.`;
     for (const id of this.earned.items) {
@@ -4862,7 +5081,7 @@ ${foe.name} MERCY ${amount}%`;
       // a moment after.)
       const jitter = phase?.nameJitter && foe.nameGo && this.time - (foe.nameAt ?? -99) < 1.2 ? 1 : 0;
       const swap = swapT < 1 ? { from: foe.nameFrom, t: swapT, jitter } : jitter ? { from: foe.name, t: 1, jitter } : null;
-      hud.drawEnemyStatus(ctx, foe.name, foe.hp, foe.maxHp, foe.calm, foe.center.x * S, top, this.time, (phase?.noMercy ?? foe.data.noMercy)?.meter !== false && !foe.mercySnapped, swap);
+      hud.drawEnemyStatus(ctx, foe.name, foe.hp, foe.maxHp, foe.calm, foe.center.x * S, top, this.time, (phase?.noMercy ?? foe.data.noMercy)?.meter !== false && !foe.mercySnapped && !foe.data.hideMercy, swap);
       feel.drawStatusGhost(ctx, foe, foe.center.x * S, top);
       return;
     }
@@ -4963,6 +5182,8 @@ ${foe.name} MERCY ${amount}%`;
 
   // A white crescent sweeping across the enemy when a hit lands.
   drawSlash(ctx) {
+    // (draft, 13 Dec 2026) Arrows in the air, and a spear's, hammer's, axe's, bow's, staff's or shield's own hit in place of the crescent (partyMoves.js).
+    if (this.moves.drawFront(ctx, this)) return;
     if (this.slashTime <= 0 || !this.slashFoe) return;
     const progress = 1 - this.slashTime / SLASH_SECONDS;
     const cx = this.slashFoe.center.x * S;
@@ -5325,14 +5546,41 @@ ${foe.name} MERCY ${amount}%`;
     else if (SPELLS[spell.id].turns) amount = SPELLS[spell.id].turns;
     else if (SPELLS[spell.id].power) amount = this.spellDamage(spell.id);
     // (draft, 6 Dec 2026) A new spell's own numbers for its line (spellValues).
-    return spellText(spell.id, this.adjust('spellValues', { amount, heal: this.potent((SPELLS[spell.id].heals ?? 0) * healBoost) }, { spell }));
+    const values = this.adjust('spellValues', { amount, heal: this.potent((SPELLS[spell.id].heals ?? 0) * healBoost) }, { spell });
+    const keys = SPELLS[spell.id].power ? GUARDED_KEYS : GUARDED_KEYS.slice(1);
+    return this.guardedLine(spellText(spell.id, this.guardedValues(values, keys)), this.hurts(values, keys));
+  }
+
+  // (draft, 6 Dec 2026, Patrick: Old Brolly took less than the line said.) A hard hide (`guard`) lets only a share of
+  // a spell through (resist). When every enemy standing has one, the line shows what lands; when only some do,
+  // guardedLine says so.
+  spellGuard() {
+    const foes = this.activeFoes();
+    const shares = foes.map((foe) => foe.data?.guard?.spell ?? 1);
+    if (!foes.length || shares.every((v) => v >= 1)) return null;
+    return shares.every((v) => v < 1) ? { all: Math.max(...shares) } : { some: foes.filter((foe) => (foe.data?.guard?.spell ?? 1) < 1) };
+  }
+  guardedValues(values, keys = GUARDED_KEYS) {
+    const all = this.spellGuard()?.all;
+    if (!all) return values;
+    const out = { ...values };
+    for (const k of keys) if (typeof out[k] === 'number' && out[k] > 0) out[k] = Math.max(1, Math.round(out[k] * all));
+    return out;
+  }
+  // (Only on a line with damage in it: a heal or a stash gets no "Less on".)
+  guardedLine(text, hurts = true) {
+    const some = this.spellGuard()?.some;
+    return some && hurts && /\d/.test(text) ? `${text} (Less on ${some[0].name}.)` : text;
+  }
+  hurts(values, keys) {
+    return keys.some((k) => typeof values[k] === 'number' && values[k] > 0);
   }
 
   // The same for an ally's spells (<id>_<label> in the file), with their
   // skills and gear counted in, as allyAct does.
   allySpellDescription(ally, command) {
     const bonus = (effect) => this.allyBonus(ally, effect);
-    return spellText(`${ally.id}_${command.label.toLowerCase()}`, this.adjust('spellValues', {
+    const values = this.adjust('spellValues', {
       def: SHELTER_DEF + Math.max(0, bonus('shelterDef')),
       // (With Kind Word and the rest counted in, as calmFoe does: the number shown is what lands on an ordinary enemy.)
       calm: Math.round(this.allyCalmAmount(ally, command.calmAll ?? 0) * spellBoost()),
@@ -5343,7 +5591,10 @@ ${foe.name} MERCY ${amount}%`;
       sp: this.allySpGift(ally, command.sp ?? 0),
       turns: command.turns ?? 0,
       seconds: (command.headwind ?? command.sail ?? 0) + Math.max(0, bonus('gust')),
-    }, { ally, command }));
+    }, { ally, command });
+    // (A riposte's counter is a FIGHT of hers, not a spell: its number is left alone.)
+    const keys = command.riposte ? GUARDED_KEYS.filter((k) => k !== 'damage') : GUARDED_KEYS;
+    return this.guardedLine(spellText(`${ally.id}_${command.label.toLowerCase()}`, this.guardedValues(values, keys)), this.hurts(values, keys));
   }
 
   drawPanelText(ctx) {

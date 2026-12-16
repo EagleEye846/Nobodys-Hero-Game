@@ -96,7 +96,7 @@ export const SUNNY_SEA_VIEW = {
     { sprite: 'travel_draft', x: 16, y: 8, travel: 'sea_view', animation: 'travel_draft', speed: 0.14, notice: true, walkable: true },
     { sprite: 'c5_bunting_post', x: 23, y: 13, text: 'sea_bunting_post', animation: 'c5_bunting_post', speed: 0.4 },
     { sprite: 'c5_bunting_post', x: 26, y: 13, text: 'sea_bunting_post', animation: 'c5_bunting_post', speed: 0.45 },
-    { sprite: 'gold_pouch', x: 27, y: 4, text: 'sea_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 27, y: 4, text: 'sea_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'sy_windsock', x: 18, y: 6, text: 'cliff_windsock', animation: 'sy_windsock', speed: 0.3 },
     { sprite: 'sy_sand_patch', x: 10, y: 5, walkable: true, decor: true },
     { sprite: 'sy_sand_patch', x: 18, y: 11, walkable: true, decor: true },

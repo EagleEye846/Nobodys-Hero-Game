@@ -83,7 +83,7 @@ export const MARSH_LANTERN_PATH = {
     { sprite: 'marsh_lantern', x: 33, y: 3, text: 'marsh_lantern', light: 60 },
     { sprite: 'drag_print', x: 6, y: 6, text: 'drag_print', walkable: true },
     { sprite: 'coat_strip', x: 7, y: 3, text: 'lantern_strip' },
-    { sprite: 'gold_pouch', x: 26, y: 2, text: 'lantern_purse', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 26, y: 2, text: 'lantern_purse', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'sign', x: 13, y: 15, text: 'lantern_spur_end' },
     // The variety pass (23 November 2026, draft): this room's one thing of its own (notes/docs/ch3-variety-pass-2026-11-23.md).
     { sprite: 'vp_ladder', x: 1, y: 7, text: 'vp_lantern_ladder' },

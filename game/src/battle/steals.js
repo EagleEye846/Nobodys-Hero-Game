@@ -8,18 +8,21 @@ import { ITEMS } from '../data/items.js';
 // with `giveBack: true` talks it into handing it over. Run away and it keeps
 // it for good. Nothing else is needed in a room or a text file except the
 // enemy's own [steal] and [giveBack] lines (see text/enemies/gullion.txt).
+// (draft, 12 Dec 2026, the Gull Bandit) `sure: ['attackName']`: after one of those it takes something whether
+// it hit you or not (its SNATCH). `keepLast: true`: never your last heal.
 
 const isCommon = (id) => Boolean(ITEMS[id]?.heal) && !ITEMS[id].use && !ITEMS[id].light;
 
 // After an enemy turn: did `foe` snatch something? Returns the message, or null.
 export function stealCheck(scene, foe, hit) {
   const rule = foe.data.steals;
-  if (!rule || !hit || foe.state !== 'active') return null;
+  if (!rule || foe.state !== 'active') return null;
+  if (!hit && !rule.sure?.includes(foe.lastPattern)) return null;
   if (!rule.on.includes(foe.lastPattern)) return null;
   foe.held ??= [];
   if (foe.held.length >= (rule.max ?? 1)) return null;
   const choices = scene.items.map((id, i) => [id, i]).filter(([id]) => isCommon(id));
-  if (!choices.length) return null;
+  if (!choices.length || (rule.keepLast && choices.length < 2)) return null;
   const [id, index] = choices[Math.floor(Math.random() * choices.length)];
   scene.items.splice(index, 1);
   foe.held.push(id);

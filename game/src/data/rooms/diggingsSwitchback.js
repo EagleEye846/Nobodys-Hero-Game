@@ -138,7 +138,7 @@ export const DIGGINGS_SWITCHBACK = {
     { sprite: 'mine_lamp', x: 17, y: 7, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 5, y: 14, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 26, y: 15, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 2, y: 9, text: 'sb_pouch', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 9, text: 'sb_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing: shoring timbers on the walls, and loose stones, spilled
     // ore and a drip or two on the floor (walkable: in nobody's way).
     { sprite: 'wall_shoring', x: 5, y: 1, text: 'd_post' },

@@ -74,6 +74,27 @@ const AREA_GROUND = {
   petalford: { ',': 'meadow', N: 'meadow', d: 'meadow', ':': 'paving', '.': 'lane', n: 'paving', s: 'paving', i: 'paving', l: 'gravel', z: 'planks', g: 'planks', o: 'planks', r: 'rug' },
   // (draft, 7 Dec 2026) The Paddy Steps: dyke-top earth, grass, the terrace steps and dry channel stones, a drained paddy's mud.
   paddysteps: { ',': 'meadow', N: 'meadow', d: 'meadow', ':': 'paving', '.': 'lane', s: 'paving', y: 'paving', ';': 'wade', g: 'planks', o: 'planks' },
+  // (draft, 6 Dec 2026) The River: grass, earth, wading the shallows and the mud, the jetties and bridges.
+  ferryriver: { ',': 'meadow', N: 'meadow', d: 'meadow', ':': 'paving', '.': 'lane', u: 'wade', t: 'wade', '=': 'planks', g: 'planks', j: 'paving', o: 'planks' },
+  // (draft, 6 Dec 2026) The Temple Gate: grass, the temple's stone steps and flagstones, raked gravel.
+  templegate: { ',': 'meadow', N: 'meadow', d: 'meadow', ':': 'paving', '.': 'lane', n: 'paving', s: 'paving', l: 'gravel' },
+  // (draft, 8 Dec 2026) The Temple Woods: needle-strewn earth, the mossy steps and loose treads, moss, flagstones, raked
+  // gravel, wading the spring's shallows, the bell house roof's shingles, the pagoda's old boards.
+  templewoods: { ',': 'meadow', N: 'meadow', d: 'meadow', ':': 'paving', '.': 'lane', s: 'paving', '!': 'paving', n: 'paving', ';': 'moss', '=': 'gravel', u: 'wade', r: 'planks', g: 'planks', o: 'planks', U: 'planks' },
+  // (draft, 11 Dec 2026) The Screen Hall: the courtyard's moss, flagstones and raked gravel, the steps, the hall's boards.
+  screenhall: { ',': 'meadow', ':': 'paving', '.': 'lane', s: 'paving', n: 'paving', ';': 'moss', '=': 'gravel', o: 'planks', r: 'planks' },
+  // (draft, 11 Dec 2026) The River Road: grass and petals, the old stone road, the grassy banks.
+  riverroad: { ',': 'meadow', N: 'meadow', d: 'meadow', ':': 'paving', '.': 'lane', b: 'meadow', n: 'paving' },
+  // (draft, 12 Dec 2026) The Moat: wet cobbles and quay flags, salt grass, shingle, the lock's mud, steps, bridge decks,
+  // tarred planks, the slate roofs.
+  moat: { X: 'paving', '.': 'paving', ',': 'meadow', ';': 'gravel', '%': 'wade', u: 'wade', s: 'paving', g: 'planks', '=': 'planks', c: 'paving', o: 'planks' },
+  // (draft, 13 Dec 2026) Whitewall: the same stone as the Moat, inside the walls (cobbles, flags, steps, bridges, boards).
+  whitewall: { X: 'paving', '.': 'paving', ',': 'meadow', s: 'paving', g: 'paving', o: 'planks' },
+  // (draft, 12 Dec 2026) The moat cellars: the same ground, underground.
+  moatcellars: { '.': 'paving', ';': 'gravel', '%': 'wade', u: 'wade', s: 'paving', g: 'planks', '=': 'planks' },
+  // (draft, 15 Dec 2026) The castle walls: snow and stone (the wall-walk's flags, cobbles, steps, the old bridge's deck),
+  // the frozen moat, the plum garden's gravel and grass.
+  castlewalls: { X: 'paving', '.': 'paving', ',': 'meadow', ';': 'gravel', s: 'paving', g: 'paving', c: 'paving', n: 'snow', z: 'snow', o: 'planks' },
 };
 // Chapter 4's grounds kick up what the older ones do (their own sound aside).
 const LOOKS_LIKE = {

@@ -108,7 +108,7 @@ export const GLIMMER_KINGS_ROAD = {
     { sprite: 'glowworm_lamp', x: 36, y: 9, text: 'road_lamp', animation: 'glowworm_lamp', speed: 0.5 },
     { sprite: 'town_signpost', x: 35, y: 6, text: 'road_signpost' },
     // A purse up on a high block (b, then B), tucked into a corner of the cave wall.
-    { sprite: 'gold_pouch', x: 36, y: 4, text: 'road_purse', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 36, y: 4, text: 'road_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     { sprite: 'bf_frog_kid_b', x: 14, y: 9, npc: 'dab', animation: 'bf_frog_kid_b', speed: 0.4, quest: [{ needs: ['has:dab_tin'], take: 'dab_tin', set: 'q_dab_tin', give: 'lucky_pebble', text: 'tin_back' }, { needs: ['q_dab_tin'], text: 'tin_after' }] },
     { sprite: 'gl_crystal_web', x: 24, y: 4, text: 'gp_web', animation: 'gl_crystal_web', speed: 0.9 },

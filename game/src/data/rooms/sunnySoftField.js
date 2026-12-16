@@ -89,7 +89,7 @@ export const SUNNY_SOFT_FIELD = {
     { sprite: 'stone_button', x: 4, y: 12, text: 'soft_plate', button: 'plate' },
     { sprite: 'meadow_gate', x: 6, y: 13, text: 'soft_gate', opensWith: ['plate'], openText: 'soft_gate_open' },
     { sprite: 'rock_stump', x: 12, y: 12, text: 'soft_stump', rockReset: true },
-    { sprite: 'gold_pouch', x: 3, y: 16, text: 'soft_pouch', gold: 105, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 16, text: 'soft_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'haystack', x: 8, y: 16, text: 'soft_haystack' },
     { sprite: 'sign', x: 19, y: 8, text: 'soft_keep_off' },
     { sprite: 'picnic_blanket', x: 16, y: 13, text: 'soft_picnic', walkable: true },

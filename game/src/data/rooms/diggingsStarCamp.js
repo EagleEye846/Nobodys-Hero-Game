@@ -62,7 +62,7 @@ export const DIGGINGS_STAR_CAMP = {
     { sprite: 'table', x: 14, y: 10, text: 'k_table' },
     { sprite: 'bench', x: 14, y: 11, text: 'k_bench' },
     { sprite: 'chest', x: 22, y: 5, text: 'k_chest', gives: 'pit_pasty', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 4, y: 11, text: 'k_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 4, y: 11, text: 'k_pouch', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lunch_crate', x: 23, y: 10, text: 'k_lunch' },
     { sprite: 'mine_cart', x: 25, y: 5, text: 'k_cart' },
     { sprite: 'toolbox', x: 6, y: 5, text: 'k_toolbox' },

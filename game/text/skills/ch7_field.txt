@@ -1,3 +1,104 @@
 # Chapter 7 skill descriptions, wave 2 (draft, 6 Dec 2026): field moves (chunk D): src/data/skills7/*.js, FIELD sections.
 # One [skill_id] section per skill, two lines at most on the skills screen, the same as text/skills/skills.txt.
 # The skills screen looks in skills.txt first, then ch7_tricks.txt, ch7_spells.txt, ch7_field.txt and ch7_graft.txt.
+
+# The hero: field moves (draft)
+
+[knockers_ear]
+A long knock on a water-knocker needs less holding, and the tune stone hums back when a knock is right.
+
+[glint_catcher]
+Things buried in ash or snow glint twice as often, so they're easier to spot from across the way.
+
+[map_sense]
+The MAP marks every room you've been in that still holds a chest you haven't opened.
+
+[long_flutter]
+Riding the petals over a drop, you get four flutters instead of three.
+
+[steep_dive]
+Riding the petals, the speed from a dive lasts twice as long after you pull out of it.
+
+[stream_hop]
+Riding a petal stream, you can hop across to another one two tiles further off.
+
+[packed_snow]
+Snowy steps that crumble underfoot hold half a second longer before they give way.
+
+# Ves: field moves (draft)
+
+[ves_wind_reader]
+Ves reads the petal wind: the petals lift a second sooner before each gust.
+
+[ves_no_fold]
+Land a glide right at the edge of another, and Q carries you straight on, no waiting.
+
+[ves_glide_steer]
+Hold Up or Down mid-glide to come down on a ledge just off the line, where there is one.
+
+[ves_safety_net]
+Once a flight, if the hero sinks too low over a drop, Ves's petal swoops under and lifts him back up.
+
+[ves_far_glide]
+On some glides, hold the way the wind blows and any gust reaches the far ledge, not just a big one.
+
+[ves_feather_landing]
+Glides set you down on crumbling snow as softly as a step, instead of cracking it at once.
+
+[ves_geyser_steer]
+Riding some wind columns, hold Left or Right on the way up to come down a little to that side.
+
+# Bramble: field moves (draft)
+
+[bram_quick_climber]
+Bramble shins up and down trees half again as fast.
+
+[bram_knock_together]
+Leave Bramble at a water-knocker and he knocks along with you, so tunes for two knockers can be played.
+
+[bram_crown_walk]
+Where two trees' crowns touch, Bramble crosses over the tops after a shake and shakes that one too.
+
+[bram_whole_grove]
+A shake runs through the roots: anything hanging in the trees close by comes down as well.
+
+[bram_treetop_watch]
+From a treetop Bramble can see the whole room: unopened chests and purses glint for 10 seconds.
+
+[bram_shin_poles]
+Bramble climbs poles and posts as well as trees: bamboo, festival poles, that sort of thing.
+
+[bram_gate_runner]
+Bramble scurries 30% faster while you steer him.
+
+[bram_frozen_ground]
+Bramble can dig through frozen ground and snow packed hard, not just soft ash.
+
+[bram_snow_heap]
+Shaking a snow-laden tree brings its snow down in a heap you can climb.
+
+# Branches grown, 7 Dec 2026 (draft): new field rows in BLOOM, FLUTTER and BARK (src/data/skills7/branches.js).
+
+[bloom_spring_step]
+Out of battle, you run 10% faster.
+
+[bloom_out_about]
+Out of battle, everyone gets 1 more HP back every few steps.
+
+[bloom_higher]
+Pump a rope swing up a quarter faster again.
+
+[ves_flutter_eyes_up]
+The petals lift another half second sooner before each gust.
+
+[ves_flutter_light_steps]
+Snowy steps that crumble underfoot hold half a second longer before they give way.
+
+[bram_bark_scramble]
+Bramble shins up and down trees a quarter faster again.
+
+[bram_bark_root_branch]
+A shake runs through the roots to trees two tiles further off.
+
+[bram_bark_long_look]
+From a treetop, the glints last 5 seconds longer.

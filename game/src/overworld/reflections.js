@@ -151,7 +151,8 @@ export class Reflections {
     const s = this.scene;
     if (s.spire) return;
     this.drawBake(ctx);
-    if (s.ride || s.rope || s.hop || s.climb) return;
+    // (draft, 6 Dec 2026) Aboard the river ferry (riverFerry.js) you stand on its deck, not over the water.
+    if (s.ride || s.rope || s.hop || s.climb || s.ferry?.aboard) return;
     this.drawBodies(ctx);
   }
 

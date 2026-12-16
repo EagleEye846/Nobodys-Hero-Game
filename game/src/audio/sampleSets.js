@@ -155,4 +155,8 @@ export const SAMPLE_SETS = {
   gtrPower: { notes: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53] },
   gtrChug: { notes: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53] },
   edmKit: { notes: [60, 61, 62, 63, 64, 65, 66] },
+  // Added 12 December 2026, for the Moat's song (draft): five real herring gull calls, the same CC0
+  // recordings the coast ambiences use (assets/audio/gulls/, see assets/audio/samples/README.md). Each note
+  // is a different call, so play each at its own note (60 to 64), or a little under it for a bigger bird.
+  gulls: { notes: [60, 61, 62, 63, 64] },
 };

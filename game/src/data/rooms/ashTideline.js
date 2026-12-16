@@ -71,7 +71,7 @@ export const ASH_TIDELINE = {
     // (draft, 27 Nov 2026) Optional: rings on the last pool of the sea. Z plays banter_last_of_the_sea (Bramble
     // says hello to it, and tastes it). After it, the pool reads as usual.
     { sprite: 'mw_ripples', x: 6, y: 11, text: 'seabed_pool', flat: true, walkable: true, animation: 'mw_ripples', speed: 0.22, notice: true, playScene: 'banter_last_of_the_sea', until: 'banter_last_of_the_sea' },
-    { sprite: 'gold_pouch', x: 34, y: 4, text: 'ash_pouch', gold: 105, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 34, y: 4, text: 'ash_pouch', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'col_flower_harebell', x: 1, y: 3, walkable: true, flat: true, gives: 'flower_harebell', taken: { gone: true } },
     // The life pass (14 November 2026): signs of old life, things to look at, depth.
     { sprite: 'al_cairn_rag', x: 17, y: 12, text: 'rag_tide', gives: 'ash_rag_1', react: true, notice: true, taken: { sprite: 'al_cairn_bare', text: 'rag_cairn_bare' } },

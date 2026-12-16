@@ -1,0 +1,128 @@
+# CHERRYWICK'S DAYTIME GAMES (chapter 7, area 11): dango stack (ww_4), paper boats (ww_4), kite flying (ww_8). Code:
+# src/minigames/ (dayKit.js, dangoStack.js, paperBoats.js, kiteFlying.js). A page that starts `ves:`, `bramble:` or
+# `words:` is said by them (or is plain words); the rest are the stallholder's. Everything here is (draft), 16 December
+# 2026. The hero never speaks.
+
+# --- Dango stack ---
+
+[dango_hello]
+{grin}Dango, dear? Not to eat. To CATCH. Pink, white, green, in that order, and not a dumpling out of turn.
+
+bramble:{glee}Do I get to eat the ones I miss?
+
+{grin}They land in the dirt, love.
+
+bramble:{thinking}...Do I get to eat the ones I miss.
+
+ves:{smile}I'll watch. Somebody ought to count the dirt ones.
+
+[dango_again]
+{grin}Back for another stick? The awning's full.
+
+[dango_rules]
+{grin}First go's free. Slide the skewer under them. A wrong colour knocks the whole stick off, so if you've gone wrong, flick it.
+
+[dango_go]
+{grin}Fifteen. Mind the honey ones, they count double.
+
+[dango_bye]
+{grin}Off you go. The dumplings will wait. They've got nowhere to be.
+
+[dango_skint]
+{grin}Fifteen. You've not got it. I'd give you a stick but that's how I ended up in dango.
+
+[dango_walk_away]
+{surprised}Leaving? Mid-stick? Sad.
+
+[dango_mark_go]
+{grin}That's a go. Everyone drops the first ones.
+
+[dango_mark_good]
+{grin}Good! A proper stick, near enough.
+
+[dango_mark_great]
+{surprised}Great! You've done this before. Haven't you. In a back room.
+
+[dango_mark_perfect]
+{awed}PERFECT. I've never seen the awning empty. I'm making you a plate.
+
+# --- Paper boats ---
+
+[boats_hello]
+{grin}Paper boats! Folded them myself. Get yours down the canal in one piece.
+
+ves:{smile}There are lanterns on the water. And reeds. And something with fins that I'd rather not discuss.
+
+{grin}That's Mr. Whiskers. He just wants to say hello. Violently.
+
+bramble:{pumped}I want a boat!
+
+[boats_again]
+{grin}More boats! I've got a stack. I fold when I'm nervous.
+
+[boats_rules]
+{grin}First go's free. Up and down for the lanes. Z tucks you low so the carp sails over. Don't tuck into reeds, though. Actually do. It works.
+
+[boats_go]
+{grin}Fifteen. Boat's folded, canal's ready.
+
+[boats_bye]
+{grin}Bye! The current takes it from here.
+
+[boats_skint]
+{grin}Fifteen. Not enough. I'll fold you one for free, but it won't float.
+
+[boats_walk_away]
+{surprised}Gone already? It was only just wet!
+
+[boats_mark_go]
+{grin}A go! It floated. That's most of the game.
+
+[boats_mark_good]
+{grin}Good! Mr. Whiskers only got you the once.
+
+[boats_mark_great]
+{surprised}Great! He's jealous. He's never leapt at someone twice and missed.
+
+[boats_mark_perfect]
+{awed}PERFECT. Not a splash on it. Mr. Whiskers has gone to sulk.
+
+# --- Kite flying ---
+
+[kites_hello]
+{grin}A carp kite! Keep it in the ring of warm air. Hold to climb, let go to sink. Mind the gusts, the streamer on the pole goes first.
+
+bramble:{glee}I'm good at wind. I make a lot of it.
+
+ves:{smile}I'll hold the string. Holding is my best skill.
+
+[kites_again]
+{grin}Wind's still up. Fancy another?
+
+[kites_rules]
+{grin}First go's free. The ring wanders, so don't chase where it was. Chase where it's going.
+
+[kites_go]
+{grin}Fifteen. Here's the string.
+
+[kites_bye]
+{grin}Bye! The carp'll keep flying without you. He's stubborn.
+
+[kites_skint]
+{grin}Fifteen. Come back with it and I'll lend you the kite.
+
+[kites_walk_away]
+{surprised}You're letting go? He'll fly off!
+
+[kites_mark_go]
+{grin}A go! You've got him off the ground. That's the hard bit.
+
+[kites_mark_good]
+{grin}Good! He stayed up. He's proud.
+
+[kites_mark_great]
+{surprised}Great! In the middle, nearly the whole time!
+
+[kites_mark_perfect]
+{awed}PERFECT. He's never flown that well. He's gone quiet. That's respect.
+

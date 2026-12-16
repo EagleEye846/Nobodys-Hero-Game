@@ -79,7 +79,7 @@ export const MARSH_FALLS_FOOT = {
     { sprite: 'roll_log', x: 12, y: 9, text: 'bog_log', log: true },
     { sprite: 'marsh_lantern', x: 17, y: 7, text: 'marsh_lantern', light: 60 },
     { sprite: 'marsh_lantern', x: 24, y: 8, text: 'marsh_lantern', light: 60 },
-    { sprite: 'gold_pouch', x: 1, y: 10, text: 'falls_purse', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 1, y: 10, text: 'falls_purse', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass (15 November 2026): see src/data/lifePass3m.js.
     ...(R3M_PROPS['marsh_falls_foot'] ?? []),
   ],

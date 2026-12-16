@@ -62,7 +62,7 @@ export const DRAINS_CULVERT = {
   props: [
     { sprite: 'chalk_rock_right', x: 2, y: 3, text: 'culvert_chalk' },
     { sprite: 'sign', x: 1, y: 10, text: 'culvert_sign' },
-    { sprite: 'gold_pouch', x: 32, y: 3, text: 'culvert_purse', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 3, text: 'culvert_purse', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 32, y: 11, text: 'culvert_chest', gives: 'willow_tonic', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // Rubble fallen into the channels: it stops you, and anything else riding.
     { sprite: 'rubble_heap', x: 12, y: 3, text: 'rubble' },

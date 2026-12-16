@@ -94,7 +94,7 @@ export const AW_WOODWARDS_WAY = {
     { sprite: "cl6_bracket_stump", x: 32, y: 18, text: "woodward_stump", notice: true, playScene: "banter_baskets_lit", until: "banter_baskets_lit" },
     { sprite: "cl6_bracket_stump", x: 32, y: 18, text: "woodward_stump", after: "banter_baskets_lit" },
     { sprite: "aw_crown_b", x: 28, y: 3, text: "crown" },
-    { sprite: "gold_pouch", x: 5, y: 11, text: "woods_pouch", gold: 135, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 5, y: 11, text: "woods_pouch", gold: 120, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     // Crowns of the buried wood standing up out of the drifts between the runs (dressing).
     { sprite: "aw_crown", x: 7, y: 8, decor: true },
     { sprite: "aw_crown_b", x: 13, y: 7, decor: true },

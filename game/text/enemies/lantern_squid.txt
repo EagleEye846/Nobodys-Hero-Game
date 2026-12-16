@@ -1,0 +1,102 @@
+# PAPER LANTERN SQUID (draft, 12 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/lantern_squid.js. The second lock (mt_9) and the ponds (mt_10).
+
+[intro]
+One of the paper lanterns on the line isn't hanging right. It lets go, drifts down, and ten paper arms unroll under it. They hung up every lantern but one. It has come to see what you were all looking at. PAPER LANTERN SQUID!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+PAPER LANTERN SQUID bobs on nothing, its tassels turning slowly in the breeze.
+
+PAPER LANTERN SQUID's candle glows a little. It looks round to see if anyone noticed. Then it goes out again.
+
+PAPER LANTERN SQUID looks at the real lanterns up on their lines. It holds very still, like one of them.
+
+PAPER LANTERN SQUID has a patch on its paper where something went through it once. It keeps that side away from you.
+
+Smells of rice paper, lamp oil that never got lit, and ink.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+PAPER LANTERN SQUID's paper is torn in two places. It's holding the tears shut with two of its arms.
+
+[flavor: spareable]
+PAPER LANTERN SQUID's candle is glowing all by itself, warm and steady.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Look
+at me.
+
+...Me
+too.
+
+Pretty?
+
+Ink!
+
+Light.
+
+# Before a particular attack (sometimes).
+[taunts: squidInk]
+Splat.
+
+[taunts: squidTassels]
+Swing.
+
+[taunts: squidGlow]
+Lights
+out.
+
+[taunts: squidJet]
+Whoosh!
+
+[hurt]
+Rip!
+
+[mercy_high]
+...Am I
+pretty
+now?
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/lantern_squid.js.
+[talk: Inspect]
+PAPER LANTERN SQUID - HP 77800
+A festival lantern nobody lit, with a squid living in it. It spits ink that stays where it lands and hurts, swings its paper arms down like pendulums with heavy tassels on, puts the lights out so you can only see by its candle, and jets backward across the box leaving ink behind. Stay in the light.
+
+[talk: Light its candle]
+You strike a light and hold it up to PAPER LANTERN SQUID. Its candle catches. It goes gold all the way through, and every one of its arms curls up at the ends.
+
+[talk: Hang it with the others]
+You lift PAPER LANTERN SQUID up and hang it on the line with the other lanterns. It hangs there, very proud, for nearly a whole minute, before it gets down to carry on.
+
+[talk: Admire the brushwork]
+You tell PAPER LANTERN SQUID that whoever painted that wave knew what they were doing. It turns so the wave faces you, and keeps it there.
+
+[talk: Blow it out]
+You blow on PAPER LANTERN SQUID. Nothing happens; it wasn't lit. It looks at you as if you'd done it anyway.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+PAPER LANTERN SQUID crumples down onto the stones like a lantern after the festival. One red tassel stays bright.
+
+[pacified]
+PAPER LANTERN SQUID drifts up and takes the empty hook at the end of the lantern line. It fits exactly. It was always meant to be that one.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves opens her umbrella over {foe} to keep the paper dry. {foe} looks at the umbrella's paper, then its own, and moves closer.
+
+Ves tells {foe} the blue wave is a bit wobbly. {foe} looks crushed. Ves says hers has a patch on it too, and holds it up to show.
+
+Ves twirls her umbrella. {foe} twirls. Its arms get in a knot. Ves helps it out of the knot.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble puts his face right up to {foe} to look in through the paper. It's dark in there. A squid looks back. They both scream.
+
+Bramble says {foe} is the best lantern on the whole street. {foe}'s candle comes on all by itself, just for a second.
+
+Bramble tries to carry {foe} on a stick like a real festival lantern. It lets him. It's the best night of its life.

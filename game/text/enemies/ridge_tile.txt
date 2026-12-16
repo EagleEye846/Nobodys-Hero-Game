@@ -1,0 +1,101 @@
+# RIDGE TILE (draft, 11 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/ridge_tile.js.
+
+[intro]
+A grey clay face with horns stomps out from behind a wall and glares at you. It's a roof tile. It's not on a roof. Somebody is going to pay for that. RIDGE TILE!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+RIDGE TILE scowls at you. It scowls at the road. It scowls at a passing bird, which leaves.
+
+There's a cherry petal stuck on RIDGE TILE's head. Nobody has told it. Everybody can see it.
+
+RIDGE TILE grinds its tusks. It sounds like somebody moving furniture upstairs.
+
+RIDGE TILE is muttering about the storm, the roofer, the moss and the young people of today.
+
+Smells of wet clay, moss and a long, long sulk.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+RIDGE TILE has a crack across its brow. It's scowling through it, which is somehow worse.
+
+[flavor: spareable]
+RIDGE TILE's scowl has gone down to a frown. For a ridge tile, that's practically a hug.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Hmph.
+
+Get off
+my road.
+
+Bad luck,
+begone.
+
+Youth of
+today.
+
+In MY
+day...
+
+# Before a particular attack (sometimes).
+[taunts: tileSlide]
+Mind
+the roof.
+
+[taunts: tileWall]
+Stand
+clear.
+
+[taunts: tileRain]
+Ptoo.
+
+[hurt]
+Chk!
+
+[mercy_high]
+...Hmph.
+Fine.
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/ridge_tile.js.
+[talk: Inspect]
+RIDGE TILE - HP 74000
+The face-tile off the end of a roof ridge, put up there to glare bad luck away. It came down in a storm and has been glaring at everything else since. It sheds its roof at you in courses with a gap in each, drops whole walls of tile-ends with one gap, and spits rain from its mouth like a blocked gutter. Every wall has a way through. It just doesn't want you to have it.
+
+[talk: Scowl back]
+You scowl at RIDGE TILE. It scowls harder. You scowl harder. After a while it nods, very slightly. You've passed some kind of test.
+
+[talk: Agree about the weather]
+You tell RIDGE TILE the weather's been terrible. RIDGE TILE agrees at once. The weather has been terrible for a hundred years. You talk about it for some time. It's the happiest it's been since the storm.
+
+[talk: Brush the petal off]
+You reach up and brush the cherry petal off RIDGE TILE's head. It goes very still. Then it says, gruffly, that it knew it was there. It didn't.
+
+[talk: Say it looks cute]
+You tell RIDGE TILE it looks cute. Its face goes a darker grey. It was made to frighten demons. It is going to frighten you first.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+RIDGE TILE cracks clean down the middle, both halves still scowling, and falls over in two directions. A chip off it, still glaring, is left in the road.
+
+[pacified]
+RIDGE TILE grunts, turns round and stomps off to find a roof that will appreciate it. It doesn't look back. It does wave, a bit.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves tells {foe} she's been glared at by much better tiles than it. {foe} is outraged. Ves holds its glare. {foe} looks away first.
+
+Ves holds her umbrella over {foe} so the rain runs off it properly. {foe} says it doesn't need help. It does stand a bit closer.
+
+Ves asks {foe} what it's so cross about. {foe} says everything. Ves says fair, and they stand there being cross together for a bit.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble climbs up on {foe} to see if it's a good roof. It is not a good roof. He gets thrown off. He wants another go.
+
+Bramble pulls his best scary face at {foe}. {foe} pulls its scary face back. Bramble screams. {foe} looks quietly proud.
+
+Bramble tells {foe} his gran has one of it on her shed. {foe} asks what it looks like. Bramble says grumpy. {foe} says good.

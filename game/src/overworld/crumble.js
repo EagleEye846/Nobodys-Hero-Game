@@ -1,7 +1,7 @@
 import { TILE_SIZE as T } from '../config.js';
 import { sfx } from '../audio/music.js';
 import { textFile } from '../engine/textLoader.js';
-import { heroHp, setHeroHp, heroMaxHp } from '../characters/progress.js';
+import { heroHp, setHeroHp, heroMaxHp, skillBonus } from '../characters/progress.js';
 import { MEMBERS, partyIds, memberHp, setMemberHp, memberMaxHp } from '../characters/party.js';
 
 // CRUMBLING FLOORS (the Dead City, Chapter 3). A `!` tile is a flagstone
@@ -30,6 +30,13 @@ import { MEMBERS, partyIds, memberHp, setMemberHp, memberMaxHp } from '../charac
 //                     lever's on, if it names one): they hold, and bridge holes
 //     drops: [{ x, y, w, h, to, spawn }],  fall through these and you land in
 //                     room `to` at `spawn`, instead of a game over
+//     look: 'moss', (draft, 8 Dec 2026) the colours its cracks, chunks, dust and holes are drawn in: 'moss' is
+//                     the Temple Woods' loose mossy treads (dark earth under them); a `town: 'temple'` room
+//                     gets it without asking. Leave it out for the Dead City's flagstones.
+//     snow: true,     (draft, 6 Dec 2026) snowy crumbling steps (the mountain): PACKED SNOW (the hero's field
+//                     move, `crumbleDelay`: seconds) makes each hold that much longer before it goes, and a
+//                     glide that sets you down on one lands as hard as a jump (it goes at once) unless Ves
+//                     knows FEATHER LANDING (`glideSoft`): then it's an ordinary step.
 //   }
 
 const DELAY = 0.6;
@@ -49,6 +56,17 @@ const LANDED = (n) => `You land hard on the floor below. Everyone loses ${n}% HP
 const TILE = '!';
 // The flagstones' own stone, for the chunks (see drawRuinedFloor in tileset.js).
 const STONE = ['#3a3160', '#4a4078', '#2a2448', '#413869', '#5a4e8c'];
+// (draft, 8 Dec 2026) The colours each kind of crumbling floor is drawn in: `crack` the cracks, `lit` the lit side
+// of a crack and a hole's rim, `void` the dark down a hole, `wall` / `wall2` its far wall, `bits` the broken edges,
+// `chunks` the falling stone, `under` the chunk's shaded underside, `dust` the dust.
+const LOOKS = {
+  dead: { crack: '#120c1c', lit: '#4a4078', void: '#05030a', wall: '#1c1636', wall2: '#110c22', bits: '#2a2448', chunks: STONE, under: '#1e1838', dust: '#8a80a8' },
+  // The Temple Woods: granite with moss on it, dark earth and roots under the tread.
+  moss: {
+    crack: '#1e1c18', lit: '#b9baaf', void: '#0c0806', wall: '#2e2016', wall2: '#1a120c', bits: '#7f827a',
+    chunks: ['#92958c', '#a5a79d', '#7f827a', '#5f8f44', '#b9baaf'], under: '#3c3f38', dust: '#a8ab98',
+  },
+};
 
 // Words for after a fall through a drop, said once you're in the room below (the overworld asks for them).
 let landingWords = null;
@@ -72,6 +90,8 @@ export class Crumble {
     this.spread = options.spread ?? SPREAD;
     this.planks = options.planks ?? [];
     this.drops = options.drops ?? [];
+    this.snow = Boolean(options.snow);
+    this.look = LOOKS[options.look ?? (roomData.town === 'temple' ? 'moss' : 'dead')] ?? LOOKS.dead;
     // Each tile's state, keyed "tx,ty": { tx, ty, left, total } while it's
     // going (seconds `left` of `total`), or 'gone' once it has.
     this.state = new Map();
@@ -152,7 +172,7 @@ export class Crumble {
       this.chunks.push({
         x: tx * T + 2 + Math.random() * (T - 5), y: ty * T + 2 + Math.random() * (T - 5), z: 0,
         vx: (Math.random() - 0.5) * 26, vy: (Math.random() - 0.5) * 12, vz: 18 + Math.random() * 44,
-        size: 2 + Math.floor(Math.random() * 2), color: STONE[Math.floor(Math.random() * STONE.length)], t: 0,
+        size: 2 + Math.floor(Math.random() * 2), color: this.look.chunks[Math.floor(Math.random() * this.look.chunks.length)], t: 0,
       });
     }
     if (this.spread > 0) {
@@ -226,6 +246,9 @@ export class Crumble {
     }
     if (this.busy(scene)) return;
     const who = scene.player;
+    // (A glide just set you down here: petalGlide.js marks it, and it's read once.)
+    const glided = Boolean(who.glideLanded);
+    who.glideLanded = false;
     if (who.isFalling) return;
     // Tiles with somebody standing still on them (the one of you who isn't
     // being steered) hold, till they're off.
@@ -252,7 +275,9 @@ export class Crumble {
       if (this.isHole(tx, ty) && !this.planked(tx, ty)) {
         this.fall(scene, who, tx, ty);
       } else if (this.unsafe(tx, ty)) {
-        this.crack(tx, ty, who.landedThisFrame ? LANDING : this.delay);
+        const hard = who.landedThisFrame || (glided && this.snow && !(skillBonus('glideSoft') > 0));
+        const delay = this.delay + (this.snow ? Math.max(0, skillBonus('crumbleDelay')) : 0);
+        this.crack(tx, ty, hard ? LANDING : delay);
       }
       return;
     }
@@ -325,14 +350,15 @@ export class Crumble {
     const y = sy - camera.y;
     const shake = gone > 0.45 ? Math.round(Math.sin(this.time * 70) * (gone > 0.8 ? 1.5 : 1)) : 0;
     const sink = gone > 0.7 ? 1 : 0;
+    const L = this.look;
     if (shake || sink) {
-      ctx.fillStyle = '#120c1c';
+      ctx.fillStyle = L.crack;
       ctx.fillRect(x, y, T, T);
       ctx.drawImage(this.room.background, sx, sy, T, T, x + shake, y + sink, T, T);
     }
     // Cracks, more of them the further gone it is.
     const reach = Math.min(1, gone * 1.4);
-    ctx.fillStyle = '#120c1c';
+    ctx.fillStyle = L.crack;
     const arms = [[1, 0.6], [-1, 0.4], [0.5, -1], [-0.7, -0.8], [0.9, 1], [-1, 1]];
     arms.forEach(([ax, ay], i) => {
       if (reach * arms.length < i) return;
@@ -346,9 +372,9 @@ export class Crumble {
         const py = Math.max(0, Math.min(T - 1, Math.round(cy)));
         ctx.fillRect(x + px + shake, y + py + sink, 1, 1);
         if (k % 3 === 1) {
-          ctx.fillStyle = '#4a4078';
+          ctx.fillStyle = L.lit;
           ctx.fillRect(x + px + 1 + shake, y + py + sink, 1, 1);
-          ctx.fillStyle = '#120c1c';
+          ctx.fillStyle = L.crack;
         }
       }
     });
@@ -357,18 +383,19 @@ export class Crumble {
   // A hole where a flagstone was: the dark, the far wall of it lit a little
   // so it reads as deep, and the broken edges of the slabs round it.
   drawHole(ctx, x, y, tx, ty) {
-    ctx.fillStyle = '#05030a';
+    const L = this.look;
+    ctx.fillStyle = L.void;
     ctx.fillRect(x + 1, y + 1, T - 2, T - 1);
     ctx.fillRect(x, y + 2, T, T - 3);
-    ctx.fillStyle = '#1c1636';
+    ctx.fillStyle = L.wall;
     ctx.fillRect(x + 2, y + 2, T - 4, 2);
-    ctx.fillStyle = '#110c22';
+    ctx.fillStyle = L.wall2;
     ctx.fillRect(x + 3, y + 4, T - 6, 1);
     // The rim: a lit edge on top, and ragged bits of slab left sticking out.
-    ctx.fillStyle = '#4a4078';
+    ctx.fillStyle = L.lit;
     ctx.fillRect(x + 1, y, T - 2, 1);
     const bits = [[0, 5, 2, 1], [T - 2, 9, 2, 1], [4, T - 1, 3, 1], [T - 5, T - 2, 2, 2], [0, 12, 1, 2]];
-    ctx.fillStyle = '#2a2448';
+    ctx.fillStyle = L.bits;
     bits.forEach(([bx, by, w, h], i) => {
       if ((tx * 3 + ty * 5 + i) % 3 === 0) return;
       ctx.fillRect(x + bx, y + by, w, h);
@@ -426,13 +453,13 @@ export class Crumble {
       }
       ctx.fillStyle = chunk.color;
       ctx.fillRect(x, y, chunk.size, chunk.size);
-      ctx.fillStyle = '#1e1838';
+      ctx.fillStyle = this.look.under;
       ctx.fillRect(x, y + chunk.size - 1, chunk.size, 1);
       ctx.restore();
     }
     for (const puff of this.dust) {
       ctx.globalAlpha = 0.7 * (1 - puff.t / puff.life);
-      ctx.fillStyle = '#8a80a8';
+      ctx.fillStyle = this.look.dust;
       ctx.fillRect(Math.round(puff.x - camera.x), Math.round(puff.y - camera.y), 1, 1);
     }
     ctx.globalAlpha = 1;

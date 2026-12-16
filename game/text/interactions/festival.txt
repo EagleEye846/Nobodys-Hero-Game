@@ -1,0 +1,563 @@
+# CHERRYWICK'S FESTIVAL NIGHT (Chapter 7, area 12), batch A: the gate square at dusk (fn_1), the sign-up table in
+# the inn (fn_2), the market street (fn_3) and games row east (fn_6). The scenes' own lines are in
+# src/data/scenes/festival.js; the stall games' lines are in interactions/festival_games.txt. A section with `_ves`
+# or `_bramble` on the end is what they say after it. Sections ending `_floats` are one-liners that float over
+# somebody's head as you pass. `[x after fn_signed]` is used instead of [x] once you've signed up.
+# Everything here is (draft), 14 December 2026.
+
+# --- All over town, tonight ---
+
+[fn_house_wall]
+White plaster, gone gold in the dusk. Somebody has tied a streamer round the drainpipe, the way you'd tie a ribbon on a dog.
+
+[fn_shutters]
+The shutters are open tonight. A grandmother is sitting in the window with her tea, watching the street like it's the stage.
+
+[fn_roofs]
+Slate roofs going blue. Over them, a long way north, the castle is still catching the last of the light.
+
+[fn_blue_door]
+A blue door, shut. Everybody who lives here is out there somewhere, with a different face on.
+
+[fn_planter]
+A planter of pinks, with a paper fish stuck in it, nose first, like it dived.
+
+[fn_town_wall]
+The top of the town wall. The man with the broom is still up there, sweeping. He has put a mask on to do it.
+
+# (draft, 16 Dec 2026) The rebuilt gate square at night (fn_1).
+[fn_streamers_lit]
+A rope of streamers between two red poles, every colour, and paper lanterns hung along it, every one of them lit.
+
+[fn_gate_wall]
+The town wall, every bill on it pasted over with tonight's. A lantern has been hung off the coping. It is not quite straight, and nobody is going up there again to fix it.
+
+[fn_shop_front]
+Shut for the night. A card in the window says: GONE TO THE FESTIVAL. YOU SHOULD TOO.
+
+[fn_inn_front]
+The inn. Its door is propped open and the queue goes in at it and does not seem to come out.
+
+[fn_crates]
+Crates stamped FESTIVAL, all open and empty now. The one that said DO NOT has been done.
+
+[fn_rice_bales]
+Rice bales with streamers in them. Somebody is sitting on each one, eating something on a stick.
+
+[fn_streamers]
+A rope of streamers between two poles, every colour, and paper lanterns hung along it, folded flat. Not lit. They're for after.
+
+[fn_streamers_bramble]
+{thinking}After WHAT?
+
+[fn_streamers_ves]
+{smile}After. That's all anyone will tell you. I've asked three people.
+
+[fn_cookfire]
+A charcoal grill on iron legs, skewers turning on it. The cook fans the coals with a paper fan and the whole street smells of it.
+
+[fn_cookfire_bramble]
+{awed}Ves. Ves. It's meat on a STICK.
+
+[fn_drum]
+A big festival drum on a stand. The drummer is resting his arms. He says the drum is resting. The drum says nothing.
+
+[fn_mask_stall]
+A stall of masks: foxes, demons, cats, a tiger, a carp. Half the town is already wearing one. The other half is choosing.
+
+[fn_mask_stall_ves]
+{proud}I don't need one. I've got a face. It's a good one.
+
+[fn_bench]
+A bench, sat on by three people who don't know each other, all eating the same thing.
+
+[fn_test_pop]
+A burst of colour over the roofs, small and quick, and then smoke. Somebody a long way off shouts sorry.
+
+[fn_gate_shut]
+The gate is shut for the night. The gatekeeper, in a tiger mask, shakes his head very kindly. "Nobody leaves a festival. It's rude."
+
+[fn_not_yet]
+The way is wall to wall with people in masks, all going the other way, all very cheerful about it. Not yet.
+
+[fn_not_yet_food]
+The lane to food row is one long queue for something that smells of sugar. Not yet.
+
+[fn_not_yet_masks]
+The mask lane is so full you can't see the masks for the faces, or the faces for the masks. Not yet.
+
+[fn_not_yet_castle]
+The street up to the castle is roped off. A steward's man in a very good coat says, "Later. Everything's later."
+
+[fn_not_yet_harbour]
+The footbridge is full of people standing still to watch the water. Nobody knows why. Not yet.
+
+[gold_pouch_empty]
+Nothing left in it but a paper streamer.
+
+# --- The gate square at dusk (fn_1) ---
+
+[fn_carp_purse]
+Behind the carp cart, dropped among the paper offcuts: a purse. Somebody bought a lot of carp.
+
+[fn_mask_seller]
+{proud}A face for the festival? Fox, cat, demon, carp. Nobody's themselves tonight. That's the whole point of tonight.
+
+[fn_mask_seller_bramble]
+{shout}I want the DEMON one!
+
+[fn_mask_seller_ves]
+{sly}He's already got the demon one. It's his face.
+
+[fn_bill]
+A new bill has been pasted over the old ones on the festival board. The paste is still wet.
+
+[fn_bill_bramble]
+{shout}"TONIGHT! STALLS! PARADE! THE CONTEST, AT MOONRISE! FIREWORKS! AND THE RITE!" ...Ves, what's a rite?
+
+[fn_bill_ves]
+{thinking}The bit after the fireworks. Bottom of the bill. They always put the important bit at the bottom.
+
+[fn_bill after fn_signed]
+The bill on the festival board. Somebody has written next to CONTEST in pencil: SIGNED UP: EVERYONE.
+
+[fn_bill_bramble after fn_signed]
+{grin}Stalls, then the parade, then the contest. We're DOING the stalls. Ves, we're doing them right now.
+
+[fn_trough_cat]
+The ginger cat on the trough has been given a paper collar for the festival. It is hating it with its whole body.
+
+[fn_trough_cat_bramble]
+{thinking}It looks like it's been told off by a flower.
+
+[fn_carp_cart]
+A cart of paper carp on sticks, red and gold. The seller blows into each one to puff it up, then hands it over, a bit out of breath.
+
+[fn_carp_seller]
+The carp seller: "Paper carp! A carp for luck! Swim upstream, little one, that's the whole idea, I don't make the rules!"
+
+[fn_carp_floats]
+Carp for luck!
+
+Who's swimming?
+
+Puff, puff, CARP!
+
+[fn_blossom_tree]
+The old blossom tree has streamers tied in it, all the way up. Somebody climbed for that. The tree looks pleased about it.
+
+[fn_brolly_poster]
+A poster on its own post: a black umbrella with one leg under it. THE ORIGINAL. ONE NIGHT. ONE LEG.
+
+[fn_brolly_poster_ves]
+{huffy}"The Original." The original WHAT.
+
+[fn_ribbon_a]
+The two ribbon men from this morning. Every line is up and level. They are still arguing, now about whose side went up first.
+
+[fn_ribbon_a_floats]
+Mine was first.
+
+It was NOT.
+
+I heard it go up!
+
+[fn_ribbon_b]
+The other ribbon man: "His went up second. I watched it. I was holding mine, which was up."
+
+[fn_ribbon_b_floats]
+You heard MINE.
+
+Level AND first.
+
+[fn_fishwife]
+The fishwife, with a paper fish mask in her hand. She looks at you. She looks at the mask. She says: "Don't."
+
+[fn_fishwife_floats]
+Don't.
+
+Not a word.
+
+[fn_porter]
+The porter, off duty tonight, carrying one very small parcel with both hands and great care, like it's the most important job of his life.
+
+[fn_porter_floats]
+Mind out. Fragile.
+
+Very fragile.
+
+[fn_tolly]
+{worried}It's deeper than it looks. They always are.
+
+[fn_tolly_ves]
+{thinking}It's a trough, Tolly. It comes up to my knee.
+
+[fn_kid_carp]
+A kid running about with a paper carp on a stick, making it swim up and down. It's mostly swimming into people.
+
+[fn_drummer]
+The drummer, resting his arms: "One beat, and the whole town goes up! All year I wait for that. Now I've nothing to do till the parade."
+
+[fn_masked_a]
+A woman in a white fox mask. She waves. You have no idea who she is. She clearly knows exactly who you are.
+
+[fn_masked_a_floats]
+Evening!
+
+Lovely night for it.
+
+[fn_masked_b]
+A big man in a red demon mask, with little white horns. Behind it, a very kind voice: "Is this too frightening? Be honest."
+
+[fn_masked_b_floats]
+Too frightening?
+
+Boo. Sorry.
+
+[fn_masked_c]
+A woman in an orange carp mask, its mouth open in an O. From inside it: "I can't see a thing. I've walked into two posts."
+
+[fn_masked_c_floats]
+Is that a post?
+
+Sorry, post.
+
+[fn_masked_d]
+A lad in a tiger mask, walking very tall in it. "RAWR," he says, as you go past, quite politely.
+
+[fn_masked_d_floats]
+Rawr.
+
+RAWR.
+
+[fn_masked_e]
+A woman in a cat mask over her own long ears. The mask's ears and hers point in two different directions.
+
+[fn_masked_e_floats]
+Meow, I suppose.
+
+[fn_masked_f]
+A man in a plain white mask with a painted smile, eating a skewer through the mouth-hole. It's going well.
+
+[fn_masked_f_floats]
+Mm!
+
+Mmm.
+
+[fn_masked_g]
+A round tanuki in a rabbit mask, the long ears flopping. "Nobody knows it's me," he whispers. Several people wave at him by name.
+
+[fn_masked_g_floats]
+Nobody knows it's me.
+
+[fn_society]
+An Old Brolly Society member, holding a paper Brolly up on a stick, very high, so everyone can see it. Nobody asked.
+
+[fn_society_floats]
+ONE NIGHT!
+
+ONE LEG!
+
+The Original!
+
+[fn_save_lamp]
+The lamp by the save stone is the only lamp lit in the square. The lantern-men keep looking at it like it's showing off.
+
+# --- The sign-up table (fn_2, the inn's common room) ---
+
+[fn_signup_table]
+The contest table. The clerk is sitting behind it with a brush and a very long list, and a face like the list.
+
+[fn_signup_table after fn_signed]
+The contest table. Your three names on the list, one under the other. The clerk has already forgotten them.
+
+[fn_clerk_after]
+{bored}Signed. Moonrise. Don't be late. Nobody's ever late. Don't be the first.
+
+[fn_winners_board]
+The winners' board over the hearth. A hundred little wooden plates, top to bottom. The top few are neat.
+
+[fn_winners_board after fn_signed]
+A hundred plates. Near the bottom the letters lean. The last few say THE GRAND PRIZ.
+
+[fn_winners_board_bramble after fn_signed]
+{thinking}It ran out of plate.
+
+[fn_regulars]
+A pair in matching ribbons, second-place ribbons, both of them. "Eleven times! We've been second ELEVEN times!" They're delighted.
+
+[fn_regulars_floats]
+Eleven times!
+
+Lovely ribbon.
+
+Twelve, tonight!
+
+[fn_third]
+A man doing stretches in the queue. "I'm training for third," he says. "Nobody goes for third. It's wide open."
+
+[fn_third_floats]
+...and stretch.
+
+Third's wide open.
+
+[fn_queue_inn]
+Somebody in the queue, cheerful, in no hurry at all. "We're all going for second. It's the done thing."
+
+[fn_starch]
+{smile}We're entered as a team. We're tied together most days anyway. We just need a third.
+
+[fn_starch_bramble]
+{shout}We've got a third! We've got HIM!
+
+[fn_mangle]
+{thinking}A third who can hold a sheet at one end and not let go. That's all we ask. It's harder than it sounds.
+
+[fn_odo_after]
+{smile}Your bet's on the slate. A hundred to one. I'll pay when the prizes are given, in tokens, and I'll be laughing while I do it.
+
+[fn_odo_shut]
+{smile}Book's shut, friend. Shut it when the last round finished. Wouldn't be fair. On me.
+
+[fn_odo_slate]
+Odo's slate by the door. The odds are all for second place. At the bottom, small: FIRST? NO.
+
+[fn_innkeeper_night]
+{smile}Busiest night of the year and they don't buy a thing. They queue. They queue beautifully.
+
+# (draft, 16 Dec 2026) Reworded for the rebuilt Japanese room.
+[fn_inn_stove]
+The sunken hearth, banked low so the queue doesn't cook. A kettle on it, always.
+
+# (draft, 16 Dec 2026) Reworded for the rebuilt Japanese room.
+[fn_inn_lamp]
+Paper lamps and lanterns, all lit. Indoors doesn't count, the innkeeper says. Indoors you can do what you like.
+
+[fn_inn_table]
+The tables have been pushed back against the wall and stacked with everybody's shoes.
+
+[fn_inn_wall]
+The inn's wall, hung tonight with everybody's coats. The pegs ran out at about the middle of the queue.
+
+[fn_inn_stair]
+The stairs up to the room at the top. Your room. Very quiet up there, tonight, and a long way from the drum.
+
+# --- The market street (fn_3) ---
+
+[fn_pickle_purse]
+On the pickle stall's back shelf, behind a crock: a purse. It smells faintly of pickles. Gold doesn't mind.
+
+[fn_noodle_stall]
+The noodle stall, steaming like a kettle. The bowls go out faster than the cook can turn round.
+
+[fn_noodle_cook]
+The noodle cook, not looking up: "One bowl, one bowl, two bowls! You'll want one. Everybody does. It's the steam that sells it."
+
+[fn_noodle_floats]
+Noodles!
+
+Hot, hot!
+
+Mind the steam!
+
+[fn_pickle_stall]
+A pickle stall: barrels, crocks, a string of dried radishes. A smell that gets into your coat and stays for the week.
+
+[fn_pickle_man]
+The old man who was after pickles this morning. He has found pickles. He holds one up. "These," he says, "are not the pickles."
+
+[fn_pickle_floats]
+Not the pickles.
+
+Close. Not them.
+
+[fn_brolly_stall]
+The Brolly-on-a-stick stall. A card on the empty counter: SOLD OUT. The seller is staring at the card like somebody else wrote it.
+
+[fn_brolly_seller]
+The seller, to nobody: "Sold out! All of them! I made two hundred! WHO is buying them?"
+
+[fn_brolly_seller_ves]
+{huffy}Fools. Two hundred fools with sticks.
+
+[fn_brolly_floats]
+Sold out!
+
+Two HUNDRED.
+
+[fn_fortune_stall]
+A little purple stall with a slip-box on the counter. A sign: FORTUNES, 5 G. ALL GOOD NEWS. (MOSTLY.)
+
+[fn_fortune_after]
+A little purple stall with a slip-box. Your three fortunes are tied to the string with all the others, flapping.
+
+[fn_scraper]
+The woman who was scraping frost off the steps this morning. She is still scraping. She has put on a festival hat to do it.
+
+[fn_scraper_floats]
+Nearly done.
+
+It keeps coming back.
+
+[fn_queue_street]
+Somebody in the queue for the inn. "Is this the queue for the contest? Oh good. I've no idea what it is. I like a queue."
+
+[fn_queue_floats]
+Lovely queue.
+
+Is it moving?
+
+It moved!
+
+[fn_tuppence]
+{smile}I'm not lost. I'm on the crate. Mum's lost.
+
+[fn_tuppence_bramble]
+{worried}What's she look like? Your mum?
+
+[fn_tuppence 2]
+{thinking}She's got a fish face on. She's eating something blue. She laughs like a kettle.
+
+[fn_tuppence 3]
+{smile}I'll wait here. She always comes back to the crate. That's how you know it's the crate.
+
+[fn_grocer_floats]
+Open late!
+
+Everything on the step!
+
+[fn_market_board]
+The festival board, the same bill as the square's. Under it somebody has pinned a lost-and-found list: ONE GLOVE. ONE MUM.
+
+# --- Games row east (fn_6) ---
+
+[fn_goldfish_stall]
+Goldfish scooping: three tubs of orange fish under a blue awning, and a rack of paper scoops. The water is filled from the canal.
+
+[fn_ring_stall]
+Ring toss: a stepped shelf of pegs and little prizes behind a low rope, and a rack of rope rings.
+
+[fn_petal_board]
+Petal catch: a painted sign, a basket, and petals falling into it in paint. The Petalford kids run it, very seriously.
+
+[fn_prize_tray_shut]
+The prize-booth keeper's tray: a radish, a ribbon, confetti, a goldfish bowl. "Tokens only, my dear. Win some first."
+
+[fn_stall_setting]
+{smile}Still setting out! Go and sign up for the contest first, everybody does. Then come back and lose at this.
+
+[fn_petal_setting]
+The petal kids are still sweeping the basket area very seriously. "Not open. Sign up first. Those are the rules. We made them."
+
+[fn_billet]
+{smile}Shut? I'm not shut! I'm SITTING! ...Same prices.
+
+[fn_billet 2]
+{thinking}Hear that? The wheel's thumping in time with the drums. Or the drums are following my wheel. I think they're following me.
+
+[fn_billet_bramble]
+{grin}They're following you!
+
+[fn_smithy]
+The forge is banked low for the night, coals just red. The smith has put a stall out by the canal instead and gone to stand at it.
+
+[fn_forge_front]
+Billet's forge, open, the fire low and red. His wheel still turns in the race, and it thumps in time with the drums.
+
+[fn_armourer_front]
+The armourer's, open. The armourer is asleep on his feet behind his counter in a paper hat somebody gave him.
+
+[fn_water_wheel]
+Billet's water-wheel, turning in the race. Thump, thump. Somewhere a drum answers it, a beat late.
+
+[fn_quench_barrel]
+A quench barrel, steam still coming off it. Somebody has put a paper boat in it.
+
+[fn_quench_purse]
+Tucked behind the quench barrel, in the warm: a purse. It's festival night. Things fall out of pockets.
+
+[fn_blade_rack]
+The rack of blades, with a cloth over it for the night. Somebody has hung a streamer off the end, which the smith will not like.
+
+[fn_warm_dog]
+The dog by the warm wall is wearing a paper hat. It doesn't mind at all. Dogs don't.
+
+[fn_canal]
+The canal, black and still. Somebody has floated paper boats on it, and the cold has made them slow.
+
+[fn_mill_race]
+The mill race, loud and quick, turning Billet's wheel. Thump. Thump.
+
+[fn_far_cat]
+A cat on the far quay, watching the goldfish tubs across the water with its whole face.
+
+[fn_bowl_girl]
+A very small girl with a bowl. Five goldfish in it. She doesn't say a word. She just holds it up so you can see.
+
+[fn_bowl_girl_bramble]
+{awed}FIVE. Ves. She's got FIVE.
+
+[fn_apprentice_a]
+An apprentice at the ring toss, trying to win a prize for the other apprentice. He has thrown everything he owns.
+
+[fn_apprentice_a_floats]
+Nearly!
+
+That one was nearly!
+
+[fn_apprentice_b]
+The other apprentice, trying to win a prize for the first one. "Don't tell him," she says. "It's a surprise." It is not going to be.
+
+[fn_apprentice_b_floats]
+Don't tell him.
+
+Missed. Again.
+
+[fn_tolly_tubs]
+{worried}I'd like a goldfish. I would. I'd just have to go near the water. Four paces is as near as I go.
+
+[fn_tolly_tubs_ves]
+{smile}Score well at scooping, then. We'll bring the fish to you.
+
+[fn_tolly_after]
+{smile}It's in a BAG. A very small amount of water. I can manage a very small amount of water.
+
+[fn_duchess_floats]
+blub.
+
+[fn_petal_kid_floats]
+Basket at the ready!
+
+Petals are FREE!
+
+Leaves are minus!
+
+[fn_goldfish_floats]
+Scoop a fish, any fish!
+
+Quick and shallow!
+
+[fn_ring_floats]
+Rings, rings!
+
+Over the peg!
+
+[fn_prize_floats]
+Tokens only, my dears!
+
+Lovely prizes!
+
+# --- (batch B) "Mum's Lost", once her mum's back at the crate (fn_3) ---
+
+[fn_tuppence_home]
+{glee}She came back to the crate. I said she would. That's how you know it's the crate.
+
+[fn_tuppence_mum]
+{laughing}Hee-EEEE! Oh, don't. I knew where I was. I just didn't know where SHE was. Same thing.
+
+[fn_tuppence_mum_floats]
+Hee-EEEEEE!
+
+Not lost!
+
+Food row's that way.

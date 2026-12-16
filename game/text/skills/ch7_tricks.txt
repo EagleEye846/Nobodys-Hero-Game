@@ -1,3 +1,460 @@
 # Chapter 7 skill descriptions, wave 2 (draft, 6 Dec 2026): battle tricks and sharpenings (chunk B): src/data/skills7/*.js, TRICKS and SHARPEN sections.
 # One [skill_id] section per skill, two lines at most on the skills screen, the same as text/skills/skills.txt.
 # The skills screen looks in skills.txt first, then ch7_tricks.txt, ch7_spells.txt, ch7_field.txt and ch7_graft.txt.
+
+# The hero: battle tricks (draft)
+
+[parting_shot]
+The last slash of every FIGHT lands twice as hard.
+
+[one_on_one]
+While only one enemy is left standing, FIGHT does 25% more damage.
+
+[braced_swing]
+After you DEFEND, your next FIGHT does 40% more damage. DEFEND itself is the same.
+
+[pommel]
+A FIGHT that misses every slash still lands half a slash with the pommel.
+
+[finish_it]
+FIGHT does 40% more damage to an enemy under a quarter of its HP.
+
+[carry_through]
+A FIGHT that knocks an enemy out carries what's left of the hit into the next one.
+
+[flawless]
+A FIGHT with every slash PERFECT makes the enemies' next attack 15% shorter.
+
+[for_them]
+While a friend is down, FIGHT does 35% more damage.
+
+[through_gap]
+FIGHT gets halfway through a hard hide or smoke that would blunt it.
+
+[steel_spell]
+A FIGHT straight after your attack spell, or an attack spell straight after a FIGHT, does 20% more.
+
+[empty_pockets]
+While the SP bar is under 20%, FIGHT does 30% more damage.
+
+[outnumbered]
+FIGHT does 15% more damage for each enemy standing past the first (up to two).
+
+[on_a_roll]
+In one FIGHT, each PERFECT slash in a row makes the slashes after it 5% harder.
+
+[prickly]
+Every hit on you stings whoever threw it back, for a tenth of a good FIGHT.
+
+[take_the_hit]
+Once each enemy turn, a hit on a friend under a quarter of their HP lands on you instead.
+
+[ride_blow]
+The first hit on you each enemy turn does half the damage.
+
+[used_to_it]
+Each hit on you in the same enemy turn does 1 less than the one before (up to 5 less).
+
+[dig_in]
+While you're under a quarter of your HP, every hit on you does 2 less.
+
+[clean_bandage]
+After Heal Pulse or Mend, a burn on whoever you healed stings half as much next enemy turn.
+
+[brimful]
+Healing past your max HP stays as a shield (up to 15% of your max HP) until the next enemy turn ends.
+
+[read_them]
+After you TALK to an enemy, its next attack's name shows over it before it attacks.
+
+[kind_faces]
+Enemies with half their MERCY or more hit you 20% softer. MERCY itself is the same.
+
+[keepsake]
+An enemy you spare always leaves its loot behind.
+
+[good_fortune]
+Attack spells have a 1 in 6 chance to land half again as hard.
+
+[spillover]
+An attack spell on one enemy splashes a fifth of its damage onto every other enemy.
+
+[afterglow]
+After you cast an attack spell, the next hit on you that enemy turn does 3 less.
+
+[off_balance]
+While the enemies' next attack has been cut short, your FIGHT does 20% more damage.
+
+[cracked_ice]
+A frozen enemy (Hoarfrost) takes 25% more damage from everyone.
+
+[catching]
+When a burning or salted enemy is knocked out, the burn jumps to another enemy.
+
+[bloom_second]
+When Late Bloom's bud opens, a new bud at half its power sticks, opening 2 enemy turns later (once).
+
+[bloom_lengthening]
+Attack spells do 3% more damage for each round the battle has gone on, up to 30%.
+
+[bloom_deep_roots]
+Rising Sap burns, and grows, for one more enemy turn.
+
+# The hero: sharpenings (draft)
+
+[rend_5]
+Rend catches up with chapter 7's sword. Still harder than a good FIGHT.
+
+[ember_5]
+Ember Flare catches up once more, on every enemy.
+
+[comet_5]
+Comet catches up once more.
+
+[sunder_4]
+Sunder catches up once more.
+
+[sunburst_4]
+Sunburst catches up once more, on every enemy.
+
+[counter_3]
+Counter catches up once more.
+
+[spark_5]
+Spark catches up once more. Still cheap.
+
+[siphon_5]
+Siphon catches up once more, and drinks a little more back.
+
+[chain_bolt_5]
+Chain Bolt catches up once more, on every enemy.
+
+[lance_4]
+Light Lance catches up once more.
+
+[tempest_4]
+Tempest catches up once more.
+
+[starstorm_3]
+Starstorm hits a little harder again. Still the whole bar, on every enemy.
+
+[tide_brine_3]
+Scald catches up once more, burn and all.
+
+[tide_undertow_3]
+Shove catches up once more.
+
+[tide_undercut_3]
+Undercut catches up once more.
+
+[tide_overwhelm_3]
+Overwhelm hits a little harder again. Still the whole bar, on one enemy.
+
+# Ves: battle tricks (draft)
+
+[ves_room_two]
+After Ves's SHELTER, the hero's next FIGHT does 20% more damage.
+
+[ves_two_petals]
+A PRESSED PETAL holds on for a second hit, at half.
+
+[ves_not_scratch]
+While Ves is at full HP, her attack spells do 20% more damage.
+
+[ves_open_shut]
+After SHELTER (or any guard of hers), Ves's next attack spell does 25% more damage.
+
+[ves_ferrule_jab]
+When the last slash of Ves's FIGHT lands, the enemies' next attack is 10% shorter.
+
+[ves_spin_again]
+PARASOL SPIN throws back the next two hits, not just one.
+
+[ves_arc_over]
+CHARGE's crackle jumps to a second enemy at half.
+
+[ves_petal_trail]
+When a pressed petal is used up, another drifts to a new enemy and presses it at half.
+
+[ves_cold_stare]
+The enemy under COLD SHOULDER takes 20% more from everyone while it glares at her.
+
+[ves_on_my_own]
+While the hero and Bramble are both down, Ves's attack spells do 50% more damage.
+
+[ves_all_quiet]
+If nobody in the party was hit last enemy turn, Ves's next attack spell does 20% more.
+
+[ves_right_behind]
+When the hero lands an all-PERFECT FIGHT, Ves's attack spell that round does 15% more.
+
+[ves_cuts_deep]
+KNIFE WIND gets halfway through a hard hide or smoke that would blunt it.
+
+[ves_afterstrike]
+SUPERCELL, DRY LIGHTNING and CLOUDBURST fork onto the enemy with the most HP, for a little more.
+
+[ves_long_fuse]
+THUNDER EGG waits up to two enemy turns for something to attack.
+
+[ves_weather_hand]
+Ves's weathers last one more enemy turn.
+
+[ves_called_shot]
+THUNDERY's lightning hits the enemy with the most HP, not a random one.
+
+[ves_never_twice]
+An attack spell different from Ves's last one does 15% more damage.
+
+[ves_forecast]
+The first enemy attack of every battle comes with TEA LEAVES' lines, free.
+
+[ves_puddles]
+A soaked enemy also takes 15% more from the hero's and Bramble's FIGHTs.
+
+[ves_in_element]
+While it's raining (hers, or the Sunshower), Ves's attack spells do 15% more.
+
+[ves_hard_frost]
+FROST FLOWER lasts 5 enemy turns.
+
+[ves_deep_freeze]
+SUDDEN FROST holds the box still for a second and a half.
+
+[ves_backup_brolly]
+UMBRELLA TOSS and UMBRELLA STAND no longer leave Ves short on her next turn.
+
+[ves_put_off]
+RAIN CHECK's put-off attack is only 15% longer.
+
+[ves_colour_chaser]
+SEVEN COLOURS gives its spare bands to the enemy lowest on HP.
+
+[ves_fuller_veil]
+BLOSSOM VEIL hangs four patches of petals, not three.
+
+[ves_grounded]
+DRAW FIRE takes 18 bullets before it's full.
+
+[ves_unbothered]
+Nothing burns or afflicts Ves's shadow.
+
+[ves_left_behind]
+While Ves is down, her umbrella stays up: the next hit on anyone does nothing (once).
+
+[ves_weather_permitting]
+Outdoors, every battle starts with a weather already up for 2 enemy turns.
+
+# Bramble: battle tricks (draft)
+
+[bram_sliver]
+CHOP leaves a sliver in: a little more damage after each of the next 2 enemy turns.
+
+[bram_peekaboo]
+Bramble's sneak attack out of HIDE also makes the enemies' next attack 10% shorter.
+
+[bram_payback]
+After STAND FIRM or I'VE GOT YOU, Bramble's next CHOP does 30% more damage.
+
+[bram_never_dud]
+SHAKE THE TREE always brings down at least two things.
+
+[bram_bounce_shot]
+SLINGSHOT's acorn bounces on to a second enemy, at half.
+
+[bram_copycat]
+If the hero FIGHTs in a round, Bramble's FIGHT that round does 15% more.
+
+[bram_biggest_tree]
+TIMBER! lands 40% harder on the biggest enemy (the most max HP).
+
+[bram_notch_two]
+MARK IT notches a second enemy too.
+
+[bram_both_hands]
+SPIT ON HANDS lasts for two hits.
+
+[bram_bigger]
+Bramble's FIGHT and spells do 25% more to the enemy with the most HP left.
+
+[bram_did_you_see]
+An all-PERFECT FIGHT makes Bramble's next FIGHT 30% harder.
+
+[bram_belly_flop]
+CANNONBALL leaves the enemy soaked.
+
+[bram_grain]
+CLEAN SPLIT does 35% more to an enemy under half its HP.
+
+[bram_big_stash]
+Bramble's acorn stash holds 5, not 3.
+
+[bram_from_height]
+DROP IN splashes 30% of its hit onto every other enemy.
+
+[bram_thin_end]
+WEDGE starts at +20%.
+
+[bram_hard_toes]
+STUBBED TOE costs Bramble half as much HP.
+
+[bram_mud_eye]
+MUD PIE hits every enemy.
+
+[bram_hug_squeeze]
+BEAR HUG also squeezes, for half of Bramble's best.
+
+[bram_double_dare]
+I DARE YOU's reward is 3 times as hard, not 2.5.
+
+[bram_double_knot]
+BOOTLACES lasts 5 enemy turns.
+
+[bram_stacked]
+LOG WALL stands four walls, not three.
+
+[bram_thick_head]
+Burns and afflictions on Bramble's shadow wear off twice as fast.
+
+# Branches grown, 7 Dec 2026 (draft): new rows in BLOOM, FLUTTER and BARK (src/data/skills7/branches.js).
+
+# The hero: BLOOM (draft)
+
+[bloom_bumper]
+Attack spells have a 1 in 6 chance to land a quarter harder (with Good Fortune, three quarters).
+
+[bloom_wait]
+The FIGHT bar's hit window is 8% wider.
+
+[bloom_settle_in]
+Slow and Steady adds 12% for each FIGHT in a row, not 8% (still up to four).
+
+[bloom_hang_in]
+While you're under half your HP, FIGHT does 15% more damage.
+
+[bloom_green_fingers]
+Attack spells hit 10% harder.
+
+[bloom_bide]
+Second Bloom's new bud opens at three quarters of the first one's power, not half.
+
+[bloom_bristly]
+Prickly stings harder: each hit on you stings back for 15% of a good FIGHT, not 10%.
+
+[bloom_long_afternoon]
+Lengthening Days grows 5% a round, not 3%. Still up to 30%.
+
+[bloom_back_forth]
+A FIGHT straight after your attack spell, or a spell straight after a FIGHT, does 10% more again.
+
+[bloom_spread_out]
+An attack spell on one enemy splashes a tenth of its damage onto every other enemy, on top of Spillover.
+
+[bloom_full_swing]
+On a Roll's PERFECT run adds 8% a slash, not 5%.
+
+[bloom_grin_bear]
+Getting Used to It works twice as fast: each hit in a turn does 2 less than the one before (up to 5 less).
+
+[bloom_rooted]
+While you're under a quarter of your HP, every hit on you does 2 less again.
+
+# Ves: FLUTTER (draft)
+
+[ves_flutter_thick_book]
+PRESSED PETAL's hit lands harder again: two and a half times, with Scrapbook.
+
+[ves_flutter_keep_it_up]
+ONE MORE GUST grows more again each time she casts it.
+
+[ves_flutter_twice_pressed]
+A petal holding on for a second hit (Two Petals) presses at three quarters, not half.
+
+[ves_flutter_thin_slice]
+Ves's attack spells do 16 more damage.
+
+[ves_flutter_untouched]
+While Ves is at full HP, her attack spells do 10% more damage.
+
+[ves_flutter_first_thing]
+Ves's first attack spell of every battle hits 20% harder.
+
+[ves_flutter_soothing]
+Ves's healing heals 8 more HP.
+
+[ves_flutter_fold_flick]
+After SHELTER (or any guard of hers), Ves's next attack spell does 15% more damage.
+
+[ves_flutter_brace_up]
+Under Ves's SHELTER, each hit does 1 less damage.
+
+[ves_flutter_delicate]
+Ves's attack spells hit 5% harder.
+
+[ves_flutter_carried_off]
+A petal that drifts on to a new enemy (Petal Trail) presses at three quarters, not half.
+
+[ves_flutter_not_a_breath]
+If nobody in the party was hit last enemy turn, Ves's next attack spell does 10% more.
+
+[ves_flutter_in_his_wake]
+When the hero lands an all-PERFECT FIGHT, Ves's attack spell that round does 10% more.
+
+[ves_flutter_last_one_up]
+While the hero and Bramble are both down, Ves's attack spells do 25% more damage.
+
+[ves_flutter_mix_it_up]
+An attack spell different from Ves's last one does 10% more damage.
+
+[ves_flutter_wet_weather]
+While it's raining (hers, or the Sunshower), Ves's attack spells do 10% more.
+
+[ves_flutter_edgeways]
+Ves's attack spells do 14 more damage.
+
+# Bramble: BARK (draft)
+
+[bram_bark_gnarled]
+Bramble's attack spells do 16 more damage.
+
+[bram_bark_monkey_see]
+If the hero FIGHTs in a round, Bramble's FIGHT that round does 10% more, on top of Copycat.
+
+[bram_bark_up_a_tree]
+Bramble's sneak attack, after he HIDES, hits 10% harder.
+
+[bram_bark_woodchips]
+CHOP's sliver goes in deeper and hurts more after each of the next 2 enemy turns.
+
+[bram_bark_hit_back]
+After STAND FIRM or I'VE GOT YOU, Bramble's next CHOP does 15% more damage.
+
+[bram_bark_leave_them]
+After a friend's been hit, Bramble's next FIGHT or spell lands 15% harder.
+
+[bram_bark_dead_weight]
+Bramble's attack spells hit 5% harder.
+
+[bram_bark_watch_this]
+An all-PERFECT FIGHT makes Bramble's next FIGHT 15% harder again.
+
+[bram_bark_mighty_oak]
+TIMBER! lands 20% harder again on the biggest enemy (the most max HP).
+
+[bram_bark_big_drop]
+DROP IN splashes 15% more of its hit onto every other enemy.
+
+[bram_bark_tight_fit]
+DRIVE IT IN's wedge starts 10% further in.
+
+[bram_bark_full_cheeks]
+Bramble's acorn stash holds one more.
+
+[bram_bark_seasoned]
+Bramble's attack spells do 16 more damage.
+
+[bram_bark_tough_nut]
+Burns and afflictions on Bramble's shadow wear off faster again.
+
+[bram_bark_tree_hugger]
+BEAR HUG squeezes harder: three quarters of Bramble's best, not half.

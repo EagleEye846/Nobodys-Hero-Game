@@ -79,7 +79,7 @@ export const DIGGINGS_STAR_SPILL = {
     { sprite: 'rock_stump', x: 22, y: 12, text: 'sp_stump', rockReset: true },
     { sprite: 'sign', x: 2, y: 6, text: 'sp_sign' },
     { sprite: 'sign', x: 26, y: 8, text: 'sp_sign_far' },
-    { sprite: 'gold_pouch', x: 17, y: 13, text: 'sp_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 13, text: 'sp_pouch', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing.
     { sprite: 'mine_lamp_hung', x: 9, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },
     { sprite: 'mine_lamp_hung', x: 28, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },

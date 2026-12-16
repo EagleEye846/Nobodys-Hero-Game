@@ -3,6 +3,7 @@ import { HERO7_TRICKS, HERO7_SHARPEN, HERO7_SPELLS, HERO7_FIELD } from './skills
 import { VES7_TRICKS, VES7_SHARPEN, VES7_SPELLS, VES7_FIELD } from './skills7/ves.js';
 import { BRAMBLE7_TRICKS, BRAMBLE7_SHARPEN, BRAMBLE7_SPELLS, BRAMBLE7_FIELD } from './skills7/bramble.js';
 import { HERO_GRAFT, VES_GRAFT, BRAMBLE_GRAFT } from './skills7/graft.js';
+import { BLOOM_SKILLS, FLUTTER_SKILLS, BARK_SKILLS } from './skills7/branches.js';
 // The skill tree: branches, each a chain where every skill needs the one above
 // it. Skill points (and max HP) only come from levelling up with EXP.
 // Descriptions live in text/skills/skills.txt, one section per skill id (chapter 7's wave 2 in the files
@@ -164,7 +165,6 @@ export const SKILL_BRANCHES = [
       // Chapter 7 (draft, 6 Dec 2026): learned at the sword school in Petalford (`requires`: 'dojo_lesson'). A steadier, heavier FIGHT, an eighth
       // slash, two that pay off only sometimes (Back to the Wall, under half HP; All Out, which leaves you open), and
       // chapter 6's two big strokes sharpened.
-      { id: 'long_practice', name: 'Long Practice', cost: 4, chapter: 7, requires: 'dojo_lesson', effect: { fightPower: 0.25 } },
       { id: 'good_timing', name: 'Good Timing', cost: 4, chapter: 7, requires: 'dojo_lesson', effect: { strikeTolerance: 0.16 } },
       { id: 'firm_wrist', name: 'Firm Wrist', cost: 4, chapter: 7, requires: 'dojo_lesson', effect: { fightPower: 0.25 } },
       { id: 'back_to_wall', name: 'Back to the Wall', cost: 4, chapter: 7, requires: 'dojo_lesson', effect: { cornered: 0.3 } },
@@ -229,8 +229,7 @@ export const SKILL_BRANCHES = [
       { id: 'second_breath', name: 'Second Breath', cost: 1, chapter: 6, effect: { grazeSp: 0.08 } }, // (29 Nov 2026, Patrick: graze skills too strong) grazeSp was 0.15
       { id: 'mindful', name: 'Mindful', cost: 2, chapter: 6, effect: { defendSp: 5, grazeSp: 0.09 } }, // (29 Nov 2026, Patrick: graze skills too strong) grazeSp was 0.18
       { id: 'full_spirit', name: 'Full Spirit', cost: 2, chapter: 6, effect: { grazeSp: 0.1, defendSp: 5 } }, // (29 Nov 2026, Patrick: graze skills too strong) grazeSp was 0.2
-      // Chapter 7 (draft, 6 Dec 2026): learned at the sword school in Petalford (`requires`: 'dojo_lesson'). Soft rain for everyone.
-      { id: 'april_shower', name: 'April Shower', cost: 4, chapter: 7, requires: 'dojo_lesson', effect: { spell: 'april_shower' } },
+      // Chapter 7 (draft, 6 Dec 2026): learned at the sword school in Petalford (`requires`: 'dojo_lesson'). (7 Dec 2026: April Shower moved to BLOOM, src/data/skills7/branches.js.)
     ],
   },
   {
@@ -329,7 +328,6 @@ export const SKILL_BRANCHES = [
       { id: 'good_legs', name: 'Good Legs', cost: 1, chapter: 6, effect: { swingPower: 0.25 } },
       { id: 'seasoned_traveller', name: 'Well Travelled', cost: 2, chapter: 6, effect: { walkHeal: 1, swingPower: 0.25 } },
       // Chapter 7 (draft, 6 Dec 2026): learned at the sword school in Petalford (`requires`: 'dojo_lesson').
-      { id: 'fresh_legs', name: 'Fresh Legs', cost: 4, chapter: 7, requires: 'dojo_lesson', effect: { walkHeal: 2 } },
       { id: 'swing_high', name: 'Swing High', cost: 2, chapter: 7, requires: 'dojo_lesson', effect: { swingPower: 0.25 } },
     ],
   },
@@ -378,8 +376,7 @@ export const SKILL_BRANCHES = [
       { id: 'mild', name: 'Mild', cost: 1, chapter: 6, effect: { mercyBoost: 0.1 } },
       { id: 'peaceable', name: 'Peaceable', cost: 1, chapter: 6, effect: { mercyBoost: 0.1 } },
       { id: 'gentle_soul', name: 'Gentle Soul', cost: 1, chapter: 6, effect: { mercyBoost: 0.08, defendSp: 2 } },
-      // Chapter 7 (draft, 6 Dec 2026): learned at the sword school in Petalford (`requires`: 'dojo_lesson'). (No more MERCY: TALK and the calming spells are at their caps.)
-      { id: 'warm_welcome', name: 'Warm Welcome', cost: 4, chapter: 7, requires: 'dojo_lesson', effect: { spell: 'warm_welcome' } },
+      // Chapter 7 (draft, 6 Dec 2026): learned at the sword school in Petalford (`requires`: 'dojo_lesson'). (No more MERCY: TALK and the calming spells are at their caps.) (7 Dec 2026: Warm Welcome moved to BLOOM, src/data/skills7/branches.js.)
     ],
   },
   {
@@ -542,14 +539,7 @@ export const SKILL_BRANCHES = [
     color: '#ff8fb8',
     chapter: 7,
     requires: 'dojo_bloom',
-    skills: [
-      { id: 'bloom_late', name: 'Late Bloom', cost: 2, chapter: 7, effect: { spell: 'late_bloom' } },
-      { id: 'bloom_early_riser', name: 'Early Riser', cost: 4, chapter: 7, effect: { openingBlow: 0.5 } },
-      { id: 'bloom_rising_sap', name: 'Rising Sap', cost: 4, chapter: 7, effect: { spell: 'rising_sap' } },
-      { id: 'bloom_slow_steady', name: 'Slow and Steady', cost: 6, chapter: 7, effect: { groove: 0.08 } },
-      { id: 'bloom_rise_shine', name: 'Rise and Shine', cost: 4, chapter: 7, effect: { spell: 'rise_and_shine' } },
-      { id: 'bloom_spring_fever', name: 'Spring Fever', cost: 6, chapter: 7, effect: { spell: 'spring_fever' } },
-    ],
+    skills: BLOOM_SKILLS, // the whole branch: src/data/skills7/branches.js (7 Dec 2026, grown)
   },
 ];
 
@@ -920,14 +910,7 @@ export const MEMBER_SKILL_BRANCHES = {
       member: 'vesper',
       chapter: 7,
       requires: 'dojo_flutter',
-      skills: [
-        { id: 'ves_flutter_pressed', name: 'Pressed Petal', cost: 4, chapter: 7, effect: { command: 'pressed_petal' } },
-        { id: 'ves_flutter_featherweight', name: 'Featherweight', cost: 4, chapter: 7, effect: { allyStrike: 16 } },
-        { id: 'ves_flutter_scrapbook', name: 'Scrapbook', cost: 4, chapter: 7, effect: { pressBonus: 0.25 } },
-        { id: 'ves_flutter_gust', name: 'One More Gust', cost: 8, chapter: 7, effect: { command: 'one_more_gust' } },
-        { id: 'ves_flutter_poise', name: 'Poise', cost: 4, chapter: 7, effect: { allyMagic: 0.05 } },
-        { id: 'ves_flutter_and_another', name: 'And Another', cost: 4, chapter: 7, effect: { againBonus: 0.05 } },
-      ],
+      skills: FLUTTER_SKILLS, // the whole branch: src/data/skills7/branches.js (7 Dec 2026, grown)
     },
   ],
   // Bramble joins in chapter 3, so all his branches are chapter 3's. He goes
@@ -1181,13 +1164,7 @@ export const MEMBER_SKILL_BRANCHES = {
       member: 'bramble',
       chapter: 7,
       requires: 'dojo_bark',
-      skills: [
-        { id: 'bram_bark_spit', name: 'Spit on Hands', cost: 4, chapter: 7, effect: { command: 'spit_on_hands' } },
-        { id: 'bram_bark_fingers', name: 'Strong Fingers', cost: 4, chapter: 7, effect: { allyFight: 0.1 } },
-        { id: 'bram_bark_shake', name: 'Shake the Tree', cost: 6, chapter: 7, effect: { command: 'shake_tree' } },
-        { id: 'bram_bark_limb', name: 'Out on a Limb', cost: 4, chapter: 7, effect: { allyFight: 0.25, allyReckless: 0.2 } },
-        { id: 'bram_bark_top', name: 'Top Branch', cost: 4, chapter: 7, effect: { allyStrike: 16 } },
-      ],
+      skills: BARK_SKILLS, // the whole branch: src/data/skills7/branches.js (7 Dec 2026, grown)
     },
   ],
 };
@@ -1279,6 +1256,12 @@ export const ALL_SKILL_BRANCHES = [...SKILL_BRANCHES, ...Object.values(MEMBER_SK
 
 // Branches as they stand in `chapter`: each with only the skills you can
 // learn by then, and branches with none left out.
+// (7 Dec 2026, Patrick: the extended chapter 7 tree never showed.) Skills waiting on a story point that isn't
+// built yet open with the dojo instead, so the whole tree is there now. When each of these scenes is written,
+// take its flag out of here (skills already learnt stay on the tree either way, below).
+const NOT_BUILT_YET = { pilgrims_pass: 'dojo_lesson', bell_rung: 'dojo_lesson', festival_rite: 'dojo_lesson' };
+const opened = (flag, seen) => seen.includes(flag) || (NOT_BUILT_YET[flag] && seen.includes(NOT_BUILT_YET[flag]));
+
 function grownBy(branches, chapter, seen = []) {
   return branches
     .filter((branch) => !branch.requires || seen.includes(branch.requires))
@@ -1286,7 +1269,8 @@ function grownBy(branches, chapter, seen = []) {
     // end of chapter 5, so the tree doesn't give it away.
     // (draft, 29 Nov 2026) A skill for a secret weapon (`needsWeapon`: Starfall and the Fallen Star) isn't on the
     // tree at all till you own it (or learned it before), so the tree doesn't give the secret away.
-    .map((branch) => ({ ...branch, skills: branch.skills.filter((skill) => (skill.chapter ?? 1) <= chapter && (!skill.requires || seen.includes(skill.requires))
+    .map((branch) => ({ ...branch, skills: branch.skills.filter((skill) => (skill.chapter ?? 1) <= chapter
+      && (!skill.requires || opened(skill.requires, seen) || (HERO_STATE.skills ?? []).includes(skill.id))
       && (!skill.needsWeapon || (HERO_STATE.weapons ?? []).includes(skill.needsWeapon) || (HERO_STATE.skills ?? []).includes(skill.id))) }))
     .filter((branch) => branch.skills.length);
 }

@@ -61,7 +61,7 @@ export const DN_SHEPHERDS_HUT = {
     { sprite: 'dn_harebells', x: 4, y: 6, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true },
     { sprite: 'dn_harebells', x: 26, y: 13, animation: 'dn_harebells', speed: 0.42, walkable: true, decor: true },
     // Behind the hut, out of the wind: a purse.
-    { sprite: 'gold_pouch', x: 12, y: 3, text: 'hut_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 12, y: 3, text: 'hut_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 9 pieces (3 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'al_snag_tree_b', x: 5, y: 4, decor: true },
     { sprite: 'al_snag', x: 22, y: 2, decor: true },

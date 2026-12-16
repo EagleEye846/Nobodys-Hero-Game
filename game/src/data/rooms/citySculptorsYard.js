@@ -54,7 +54,7 @@ export const CITY_SCULPTORS_YARD = {
     { sprite: 'hero_statue_head', x: 2, y: 7, text: 'yard_heads' },
     { sprite: 'hero_statue_head', x: 10, y: 4, text: 'yard_heads' },
     { sprite: 'chest', x: 9, y: 7, text: 'yard_chest', gives: 'sculptors_mallet', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 3, y: 3, text: 'yard_purse', gold: 320, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 3, text: 'yard_purse', gold: 255, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['city_sculptors_yard'] ?? []),
   ],

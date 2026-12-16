@@ -69,7 +69,7 @@ export const ASH_ORCHARD = {
   props: [
     { sprite: 'ar_cart', x: 31, y: 6, text: 'orchard_cart' },
     { sprite: 'ar_shoot', x: 24, y: 13, text: 'orchard_shoot', flat: true, walkable: true },
-    { sprite: 'gold_pouch', x: 36, y: 3, text: 'ash_pouch', gold: 180, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 36, y: 3, text: 'ash_pouch', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'ar_signpost', x: 36, y: 12, text: 'orchard_sign' },
     { sprite: 'ar_rubble', x: 3, y: 4, text: 'rubble' },
     { sprite: 'col_flower_violet', x: 38, y: 14, walkable: true, flat: true, gives: 'flower_violet', taken: { gone: true } },

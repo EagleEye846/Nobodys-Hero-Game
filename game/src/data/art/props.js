@@ -102,7 +102,9 @@ import { GW_PALETTE_EXTRA, GW_PROP_SPRITES, GW_FOOTPRINTS } from './guardianWake
 // (draft, 24 Nov 2026) Shellback tucked in its scale in the hermit's pool (shellback.js), for the Slag Rivers.
 import { SHB_PALETTE_EXTRA, SHB_PROP_SPRITES, SHB_FOOTPRINTS } from './shellback.js';
 // (draft, 28 Nov 2026) Chapter 7's people (src/data/art/ch7Folk.js): townsfolk, Billet, the sisters, the stallholders.
-
+import { C7F_PALETTE, C7F_PROP_LOOKS, C7F_FOOTPRINTS } from './ch7Folk.js';
+// (draft, 12 Dec 2026) The Moat's people (src/data/art/ch7MoatFolk.js): seals, gulls, a puffin, a cormorant.
+import { C7F_MT_PALETTE, C7F_MT_PROP_LOOKS, C7F_MT_FOOTPRINTS } from './ch7MoatFolk.js';
 // (draft, 5 Dec 2026) Chapter 7's blossom valley: the tea house, roadside statues, the valley gate, banners (valleyProps.js, ashProps.js's palette).
 
 // (draft, 5 Dec 2026) The Petal Road's own bits (petalRoadProps.js, prl_*): ash drifts, the waystone, the bridge posts, chimes, the sandal.
@@ -110,11 +112,85 @@ import { PRL_PROP_SPRITES, PRL_FOOTPRINTS } from './petalRoadProps.js';
 // (draft, 7 Dec 2026) Petalford (petalfordProps.js, pft_*): the dojo, the shrine gate, the welcome banner, shop signs, lanterns, the oldest tree.
 
 // (draft, 7 Dec 2026) Petalford's insides (petalfordInside.js, pfi_*): the shops, the inn, the dojo hall, the montages' bits.
-
+import { PFI_PROP_SPRITES, PFI_FOOTPRINTS } from './petalfordInside.js';
 // (draft, 7 Dec 2026) Petalford's streets (petalfordStreetProps.js, pfs_*): the south bridge's bar, rice cakes, the kids' chalk line.
 
 // (draft, 7 Dec 2026) The Paddy Steps (paddyProps.js, pds_*): the mill and its wheel, Mr Kip, the scarecrow's rope, knockers, sluices, the Paper Yard.
 import { PDS_PROP_SPRITES, PDS_FOOTPRINTS } from './paddyProps.js';
+// (draft, 6 Dec 2026) Chapter 7's lotuses on still water (lotusProps.js, lotus_*).
+
+// (draft, 6 Dec 2026) Turned-round and recoloured copies of the props chapter 7's rooms repeat most (ch7Variants.js).
+import { addVariants } from './ch7Variants.js';
+// (draft, 6 Dec 2026) The River and the Ferry (riverFerryProps.js, rfy_*): the weir boards, the ferry, the ferryman's stand-in.
+import { RFY_PROP_SPRITES, RFY_FOOTPRINTS } from './riverFerryProps.js';
+// (draft, 6 Dec 2026) The River (riverProps.js, rvf_*): the tea house on stilts, the weir and fish ladder, the snag and the petal jam, leaning cherries, the steps into the cedars.
+import { RVF_PROP_SPRITES, RVF_FOOTPRINTS } from './riverProps.js';
+// (draft, 6 Dec 2026) The Temple Gate (templeGateProps.js, tgp_*): the gate, the lion-dogs on their plinths, the basin, the mat, the pilgrims' stall.
+
+// (draft, 8 Dec 2026) The Temple Woods (templeWoodsProps.js, twp_*): cedars, lanterns, shrines, the spring, the court, the pagoda in and out, the moss garden, the bell house.
+import { TWP_PROP_SPRITES, TWP_FOOTPRINTS } from './templeWoodsProps.js';
+// (draft, 11 Dec 2026) The Moat's salt-and-stone kit (moatProps.js, mtp_*): shutters, nets, floats, bollards, locks, lines, gulls, the Society's stage.
+import { MTP_PROP_SPRITES, MTP_FOOTPRINTS } from './moatProps.js';
+// (draft, 8 Dec 2026) The lower Temple Woods' rooms (templeWoodsLowerProps.js, twl_*): the bell house far up the ridge, the court's gate stone.
+
+// (draft, 12 Dec 2026) The Temple Woods' extras (twExtras.js, twx_*): the odd folk on the way up, the hidden hollows' things.
+
+// (draft, 11 Dec 2026) The Screen Hall (screenHallProps.js, shp_*): the wish board, the painted hall, the gold screen, the tiger, the bell's pull rope.
+import { SHP_PROP_SPRITES, SHP_FOOTPRINTS } from './screenHallProps.js';
+// (draft, 12 Dec 2026) Whitewall's town kit (whitewallProps.js, wwp_*): shop fronts, signboards, the forges and the water-wheel, the festival going up.
+import { WWP_PROP_SPRITES, WWP_FOOTPRINTS } from './whitewallProps.js';
+// (draft, 13 Dec 2026) Whitewall's mask-makers' lane and canal bridge (whitewallLaneProps.js, wwl_*): masks, wishing dolls, the yard.
+
+// (draft, 13 Dec 2026) Whitewall's festival ground, harbour steps, firework shed and inn (whitewallHarbourProps.js, wwh_*).
+
+// (draft, 13 Dec 2026) Whitewall's castle approach and bathhouse (whitewallCastleProps.js, wwc_*; folk in whitewallCastleFolk.js, wwcf_*).
+
+// (draft, 14 Dec 2026) Whitewall's festival night (festivalProps.js, fnp_; folk in festivalFolk.js, fnf_). Own colour characters.
+import { FNP_PALETTE, FNP_PROP_SPRITES, FNP_FOOTPRINTS } from './festivalProps.js';
+import { FNF_PALETTE, FNF_PROP_LOOKS } from './festivalFolk.js';
+// (draft, 14 Dec 2026) The festival night, batch B (festivalPropsB.js, fnb_; props and folk). Own colour characters U+1D00-1DFF.
+
+// (draft, 14 Dec 2026) The festival night, batch C (festivalPropsC.js, fnc_). Own colour characters U+1B00-1BFF.
+import { FNC_PALETTE, FNC_PROP_SPRITES, FNC_FOOTPRINTS } from './festivalPropsC.js';
+// (draft, 14 Dec 2026) The festival night, batch D (festivalPropsD.js, fnd_). Own colour characters U+1F00-1FFF.
+import { FND_PALETTE, FND_PROP_SPRITES, FND_FOOTPRINTS } from './festivalPropsD.js';
+// (draft, 15 Dec 2026) The festival night, batch H: the bank, the roof, the forecourt (festivalPropsH.js, fnh_). Own colour characters U+1C00-1CFF.
+
+// (draft, 15 Dec 2026) The cherry-town festival street (festivalPropsI.js, fni_). Own colour characters U+2000-20FF.
+import { FNI_PALETTE, FNI_PROP_SPRITES, FNI_FOOTPRINTS } from './festivalPropsI.js';
+// (draft, 15 Dec 2026) Cherrywick, the festival town (cherrywickProps.js, chw_). Own colour characters U+2600-27FF.
+import { CHW_PALETTE, CHW_PROP_SPRITES, CHW_FOOTPRINTS } from './cherrywickProps.js';
+// (draft, 16 Dec 2026) Cherrywick's rebuilt kit from the chosen concepts (cherrywickConcept.js, chwk_). Own colour characters U+6400-65FF.
+import { CHWK_PALETTE, CHWK_PROP_SPRITES, CHWK_FOOTPRINTS } from './cherrywickConcept.js';
+// (draft, 16 Dec 2026) Cherrywick, part B: the market street's shop fronts, gate and stalls (cherrywickPropsB.js, chwb_). Own colour characters U+7E00-7FFF.
+import { CHWB_PALETTE, CHWB_PROP_SPRITES, CHWB_FOOTPRINTS } from './cherrywickPropsB.js';
+// (draft, 16 Dec 2026) Cherrywick props, part C: the canal bridge and the waterfront (cherrywickPropsC.js, chwc_). Own colour characters U+8000-81FF.
+import { CHWC_PALETTE, CHWC_PROP_SPRITES, CHWC_FOOTPRINTS } from './cherrywickPropsC.js';
+// (draft, 16 Dec 2026) Cherrywick's insides, part B: mask shop, doll shop, steward's room, bathhouse (cherrywickInsideB.js, chwj_). Own colour characters U+7C00-7DFF.
+
+// (draft, 16 Dec 2026) Cherrywick's insides, part A: the inn, the firework workshop, the sign-up hall, the smithy, the armourer (cherrywickInside.js, chwi_). Own colour characters U+7800-79FF.
+
+// (draft, 16 Dec 2026) Cherrywick, part E: the castle, the approach, the forecourt, the moat bank (cherrywickPropsE.js, chwe_). Own colour characters U+8400-85FF.
+import { CHWE_PALETTE, CHWE_PROP_SPRITES, CHWE_FOOTPRINTS } from './cherrywickPropsE.js';
+// (draft, 16 Dec 2026) Cherrywick wave A: the gate square's wall, gate, lanes, board, trough, stalls going up (cherrywickPropsA.js, chwa_). Own colour characters U+7600-77FF.
+import { CHWA_PALETTE, CHWA_PROP_SPRITES, CHWA_FOOTPRINTS } from './cherrywickPropsA.js';
+// (draft, 16 Dec 2026) Cherrywick, part D: the mask lane and the bathhouse yard, by day and on the night (cherrywickPropsD.js, chwd_). Own colour characters U+8200-83FF.
+import { CHWD_PALETTE, CHWD_PROP_SPRITES, CHWD_FOOTPRINTS } from './cherrywickPropsD.js';
+// (draft, 16 Dec 2026) Cherrywick part G: the festival ground (ww_8) and its night rooms fn_7 to fn_11.
+import { CHWG_PALETTE, CHWG_PROP_SPRITES, CHWG_FOOTPRINTS } from './cherrywickPropsG.js';
+// (draft, 16 Dec 2026) Cherrywick part H: the stage, backstage, under the stage, the back garden, the willow walk (cherrywickPropsH.js, chwh_). Own colour characters U+8A00-8BFF.
+import { CHWH_PALETTE, CHWH_PROP_SPRITES, CHWH_FOOTPRINTS } from './cherrywickPropsH.js';
+// (draft, 16 Dec 2026) Cherrywick part F: the parade floats, marchers and storehouses (cherrywickPropsF.js, chwf_). Own colour characters U+8640-87FF.
+import { CHWF_PALETTE, CHWF_PROP_SPRITES, CHWF_FOOTPRINTS } from './cherrywickPropsF.js';
+// (draft, 15 Dec 2026) The festival night, batch E, the parade (festivalPropsE.js, fne_; props and folk). Own colour characters U+1A00-1AFF.
+
+// (draft, 15 Dec 2026) The festival night, batch F, backstage and the stage (festivalPropsF.js, fns_). Own colour characters U+1E00-1EFF.
+import { FNS_PALETTE, FNS_PROP_SPRITES, FNS_FOOTPRINTS } from './festivalPropsF.js';
+// (draft, 15 Dec 2026) The festival night, batch G: the final, the prize-giving, under the stage (festivalPropsG.js, fng_). Own colour characters U+1800-18FF.
+
+// (draft, 15 Dec 2026) The castle walls, chapter 7 area 13 (castleWallsProps.js, cwp_; folk in castleWallsFolk.js, cwf_). Own colour characters U+A500-A6FF.
+import { CWP_PALETTE, CWP_PROP_SPRITES, CWP_FOOTPRINTS } from './castleWallsProps.js';
+import { CWF_PALETTE, CWF_PROP_LOOKS } from './castleWallsFolk.js';
 
 export const PROP_PALETTE = {
   k: '#120c1c', // outline
@@ -258,6 +334,26 @@ export const PROP_PALETTE = {
   ...HUSH_LIFE_PALETTE_EXTRA,
   ...GW_PALETTE_EXTRA,
   ...SHB_PALETTE_EXTRA,
+  ...C7F_PALETTE,
+  ...C7F_MT_PALETTE,
+  ...FNP_PALETTE,
+  ...FNF_PALETTE,
+  ...FNC_PALETTE,
+  ...FND_PALETTE,
+  ...FNI_PALETTE,
+  ...CHW_PALETTE,
+  ...CHWK_PALETTE,
+  ...CHWB_PALETTE,
+  ...CHWC_PALETTE,
+  ...CHWE_PALETTE,
+  ...CHWA_PALETTE,
+  ...CHWD_PALETTE,
+  ...CHWG_PALETTE,
+  ...CHWH_PALETTE,
+  ...CHWF_PALETTE,
+  ...FNS_PALETTE,
+  ...CWP_PALETTE,
+  ...CWF_PALETTE,
   // Saltcombe's bunk, ledger, chart, board, painting and the two in the lagoon (src/data/art/saltcombeProps.js).
   ...SC_PALETTE_EXTRA,
   // Life for Saltcombe and Gullrest (src/data/art/saltLife.js).
@@ -3538,8 +3634,35 @@ export const PROP_SPRITES = {
   ...HUSH_LIFE_PROP_SPRITES,
   ...GW_PROP_SPRITES,
   ...SHB_PROP_SPRITES,
+  ...C7F_PROP_LOOKS,
+  ...C7F_MT_PROP_LOOKS,
   ...PRL_PROP_SPRITES,
+  ...PFI_PROP_SPRITES,
   ...PDS_PROP_SPRITES,
+  ...RFY_PROP_SPRITES,
+  ...RVF_PROP_SPRITES,
+  ...TWP_PROP_SPRITES,
+  ...MTP_PROP_SPRITES,
+  ...SHP_PROP_SPRITES,
+  ...WWP_PROP_SPRITES,
+  ...FNP_PROP_SPRITES,
+  ...FNF_PROP_LOOKS,
+  ...FNC_PROP_SPRITES,
+  ...FND_PROP_SPRITES,
+  ...FNI_PROP_SPRITES,
+  ...CHW_PROP_SPRITES,
+  ...CHWK_PROP_SPRITES,
+  ...CHWB_PROP_SPRITES,
+  ...CHWC_PROP_SPRITES,
+  ...CHWE_PROP_SPRITES,
+  ...CHWA_PROP_SPRITES,
+  ...CHWD_PROP_SPRITES,
+  ...CHWG_PROP_SPRITES,
+  ...CHWH_PROP_SPRITES,
+  ...CHWF_PROP_SPRITES,
+  ...FNS_PROP_SPRITES,
+  ...CWP_PROP_SPRITES,
+  ...CWF_PROP_LOOKS,
 };
 
 // How many tiles wide a prop stands, for the big ones. It stands on its tile
@@ -3637,6 +3760,33 @@ export const PROP_FOOTPRINTS = {
   ...HUSH_LIFE_FOOTPRINTS,
   ...GW_FOOTPRINTS,
   ...SHB_FOOTPRINTS,
+  ...C7F_FOOTPRINTS,
   ...PRL_FOOTPRINTS,
+  ...PFI_FOOTPRINTS,
   ...PDS_FOOTPRINTS,
+  ...RFY_FOOTPRINTS,
+  ...RVF_FOOTPRINTS,
+  ...TWP_FOOTPRINTS,
+  ...MTP_FOOTPRINTS,
+  ...C7F_MT_FOOTPRINTS,
+  ...SHP_FOOTPRINTS,
+  ...WWP_FOOTPRINTS,
+  ...FNP_FOOTPRINTS,
+  ...FNC_FOOTPRINTS,
+  ...FND_FOOTPRINTS,
+  ...FNI_FOOTPRINTS,
+  ...CHW_FOOTPRINTS,
+  ...CHWK_FOOTPRINTS,
+  ...CHWB_FOOTPRINTS,
+  ...CHWC_FOOTPRINTS,
+  ...CHWE_FOOTPRINTS,
+  ...CHWA_FOOTPRINTS,
+  ...CHWD_FOOTPRINTS,
+  ...CHWG_FOOTPRINTS,
+  ...CHWH_FOOTPRINTS,
+  ...CHWF_FOOTPRINTS,
+  ...FNS_FOOTPRINTS,
+  ...CWP_FOOTPRINTS,
 };
+
+addVariants(PROP_SPRITES, PROP_PALETTE, PROP_FOOTPRINTS);

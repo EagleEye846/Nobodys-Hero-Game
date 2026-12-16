@@ -81,7 +81,7 @@ export const RV_THE_FORD = {
     // The town's water gate, its portcullis half down.
     { sprite: 'rv_water_gate', x: 27, y: 1, text: 'water_gate' },
     // On the second hummock.
-    { sprite: 'gold_pouch', x: 17, y: 12, text: 'ford_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 12, text: 'ford_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'rv_mooring_stone', x: 9, y: 16, text: 'ford_stone' },
     // (draft, 29 Nov 2026, P2) The drift on the first hummock.
     { sprite: 'ar_drift', x: 8, y: 11, heap: 1, text: 'crest_drift' },

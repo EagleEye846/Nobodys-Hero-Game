@@ -247,17 +247,49 @@ export const WEAPONS = {
   kiln_pestle: { name: 'Kiln Pestle', fightPower: 2.76, ability: 'quake' },
   glazed_rib_umbrella: { name: 'Glazed-Rib Umbrella', wielder: 'vesper', fightPower: 1.68, allyStrike: 18, gust: 6 },
   wedging_mallet: { name: 'Wedging Mallet', wielder: 'bramble', fightPower: 2.04, allyStrike: 16, shorten: 0.38, allyCalm: -2 },
-  // (draft, 7 Dec 2026) Chapter 7, act one: Petalford's shops (petalford_store and petalford_umbrellas in shops.js). Each beats
+  // (draft, 7 Dec 2026) `team` (TEAM, equipment.js teamBonus): every team-up hits that much harder. The Mochi Mallet (pounded
+  // by two) trades a little FIGHT for it, still over chapter 6's quake 2.76.
+  // Chapter 7, act one: Petalford's shops (petalford_store and petalford_umbrellas in shops.js). Each beats
   // chapter 6's best in its role (parry 2.94, lunge 2.84, quake 2.76, shoot 2.66, channel 2.36), all under the Fallen
   // Star +4 (3.1). Ves's umbrellas (best 1.68, the healer 1.38, the calmer 1.42) stay under Bramble's axes (best 2.1).
   valley_steel_blade: { name: 'Valley-Steel Blade', fightPower: 3.0, ability: 'parry' },
   bamboo_pike: { name: 'Bamboo Pike', fightPower: 2.9, ability: 'lunge' },
-  mochi_mallet: { name: 'Mochi Mallet', fightPower: 2.84, ability: 'quake' },
+  mochi_mallet: { name: 'Mochi Mallet', fightPower: 2.78, ability: 'quake', team: 0.15 },
   cherrywood_bow: { name: 'Cherrywood Bow', fightPower: 2.74, ability: 'shoot' },
   river_willow_staff: { name: 'River-Willow Staff', fightPower: 2.44, ability: 'channel' },
-  lacquer_rib_umbrella: { name: 'Lacquer-Rib Umbrella', wielder: 'vesper', fightPower: 1.76, allyStrike: 19, gust: 6 },
+  lacquer_rib_umbrella: { name: 'Lacquer-Rib Umbrella', wielder: 'vesper', fightPower: 1.72, allyStrike: 19, gust: 6, team: 0.08 },
   blossom_print_parasol: { name: 'Blossom-Print Parasol', wielder: 'vesper', fightPower: 1.5, allyCalm: 20, allyHeal: 14, grazeSp: 0.35 },
-  bamboo_rib_brolly: { name: 'Bamboo-Rib Brolly', wielder: 'vesper', fightPower: 1.46, allyHeal: 29, allySp: 23, regen: 6 },
-  bamboo_cutters_hatchet: { name: "Bamboo-Cutter's Hatchet", wielder: 'bramble', fightPower: 2.16, allyStrike: 18, allyCalm: 4, sneak: 0.45 },
-  bridge_menders_maul: { name: "Bridge-Mender's Maul", wielder: 'bramble', fightPower: 2.12, allyStrike: 13, shorten: 0.4, allyCalm: -2 },
+  bamboo_rib_brolly: { name: 'Bamboo-Rib Brolly', wielder: 'vesper', fightPower: 1.42, allyHeal: 29, allySp: 23, regen: 6, team: 0.06 },
+  bamboo_cutters_hatchet: { name: "Bamboo-Cutter's Hatchet", wielder: 'bramble', fightPower: 2.1, allyStrike: 18, allyCalm: 4, sneak: 0.45, team: 0.08 },
+  bridge_menders_maul: { name: "Bridge-Mender's Maul", wielder: 'bramble', fightPower: 2.06, team: 0.12, allyStrike: 13, shorten: 0.4, allyCalm: -2 },
+  // (draft, 8 Dec 2026) Gear for the Petal Road's three small shops (shops.js: petal_road_tea, tea_house_stilts,
+  // temple_stall). Power climbs with the road: the lone tea house a notch under Petalford's, Osier's between, the
+  // temple stall (before the Gate Twins) a notch over. Each trades a stat for another; all under the Fallen Star +4 (3.1).
+  matcha_whisk_staff: { name: 'Matcha-Whisk Staff', fightPower: 2.4, ability: 'channel' },
+  tea_stained_umbrella: { name: 'Tea-Stained Umbrella', wielder: 'vesper', fightPower: 1.55, allyHeal: 21, allySp: 15, regen: 4 },
+  heron_quill_bow: { name: 'Heron-Quill Bow', fightPower: 2.7, ability: 'shoot' },
+  pilgrims_staff: { name: "Pilgrim's Staff", fightPower: 2.52, ability: 'channel', team: 0.06 },
+  shrine_gate_parasol: { name: 'Shrine-Gate Parasol', wielder: 'vesper', fightPower: 1.55, allyCalm: 23, allyHeal: 15, allySp: 8 },
+  temple_wood_hatchet: { name: 'Temple-Wood Hatchet', wielder: 'bramble', fightPower: 2.14, allyStrike: 19, allyCalm: 5, sneak: 0.4 },
+  // (draft, 11 Dec 2026) The Screen Tiger's, given after its fight, beaten or spared (sh_tiger_beaten, sh_tiger_spared):
+  // an umbrella of the screen's spare gold paper. A notch over the umbrella-makers' best (Lacquer-Rib, 1.72), under
+  // Bramble's act-one axe (Temple-Wood Hatchet, 2.14). It calms, and builds a little SP on a graze (never heals on one).
+  gold_leaf_canopy: { name: 'Gold-Leaf Canopy', wielder: 'vesper', fightPower: 1.75, allyCalm: 21, grazeSp: 0.2 },
+  // (draft, 12 Dec 2026) Dibs's, for beating him in heat 3 of the lock race (the Moat, mt_4): a side-grade for Bramble,
+  // a notch under the act's axe (Temple-Wood Hatchet, 2.14), over chapter 6's best axe; its perk is a harder sneak hit.
+  dibs_lucky_oar: { name: "Dibs's Lucky Oar", wielder: 'bramble', fightPower: 2.11, allyStrike: 19, allyCalm: 3, sneak: 0.6, team: 0.08 },
+  // (draft, 12 Dec 2026) Chapter 7, act two: Grandfather Billet's forge in Whitewall (ww_billet in shops.js). Each beats act
+  // one's best in its role (parry 3.0, lunge 2.9; axes 2.14; umbrellas 1.75) and stays under the Fallen Star +4 (3.1) until
+  // his own reforge in act three. Order holds: hero over Bramble over Ves. Ves's two are her old frames with his new steel
+  // ferrules: a striker over the Gold-Leaf Canopy (1.75), and a healer over the Tea-Stained Umbrella (1.55).
+  folded_steel_blade: { name: 'Folded-Steel Blade', fightPower: 3.08, ability: 'parry' },
+  canal_glaive: { name: 'Canal Glaive', fightPower: 2.98, ability: 'lunge' },
+  bearded_axe: { name: 'Bearded Axe', wielder: 'bramble', fightPower: 2.2, allyStrike: 20, allyCalm: 4, sneak: 0.45, team: 0.08 },
+  square_head_maul: { name: 'Square-Head Maul', wielder: 'bramble', fightPower: 2.17, team: 0.12, allyStrike: 14, shorten: 0.42, allyCalm: -2 },
+  steel_ferrule_umbrella: { name: 'Steel-Ferrule Umbrella', wielder: 'vesper', fightPower: 1.8, allyStrike: 20, gust: 6, team: 0.08 },
+  plum_shade_parasol: { name: 'Plum-Shade Parasol', wielder: 'vesper', fightPower: 1.62, allyHeal: 31, allySp: 24, regen: 7 },
+  // (draft, 14 Dec 2026) The festival's prize booth (fn_prizes, fn_10), for Blossom Tokens: a notch over Billet's best
+  // for Bramble (2.2) and Ves (1.8). The hero's best stays Billet's blade; nothing beats the Fallen Star.
+  fireworks_parasol: { name: 'Fireworks Parasol', wielder: 'vesper', fightPower: 1.84, allyStrike: 21, gust: 7, team: 0.08 },
+  prize_hatchet: { name: 'Prize Hatchet', wielder: 'bramble', fightPower: 2.24, allyStrike: 21, allyCalm: 4, sneak: 0.45, team: 0.08 },
 };

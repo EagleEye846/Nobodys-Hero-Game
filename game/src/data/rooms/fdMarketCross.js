@@ -109,7 +109,7 @@ export const FD_MARKET_CROSS = {
     { sprite: 'fd_stray_letter', x: 15, y: 11, walkable: true, flat: true, decor: true },
     // (draft, 3 Dec 2026) Where the old man's fire was, after keeper_in_cinderford: a cold ring of stones.
     { sprite: 'campfire_cold', x: 15, y: 14, text: 'keeper_fire_cold', after: 'keeper_in_cinderford' },
-    { sprite: 'gold_pouch', x: 36, y: 19, text: 'market_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 36, y: 19, text: 'market_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_tuft', x: 22, y: 19, walkable: true, decor: true },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 10 pieces (4 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'cl6_crow_snag', x: 16, y: 4, animation: 'cl6_crow_snag', speed: 0.45, decor: true },

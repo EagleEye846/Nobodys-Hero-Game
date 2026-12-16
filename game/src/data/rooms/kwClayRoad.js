@@ -76,7 +76,7 @@ export const KW_CLAY_ROAD = {
     // The works' sign on the north verge, near the end of the road.
     { sprite: 'kw_works_sign', x: 33, y: 6, text: 'works_sign' },
     // Up in the notch in the north bank.
-    { sprite: 'gold_pouch', x: 24, y: 2, text: 'clay_road_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 24, y: 2, text: 'clay_road_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'kw_shards', x: 2, y: 12, decor: true },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 9 pieces (3 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'kw_slate', x: 13, y: 4, decor: true },

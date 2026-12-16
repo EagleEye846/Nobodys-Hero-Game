@@ -223,13 +223,46 @@ export const ARMOR = {
   // A notch over chapter 6's best shop coat (DEF 12, MAG 0.65) on DEF and MAG; SP from grazing kept modest (it's
   // softened past double already), under the Cellar-Cool Coat's.
   sleeve_cord: { name: 'Sleeve Cord', defense: 13, magic: 0.7, spGain: 0.45 },
-  // (draft, 7 Dec 2026) Chapter 7, act one: Petalford's shops. DEF one over chapter 6's best (hero 12, Ves 9, Bramble 8).
+  // (draft, 7 Dec 2026) `team` (TEAM, equipment.js teamBonus): every team-up hits that much harder; the Moss Mantle trades
+  // a little MAG for it. Chapter 7, act one: Petalford's shops. DEF one over chapter 6's best (hero 12, Ves 9, Bramble 8).
   // The hero's coat matches the Sleeve Cord's DEF with less MAG (the prize stays the better all-rounder); the robe
   // trades DEF for the most MAG yet (the Cinderglass Mantle's was 0.85).
-  stitched_indigo_coat: { name: 'Stitched Indigo Coat', defense: 13, magic: 0.58, spGain: 0.5 },
-  blossom_dyed_robe: { name: 'Blossom-Dyed Robe', defense: 10, magic: 0.92, spGain: 0.3 },
-  rain_paper_cape: { name: 'Rain-Paper Cape', wielder: 'vesper', defense: 10, magic: 0.62, shelterDef: 8, regen: 7, grazeSp: 0.45 },
-  rush_mat_cape: { name: 'Rush-Mat Cape', wielder: 'bramble', defense: 9, regen: 6, grazeSp: 0.35, shorten: 0.2 },
+  stitched_indigo_coat: { name: 'Stitched Indigo Coat', defense: 12, magic: 0.58, spGain: 0.5, team: 0.1 },
+  blossom_dyed_robe: { name: 'Blossom-Dyed Robe', defense: 9, magic: 0.92, spGain: 0.3, team: 0.08 },
+  rain_paper_cape: { name: 'Rain-Paper Cape', wielder: 'vesper', defense: 10, magic: 0.62, shelterDef: 7, regen: 7, grazeSp: 0.45, team: 0.06 },
+  rush_mat_cape: { name: 'Rush-Mat Cape', wielder: 'bramble', defense: 9, regen: 5, grazeSp: 0.35, shorten: 0.2, team: 0.06 },
+  // (draft, 6 Dec 2026) The Gate Twins', chapter 7's first midboss (tg_twins_beaten and tg_twins_spared): a cape of the
+  // quiet one's moss, given, not taken. Over chapter 6's best coats (Cellar-Cool, DEF 12, MAG 0.65, SP 0.55) and the
+  // Petalford prize (Sleeve Cord, 13 / 0.7 / 0.45) on MAG and SP at the same DEF: DEF climbs a notch a chapter.
+  moss_mantle: { name: 'Moss Mantle', defense: 13, magic: 0.72, spGain: 0.58, team: 0.12 },
+  // (draft, 8 Dec 2026) The Petal Road's small shops: the lone tea house's cape under the Rush-Mat Cape's DEF, Osier's
+  // between, the temple stall's shawl a notch over Petalford's coat on DEF and under the Moss Mantle.
+  kettle_cosy_cape: { name: 'Kettle-Cosy Cape', wielder: 'bramble', defense: 8, regen: 6, grazeSp: 0.3 },
+  thatch_reed_cape: { name: 'Thatch-Reed Cape', wielder: 'bramble', defense: 9, regen: 6, grazeSp: 0.3, shorten: 0.15, team: 0.08 },
+  boardwalk_shawl: { name: 'Boardwalk Shawl', wielder: 'vesper', defense: 9, magic: 0.6, shelterDef: 6, regen: 6, grazeSp: 0.4 },
+  pilgrims_shawl: { name: "Pilgrim's Shawl", defense: 13, magic: 0.66, spGain: 0.52, team: 0.08 },
+  // (draft, 12 Dec 2026) The Moat (chapter 7, area 10): the net loft's chest in mt_5 (a notch over the valley on DEF,
+  // a touch under the Moss Mantle on MAG and SP), and the washer twins' race prize in mt_6 (Ves: a side-grade over the
+  // Rain-Paper Cape, a little more graze SP and team).
+  tar_twine_gloves: { name: 'Tar-and-Twine Gloves', defense: 14, magic: 0.6, spGain: 0.5, team: 0.08 },
+  twins_best_line: { name: "Twins' Best Line", wielder: 'vesper', defense: 11, magic: 0.64, shelterDef: 7, regen: 7, grazeSp: 0.52, team: 0.08 },
+  // (draft, 12 Dec 2026) Hake's tackle stall on the Moat (mt_3), act two: Bramble's cape a notch over the Thatch-Reed
+  // Cape (DEF 9) and the Kettle-Cosy Cape (8). The Moon-Scale Cape (the fishing prize) is to beat it.
+  tide_tarred_cape: { name: 'Tide-Tarred Cape', wielder: 'bramble', defense: 10, regen: 7, grazeSp: 0.35, shorten: 0.15, team: 0.08 },
+  // (draft, 12 Dec 2026) The Moat's minigames. The Moon-Scale Cape (a prize-catch Moon Bream, Hake's book): the area's
+  // best DEF for Bramble, over the Tide-Tarred Cape (10). The Wind-Reader's Cap (18 points at the gull catch): the hero's,
+  // a notch over the Tar-and-Twine Gloves on DEF with a wider graze (`grazeRadius`, pixels; never heals on a graze).
+  moon_scale_cape: { name: 'Moon-Scale Cape', wielder: 'bramble', defense: 11, regen: 7, grazeSp: 0.4, shorten: 0.15, team: 0.1 },
+  wind_readers_cap: { name: "Wind-Reader's Cap", defense: 15, magic: 0.62, spGain: 0.52, team: 0.08, grazeRadius: 2 },
+  // (draft, 12 Dec 2026) Chapter 7, act two: the armourer on Whitewall's smiths' street (ww_armourer in shops.js). DEF two
+  // over act one's shops (hero 13, Ves 10, Bramble 9) and one over the Moat's finds (Wind-Reader's Cap 15 is matched on DEF,
+  // beaten on MAG; Twins' Best Line 11; Moon-Scale Cape 11). Allies stay under the hero.
+  lamellar_coat: { name: 'Lamellar Coat', defense: 15, magic: 0.74, spGain: 0.55, team: 0.08 },
+  noren_cloth_cape: { name: 'Noren-Cloth Cape', wielder: 'vesper', defense: 12, magic: 0.68, shelterDef: 8, regen: 7, grazeSp: 0.48, team: 0.06 },
+  firecloth_cape: { name: 'Firecloth Cape', wielder: 'bramble', defense: 12, regen: 7, grazeSp: 0.38, shorten: 0.18, team: 0.08 },
+  // (draft, 14 Dec 2026) The festival's prize booth (fn_prizes, fn_10), for Blossom Tokens: the hero's, a notch over
+  // the armourer's Lamellar Coat (15).
+  drum_tower_coat: { name: 'Drum-Tower Coat', defense: 16, magic: 0.75, spGain: 0.56, team: 0.08 },
 };
 
 // One stat of a piece of armor, 0 if it hasn't got it.
@@ -245,8 +278,10 @@ export function armorLabels(id) {
   const defense = armorStat(id, 'defense');
   const magic = armorStat(id, 'magic');
   const spGain = armorStat(id, 'spGain');
+  const team = armorStat(id, 'team');
   if (defense) labels.push({ stat: 'defense', text: `DEF ${defense > 0 ? '+' : ''}${defense}`, bad: defense < 0 });
   if (magic) labels.push({ stat: 'magic', text: `MAG ${percent(magic)}`, bad: magic < 0 });
   if (spGain) labels.push({ stat: 'spGain', text: `SP ${percent(spGain)}`, bad: spGain < 0 });
+  if (team) labels.push({ stat: 'team', text: `TEAM ${percent(team)}`, bad: team < 0 });
   return labels;
 }

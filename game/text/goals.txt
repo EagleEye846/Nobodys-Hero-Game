@@ -424,3 +424,53 @@ Go down the cabin hatch, and forward to the {c:gold}bow{/c}.
 [5: figurehead_spared ~ship done]
 
 [5: figurehead_beaten ~ship done]
+
+# (draft, 12 Dec 2026) Temple Woods onward. Keep the lines short and place-first.
+[7: tw_bell_house_look]
+Climb through the {c:gold}Temple Woods{/c} to the temple court.
+The bell's up there. The spring's waiting on it.
+
+# (draft, 12 Dec 2026)
+[7: tw_court_gate]
+Go on up the {c:gold}woods{/c}, past the knocker court.
+Cedars, ice, and a long way still to climb.
+
+# (draft, 12 Dec 2026)
+[7: tw_crowns]
+Keep climbing to the {c:gold}temple courtyard{/c}.
+The woods are thinning. The bell can't be far.
+
+# (draft, 12 Dec 2026)
+[7: sh_wish_board]
+Find the {c:gold}bell{/c} in the Screen Hall.
+Something in the painted hall is guarding it.
+
+# (draft, 12 Dec 2026)
+[7: sh_the_bell]
+Head back down to {c:gold}Petalford{/c} and your friends.
+The bell has rung. Tonight there's a party.
+
+# (draft, 12 Dec 2026)
+[7: rr_first_ride]
+Follow the {c:gold}River Road{/c} east.
+Cherrywick is at the end of it.
+
+# (draft, 12 Dec 2026)
+[7: rr_set_down]
+Walk on east along the {c:gold}River Road{/c}.
+Orchards, villages, and a tea stall on the way.
+
+# (draft, 12 Dec 2026)
+[7: mt_moat_first]
+Get across the {c:gold}Moat{/c} to the town gate.
+The locks and canals are the long way round.
+
+# (draft, 12 Dec 2026)
+[7: moat_lesson]
+Cross the {c:gold}Moat{/c} town, and find the gate.
+Ves's hook gets you where the bridges don't.
+
+# (draft, 16 Dec 2026) Takes over once the float into Cherrywick has landed.
+[7: sm_float_landing]
+Enjoy yourself.
+Cherrywick is having a festival. The gate can wait.

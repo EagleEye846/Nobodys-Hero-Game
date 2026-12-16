@@ -71,7 +71,7 @@ export const KW_HOT_KILN = {
     // The clinker from the last firing, still smouldering.
     { sprite: 'el_smoulder', x: 5, y: 14, text: 'clinker', emberSource: true, animation: 'el_smoulder', speed: 0.35 },
     // The loading ledge: a purse at its west end, a cart's worth of bricks waiting at the bay.
-    { sprite: 'gold_pouch', x: 6, y: 3, text: 'ledge_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 6, y: 3, text: 'ledge_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'kw_brick_stack', x: 29, y: 3 },
     { sprite: 'kw_brick_cart', x: 27, y: 6, text: 'brick_cart_bay' },
     // (draft, 27 Nov 2026) The rest of the cart's load, still up on the ledge, against the back wall. Z on it the first

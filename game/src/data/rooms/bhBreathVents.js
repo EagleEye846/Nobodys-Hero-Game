@@ -100,7 +100,7 @@ export const BH_BREATH_VENTS = {
     // at the heat and the ash piles up in front of it (blow it again when it's down). The wind post puts it back.
     { sprite: 'ar_drift', x: 15, y: 9, heap: 1, text: 'heap' },
     { sprite: 'ar_windpost', x: 13, y: 5, text: 'windpost', ashReset: true, animation: 'ar_windpost', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 26, y: 1, text: 'bay_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 26, y: 1, text: 'bay_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fumarole', x: 34, y: 13, animation: 'cl6_fumarole', speed: 0.25, decor: true },
     { sprite: 'cl6_obsidian', x: 4, y: 13, decor: true },
   ],

@@ -14,6 +14,9 @@
 //   prl_branch                       a fallen sprig of blossom lying in the grass
 //   prl_petal                        one petal (for a scene)
 //   prl_tea_cup                      three cups on a tray, for the cup scene
+//   prl_carp_pole, prl_carp_pole_b   (draft, 11 Dec 2026) a tall bare carp-streamer pole, 6 tiles high (rr_4): the
+//                                    wheel on top turning, the line hanging slack (anims of the same names); _b
+//                                    has a torn strip of streamer still knotted on. Solid, one tile.
 // And for scenes: prl_brolly / prl_clogs (Old Brolly and the Clatterclogs at room size, from their
 // battle art) and prl_ves_float (Ves rising on the wind, her own geyser frames).
 //
@@ -74,25 +77,42 @@ function ashDrift(w, h, seed) {
 // On the east side (where you come from) it's grey with ash; on the west side petals have stuck in
 // the carving. 16 x 28. ---
 function waystone() {
+  // (draft, 13 Dec 2026, polish A) Drawn again calmer: the post's lit face and shaded side in clean planes, a
+  // chipped top corner, a pyramid cap, the blossom cut deep with a lit lower lip, lichen in two soft patches,
+  // moss and grass at the foot, a soft drift of ash on the east side only near the foot (it was a column of
+  // speckles and dots that read as noise). Same size and footing.
   const g = new Grid(16, 28);
-  g.rect(3, 6, 10, 20, STONE[2]);
-  g.rect(3, 6, 2, 20, STONE[3]);
-  g.rect(11, 6, 2, 20, STONE[1]);
-  // The cap.
-  g.rect(2, 4, 12, 2, STONE[1]);
-  g.rect(4, 2, 8, 2, STONE[2]);
-  g.rect(4, 2, 8, 1, STONE[3]);
+  // The post: a lit front face and a shaded east side.
+  g.rect(3, 7, 8, 19, STONE[2]);
+  g.rect(3, 7, 1, 19, STONE[3]);
+  g.rect(11, 7, 2, 19, STONE[1]);
+  g.rect(12, 8, 1, 18, STONE[0]);
+  // A chipped corner at the top left.
+  g.set(3, 7, null); g.set(4, 7, STONE[1]); g.set(3, 8, STONE[1]);
+  // The cap: a low pyramid, lit on the left.
+  g.poly([[2, 7], [14, 7], [10, 2], [6, 2]], STONE[2]);
+  g.poly([[2, 7], [8, 7], [8, 2], [6, 2]], STONE[3]);
+  g.rect(2, 6, 12, 1, STONE[1]); g.rect(2, 6, 6, 1, STONE[2]);
+  g.rect(6, 2, 4, 1, STONE[4]);
   // The base, sunk in the ground.
   g.rect(2, 25, 12, 3, STONE[1]);
-  g.rect(2, 25, 12, 1, STONE[2]);
-  // The carved blossom: five round petals.
-  for (const [dx, dy] of [[0, -3], [3, -1], [2, 2], [-2, 2], [-3, -1]]) g.rect(7 + dx, 12 + dy, 2, 2, STONE[0]);
-  g.set(8, 12, STONE[1]);
-  // Ash on the right-hand (east) side; petals on the left.
-  for (let y = 7; y < 25; y++) if (roll(y * 3.1) < 0.55) g.set(12, y, ASH[3]);
-  g.rect(9, 5, 5, 1, ASH[3]);
-  for (const [x, y, c] of [[4, 10, 0], [5, 14, 1], [6, 9, 3], [4, 18, 0], [6, 13, 1], [3, 5, 1], [5, 5, 0]]) g.set(x, y, PETAL[c]);
+  g.rect(2, 25, 12, 1, STONE[2]); g.rect(2, 25, 3, 1, STONE[3]);
+  // A small blossom cut near the top (single-pixel petals round a lit centre), and under it a column of old
+  // carved strokes, the road's name worn nearly smooth; each cut has a lit lower lip.
+  for (const [dx, dy] of [[0, -2], [2, -1], [1, 1], [-1, 1], [-2, -1]]) g.set(7 + dx, 11 + dy, STONE[0]);
+  g.set(7, 11, STONE[3]);
+  for (const [sx, sy, w, h] of [[6, 15, 3, 1], [7, 16, 1, 2], [5, 18, 4, 1], [6, 20, 1, 2], [8, 20, 1, 2], [6, 22, 3, 1]]) {
+    g.rect(sx, sy, w, h, STONE[1]);
+    g.rect(sx, sy + h, w, 1, STONE[3]);
+  }
+  // Ash dusted on the east side near the foot, petals stuck in the west carving.
+  for (const [x, y] of [[11, 22], [12, 21], [11, 23], [12, 23], [12, 24], [10, 24], [11, 24], [13, 25], [12, 26]]) g.set(x, y, ASH[2]);
   g.outline(OUT);
+  // Lichen: two soft patches, not dots.
+  for (const [x, y, c] of [[4, 10, '#b8bc88'], [5, 10, '#c8c896'], [4, 11, '#a8ac7c'], [9, 22, '#b8bc88'], [10, 23, '#a8ac7c'], [9, 23, '#c8c896']]) g.set(x, y, c);
+  for (const [x, y, c] of [[3, 13, 0], [8, 12, 1], [4, 6, 1], [9, 4, 0]]) g.set(x, y, PETAL[c]);
+  // Moss and grass at the foot.
+  for (const [x, y, c] of [[1, 27, '#5e8a44'], [2, 26, '#7aa856'], [3, 27, '#98c46a'], [4, 26, '#5e8a44'], [13, 26, '#5e8a44'], [14, 27, '#7aa856'], [7, 26, '#7aa856']]) g.set(x, y, c);
   return g.rows();
 }
 
@@ -205,6 +225,52 @@ function pinwheel(frame) {
   return g.rows();
 }
 
+// (draft, 11 Dec 2026) --- The River Road's streamer village (rr_4): a tall carp-streamer pole with nothing on it.
+// A tall cedar pole on a stone foot, a gilt ball on top and the arrow wheel under it still turning in the wind;
+// a crossbar where the streamers hung, and the line they were tied to hanging slack, swinging. `scrap`: a torn
+// strip of striped cloth still knotted on the line (variant b). 4 frames: the wheel turns, the line swings.
+// 24 x 96 (6 tiles high), the foot on the bottom edge, one tile of footprint. ---
+function carpPole(frame, scrap) {
+  const g = new Grid(24, 96);
+  const POLE = ['#5a3e2a', '#7a5638', '#9a7048', '#b88a5c'];
+  // The stone foot, a rough cut block, and the pole wedged in it.
+  g.rect(7, 88, 10, 8, STONE[1]); g.rect(7, 88, 10, 1, STONE[3]); g.rect(8, 89, 2, 6, STONE[2]); g.rect(15, 89, 2, 7, STONE[0]);
+  g.rect(9, 86, 6, 2, STONE[2]); g.set(13, 92, STONE[0]); g.set(10, 94, STONE[0]);
+  g.rect(10, 12, 3, 76, POLE[1]); g.rect(10, 12, 1, 76, POLE[3]); g.rect(12, 12, 1, 76, POLE[0]);
+  for (let y = 22; y < 86; y += 13) { g.set(11, y, POLE[0]); g.set(11, y + 1, POLE[2]); }
+  // Lashings where the pole was spliced.
+  [40, 64].forEach((y) => { g.rect(9, y, 5, 2, ROPE[1]); g.rect(9, y, 5, 1, ROPE[2]); });
+  // The crossbar.
+  g.rect(6, 13, 12, 2, POLE[2]); g.rect(6, 13, 12, 1, POLE[3]); g.set(5, 14, POLE[1]); g.set(18, 14, POLE[1]);
+  // The arrow wheel: eight spokes with feathered tips, turning.
+  const a0 = (frame * Math.PI) / 16;
+  for (let i = 0; i < 8; i++) {
+    const a = a0 + (i * Math.PI) / 4;
+    for (let r = 1; r <= 5; r++) g.set(11.5 + Math.cos(a) * r, 7 + Math.sin(a) * r * 0.8, r === 5 ? (i % 2 ? RED[2] : CREAM[2]) : '#c8a040');
+  }
+  g.set(11, 7, '#e8c860'); g.set(12, 7, '#a07828');
+  // The gilt ball on top.
+  g.oval(11, 1, 1, 1, '#e8c050'); g.set(11, 0, '#fff0a0'); g.set(10, 1, '#fff0a0'); g.rect(11, 3, 1, 1, '#a07828');
+  if (scrap) {
+    // A torn strip of the streamer, still knotted to the crossbar, flicking out on the wind.
+    const fl = [0, 1, 2, 1][frame];
+    const stripes = [RED[2], CREAM[2], GLAZE[2]];
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) g.set(17 + i, 15 + j + Math.round(Math.sin(i * 0.9 + fl) * 0.8), stripes[(i + j) % 3]);
+    g.set(23, 16 + (fl === 1 ? 1 : 0), RED[3]);
+  }
+  g.outline(OUT);
+  // The slack line, drawn after the outline so it stays a thread: from the crossbar's end, down in a swinging
+  // loop, to the cleat low on the pole.
+  const sw = [0, 1.5, 2.5, 1.5][frame];
+  for (let y = 15; y <= 72; y++) {
+    const k = (y - 15) / 57;
+    const x = 17 + Math.sin(k * Math.PI) * (2 + sw) - k * 4;
+    g.set(x, y, y % 3 ? ROPE[0] : ROPE[1]);
+  }
+  g.rect(13, 72, 2, 2, POLE[0]); g.set(14, 74, ROPE[0]); g.set(14, 75, ROPE[1]); g.set(15, 76, ROPE[0]);
+  return g.rows();
+}
+
 // --- An offering at a statue's feet: a little white dish of rice and a cup of water. 14 x 7. ---
 function offering() {
   const g = new Grid(14, 7);
@@ -300,6 +366,9 @@ export const PRL_VES_FLOAT_PALETTE = VES_PALETTE;
 
 // The chimes swing in a gust; the pinwheel turns.
 export const PRL_WIND_CHIME_SPRITES = { a: windChime(0), b: windChime(1), c: windChime(0), d: windChime(2) };
+// (draft, 11 Dec 2026) The bare carp poles of the streamer village: the wheel turns, the line swings.
+export const PRL_CARP_POLE_SPRITES = { a: carpPole(0, false), b: carpPole(1, false), c: carpPole(2, false), d: carpPole(3, false) };
+export const PRL_CARP_POLE_B_SPRITES = { a: carpPole(0, true), b: carpPole(1, true), c: carpPole(2, true), d: carpPole(3, true) };
 export const PRL_PINWHEEL_SPRITES = { a: pinwheel(0), b: pinwheel(1), c: pinwheel(2), d: pinwheel(3) };
 
 export const PRL_PROP_SPRITES = {
@@ -316,6 +385,8 @@ export const PRL_PROP_SPRITES = {
   prl_branch: branch(),
   prl_petal: onePetal(),
   prl_tea_cups: teaCups(),
+  prl_carp_pole: carpPole(0, false),
+  prl_carp_pole_b: carpPole(0, true),
 };
 
 // (The monsters and Ves at room size are only ever seen in scenes, as animations: 'anim:prl_brolly'.)

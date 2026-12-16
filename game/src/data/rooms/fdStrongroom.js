@@ -53,6 +53,6 @@ export const FD_STRONGROOM = {
     { sprite: 'fd_pay_packets', x: 12, y: 3, text: 'pay_packets', after: 'the_strongroom' },
     { sprite: 'fd_pay_packets', x: 12, y: 3, text: 'pay_packets', notice: true, playScene: 'the_strongroom', until: 'the_strongroom' },
     { sprite: 'fd_strongbox', x: 7, y: 3, text: 'next_mayor', gives: 'mayors_coat', taken: { text: 'next_mayor_taken' } },
-    { sprite: 'gold_pouch', x: 14, y: 8, text: 'strongroom_purse', gold: 400, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 8, text: 'strongroom_purse', gold: 360, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
   ],
 };

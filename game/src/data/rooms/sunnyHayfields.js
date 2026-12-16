@@ -73,7 +73,7 @@ export const SUNNY_HAYFIELDS = {
     { sprite: 'haystack', x: 6, y: 17, text: 'hay_haystack' },
     { sprite: 'haystack', x: 35, y: 16, text: 'hay_haystack' },
     { sprite: 'haystack', x: 17, y: 3, text: 'hay_haystack' },
-    { sprite: 'gold_pouch', x: 2, y: 16, text: 'hay_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 16, text: 'hay_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 38, y: 3, text: 'hay_chest', gives: 'oilskin_coat', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'bench', x: 24, y: 12, text: 'hay_bench' },
     { sprite: 'daisy_patch', x: 21, y: 8, walkable: true, decor: true },

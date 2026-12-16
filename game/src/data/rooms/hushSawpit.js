@@ -84,7 +84,7 @@ export const HUSH_SAWPIT = {
     { sprite: 'sign', x: 28, y: 8, text: 'sawpit_sign' },
     { sprite: 'axe_in_ground', x: 24, y: 12, text: 'sawpit_axe' },
     { sprite: 'chest', x: 1, y: 18, text: 'sawpit_chest', gives: 'lost_lunch', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 30, y: 18, text: 'sawpit_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 30, y: 18, text: 'sawpit_pouch', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'notched_post', x: 5, y: 2, text: 'notched_post' },
 
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.

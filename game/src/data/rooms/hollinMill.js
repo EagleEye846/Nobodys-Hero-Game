@@ -101,7 +101,7 @@ export const HOLLIN_MILL = {
     { sprite: 'rock_stump', x: 20, y: 21, text: 'rock_stump', rockReset: true },
     { sprite: 'chalk_rock_up', x: 18, y: 2, text: 'mill_chalk' },
     { sprite: 'chest', x: 1, y: 22, text: 'mill_chest', gives: 'kiln_stew', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 29, y: 1, text: 'mill_pouch', gold: 220, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 1, text: 'mill_pouch', gold: 175, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     ...(R3P_PROPS['hollin_mill'] ?? []),
   ],
   tileTexts: { L: 'scarlet_tree', Z: 'bramble', j: 'mill_leat', '5': 'hollin_wall', '6': 'hollin_window', '7': 'hollin_roof' },

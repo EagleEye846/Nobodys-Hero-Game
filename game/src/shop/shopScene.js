@@ -20,6 +20,7 @@ import { isWorn, wielderOf, equippedGear, HERO } from '../characters/equipment.j
 import { inParty } from '../characters/party.js';
 import { STAR_FORGINGS, starLevel } from '../data/fallenStar.js';
 import { GEAR, hasGear, giveGear, keepsakeText } from '../data/gear.js';
+import { festival } from '../minigames/festivalState.js';
 
 // A shop, laid out like Deltarune's: the shopkeeper behind their counter up
 // top, and two boxes below. The left box is the menu (BUY, TALK, EXIT) or the
@@ -45,6 +46,12 @@ let measuring = null;
 const DETAILS_AREA = { x: RIGHT_BOX.x + 20, y: RIGHT_BOX.y + 16, w: RIGHT_BOX.w - 40, h: RIGHT_BOX.h - 26 };
 
 const MENU_OPTIONS = ['BUY', 'SELL', 'TALK', 'EXIT'];
+// (draft, 14 Dec 2026) A shop that takes Blossom Tokens (`currency: 'tokens'` in src/data/shops.js, the festival's prize
+// booth): prices are in tokens (no Haggler off them), it buys nothing back (no SELL), and your tokens show where the
+// gold would. An item can have a `limit` (how many the shop has, ever; remembered in WORLD_STATE.shopStock). After a
+// buy, a `[bought: <id>]` section is said if the shop's text has one. `afterBuy: { <id>: '<scene>' }`: leaving the shop
+// plays the first of those scenes not yet seen whose thing you own (the friends' word on a joke prize).
+const TOKEN_MENU = ['BUY', 'TALK', 'EXIT'];
 
 // What a shop pays for something: SELL_SHARE of an item's price, or of the
 // most any shop charges for a weapon or piece of armor. Never less than a coin.
@@ -123,6 +130,8 @@ export class ShopScene {
     this.sellList = [];
     this.keeper = { ...DEFAULT_KEEPER, ...(this.shop.keeper ?? {}) };
     this.look = { ...DEFAULT_LOOK, ...(this.shop.look ?? {}) };
+    this.tokens = this.shop.currency === 'tokens';
+    this.menuOptions = this.tokens ? TOKEN_MENU : MENU_OPTIONS;
     this.onExit = onExit;
     this.mode = 'menu';
     this.menuCursor = 0;
@@ -223,12 +232,12 @@ export class ShopScene {
   }
 
   updateMenu(input) {
-    const count = MENU_OPTIONS.length;
+    const count = this.menuOptions.length;
     const before = this.menuCursor;
     if (input.wasPressed('down')) this.menuCursor = (this.menuCursor + 1) % count;
     if (input.wasPressed('up')) this.menuCursor = (this.menuCursor - 1 + count) % count;
     if (this.menuCursor !== before) sfx('move');
-    const choice = input.wasPressed('cancel') ? 'EXIT' : input.wasPressed('confirm') ? MENU_OPTIONS[this.menuCursor] : null;
+    const choice = input.wasPressed('cancel') ? 'EXIT' : input.wasPressed('confirm') ? this.menuOptions[this.menuCursor] : null;
 
     if (choice) sfx(choice === 'EXIT' ? 'back' : 'select');
     if (choice === 'BUY') {
@@ -250,6 +259,9 @@ export class ShopScene {
     } else if (choice === 'EXIT') {
       this.mode = 'leaving';
       this.say('farewell');
+      // A joke prize's scene, played back in the room (`afterBuy`).
+      const after = Object.entries(this.shop.afterBuy ?? {}).find(([id, scene]) => this.ownsThing(id) && !(WORLD_STATE.seenScenes ?? []).includes(scene));
+      if (after && !this.afterScene) this.afterScene = after[1];
     }
   }
 
@@ -272,9 +284,9 @@ export class ShopScene {
     if (input.wasPressed('confirm')) this.buy(this.shop.stock[this.buyCursor]);
   }
 
-  // What something costs you, after Haggler.
+  // What something costs you, after Haggler (tokens are tokens).
   priceOf(entry) {
-    if (entry.skillPoint) return entry.price;
+    if (entry.skillPoint || this.tokens) return entry.price;
     return Math.max(1, Math.round(entry.price * (1 - skillBonus('bargain'))));
   }
 
@@ -283,7 +295,34 @@ export class ShopScene {
     return HERO_STATE.boughtSkillPoints?.[this.shopId] ?? 0;
   }
 
+  // What you've got to spend here: gold, or (`currency: 'tokens'`) Blossom Tokens.
+  get funds() { return this.tokens ? festival().tokens : HERO_STATE.gold; }
+  spend(price) {
+    if (this.tokens) festival().tokens -= price;
+    else HERO_STATE.gold -= price;
+  }
+
+  ownsThing(id) {
+    return hasGear(id) || HERO_STATE.weapons.includes(id) || HERO_STATE.armors.includes(id) || HERO_STATE.items.includes(id);
+  }
+
+  // How many of a limited item (`limit`) this shop has left.
+  stockLeft(entry) {
+    if (!entry.item || entry.limit == null) return Infinity;
+    return entry.limit - (WORLD_STATE.shopStock?.[`${this.shopId}:${entry.item}`] ?? 0);
+  }
+
   buy(entry) {
+    this.buyEntry(entry);
+    // A thing's own words after it's bought ([bought: <id>]), if the shop has some.
+    const id = entry.weapon ?? entry.armor ?? entry.item ?? entry.gear;
+    // (16 Dec 2026) Looked up quietly: textSection throws when a section is missing, which crashed every shop
+    // whose items have no words of their own.
+    if (this.boughtNow && textFile(this.shop.textFile)[`bought: ${id}`]?.length) this.say(`bought: ${id}`);
+    this.boughtNow = false;
+  }
+
+  buyEntry(entry) {
     const { weapon, armor, item, skillPoint, gear } = entry;
     const price = this.priceOf(entry);
     // GEAR (a Notch Charm), once: their [bought_notch] words.
@@ -291,12 +330,13 @@ export class ShopScene {
       if (hasGear(gear)) {
         sfx('error');
         this.say('owned');
-      } else if (HERO_STATE.gold < price) {
+      } else if (this.funds < price) {
         sfx('error');
         this.say('too_poor');
       } else {
         sfx('levelUp');
-        HERO_STATE.gold -= price;
+        this.spend(price);
+        this.boughtNow = true;
         giveGear(gear);
         this.say('bought_notch');
       }
@@ -306,12 +346,13 @@ export class ShopScene {
       if (this.skillPointsBought() >= (entry.limit ?? 1)) {
         sfx('error');
         this.say('skill_sold_out');
-      } else if (HERO_STATE.gold < price) {
+      } else if (this.funds < price) {
         sfx('error');
         this.say('too_poor');
       } else {
         sfx('levelUp');
-        HERO_STATE.gold -= price;
+        this.spend(price);
+        this.boughtNow = true;
         HERO_STATE.skillPoints += 1;
         HERO_STATE.boughtSkillPoints ??= {};
         HERO_STATE.boughtSkillPoints[this.shopId] = this.skillPointsBought() + 1;
@@ -320,7 +361,10 @@ export class ShopScene {
       return;
     }
     if (item) {
-      if (HERO_STATE.gold < price) {
+      if (this.stockLeft(entry) <= 0) {
+        sfx('error');
+        this.say('sold_out');
+      } else if (this.funds < price) {
         sfx('error');
         this.say('too_poor');
       } else if (!roomForItem()) {
@@ -328,7 +372,12 @@ export class ShopScene {
         this.say('bag_full');
       } else {
         sfx('buy');
-        HERO_STATE.gold -= price;
+        this.spend(price);
+        this.boughtNow = true;
+        if (entry.limit != null) {
+          WORLD_STATE.shopStock ??= {};
+          WORLD_STATE.shopStock[`${this.shopId}:${item}`] = (WORLD_STATE.shopStock[`${this.shopId}:${item}`] ?? 0) + 1;
+        }
         // With your bag full, it goes to storage, and they say so.
         const stored = giveItem(item) === 'stored';
         this.say(stored && textSection(this.shop.textFile, 'bought_stored').length ? 'bought_stored' : 'bought_item');
@@ -346,12 +395,13 @@ export class ShopScene {
     } else if (wielder !== HERO && !inParty(wielder)) {
       sfx('error');
       this.say('wont_fit');
-    } else if (HERO_STATE.gold < price) {
+    } else if (this.funds < price) {
       sfx('error');
       this.say('too_poor');
     } else {
       sfx('buy');
-      HERO_STATE.gold -= price;
+      this.spend(price);
+      this.boughtNow = true;
       owned.push(id);
       this.say('bought');
     }
@@ -548,12 +598,13 @@ export class ShopScene {
       const gone = (i) => (stock[i].weapon && HERO_STATE.weapons.includes(stock[i].weapon))
         || (stock[i].gear && hasGear(stock[i].gear))
         || (stock[i].armor && HERO_STATE.armors.includes(stock[i].armor))
-        || (stock[i].skillPoint && this.skillPointsBought() >= (stock[i].limit ?? 1));
+        || (stock[i].skillPoint && this.skillPointsBought() >= (stock[i].limit ?? 1))
+        || this.stockLeft(stock[i]) <= 0;
       drawWeaponList(ctx, stock.map((_, i) => i), this.buyCursor, {
         area: LIST_AREA,
         name: (i) => (stock[i].skillPoint ? 'Skill Point' : stock[i].gear ? GEAR[stock[i].gear].name : stock[i].item ? ITEMS[stock[i].item].name : stock[i].armor ? ARMOR[stock[i].armor].name : WEAPONS[stock[i].weapon].name),
         nameColor: (i) => (gone(i) ? MENU_COLORS.dim : stock[i].skillPoint || stock[i].gear ? '#ffe14d' : MENU_COLORS.text),
-        tag: (i) => (gone(i) ? { text: stock[i].skillPoint ? 'SOLD OUT' : 'OWNED', color: MENU_COLORS.dim } : { text: `${this.priceOf(stock[i])}G`, color: MENU_COLORS.highlight }),
+        tag: (i) => (gone(i) ? { text: stock[i].skillPoint || stock[i].item ? 'SOLD OUT' : 'OWNED', color: MENU_COLORS.dim } : { text: `${this.priceOf(stock[i])}${this.tokens ? ' TK' : 'G'}`, color: this.tokens ? '#ffb0d0' : MENU_COLORS.highlight }),
         icon: (i) => this.entryIcon(stock[i]),
       });
       return;
@@ -570,7 +621,7 @@ export class ShopScene {
       return;
     }
 
-    const options = this.mode === 'talk' ? this.topics.map((topic) => topic.label) : MENU_OPTIONS;
+    const options = this.mode === 'talk' ? this.topics.map((topic) => topic.label) : this.menuOptions;
     const cursor = this.mode === 'talk' ? this.talkCursor : this.menuCursor;
     const rowHeight = this.mode === 'talk' ? 36 : 44;
     // More topics than fit scroll with the cursor, with arrows at the ends.
@@ -612,7 +663,8 @@ export class ShopScene {
     }
     // Your gold sits in the room's bottom-left corner, clear of both boxes.
     // It counts down (or up) to what's left after you buy or sell.
-    drawText(ctx, `${counting('shopGold', HERO_STATE.gold)} G`, 16, ROOM_HEIGHT * 2 - 30, { size: 28, color: MENU_COLORS.highlight, outline: '#000' });
+    if (this.tokens) drawText(ctx, `${counting('shopTokens', festival().tokens)} TOKENS`, 16, ROOM_HEIGHT * 2 - 30, { size: 28, color: '#ffb0d0', outline: '#000' });
+    else drawText(ctx, `${counting('shopGold', HERO_STATE.gold)} G`, 16, ROOM_HEIGHT * 2 - 30, { size: 28, color: MENU_COLORS.highlight, outline: '#000' });
   }
 
   // The small picture beside a stock or sell row: a sword, a shield, food,

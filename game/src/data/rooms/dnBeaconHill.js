@@ -91,7 +91,7 @@ export const DN_BEACON_HILL = {
     { sprite: 'dn_far_beacon_lit', x: 32, y: 1, decor: true, animation: 'dn_far_beacon_lit', speed: 0.3, after: 'ferris_on_beacon_hill' },
     { sprite: 'dn_harebells', x: 24, y: 4, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true },
     { sprite: 'dn_skull', x: 15, y: 20, walkable: true, flat: true, text: 'sheep_skull' },
-    { sprite: 'gold_pouch', x: 29, y: 19, text: 'beacon_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 19, text: 'beacon_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 9 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'al_snag_tree_b', x: 11, y: 2, decor: true },
     { sprite: 'al_stalks', x: 25, y: 2, decor: true },

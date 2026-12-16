@@ -95,7 +95,7 @@ export const CAMPS_SCHOLAR = {
     { sprite: 'gh_strap', x: 14, y: 4, flat: true, walkable: true, text: 'scholar_strap_plain', until: 'midges_kite' },
     { sprite: 'gh_strap_bow', x: 14, y: 4, flat: true, walkable: true, text: 'scholar_strap', gives: 'kite_bow_sock', notice: true, react: true, sees: 'kite_clue_knot', after: 'midges_kite', taken: { sprite: 'gh_strap', text: 'scholar_strap_bare' } },
     // At the far west end of the shelf.
-    { sprite: 'gold_pouch', x: 6, y: 5, text: 'shelf_purse', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 6, y: 5, text: 'shelf_purse', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The lower ash.
     { sprite: 'al_snag_tree', x: 4, y: 15, text: 'lc_tree' },
     { sprite: 'al_log', x: 21, y: 15, text: 'lc_log' },

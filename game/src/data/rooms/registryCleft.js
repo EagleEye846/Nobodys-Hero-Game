@@ -68,7 +68,7 @@ export const REGISTRY_CLEFT = {
     { sprite: 'scorch_mark', x: 12, y: 7, text: 'cleft_scorch', walkable: true, light: 14 },
     { sprite: 'inscription', x: 7, y: 4, text: 'cleft_inscription' },
     { sprite: 'sign', x: 3, y: 5, text: 'cleft_sign' },
-    { sprite: 'gold_pouch', x: 26, y: 10, text: 'cleft_purse', gold: 180, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 26, y: 10, text: 'cleft_purse', gold: 145, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['registry_cleft'] ?? []),
   ],

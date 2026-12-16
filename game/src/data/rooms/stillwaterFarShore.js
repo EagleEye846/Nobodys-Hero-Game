@@ -79,7 +79,7 @@ export const STILLWATER_FAR_SHORE = {
     { sprite: 'old_bedroll', x: 20, y: 6, text: 'far_bedroll' },
     { sprite: 'cairn_down', x: 24, y: 6, text: 'far_cairn' },
     { sprite: 'sign', x: 29, y: 13, text: 'far_stair_sign' },
-    { sprite: 'gold_pouch', x: 34, y: 3, text: 'far_purse', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 34, y: 3, text: 'far_purse', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'jetty_post', x: 5, y: 7, text: 'jetty_post' },
     { sprite: 'jetty_post', x: 5, y: 10, text: 'jetty_post' },
     { sprite: 'glow_reeds_tall', x: 7, y: 5, text: 'glow_reeds', animation: 'glow_reeds_tall', speed: 0.5 },

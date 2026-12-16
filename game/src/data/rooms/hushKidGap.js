@@ -80,7 +80,7 @@ export const HUSH_KID_GAP = {
     { sprite: 'chalk_rock_up', x: 16, y: 8, text: 'kidgap_chalk' },
     // The pocket in the bramble (Bramble only), with a purse somebody hid.
     { sprite: 'kid_gap', x: 21, y: 14, text: 'kid_gap', gap: true },
-    { sprite: 'gold_pouch', x: 25, y: 15, text: 'kidgap_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 25, y: 15, text: 'kidgap_pouch', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_kid_gap ?? []),
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch13Life.js, c13_*): an old scarlet tree, a woodpile, a drift of red leaves, toadstools, glowcaps and red bracken.

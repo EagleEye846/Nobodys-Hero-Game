@@ -65,7 +65,7 @@ export const MARSH_JETTY = {
     { sprite: 'marsh_lantern', x: 15, y: 10, text: 'marsh_lantern', light: 60 },
     { sprite: 'marsh_lantern', x: 22, y: 4, text: 'marsh_lantern', light: 60 },
     { sprite: 'sign', x: 5, y: 3, text: 'jetty_post' },
-    { sprite: 'gold_pouch', x: 28, y: 12, text: 'jetty_purse', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 12, text: 'jetty_purse', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 1, y: 11, text: 'jetty_chest', gives: 'punt_pole', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // The variety pass (23 November 2026, draft): this room's one thing of its own (notes/docs/ch3-variety-pass-2026-11-23.md).
     { sprite: 'vp_sunk_punt', x: 3, y: 11, text: 'vp_jetty_punt' },

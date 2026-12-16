@@ -74,7 +74,7 @@ export const STILLWATER_STAIR_DOWN = {
   props: [
     ...(R3C_PROPS.stillwater_stair_down ?? []),
     { sprite: 'sign', x: 5, y: 5, text: 'stair_notice' },
-    { sprite: 'gold_pouch', x: 12, y: 5, text: 'stair_purse', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 12, y: 5, text: 'stair_purse', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'glow_reeds_tall', x: 6, y: 4, text: 'glow_reeds', animation: 'glow_reeds_tall', speed: 0.5 },
     { sprite: 'glow_reeds', x: 12, y: 4, text: 'glow_reeds', animation: 'glow_reeds', speed: 0.45 },
     { sprite: 'fungus_pads', x: 8, y: 4, walkable: true, animation: 'fungus_pads', speed: 0.9, decor: true },

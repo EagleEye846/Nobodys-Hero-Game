@@ -76,7 +76,7 @@ export const SR_TOAD_FLATS = {
     { sprite: 'lc_glow', x: 21, y: 9, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 30, y: 11, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 16, y: 17, walkable: true, flat: true, glow: [{ dy: -4, pool: 130, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
-    { sprite: 'gold_pouch', x: 26, y: 9, text: 'flats_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 26, y: 9, text: 'flats_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 3, y: 14, walkable: true, decor: true },
     { sprite: 'cl6_obsidian', x: 18, y: 3, decor: true },
     { sprite: 'cl6_fireweed_b', x: 33, y: 15, walkable: true, decor: true },

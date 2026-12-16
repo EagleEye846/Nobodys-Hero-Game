@@ -47,6 +47,8 @@ export function portraitSprites(id, expression = null) {
     portraitCache.set(key, art && {
       idle: makeSprite(rows.idle, art.palette),
       blink: makeSprite(rows.blink, art.palette),
+      // (draft, 7 Dec 2026) Steam and the like: frames that cycle while the face is up (see expressionRows).
+      frames: rows.frames?.map((frame) => makeSprite(frame, art.palette)),
     });
   }
   return portraitCache.get(key);
@@ -295,7 +297,7 @@ export class TextBox {
 
       if (this.portrait) {
         const blinking = (performance.now() / 1000) % BLINK_PERIOD < BLINK_SECONDS;
-        const face = blinking ? this.portrait.blink : this.portrait.idle;
+        const face = this.portrait.frames ? this.portrait.frames[Math.floor(performance.now() / 140) % this.portrait.frames.length] : blinking ? this.portrait.blink : this.portrait.idle;
         const size = face.width * PORTRAIT_SCALE;
         ctx.drawImage(face, BOX.x + PADDING_X - 6, y + (BOX.h - size) / 2, size, size);
       }

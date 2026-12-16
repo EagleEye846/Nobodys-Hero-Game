@@ -471,10 +471,10 @@ Straight down: {damage} damage, and the next attack stops short.
 
 # Chapter 7 (draft).
 [late_bloom]
-A bud that opens after 2 enemy turns. {amount} now.
+{amount} now, and a bud that opens 2 turns later for {bloom}.
 
 [rising_sap]
-{amount} now, then sap after 3 enemy turns, more each time.
+{amount} now, then sap burns for {sap} more over 3 turns.
 
 [spring_fever]
 {amount} damage to one enemy, paid for with a quarter of your HP.
@@ -502,3 +502,154 @@ His next FIGHT or attack spell lands twice as hard.
 
 [bramble_shake the tree]
 {damage} damage to every enemy, one to three times over.
+
+# Chapter 7, wave 2 (draft).
+[kingfisher]
+Three darting hits on the weakest: {amount} in all.
+
+[bell_note]
+{amount} to every enemy; next attack starts out slow.
+
+[hone]
+{amount} damage, and your next FIGHT lands 50% harder.
+
+[spotlight]
+{amount} damage to one; harder the fewer are left.
+
+[skyrocket]
+Bursts mid-attack: {amount} to all, and clears the box.
+
+[repertoire]
+{amount} damage; more for each kind of move you've used.
+
+[fox_mask]
+Their next attack has 40% fewer bullets.
+
+[mirror_pond]
+Half of what hits you next turn goes back at them.
+
+[high_noon]
+{amount} damage now; more each round the fight goes on.
+
+[meltwater]
+Next enemy turn, nothing can burn or afflict anyone.
+
+[hoarfrost]
+One enemy sits out its next attack. Bosses once.
+
+[icebreak]
+{amount} damage; {frozen} on a frozen enemy.
+
+[thin_ice]
+{amount} at full HP, up to {most} when it's nearly out.
+
+[paper_swallow]
+A paper bird catches bullets for 4 seconds.
+
+[vesper_umbrella toss]
+{damage} going and {damage} coming back.
+
+[vesper_cold shoulder]
+Its next attack is all at Ves; 2 hits blocked.
+
+[vesper_herbarium]
+The next hit on every enemy lands 1.5 times as hard.
+
+[vesper_soft rain]
+Rain: her lightning hits harder, nothing burns.
+
+[vesper_snowfall]
+Snow: every bullet comes a little slower.
+
+[vesper_thundery]
+A storm: lightning strikes after every enemy turn.
+
+[vesper_break in the weather]
+Ends her weather: {damage} to every enemy.
+
+[vesper_tea leaves]
+Next attack, each bullet shows its path first.
+
+[vesper_thunder egg]
+{damage} to whichever attacks first next turn.
+
+[vesper_rain check]
+Their next turn waits, but comes 30% longer.
+
+[vesper_seven colours]
+{damage} in seven bands, shared out between them.
+
+[vesper_curtain of rain]
+Next attack, nothing can aim at you.
+
+[vesper_blossom veil]
+Petal strings in the box slow bullets to half.
+
+[vesper_draw fire]
+Her umbrella pulls in 12 bullets next attack.
+
+[vesper_warming pan]
+{heal} HP, and their next knockout leaves 1 HP.
+
+[vesper_sudden frost]
+{damage} to every enemy; next attack starts frozen.
+
+[vesper_frost flower]
+{damage}; every hit on it adds more for 3 turns.
+
+[vesper_snow globe]
+A smaller box next attack, but bullets 30% slower.
+
+[vesper_umbrella stand]
+A decoy takes the first 2 hits next attack.
+
+[vesper_cloudburst]
+{damage} damage to one enemy, and it's soaked.
+
+[bramble_squirrel away]
+One more acorn in the stash ({stash} now).
+
+[bramble_rainy day]
+{damage} to every enemy ({stash} acorns saved).
+
+[bramble_pea shooter]
+{damage} in eight little hits on one enemy.
+
+[bramble_good stick]
+One more slash in his FIGHT, all battle.
+
+[bramble_drive it in]
+Every hit on it lands harder, up to 50%.
+
+[bramble_drop in]
+Out of reach, then {damage} after their attack.
+
+[bramble_mud pie]
+{damage}, and its next attack starts late.
+
+[bramble_bootlaces]
+Two tied: a hit on one hits the other for half.
+
+[bramble_i dare you]
+All aimed at him. Dodge it all: next hit x2.5.
+
+[bramble_sawdust]
+{damage} to every enemy; some bullets won't fire.
+
+[bramble_log wall]
+Three logs in the box stop bullets.
+
+[bramble_stubbed toe]
+{damage} to every enemy; costs him some HP.
+
+[bramble_bear hug]
+It and Bramble both sit out a round.
+
+[bramble_stone in the shoe]
+Its next 3 attacks are each 10% shorter.
+
+[bramble_to the core]
+{damage} to one enemy, through any hard hide.
+
+[bramble_avalanche]
+{damage} to every enemy; next attack shorter.

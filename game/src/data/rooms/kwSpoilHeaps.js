@@ -90,7 +90,7 @@ export const KW_SPOIL_HEAPS = {
     // the field and stays down. One way only: from the field it's out of reach, so the kiln is still the way up.
     { sprite: 'c5_dune_ladder_stakes', x: 33, y: 4, flat: true, walkable: true, text: 'spoil_stakes', lever: 'spoil_ladder', notice: true },
     { sprite: 'kw_spoil_ladder_up', x: 33, y: 12, flat: true, text: 'spoil_ladder', opensWith: ['spoil_ladder'], openText: 'spoil_ladder_down', openLook: 'kw_spoil_ladder_down', ladder: 8 },
-    { sprite: 'gold_pouch', x: 29, y: 8, text: 'spoil_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 8, text: 'spoil_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 8 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'cl6_tuft', x: 9, y: 16, walkable: true, decor: true },
     { sprite: 'kw_shards', x: 8, y: 16, walkable: true, flat: true, decor: true },

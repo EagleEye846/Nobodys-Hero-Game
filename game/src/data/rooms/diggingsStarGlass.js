@@ -83,7 +83,7 @@ export const DIGGINGS_STAR_GLASS = {
     { sprite: 'sun_crystal', x: 15, y: 6, beam: 'right', beamWhen: 'sg1', text: 'g_sun_island' },
     { sprite: 'crystal_gold_s', x: 17, y: 6, text: 'g_pillar' },
     { sprite: 'crystal_eye', x: 16, y: 8, eye: 'sg2', text: 'g_eye_2' },
-    { sprite: 'gold_pouch', x: 18, y: 7, text: 'g_pouch_i', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 18, y: 7, text: 'g_pouch_i', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The far ledge: the sleeping crystal, the loose prism, the last eye, the gate.
     { sprite: 'sun_crystal', x: 24, y: 12, beam: 'right', beamWhen: 'sg2', text: 'g_sun_far' },
     { sprite: 'prism', x: 27, y: 12, mirror: '\\', rock: true, text: 'g_prism_loose' },
@@ -92,7 +92,7 @@ export const DIGGINGS_STAR_GLASS = {
     { sprite: 'gate_narrow', x: 33, y: 9, text: 'g_gate', opensWith: ['sg3'], openText: 'g_gate_open' },
     { sprite: 'rock_stump', x: 25, y: 9, text: 'g_stump', rockReset: true },
     { sprite: 'sign', x: 3, y: 6, text: 'g_sign' },
-    { sprite: 'gold_pouch', x: 2, y: 11, text: 'g_pouch_w', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 11, text: 'g_pouch_w', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing.
     { sprite: 'crystal_teal_s', x: 9, y: 3, text: 'g_crystal' },
     { sprite: 'crystal_violet_s', x: 24, y: 3, text: 'g_crystal' },

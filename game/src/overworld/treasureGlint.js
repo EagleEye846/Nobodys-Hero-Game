@@ -5,6 +5,8 @@
 //     behind the heap's, so only the bit above the ash shows), and
 //   - every couple of seconds a glint catches on it (drawGlint).
 
+import { skillBonus } from '../characters/progress.js';
+
 const cache = new Map();
 
 // The first row of `canvas` with anything drawn in column x (or in any column, with x null).
@@ -51,8 +53,11 @@ export function pokingOut(base, item, key) {
 }
 
 // A four-pointed glint at (x, y) on the screen, catching the light for a moment every couple of seconds.
+// (draft, 6 Dec 2026) GLINT CATCHER (the hero's field move, `glintRange`): it catches twice as often, and its
+// arms reach a pixel further, so buried things are easier to spot across a room.
 export function drawGlint(ctx, x, y, time, seed = 0) {
-  const period = 2.2;
+  const keen = skillBonus('glintRange') > 0;
+  const period = keen ? 1.1 : 2.2;
   const phase = ((time + seed * 0.37) % period) / period;
   if (phase > 0.28) return;
   const k = Math.sin((phase / 0.28) * Math.PI);
@@ -62,7 +67,7 @@ export function drawGlint(ctx, x, y, time, seed = 0) {
   ctx.fillStyle = '#fff8d8';
   ctx.globalAlpha = Math.min(1, 0.4 + k);
   ctx.fillRect(px, py, 1, 1);
-  const arm = Math.round(k * 2.4);
+  const arm = Math.round(k * (keen ? 3.4 : 2.4));
   ctx.globalAlpha = 0.75 * k;
   for (let i = 1; i <= arm; i++) {
     ctx.fillRect(px - i, py, 1, 1);

@@ -85,7 +85,10 @@ export class RoomTide {
     this.waterChars = new Set([...(cfg.water ?? '')]);
     const same = cfg.same ?? ' ';
     this.high = data.tiles.map((row) => [...row]);
-    this.low = cfg.low.map((row, y) => [...row].map((c, x) => (c === same ? this.high[y][x] : c)));
+    // (draft, 12 Dec 2026) `keepRows: { after: '<scene>', rows: [y...] }`: once that scene's been seen, those rows stay as
+    // they are at high water whatever the tide (mt_4's lower gate walk, given to you when you've crossed the lock).
+    const kept = cfg.keepRows && (WORLD_STATE.seenScenes ?? []).includes(cfg.keepRows.after) ? cfg.keepRows.rows : [];
+    this.low = cfg.low.map((row, y) => [...row].map((c, x) => (c === same || kept.includes(y) ? this.high[y][x] : c)));
     this.width = this.high[0].length;
     this.height = this.high.length;
     // Tiles that differ between the two maps.
@@ -707,7 +710,9 @@ export class Tides {
     hearNoise(s.npcs, prop);
     if (wheel) prop.shake = 0.5;
     this.call(want, { group: cfg.group ?? null });
-    if (cfg.text) say(cfg.text);
+    // (draft, 12 Dec 2026) Words by where the water's going (`textHigh` / `textLow`), else `text` (the Moat's locks).
+    const words = cfg[want === 'high' ? 'textHigh' : 'textLow'] ?? cfg.text;
+    if (words) say(words);
     else if (!own) say('Far off, water starts to move.');
     return true;
   }

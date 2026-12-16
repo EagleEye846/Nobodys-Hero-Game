@@ -76,7 +76,7 @@ export const BH_BELLOWS_PASS = {
     // (draft, 30 Nov 2026) Ferris, a speck sat against the far gate, from the moment you've spotted him till you meet him on the bridge.
     { sprite: 'bh_far_fox', x: 17.2, y: 19.3, decor: true, walkable: true, after: 'far_below', until: ['tatter_takes_the_ember', 'dragon_wakes'] },
     { sprite: 'el_scale_standing_b', x: 9, y: 11, text: 'scale_standing' },
-    { sprite: 'gold_pouch', x: 14, y: 3, text: 'pass_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 3, text: 'pass_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 27, y: 14, walkable: true, decor: true },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 8 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'cl6_obsidian', x: 6, y: 2, decor: true },

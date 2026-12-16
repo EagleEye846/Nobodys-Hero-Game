@@ -7,6 +7,7 @@ import { animationFrame } from '../engine/animations.js';
 import { pickIdle, idleStep, idleLength } from './idles.js';
 import { gustFrame } from './gustFlutter.js';
 import { blinkFrame } from './blink.js';
+import { partyFace } from './partyMasks.js';
 
 // A party member following the hero round the world. They walk the path the
 // hero walked, a little way behind, so they come round corners rather than
@@ -166,6 +167,8 @@ export class Follower {
     }
     if (this.trail.length > 400) this.trail.splice(0, this.trail.length - 400);
     this.ground = target.ground ?? 0;
+    // (7 Dec 2026) Stood still, eased aside so the party doesn't pile up (spreadParty).
+    if (!hero.moving && (this.spreadX || this.spreadY)) target = { ...target, x: target.x + (this.spreadX ?? 0), y: target.y + (this.spreadY ?? 0) };
     const dx = target.x - this.x;
     const dy = target.y - this.y;
     const distance = Math.hypot(dx, dy);
@@ -348,6 +351,6 @@ export class Follower {
     drawFootShadow(ctx, Math.round(this.x) - camera.x, feet - camera.y);
     const leap = Math.round(this.lift ?? 0);
     // In a storm gust, an umbrella, a hem or hair blows about (gustFlutter.js).
-    drawPosed(ctx, blinkFrame(gustFrame(sprite, this.id === 'bramble' ? 2 : 1), this), Math.round(this.x) + sway + off.x - camera.x, feet - bob - leap + off.y - camera.y, pose?.sx ?? 1, pose?.sy ?? 1);
+    drawPosed(ctx, partyFace(gustFrame(sprite, this.id === 'bramble' ? 2 : 1), this, this.id), Math.round(this.x) + sway + off.x - camera.x, feet - bob - leap + off.y - camera.y, pose?.sx ?? 1, pose?.sy ?? 1);
   }
 }

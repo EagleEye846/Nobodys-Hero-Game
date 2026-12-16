@@ -74,7 +74,7 @@ export const SR_SLAG_FALLS = {
     { sprite: 'sr_drip', x: 19, y: 9, walkable: true, flat: true, drip: { id: 'd2b', cycle: [2.2, 1.4], phase: 2.0 }, text: 'drip' },
     { sprite: 'sr_drip', x: 22, y: 8, walkable: true, flat: true, drip: { id: 'd3', cycle: [1.6, 2.4], phase: 1.3 }, text: 'drip' },
     { sprite: 'sr_drip', x: 22, y: 9, walkable: true, flat: true, drip: { id: 'd3', cycle: [1.6, 2.4], phase: 1.3 }, text: 'drip' },
-    { sprite: 'gold_pouch', x: 16, y: 6, text: 'falls_niche_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 16, y: 6, text: 'falls_niche_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lc_glow', x: 12, y: 13, walkable: true, flat: true, glow: [{ dy: -4, pool: 150, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 20, y: 14, walkable: true, flat: true, glow: [{ dy: -4, pool: 150, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 28, y: 13, walkable: true, flat: true, glow: [{ dy: -4, pool: 130, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },

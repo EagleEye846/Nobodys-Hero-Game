@@ -81,7 +81,7 @@ export const GLIMMER_TUCK = {
     { sprite: 'glow_moss', x: 21, y: 8, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
     { sprite: 'glow_moss', x: 5, y: 8, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
     { sprite: 'sign', x: 3, y: 7, text: 'tuck_sign' },
-    { sprite: 'gold_pouch', x: 24, y: 4, text: 'tuck_purse', gold: 65, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 24, y: 4, text: 'tuck_purse', gold: 50, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'col_token', x: 1, y: 6, walkable: true, flat: true, gives: 'tally_rope', taken: { gone: true } },
     // --- life pass: things to see and poke (all bodiless) ---
     { sprite: 'gl_sweet_tin', x: 21, y: 4, text: 'lp_tuck_tin', gives: 'dab_tin', react: true, walkable: true, taken: { gone: true } },

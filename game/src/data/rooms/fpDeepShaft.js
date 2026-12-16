@@ -84,7 +84,7 @@ playerStart: { x: 1, y: 27 },
     { sprite: 'fp_prop_smoulder', x: 9, y: 25, animation: 'fp_prop_smoulder', speed: 0.22, emberSource: true, text: 'smoulder_prop' },
     { sprite: 'fp_prop_smoulder', x: 15, y: 18, animation: 'fp_prop_smoulder', speed: 0.24, emberSource: true, text: 'smoulder_prop' },
     { sprite: 'fp_prop_smoulder', x: 11, y: 11, animation: 'fp_prop_smoulder', speed: 0.2, emberSource: true, text: 'smoulder_prop' },
-    { sprite: 'gold_pouch', x: 4, y: 19, text: 'shaft_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 4, y: 19, text: 'shaft_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'fp_basket_up', x: 15, y: 28, text: 'old_basket' },
     { sprite: 'fp_antler_pick', x: 13, y: 5, flat: true, walkable: true, text: 'antler_pick' },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 5 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.

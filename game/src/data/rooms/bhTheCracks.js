@@ -86,7 +86,7 @@ export const BH_THE_CRACKS = {
     { sprite: 'bh_fire_basket', x: 32, y: 7, brazier: true, text: 'fire_basket' },
     { sprite: 'el_skin', x: 42, y: 11, burns: 'cracks_skin', text: 'cracks_skin', scorch: 'el_skin_ash' },
     { sprite: 'el_skin_b', x: 42, y: 12, burns: 'cracks_skin', text: 'cracks_skin', scorch: 'el_skin_ash' },
-    { sprite: 'gold_pouch', x: 40, y: 17, text: 'chamber_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 40, y: 17, text: 'chamber_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'el_scale_standing_b', x: 27, y: 3, text: 'scale_standing' },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 7 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'cl6_fumarole', x: 5, y: 2, decor: true },

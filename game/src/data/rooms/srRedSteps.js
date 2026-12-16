@@ -67,7 +67,7 @@ export const SR_RED_STEPS = {
     { sprite: 'el_scale', x: 21, y: 7, text: 'steps_scale' },
     { sprite: 'sr_stump', x: 9, y: 11, text: 'steps_post' },
     { sprite: 'sr_tin_sign', x: 24, y: 10, text: 'steps_sign' },
-    { sprite: 'gold_pouch', x: 32, y: 10, text: 'steps_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 10, text: 'steps_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 6, y: 6, walkable: true, decor: true },
     { sprite: 'cl6_fireweed_b', x: 28, y: 6, walkable: true, decor: true },
     { sprite: 'cl6_obsidian', x: 13, y: 13, decor: true },

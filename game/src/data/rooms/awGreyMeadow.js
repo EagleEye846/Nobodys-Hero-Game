@@ -134,7 +134,7 @@ export const AW_GREY_MEADOW = {
     { sprite: "aw_crown", x: 6, y: 19, decor: true },
     { sprite: "aw_crown_b", x: 25, y: 20, decor: true },
     { sprite: "col_flower_poppy", x: 30, y: 17, walkable: true, flat: true, gives: "flower_poppy", taken: { gone: true } },
-    { sprite: "gold_pouch", x: 36, y: 15, text: "meadow_pouch", gold: 150, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 36, y: 15, text: "meadow_pouch", gold: 135, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch6Life.js, cl6_*):
     // a great dead oak at the meadow's top edge over the flowers, a fungus stump by the north rock, a fallen
     // trunk along the south, two crows in the grey.

@@ -78,7 +78,7 @@ export const SR_COOLING_GAP = {
     { sprite: 'sr_stump', x: 13, y: 7, text: 'footbridge_stump', after: 'the_cooling_gap' },
     { sprite: 'sr_stump', x: 13, y: 7, text: 'footbridge_stump', notice: true, playScene: 'the_cooling_gap', until: 'the_cooling_gap' },
     { sprite: 'sr_stump_b', x: 16, y: 7, text: 'footbridge_stump' },
-    { sprite: 'gold_pouch', x: 18, y: 2, text: 'pocket_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 18, y: 2, text: 'pocket_pouch', gold: 125, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lc_glow', x: 8, y: 12, walkable: true, flat: true, glow: [{ dy: -4, pool: 90, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 14, y: 3, walkable: true, flat: true, glow: [{ dy: -4, pool: 90, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 22, y: 13, walkable: true, flat: true, glow: [{ dy: -4, pool: 110, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },

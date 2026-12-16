@@ -115,7 +115,7 @@ export const GLIMMER_ECHO_FALLS = {
     // The falls, in front of the ledge. The nook behind it.
     { sprite: 'glow_falls', x: 12, y: 6, text: 'falls_water', animation: 'glow_falls', speed: 0.14,
       glow: [{ dy: -34, bloom: 22, strength: 0.4, flicker: 0.15, color: '110, 220, 255' }, { dy: -4, pool: 80, strength: 0.5, flicker: 0.1, color: '110, 220, 255' }] },
-    { sprite: 'gold_pouch', x: 17, y: 4, text: 'falls_purse', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 4, text: 'falls_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'crystal_violet_s', x: 15, y: 5, text: 'falls_vein_crystal' },
     // The banks.
     { sprite: 'crystal_bloom', x: 6, y: 12, text: 'falls_bloom', animation: 'crystal_bloom', speed: 0.6 },
@@ -132,7 +132,7 @@ export const GLIMMER_ECHO_FALLS = {
     { sprite: 'glow_moss', x: 23, y: 5, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
     { sprite: 'sign', x: 8, y: 9, text: 'falls_sign' },
     // A purse on the high ledge by the far bank (b, then B).
-    { sprite: 'gold_pouch', x: 28, y: 4, text: 'falls_purse_high', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 4, text: 'falls_purse_high', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     { sprite: 'crystal_teal_s', x: 7, y: 4, text: 'gp_gem' },
     // --- end life pass ---

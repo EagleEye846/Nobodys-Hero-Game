@@ -68,7 +68,7 @@ export const DN_SHEEPFOLD = {
     { sprite: 'dn_fold_gate', x: 15, y: 15, text: 'fold_gate', until: 'the_sheepfold', afterBeaten: FOLD_PIGS },
     { sprite: 'dn_hurdles', x: 20, y: 6, text: 'hurdles' },
     { sprite: 'dn_skull', x: 13, y: 12, walkable: true, flat: true, text: 'sheep_skull' },
-    { sprite: 'gold_pouch', x: 19, y: 12, text: 'fold_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 19, y: 12, text: 'fold_pouch', gold: 125, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'dn_harebells', x: 5, y: 14, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true },
     { sprite: 'dn_harebells', x: 26, y: 5, animation: 'dn_harebells', speed: 0.45, walkable: true, decor: true },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 10 pieces (3 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.

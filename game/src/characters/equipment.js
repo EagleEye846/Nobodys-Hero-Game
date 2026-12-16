@@ -38,6 +38,7 @@ export const STARTING_GEAR = {
 //   regen       HP you get back at the end of every enemy turn
 //   grazeSp     extra SP from your grazes (0.15 = +15%)
 //   sneak       how much harder their sneak attack hits, after HIDE (0.5 = +50%)
+//   team        how much harder every team-up hits (0.1 = +10%), added up over the whole party's gear (teamBonus)
 //   shorten     how much more their HOLLER cuts the next attack short (0.1 = 10%)
 // They can be negative, as a trade for something else. The spell stats are
 // labelled with the wearer's own spell names (their `statNames` in party.js).
@@ -58,6 +59,8 @@ export const MEMBER_GEAR_STATS = [
   { stat: 'shelterDef', color: 'defense', label: (v) => `SHELTER DEF ${plus(v)}` },
   { stat: 'regen', color: 'heal', label: (v) => `HP ${plus(v)} EACH TURN` },
   { stat: 'grazeSp', color: 'spGain', label: (v) => `GRAZE SP ${percent(v)}` },
+  // (draft, 7 Dec 2026) TEAM: every team-up hits this much harder, whoever wears it (teamBonus).
+  { stat: 'team', color: 'ability', label: (v) => `TEAM ${percent(v)}` },
 ];
 
 function entry(slot, id) {
@@ -144,5 +147,25 @@ export function memberGearLabels(slot, id) {
     const [def, mag] = labels.splice(0, 2);
     labels.unshift({ ...def, text: `${def.text}  ${mag.text}`, bad: def.bad && mag.bad });
   }
+  // (draft, 7 Dec 2026) TEAM shares a line to leave room for the description: with FIGHT on a weapon, else with SHELTER DEF,
+  // else with the HP line, else on its own.
+  const at = labels.findIndex((l) => l.stat === 'team');
+  if (at >= 0 && labels.length > 1) {
+    const [team] = labels.splice(at, 1);
+    const host = labels.find((l) => l.stat === 'fightPower') ?? labels.find((l) => l.stat === 'shelterDef') ?? labels.find((l) => l.stat === 'regen') ?? labels[labels.length - 1];
+    host.text = `${host.text}  ${team.text}`;
+    host.stats = [...(host.stats ?? [host.stat]), 'team'];
+  }
   return labels;
+}
+
+// (draft, 7 Dec 2026) The TEAM stat: weapons and armor (the hero's and each party member's) add up, and every
+// team-up's damage is times 1 plus the total (never below nothing). Weapons a hurt member can't use count for nothing.
+export function teamBonus() {
+  let total = 0;
+  for (const who of [HERO, ...(HERO_STATE.party ?? [])]) {
+    const slots = who !== HERO && hurtState(who) ? ['armor'] : ['weapon', 'armor'];
+    for (const slot of slots) total += Number(entry(slot, equippedGear(who, slot))?.team ?? 0);
+  }
+  return Math.max(0, total);
 }

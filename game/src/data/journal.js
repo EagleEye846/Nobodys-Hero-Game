@@ -64,6 +64,15 @@ export const JOURNAL_ORDER = [
   ['hills', ['puffscale', 'tinderwolf']],
   // Chapter 7. (draft, 5 Dec 2026) The Petal Road: Ves's rival first, then the road's own two.
   // (draft, 7 Dec 2026) The Paddy Steps: its own new one (Old Brolly's second bout counts under the Petal Road's page).
+  // (draft, 6 Dec 2026) The River and the Ferry (the area id the rooms use: see notes/docs/ch7-river-ferry-build-2026-12-06.md).
+  // (draft, 6 Dec 2026) The Temple Gate: its two stone guardians, a page each.
+  // (draft, 8 Dec 2026) The Temple Woods: its three own monsters (the Knocker and the Clatterclogs show under their first pages).
+  // (draft, 11 Dec 2026) The Screen Hall: the painted tiger.
+  // (draft, 11 Dec 2026) The River Road (act two): its three own monsters. (13 Dec 2026: the Well Bucket in the
+  // Ridge Tile's place.)
+  // (draft, 12 Dec 2026) The Moat (act two): its five own monsters.
+  // (draft, 15 Dec 2026) Festival Night: the shake's three (fn_29; they carry on into the castle walls).
+  ['festival', ['grin_mask', 'dud_shell', 'spinning_top']],
 ];
 
 // Bosses that leave nothing in battle but give something after it (in the
@@ -80,6 +89,11 @@ export const JOURNAL_PRIZES = {
   long_mare: { gear: 'mare_chalk' },
   // (draft, 24 Nov 2026) A claw tip it moulted, given by the scene after its fight.
   shellback: { gear: 'shellback_claw' },
+  // (draft, 6 Dec 2026) The Gate Twins' stone ball, given by the scene after their fight.
+  gate_twin_loud: { gear: 'twins_stone_ball' },
+  gate_twin_quiet: { armor: 'moss_mantle' },
+  // (draft, 11 Dec 2026) The painter's red stamp, given by the scene after the Screen Tiger's fight.
+  screen_tiger: { gear: 'painters_seal' },
   // (draft) The small scale from over its eye, given by dragon_beaten.
   cinderwyrm: { gear: 'wyrm_scale' },
   // (draft) Given by the scene after its fight, if it was spared (Hearth's pot garden wants it).
@@ -114,7 +128,7 @@ const AREA_CHAPTER = {
 // pages only open once you've really met them, never just for being past
 // their chapter.
 const GUARDIANS = new Set(['tally', 'pudding', 'fairweather']);
-const PAST_CHAPTER = Object.fromEntries(JOURNAL_ORDER.flatMap(([area, ids]) => ids.map((id) => [id, AREA_CHAPTER[area]])).filter(([id, chapter]) => chapter && !GUARDIANS.has(id)));
+export const PAST_CHAPTER = Object.fromEntries(JOURNAL_ORDER.flatMap(([area, ids]) => ids.map((id) => [id, AREA_CHAPTER[area]])).filter(([id, chapter]) => chapter && !GUARDIANS.has(id)));
 
 // [{ id, area }] for every page, in order. Any enemy not listed above goes on
 // the end, so a new one never goes missing.

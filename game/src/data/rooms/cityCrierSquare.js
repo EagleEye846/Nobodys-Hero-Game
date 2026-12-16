@@ -72,7 +72,7 @@ export const CITY_CRIER_SQUARE = {
     { sprite: 'street_lamp_dead', x: 9, y: 3, text: 'dead_lamp' },
     { sprite: 'street_lamp_dead', x: 16, y: 13, text: 'dead_lamp' },
     { sprite: 'inscription', x: 13, y: 12, text: 'crier_inscription' },
-    { sprite: 'gold_pouch', x: 12, y: 7, text: 'crier_purse', gold: 200, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 12, y: 7, text: 'crier_purse', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 24, y: 2, text: 'crier_chest', gives: 'criers_mittens', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['city_crier_square'] ?? []),

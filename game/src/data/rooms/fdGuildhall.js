@@ -62,7 +62,7 @@ export const FD_GUILDHALL = {
     { sprite: 'fd_feast_table', x: 12, y: 10, text: 'feast_table' },
     // The drift against the dais: the stair (middle) and two niches.
     // What's in the niches (listed first, so Z finds them once the drift is dug off).
-    { sprite: 'gold_pouch', x: 23, y: 7, text: 'niche_pouch', gold: 100, after: 'fd_niche_north', taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 23, y: 7, text: 'niche_pouch', gold: 90, after: 'fd_niche_north', taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 23, y: 13, text: 'niche_tin', gives: 'tin_of_ancient_beans', after: 'fd_niche_south', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'hd_soft_mound', x: 23, y: 10, dig: 'mound', text: 'dais_drift', dugText: 'dais_stair' },
     { sprite: 'hd_soft_mound', x: 23, y: 7, dig: 'mound', text: 'dais_drift', dugText: 'dais_niche', digSets: 'fd_niche_north' },

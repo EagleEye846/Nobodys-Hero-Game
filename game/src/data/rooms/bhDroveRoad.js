@@ -66,7 +66,7 @@ export const BH_DROVE_ROAD = {
   textFile: 'interactions/hills.txt',
   props: [
     { sprite: 'bh_tally_post', x: 20, y: 6, text: 'tally_post' },
-    { sprite: 'gold_pouch', x: 14, y: 3, text: 'drove_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 3, text: 'drove_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'el_scale', x: 32, y: 14, text: 'scale_lying' },
     { sprite: 'cl6_tuft', x: 6, y: 11, walkable: true, decor: true },
     { sprite: 'cl6_fireweed_b', x: 35, y: 6, walkable: true, decor: true },

@@ -1,0 +1,45 @@
+# THE HOOK LINES (chapter 7 act two, the Moat): the words for Ves's hook lines (src/overworld/hookLines.js).
+# A room's own text file is looked in first, and a room's `bankLines` first of all, so a room can give any of
+# these its own words. Bramble's lines are one entry each, said in small bubbles while he runs (keep them short).
+# Everything here is (draft), 11 December 2026.
+
+[line_no_ves]
+A rope strung high over the water, a post at each end. Far too high to reach on your own.
+
+[bramble_start]
+OI! WAIT!
+
+That's CHEATING!
+
+[bramble_run]
+HEY!
+
+NOT FAIR!
+
+WAIT FOR MEEE!
+
+I'M NOT EVEN TIRED!
+
+SHORTCUT! ...no.
+
+MIND THE GOOSE!
+
+[bramble_jump]
+WHOA!
+
+DO IT AGAIN!
+
+[bramble_miss]
+HA! Wait. Sorry.
+
+SPLASH!
+
+[bramble_pant]
+...I won. ...I'm saying I won.
+
+*huff* ...beat you. *huff*
+
+[splash_ves]
+That was the plan.
+
+Not. One. Word.

@@ -69,8 +69,8 @@ export const SUNNY_BROOK = {
   textFile: 'interactions/sunnyside.txt',
   props: [
     { sprite: 'sign', x: 11, y: 8, text: 'brook_sign' },
-    { sprite: 'gold_pouch', x: 6, y: 10, text: 'brook_islet_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
-    { sprite: 'gold_pouch', x: 28, y: 3, text: 'brook_ledge_pouch', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 6, y: 10, text: 'brook_islet_pouch', gold: 50, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 3, text: 'brook_ledge_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 27, y: 16, text: 'brook_chest', gives: 'daisy_ferrule', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'bench', x: 4, y: 12, text: 'brook_bench' },
     { sprite: 'haystack', x: 19, y: 16, text: 'brook_haystack' },

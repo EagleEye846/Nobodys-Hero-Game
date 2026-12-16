@@ -1,4 +1,5 @@
 import { TILE_SIZE as T } from '../config.js';
+import { WORLD_STATE } from '../state/saveGame.js';
 
 // How PETALFORD looks (chapter 7, area 2): the valley town, its streets, river and shrine steps, and
 // inside the dojo hall. (draft, 7 December 2026)
@@ -46,7 +47,8 @@ const px = (ctx, color, x, y, w = 1, h = 1) => { ctx.fillStyle = color; ctx.fill
 const rnd = (tx, ty, salt, n) => Math.floor(hash(tx, ty, salt) * n);
 const at = (room, tx, ty) => room?.tileAt?.(tx, ty) ?? null;
 
-export const isPetalfordTown = (room) => room?.town === 'petalford' && !room.indoors;
+// (draft, 15 Dec 2026) Cherrywick, the festival town (`town: 'cherrywick'`), shares Petalford's letters (cherrywickTiles.js).
+export const isPetalfordTown = (room) => (room?.town === 'petalford' || room?.town === 'cherrywick') && !room.indoors;
 export const isPetalfordHall = (room) => Boolean(room?.indoors && (room.town === 'dojo' || room.town === 'house'));
 
 // --- Palettes ---
@@ -257,6 +259,7 @@ function riverFlowsAcross(room, tx, ty) {
   }
   return across >= down;
 }
+const riverPink = () => (WORLD_STATE.seenScenes ?? []).includes('pf_party_over');
 function river(ctx, x, y, tx, ty, room) {
   px(ctx, RIVER, x, y, T, T);
   const across = riverFlowsAcross(room, tx, ty);
@@ -273,6 +276,18 @@ function river(ctx, x, y, tx, ty, room) {
   if (hash(tx, ty, 120) < 0.35) px(ctx, '#ffffff', x + 2 + rnd(tx, ty, 121, 11), y + 2 + rnd(tx, ty, 122, 11), across ? 2 : 1, across ? 1 : 2);
   // Petals riding the current.
   for (let i = 0; i < 2; i++) if (hash(tx, ty, 125 + i) < 0.5) px(ctx, pick(PETAL, hash(tx, ty, 127 + i)), x + rnd(tx, ty, 129 + i, 14), y + rnd(tx, ty, 131 + i, 14), 2, 1);
+  // (draft, 11 Dec 2026) After the bell every tree in the valley let go at once: from the morning after the party
+  // (pf_party_over) the river is pink from bank to bank, all of it going one way (scene 1.45).
+  if (riverPink()) {
+    px(ctx, 'rgba(246, 160, 196, 0.72)', x, y, T, T);
+    for (let i = 0; i < 16; i++) {
+      const lx = x + rnd(tx, ty, 300 + i, 15);
+      const ly = y + rnd(tx, ty, 340 + i, 15);
+      px(ctx, pick(PETAL, hash(tx, ty, 380 + i)), lx, ly, across ? 2 : 1, across ? 1 : 2);
+      if (i % 4 === 0) px(ctx, PETAL_DEEP, lx + (across ? 2 : 0), ly + (across ? 0 : 2), 1, 1);
+    }
+    if (hash(tx, ty, 420) < 0.5) px(ctx, '#fff4f8', x + rnd(tx, ty, 421, 12), y + rnd(tx, ty, 422, 13), 3, 1);
+  }
   // Deep shade under a bank or wall on the near (upper) side, and under the bridge.
   const above = at(room, tx, ty - 1);
   if (above === 'E' || above === 'A') { px(ctx, RIVER_DEEP, x, y, T, 3); px(ctx, RIVER_LO, x, y + 3, T, 1); }
@@ -413,15 +428,30 @@ function post(ctx, x, top, bottom, capped) {
     px(ctx, '#f0d080', x, top - 3, 1, 1);
   }
 }
+// What a rail tile stands on, from the side away from the deck: 'E' (the embankment), '~' (the river)
+// or null (the ground). Also tells the soft-edge pass (blossomTiles.js floorOf) to give the rail's
+// water the same patches as the river round it.
+export function railUnder(room, tx, ty) {
+  const deckSide = at(room, tx - 1, ty) === 'z' ? -1 : at(room, tx + 1, ty) === 'z' ? 1 : 0;
+  let outside;
+  if (deckSide) outside = at(room, tx - deckSide, ty);
+  else if (at(room, tx, ty + 1) === 'z') outside = at(room, tx, ty - 1);
+  else if (at(room, tx, ty - 1) === 'z') outside = at(room, tx, ty + 1);
+  else outside = at(room, tx - 1, ty) === '~' || at(room, tx + 1, ty) === '~' ? '~' : null;
+  if (outside === 'E') return 'E';
+  if (outside === '~') return '~';
+  // Along a bridge that crosses the screen, the rail's ends sit over the water beside the run.
+  if (!deckSide && (at(room, tx - 1, ty) === '~' || at(room, tx + 1, ty) === '~')) return '~';
+  return null;
+}
 function rail(ctx, x, y, tx, ty, room, floor) {
   const deckBelow = at(room, tx, ty + 1) === 'z';
   const deckAbove = at(room, tx, ty - 1) === 'z';
   const deckSide = at(room, tx - 1, ty) === 'z' ? -1 : at(room, tx + 1, ty) === 'z' ? 1 : 0;
   // What's under it: the embankment where the bridge crosses it, else the water, else the ground.
-  const outside = deckSide ? at(room, tx - deckSide, ty) : null;
-  const wet = ['~', 'z', 'Q'].includes(at(room, tx, ty - 1)) || ['~', 'z', 'Q'].includes(at(room, tx, ty + 1)) || at(room, tx - 1, ty) === '~' || at(room, tx + 1, ty) === '~';
-  if (outside === 'E') embankment(ctx, x, y, tx, ty, room);
-  else if (wet) river(ctx, x, y, tx, ty, room);
+  const under = railUnder(room, tx, ty);
+  if (under === 'E') embankment(ctx, x, y, tx, ty, room);
+  else if (under === '~') river(ctx, x, y, tx, ty, room);
   else floor(ctx, x, y, tx, ty, room);
   if (deckBelow || deckAbove) {
     // A rail along the bridge, rising over the crown of the arch.
@@ -463,7 +493,8 @@ function rail(ctx, x, y, tx, ty, room, floor) {
   // A rail beside a bridge you cross up the screen: its top bar running along, posts on it.
   const bx = deckSide < 0 ? x + 2 : x + T - 5;
   const { u, d } = deckRun(room, tx, ty, 'Q');
-  px(ctx, 'rgba(16, 40, 56, 0.35)', deckSide < 0 ? x + 5 : x, y, deckSide < 0 ? T - 5 : T - 5, T);
+  // (A thin shadow of the rail on the water, not a dark band: the water round it carries on.)
+  if (under === '~') px(ctx, 'rgba(16, 40, 56, 0.3)', deckSide < 0 ? x + 5 : bx - 2, y, 2, T);
   px(ctx, RAIL_LO, bx, y, 3, T);
   px(ctx, RAIL, bx, y, 2, T);
   px(ctx, RAIL_HI, bx, y, 1, T);

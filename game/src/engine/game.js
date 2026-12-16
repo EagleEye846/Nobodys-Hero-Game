@@ -2,6 +2,8 @@ import { UI_SCALE } from '../config.js';
 import { drawNowPlaying } from '../ui/nowPlaying.js';
 import { drawGoalToast } from '../ui/goalLine.js';
 import { drawPaused } from '../ui/pausedCard.js';
+import { drawAchievementPopup } from '../ui/achievementPopup.js';
+import { tickAchievements } from '../state/achievements.js';
 import { music, sfx } from '../audio/music.js';
 
 // Longest frame step we simulate, so a stalled tab doesn't teleport the player.
@@ -78,7 +80,10 @@ export class Game {
       if (this.paused) {
         // The key that wakes it is only for that: it does nothing in the game.
         if (this.input.anyPressed || this.resumeSoon) this.resume();
-      } else if (!this.error) this.scene.update(dt, this.input);
+      } else if (!this.error) {
+        this.scene.update(dt, this.input);
+        tickAchievements(this.scene, now);
+      }
       this.input.endFrame();
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -90,6 +95,8 @@ export class Game {
       drawNowPlaying(ctx, now);
       // After a save loads: what you were doing, for a few seconds.
       drawGoalToast(ctx, now, this.scene);
+      // (draft, 15 Dec 2026) An achievement just earned: its card, top right.
+      drawAchievementPopup(ctx, now);
       if (this.paused) drawPaused(ctx, now - this.pausedAt);
     } catch (error) {
       // Stop the scene where it is and say what went wrong, on screen, so it

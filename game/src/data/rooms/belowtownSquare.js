@@ -122,7 +122,7 @@ export const BELOWTOWN_SQUARE = {
     { sprite: 'bf_streamer', x: 27, y: 10, flat: true, walkable: true, after: 'the_kings_welcome' },
     { sprite: 'bf_confetti_a', x: 21, y: 13, flat: true, walkable: true, after: 'the_kings_welcome' },
     { sprite: 'bf_mole_miner_b', x: 13, y: 18, npc: 'bt_sq_mole2', animation: 'bf_mole_miner_b', speed: 0.5 },
-    { sprite: 'gold_pouch', x: 35, y: 19, text: 'square_pouch', gold: 35, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 35, y: 19, text: 'square_pouch', gold: 25, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'bf_drummer', x: 19, y: 11, npc: 'bt_band_a', animation: 'bf_drummer', speed: 0.16, after: 'the_light_goes_up', glow: DRUMMER_GLOW },
     { sprite: 'bf_drummer', x: 21, y: 11, npc: 'bt_band_b', animation: 'bf_drummer', speed: 0.2, after: 'the_light_goes_up', glow: DRUMMER_GLOW },
     { sprite: 'bf_glowworm', x: 20, y: 14, npc: 'bt_dancer_a', animation: 'bf_glowworm', speed: 0.3, after: 'the_light_goes_up', glow: [{ dx: 0, dy: -4, bloom: 14, strength: 0.7, flicker: 0.2, color: '190, 255, 120' }, { dx: 0, dy: 2, pool: 40, strength: 0.4, flicker: 0.2, color: '190, 255, 120' }] },

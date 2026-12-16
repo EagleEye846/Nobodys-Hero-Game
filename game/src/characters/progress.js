@@ -122,16 +122,47 @@ export function armorSpGain() {
   return armorStat(HERO_STATE.armor, 'spGain');
 }
 
+// (draft, 6 Dec 2026) The learned list as a Set, and every bonus worked out once: the chapter 7 trees made
+// the old search (every skill in the game against the whole learned list) slow enough to lag the spell
+// menu, which asks for bonuses for every spell every frame. Both are thrown away whenever the learned
+// list changes (a new array, or one grown or shrunk).
+let learnedFor = null;
+let learnedLength = -1;
+let learnedSet = new Set();
+const bonusCache = new Map();
+function learned() {
+  const list = HERO_STATE.skills;
+  if (list !== learnedFor || list.length !== learnedLength) {
+    learnedFor = list;
+    learnedLength = list.length;
+    learnedSet = new Set(list);
+    // (7 Dec 2026) GRAFT: one star per team-up, on whichever page it lives (graft.js GRAFT_HOME). A half or star
+    // bought on any page (gr_<id>, ves_gr_<id>, bram_gr_<id>) counts as all of them, so old saves keep theirs.
+    for (const id of list) {
+      const half = /^(?:ves_|bram_)?gr_(.+)$/.exec(id);
+      if (half) for (const p of ['gr_', 'ves_gr_', 'bram_gr_']) learnedSet.add(`${p}${half[1]}`);
+    }
+    bonusCache.clear();
+  }
+  return learnedSet;
+}
+
 export function hasSkill(id) {
-  return HERO_STATE.skills.includes(id);
+  return learned().has(id);
 }
 
 // One effect added up across every learned skill (true counts as 1). With
 // `upToChapter`, only skills from that chapter or earlier count.
 export function skillBonus(effect, upToChapter = Infinity) {
-  return ALL_SKILLS
-    .filter((skill) => hasSkill(skill.id) && effect in skill.effect && (skill.chapter ?? 1) <= upToChapter)
+  const have = learned();
+  const key = `${effect}|${upToChapter}`;
+  const cached = bonusCache.get(key);
+  if (cached !== undefined) return cached;
+  const total = ALL_SKILLS
+    .filter((skill) => effect in skill.effect && have.has(skill.id) && (skill.chapter ?? 1) <= upToChapter)
     .reduce((sum, skill) => sum + Number(skill.effect[effect]), 0);
+  bonusCache.set(key, total);
+  return total;
 }
 
 // One effect added up across the skills a party member has learned on their
@@ -139,7 +170,7 @@ export function skillBonus(effect, upToChapter = Infinity) {
 const MEMBER_SKILLS = Object.fromEntries(Object.entries(MEMBER_SKILL_BRANCHES).map(([id, branches]) => [id, branches.flatMap((branch) => branch.skills)]));
 export function memberSkillBonus(id, effect) {
   return (MEMBER_SKILLS[id] ?? [])
-    .filter((skill) => hasSkill(skill.id) && effect in skill.effect)
+    .filter((skill) => effect in skill.effect && hasSkill(skill.id))
     .reduce((sum, skill) => sum + Number(skill.effect[effect]), 0);
 }
 

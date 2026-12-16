@@ -60,6 +60,16 @@ const riser = (at, { from = 500, to = 3.5, volume = 0.07, q = 1.2 } = {}) => [
 // --- The stingers ----------------------------------------------------------
 
 const SOUNDS = {
+  // (draft, 11 Dec 2026) THE BELL AT EVENING (the Screen Hall's sh_3, the end of act one): the cedar log into the
+  // bronze, once. A dull wooden knock, then one long low note with a slow beat in it, going down the valley and
+  // taking its time; the bright clang gone in a second, the hum left ringing on.
+  templeBellLong: [
+    { noise: 'lowpass', frequency: 180, q: 0.9, length: 0.3, volume: 0.09 },
+    ...bell(57, { volume: 0.07, length: 9 }),
+    { midi: 45, wave: 'sine', length: 10, volume: 0.06, delay: 0.02, slide: -0.1 },
+    { midi: 45.15, wave: 'sine', length: 10, volume: 0.04, delay: 0.02, slide: -0.1 },
+    ...gong(33, { volume: 0.03, length: 6, delay: 0.05 }),
+  ],
   // THE WARDEN, FINAL JUDGEMENT: a temple gong on low D and the choir
   // answering in D minor, the stone cracking under it. ("Found Wanting" is
   // in D minor; its RUIN section comes in on top, a fourth up.)
@@ -233,6 +243,15 @@ const SOUNDS = {
   ],
   // HIGHFLYER, HIGHER THAN EVER: its string drawn tight and plucked (it
   // sings, rising), the cloth snapping full of wind.
+  // (draft, 6 Dec 2026) THE GATE TWINS, THE GATE SHUTS: two stone jaws meeting (a heavy double clack, low and
+  // high) and the temple's gong under it, ringing on.
+  stingTwins: [
+    { noise: 'highpass', frequency: 1800, q: 1.2, length: 0.04, volume: 0.11 },
+    ...thump(29, { volume: 0.16, length: 0.7 }),
+    { noise: 'highpass', frequency: 2600, q: 1.2, length: 0.04, volume: 0.09, delay: 0.16 },
+    ...thump(36, { volume: 0.12, length: 0.5, delay: 0.16 }),
+    ...gong(38, { volume: 0.07, length: 2.4, delay: 0.2 }),
+  ],
   stingKite: [
     { midi: 69, wave: 'triangle', length: 0.44, volume: 0.06, slide: 14, attack: 0.01 },
     { midi: 81, wave: 'sine', length: 0.44, volume: 0.035, slide: 14, attack: 0.02 },
@@ -356,6 +375,12 @@ const SOUNDS = {
     ...thump(30, { volume: 0.17, length: 1.1, delay: 0.03 }),
     { midi: 48, wave: 'sine', length: 0.3, volume: 0.07, slide: -4, delay: 0.42 },
     { noise: 'lowpass', frequency: 260, q: 2.5, length: 0.2, volume: 0.09, delay: 0.42 },
+  ],
+  // (draft, 6 Dec 2026) The Twins' great shape coming apart: stone cracking, and a puff of dust.
+  lastTwins: [
+    { noise: 'highpass', frequency: 2000, q: 1, length: 0.05, volume: 0.12 },
+    { noise: 'bandpass', frequency: 700, q: 0.7, length: 0.5, volume: 0.08, attack: 0.02, sweep: 0.5, delay: 0.04 },
+    ...thump(27, { volume: 0.17, length: 1.0, delay: 0.05 }),
   ],
   // Highflyer's string parting: a snap, and the note it held falling away.
   lastKite: [

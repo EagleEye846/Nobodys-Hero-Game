@@ -596,8 +596,9 @@ export const HUSH_ATTACKS = {
     let real = 0;
     const flock = [];
     let way = Math.random() < 0.5 ? 1 : -1;
+    // (draft, 16 Dec 2026) Bullet spawn gaps in this file widened about 18% (the Hush was too thick).
     const lanes = shuffleBag([0, 1, 2, 3, 4]);
-    const birds = every(0.55, 0.7, (bullets) => {
+    const birds = every(0.65, 0.82, (bullets) => {
       way = -way;
       const y = box.y + 8 + lanes() * 13;
       for (let i = 0; i < 3; i++) {
@@ -647,7 +648,7 @@ export const HUSH_ATTACKS = {
     let passes = 0;
     const pounces = [];
     const side = shuffleBag(['left', 'right', 'top', 'diagonal']);
-    const pass = every(1.25, 1.45, (bullets, soul) => {
+    const pass = every(1.45, 1.7, (bullets, soul) => {
       passes++;
       const s = side();
       let from;
@@ -687,7 +688,7 @@ export const HUSH_ATTACKS = {
       bullets.push(shadow);
     }, { first: 1.6 });
     // The snow, going still where it's been, then falling.
-    const snow = every(0.16, 0.22, (bullets) => {
+    const snow = every(0.2, 0.27, (bullets) => {
       bullets.push(new Shot({ x: rand(box.x + 4, box.x + box.w - 4), y: box.y - 2, vy: rand(16, 26), wobble: { amplitude: 2, frequency: 2 }, art: 'hushFlake' }));
     }, { first: 0.4 });
     return {
@@ -736,7 +737,7 @@ export const HUSH_ATTACKS = {
         }));
       }
     };
-    const swipe = every(0.95, 1.1, (bullets, soul) => {
+    const swipe = every(1.1, 1.28, (bullets, soul) => {
       rakes++;
       const at = { x: soul.x + rand(-5, 5), y: soul.y + rand(-5, 5) };
       const a = rand(-0.9, 0.9) + (Math.random() < 0.5 ? 0 : Math.PI / 2);
@@ -816,7 +817,7 @@ export const HUSH_ATTACKS = {
         }));
       }
     }, { first: 1.2 });
-    const snow = every(0.35, 0.45, (bullets) => {
+    const snow = every(0.42, 0.54, (bullets) => {
       bullets.push(new Shot({ x: rand(box.x + 4, box.x + box.w - 4), y: box.y - 2, vy: rand(14, 20), wobble: { amplitude: 2, frequency: 2 }, art: 'hushFlake' }));
     });
     return {

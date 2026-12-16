@@ -83,7 +83,7 @@ export const KW_CLAY_PITS = {
     { sprite: 'kw_pit_ladder', x: 4, y: 4, decor: true },
     { sprite: 'kw_pit_ladder', x: 29, y: 11, decor: true },
     // Up on the top step, at the west end.
-    { sprite: 'gold_pouch', x: 4, y: 2, text: 'pits_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 4, y: 2, text: 'pits_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'kw_shards_b', x: 30, y: 4, decor: true },
     { sprite: 'kw_brick_stack', x: 32, y: 11 },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 5 pieces (1 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.

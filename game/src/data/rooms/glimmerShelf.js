@@ -100,7 +100,7 @@ export const GLIMMER_SHELF = {
     { sprite: 'glow_moss', x: 19, y: 8, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
     { sprite: 'sign', x: 11, y: 6, text: 'shelf_sign' },
     // A purse up on the high block (b, then B), on the far ledge.
-    { sprite: 'gold_pouch', x: 27, y: 4, text: 'shelf_purse', gold: 65, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 27, y: 4, text: 'shelf_purse', gold: 50, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     // --- end life pass ---
   ],

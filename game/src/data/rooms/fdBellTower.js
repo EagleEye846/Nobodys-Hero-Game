@@ -66,7 +66,7 @@ export const FD_BELL_TOWER = {
   props: [
     { sprite: 'fd_bell_fallen', x: 7, y: 24, text: 'bell_fallen' },
     { sprite: 'grapple_ring', x: 11, y: 3, grapple: true },
-    { sprite: 'gold_pouch', x: 7, y: 2, text: 'belfry_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 7, y: 2, text: 'belfry_pouch', gold: 125, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'fd_sign_bracket', x: 17, y: 2, text: 'belfry_view' },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 8 pieces (3 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'cl6_handcart', x: 6, y: 8, decor: true },

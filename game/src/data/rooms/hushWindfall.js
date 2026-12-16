@@ -85,7 +85,7 @@ export const HUSH_WINDFALL = {
     { sprite: 'rock_stump', x: 18, y: 11, text: 'rock_stump', rockReset: true },
     { sprite: 'leaf_pile', x: 17, y: 18, text: 'leaf_pile', hide: true },
     { sprite: 'chest', x: 30, y: 1, text: 'windfall_chest', gives: 'ember_potato', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 1, y: 9, text: 'windfall_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 1, y: 9, text: 'windfall_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'paw_print', x: 8, y: 18, text: 'paw_print' },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_windfall ?? []),

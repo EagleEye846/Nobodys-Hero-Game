@@ -1,0 +1,103 @@
+# BOWL GOLDFISH (draft, 12 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/bowl_goldfish.js. The Moat's goldfish ponds (mt_10).
+
+[intro]
+A ball of water comes wobbling over the pond wall at head height with a fat goldfish in it, looking very pleased with itself. It has seen the world outside the pond. It has decided you are in the way of it. BOWL GOLDFISH!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+BOWL GOLDFISH turns slowly round inside its water so you can see the tail. Then the other side of the tail.
+
+BOWL GOLDFISH drips. It doesn't notice. There is less of its ball than there was.
+
+BOWL GOLDFISH opens and shuts its mouth at you. It might be talking. It might be eating. It's hard to say.
+
+BOWL GOLDFISH bumps the edge of its own ball, looks offended, and pretends that was on purpose.
+
+Smells of pond weed, wet stone and a very small amount of fish food.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+BOWL GOLDFISH's ball has gone quite small. It's holding its tail in so it still fits.
+
+[flavor: spareable]
+BOWL GOLDFISH blows a ring of bubbles at you. It seems to think that settles it.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Blub.
+
+Behold
+the tail.
+
+Out of
+my way.
+
+Glorious.
+
+...Blub.
+
+# Before a particular attack (sometimes).
+[taunts: fishBubbles]
+Bubbles!
+
+[taunts: fishVeil]
+The
+VEIL.
+
+[taunts: fishSlosh]
+Whoa-oa.
+
+[taunts: fishThree]
+All of
+me!
+
+[hurt]
+Glub!
+
+[mercy_high]
+...You
+may look
+at me.
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/bowl_goldfish.js.
+[talk: Inspect]
+BOWL GOLDFISH - HP 75200
+A fancy goldfish out of the ponds in a ball of water all its own. Bubbles come up in swaying columns, its veil fins sweep the box as ribbons with a notch in each, it tips the whole box like a bowl so you slide downhill into the water, and it splits into three little fish that dart at you. Stay on the high side.
+
+[talk: Tap the glass]
+You tap the side of its ball. There is no glass. Your finger goes in. BOWL GOLDFISH is offended on principle and turns its back on you.
+
+[talk: Admire the tail]
+You tell BOWL GOLDFISH its tail is the finest you've seen. It fans the tail out slowly, all the way, and holds it there until it shakes.
+
+[talk: Call it by name]
+You call it the name on the pond board. BOWL GOLDFISH stops dead in its ball and turns right round to look at you. Somebody remembered.
+
+[talk: Offer a crumb]
+You drop a crumb into its ball. BOWL GOLDFISH eats it in one go, then watches your hand for the rest of the fight.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+BOWL GOLDFISH's ball runs out all at once, and the fish flops back over the pond wall with a splash. A paper scoop floats where it was.
+
+[pacified]
+BOWL GOLDFISH turns its tail on you, which from a goldfish is very nearly a thank you, and wobbles home over the pond wall.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves holds her umbrella over {foe} so the sun doesn't get it. {foe} sulks under it like it was its own idea.
+
+Ves tells {foe} she's seen bigger fish. {foe} puffs up its ball. Ves says she has not seen bigger fish.
+
+Ves asks {foe} where it's off to. {foe} looks at the town walls. Ves says that's where everyone's off to, and she'd save it a place.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble puts his whole face into {foe}'s ball to say hello. {foe} says hello back, into his nose.
+
+Bramble tries to blow bubbles back at {foe}. Nothing comes out but spit. {foe} looks embarrassed for him.
+
+Bramble names {foe} "Captain". {foe} has a name already, but it doesn't mind a rank.

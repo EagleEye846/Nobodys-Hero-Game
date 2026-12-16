@@ -77,7 +77,7 @@ export const CITY_STATUE_COURT = {
     { sprite: 'hero_statue_head', x: 5, y: 16, text: 'court_head', rock: true },
     { sprite: 'rock_stump', x: 1, y: 15, text: 'rock_stump', rockReset: true },
     { sprite: 'inscription', x: 18, y: 3, text: 'court_inscription' },
-    { sprite: 'gold_pouch', x: 29, y: 15, text: 'court_purse', gold: 220, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 15, text: 'court_purse', gold: 175, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['city_statue_court'] ?? []),
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch13Life.js, c13_*): a fig grown up through the paving, a cracked urn spilling ivy, a fallen column, a heap of fallen wall under ivy, ivy blown in across the floor and glowcaps.

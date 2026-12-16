@@ -99,7 +99,7 @@ export const HUSH_MILLRACE = {
     // Starlight twinkling on the leaves at the foot of the false tree (`&`).
     { sprite: 'star_glint', x: 2, y: 5, text: 'millrace_glint', walkable: true, animation: 'star_glint', speed: 0.35 },
     { sprite: 'chest', x: 30, y: 1, text: 'millrace_chest', gives: 'kiln_stew', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 30, y: 16, text: 'millrace_pouch', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 30, y: 16, text: 'millrace_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'water_flow', x: 1, y: 18, text: 'millrace_water', wet: ['!a'], animation: 'water_flow_side', speed: 0.15 },
     { sprite: 'water_flow', x: 2, y: 18, text: 'millrace_water', wet: ['!a'], animation: 'water_flow_side', speed: 0.15 },
     { sprite: 'water_flow', x: 3, y: 18, text: 'millrace_water', wet: ['!a'], animation: 'water_flow_side', speed: 0.15 },

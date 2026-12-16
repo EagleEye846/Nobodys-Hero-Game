@@ -133,90 +133,9 @@ export const OLD_BROLLY_ANIM = {
 };
 
 // ---------------------------------------------------------------------------
-// CLATTERCLOGS, 36x30: a pair of wooden sandals out walking with nobody in
-// them. Brisk and self-important, forever marking time; each has a small
-// cross face on the side of its board. Idle, they step on the spot, left,
-// right; before an attack the near one rears up to stamp; hit, one is knocked
-// clean over; beaten, both lie on their backs; spared, they stand neatly side
-// by side and tap.
-export const CLATTERCLOGS_PALETTE = {
-  k: '#1a1218',
-  w: '#c99a5e',
-  W: '#e6c088',
-  d: '#8a5f36',
-  r: '#d8452f',
-  R: '#f2826a',
-  e: '#fffdf2',
-  u: '#d9cdb8',
-  ...PINK,
-};
-
-// One clog, its board's top-left at (x, y): `tilt` tips it (toe up when above
-// 0), `flip` lays it on its back, teeth in the air.
-function clog(g, x, y, { tilt = 0, look = 'on', flip = 0 } = {}) {
-  const at = (i) => y + Math.round((i - 8) * -tilt);
-  for (let i = 0; i < 17; i++) {
-    const yy = at(i);
-    const end = i === 0 || i === 16;
-    if (!end) g.set(x + i, yy, flip ? 'd' : 'W');
-    g.set(x + i, yy + 1, 'w');
-    g.set(x + i, yy + 2, 'w');
-    if (!end) g.set(x + i, yy + 3, flip ? 'W' : 'd');
-    // The two teeth it stands on.
-    if ((i >= 3 && i <= 5) || (i >= 11 && i <= 13)) {
-      for (let j = 1; j <= 4; j++) g.set(x + i, flip ? yy - j : yy + 3 + j, i === 5 || i === 13 ? 'd' : 'w');
-    }
-  }
-  // The red thong, an arch over the board (under it, on its back).
-  const side = flip ? 1 : -1;
-  const base = (i) => at(i) + (flip ? 4 : -1);
-  for (let i = 3; i <= 12; i++) g.set(x + i, base(i), 'r');
-  for (let i = 4; i <= 11; i++) g.set(x + i, base(i) + side, i < 7 ? 'R' : 'r');
-  for (let i = 5; i <= 8; i++) g.set(x + i, base(i) + side * 2, 'R');
-  // The face on the side of the board.
-  const fy = at(2) + 1;
-  if (look === 'x') {
-    eye(g, x + 2, fy, 'x', { dark: 'k' });
-  } else {
-    eye(g, x + 2, fy, look === 'glare' ? 'on' : look, { dark: 'k' });
-    eye(g, x + 6, at(6) + 1, look === 'glare' ? 'on' : look, { dark: 'k' });
-    if (look === 'glare' && !flip) { g.set(x + 3, at(3), 'd'); g.set(x + 4, at(4), 'd'); g.set(x + 5, at(5), 'd'); g.set(x + 6, at(6), 'd'); }
-  }
-}
-
-// pose: a and b (how high the near and far clog are lifted), ta and tb (their
-// tilt), look, flipA and flipB (on their backs), dust (0-2 puffs at the feet).
-function drawClogs(pose) {
-  const { a = 0, b = 0, ta = 0, tb = 0, look = 'on', flipA = 0, flipB = 0, dust = 0, together = 0 } = pose;
-  const g = new Pix(36, 30);
-  clog(g, together ? 17 : 16, (together ? 19 : 16) - b + (flipB ? 3 : 0), { tilt: tb, look, flip: flipB });
-  clog(g, together ? 1 : 3, 20 - a + (flipA ? 3 : 0), { tilt: ta, look, flip: flipA });
-  g.outline('k');
-  for (let i = 0; i < dust; i++) {
-    g.set(2 + i * 3, 27 - i, 'u');
-    g.set(21 + i * 2, 28 - i, 'u');
-    g.set(13 - i, 28, 'u');
-  }
-  return g.rows();
-}
-
-const CLOG_FLASH = { w: 'e', W: 'e', d: 'W' };
-
-export const CLATTERCLOGS_SPRITE = drawClogs({});
-
-export const CLATTERCLOGS_ANIM = {
-  chips: ['#c99a5e', '#8a5f36', '#d8452f'],
-  idle: clip(5, [0, 1, 2, 3], (i) => drawClogs({ a: [0, 3, 0, 0][i], ta: i === 1 ? 0.15 : 0, b: [0, 0, 0, 3][i], tb: i === 3 ? 0.15 : 0, dust: i % 2 ? 0 : 1 })),
-  windup: clip(8, [0, 1, 2, 3], (i) => drawClogs({ a: [4, 7, 9, 9][i], ta: [0.2, 0.3, 0.38, 0.38][i], b: i === 3 ? 1 : 0, look: 'glare', dust: i < 2 ? 2 : 0 })),
-  hurt: clip(12, [0, 1, 2, 3], (i) => {
-    const rows = shiftRows(drawClogs({ a: i < 2 ? 3 : 1, ta: -0.3, b: 4 - i, flipB: 1, look: 'x' }), i < 2 ? 1 : 0, 0);
-    return i === 0 ? recolour(rows, CLOG_FLASH) : rows;
-  }),
-  death: clip(4, [0, 1, 2, 3, 4, 5], (i) => (i < 2
-    ? drawClogs({ a: 2 - i * 2, ta: -0.35, flipB: 1, look: 'x' })
-    : dissolve(drawClogs({ flipA: 1, flipB: 1, look: 'x' }), (i - 2) * 0.25, 23))),
-  spared: clip(5, [0, 1, 2, 3], (i) => drawClogs({ together: 1, look: 'glad', a: i === 1 ? 2 : 0, b: i === 3 ? 2 : 0 })),
-};
+// CLATTERCLOGS: (draft, 14 Dec 2026) redrawn in its own file, ch7WoodsClogs.js (the old drawing is in
+// notes/art-backup-2026-12-14/ch7ValleyMonsters.js); passed on from here so everything that imports it still finds it.
+export { CLATTERCLOGS_PALETTE, CLATTERCLOGS_SPRITE, CLATTERCLOGS_ANIM } from './ch7WoodsClogs.js';
 
 // ---------------------------------------------------------------------------
 // KETTLE BADGER, 42x34, facing left: an iron tea kettle that is half a

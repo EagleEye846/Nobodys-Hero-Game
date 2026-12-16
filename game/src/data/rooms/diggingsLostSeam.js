@@ -134,7 +134,7 @@ export const DIGGINGS_LOST_SEAM = {
     { sprite: 'mine_lamp', x: 5, y: 8, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 24, y: 9, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 11, y: 12, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 25, y: 12, text: 'lost_pouch', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 25, y: 12, text: 'lost_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing: shoring timbers on the walls, and loose stones, spilled
     // ore and a drip or two on the floor (walkable: in nobody's way).
     { sprite: 'wall_shoring', x: 5, y: 2, text: 'd_post' },

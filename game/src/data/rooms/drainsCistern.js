@@ -70,7 +70,7 @@ export const DRAINS_CISTERN = {
     { sprite: 'cask', x: 19, y: 5, text: 'cask', log: true },
     { sprite: 'chest', x: 19, y: 11, text: 'cistern_chest', gives: 'mags_jam', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'root_plug', x: 23, y: 7, text: 'root_plug', chop: 'open', openText: 'roots_open' },
-    { sprite: 'gold_pouch', x: 24, y: 2, text: 'cistern_purse', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 24, y: 2, text: 'cistern_purse', gold: 95, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'silt_heap', x: 2, y: 13, text: 'silt_heap' },
     // The basin's water, there until the wheel lets it down.
     { sprite: 'water_flow', x: 9, y: 2, text: 'drain_water', wet: ['!a'], animation: 'water_flow', speed: 0.3 },

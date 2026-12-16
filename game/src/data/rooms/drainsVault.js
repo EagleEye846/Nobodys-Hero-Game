@@ -54,7 +54,7 @@ export const DRAINS_VAULT = {
   textFile: 'interactions/drains.txt',
   props: [
     { sprite: 'chest', x: 7, y: 3, text: 'vault_chest', gives: 'tidemark', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 4, y: 7, text: 'vault_purse', gold: 260, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 4, y: 7, text: 'vault_purse', gold: 210, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'conduit_carving', x: 9, y: 6, text: 'vault_carving' },
     { sprite: 'light_shaft', x: 7, y: 5, text: 'vault_light', light: 50, walkable: true },
     // The life pass (15 November 2026): see src/data/lifePass3m.js.

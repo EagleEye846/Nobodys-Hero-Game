@@ -12,6 +12,30 @@ export const ICONS = {
     '.#..#....',
     '#........',
   ],
+  // (draft, 13 Dec 2026) FIGHT with the Fallen Star: the sword with a star glinting at its tip.
+  fightStar: [
+    '......#..',
+    '.....###.',
+    '......#..',
+    '....##...',
+    '.#.##....',
+    '..##.....',
+    '..##.....',
+    '.#..#....',
+    '#........',
+  ],
+  // (draft, 13 Dec 2026) FIGHT with gauntlets: a clenched fist.
+  fightFist: [
+    '..#.#.#..',
+    '.#######.',
+    '.#######.',
+    '#.#######',
+    '#.......#',
+    '.#######.',
+    '..#####..',
+    '..#...#..',
+    '..#####..',
+  ],
   // A speech bubble.
   talk: [
     '.........',
@@ -109,6 +133,18 @@ export const ICONS = {
     '.........',
   ],
   // A map pin: you are here (MAP, draft).
+  // (draft, 15 Dec 2026) ACHIEVEMENTS on the C menu's bar.
+  star: [
+    '....#....',
+    '...###...',
+    '...###...',
+    '#########',
+    '.#######.',
+    '..#####..',
+    '..##.##..',
+    '.##...##.',
+    '.#.....#.',
+  ],
   map: [
     '..#####..',
     '.##...##.',

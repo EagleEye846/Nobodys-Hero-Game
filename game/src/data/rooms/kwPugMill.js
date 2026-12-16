@@ -56,7 +56,7 @@ export const KW_PUG_MILL = {
     { sprite: 'kw_harness', x: 7, y: 5, text: 'harness' },
     // The painted board by the track (then and now, a little).
     { sprite: 'kw_mill_board', x: 22, y: 4, text: 'mill_board' },
-    { sprite: 'gold_pouch', x: 25, y: 4, text: 'mill_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 25, y: 4, text: 'mill_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'kw_brick_stack', x: 4, y: 13 },
     { sprite: 'kw_saggars', x: 27, y: 13 },
     { sprite: 'kw_shards_b', x: 6, y: 12, decor: true },

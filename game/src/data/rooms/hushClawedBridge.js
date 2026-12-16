@@ -84,7 +84,7 @@ export const HUSH_CLAWED_BRIDGE = {
     { sprite: 'paw_print', x: 16, y: 9, text: 'paw_print' },
     { sprite: 'paw_print', x: 9, y: 12, text: 'paw_print' },
     { sprite: 'chest', x: 1, y: 18, text: 'bridge_chest', gives: 'dandelion_salad', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 30, y: 1, text: 'bridge_pouch', gold: 170, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 30, y: 1, text: 'bridge_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_clawed_bridge ?? []),
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch13Life.js, c13_*): a woodpile, a drift of red leaves, toadstools, glowcaps and red bracken.

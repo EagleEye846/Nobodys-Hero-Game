@@ -94,7 +94,7 @@ export const SR_SCALE_RIDE = {
     { sprite: 'lc_glow', x: 12, y: 5, walkable: true, flat: true, glow: [{ dy: -4, pool: 140, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 22, y: 14, walkable: true, flat: true, glow: [{ dy: -4, pool: 140, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 20, y: 23, walkable: true, flat: true, glow: [{ dy: -4, pool: 140, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
-    { sprite: 'gold_pouch', x: 38, y: 26, text: 'ride_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 38, y: 26, text: 'ride_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 2, y: 6, walkable: true, decor: true },
     { sprite: 'cl6_obsidian', x: 38, y: 20, decor: true },
     { sprite: 'cl6_fireweed_b', x: 35, y: 26, walkable: true, decor: true },

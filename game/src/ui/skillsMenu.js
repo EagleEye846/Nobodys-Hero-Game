@@ -310,17 +310,19 @@ export class SkillsMenu {
     // Level and EXP, as a slim bar on the right of the hint line.
     const level = HERO_STATE.level;
     const need = expToNext(level);
+    // (12 Dec 2026) The bar starts after the level's own width, so a three-digit level doesn't run into it.
     drawText(ctx, `LV ${level}`, 372, 46, { size: 20, color: '#c9b8ff' });
-    roundRect(ctx, 418, 52, 100, 8, 4);
+    const barX = Math.round(372 + textWidth(ctx, `LV ${level}`, 20) + 8);
+    roundRect(ctx, barX, 52, 90, 8, 4);
     ctx.fillStyle = '#1e1238';
     ctx.fill();
-    const fill = ctx.createLinearGradient(418, 0, 518, 0);
+    const fill = ctx.createLinearGradient(barX, 0, barX + 90, 0);
     fill.addColorStop(0, '#7a4fd0');
     fill.addColorStop(1, '#e6d4ff');
-    roundRect(ctx, 418, 52, Math.max(0, Math.round(100 * Math.min(1, HERO_STATE.exp / need))), 8, 4);
+    roundRect(ctx, barX, 52, Math.max(0, Math.round(90 * Math.min(1, HERO_STATE.exp / need))), 8, 4);
     ctx.fillStyle = fill;
     ctx.fill();
-    drawText(ctx, `${HERO_STATE.exp}/${need} EXP`, 524, 47, { size: 17, color: COLORS.dim });
+    drawText(ctx, `${HERO_STATE.exp}/${need} EXP`, barX + 96, 47, { size: 17, color: COLORS.dim });
 
     // The points you're spending (the hero's, or the member's whose page this
     // is: the pills beside the title say whose), in a capsule with a golden orb.
@@ -387,12 +389,19 @@ export class SkillsMenu {
   // The branches, as tabs across the top of the sky.
   drawTabs(ctx) {
     const many = this.branches.length > 5;
-    const size = many ? 17 : 20;
+    // (12 Dec 2026) With many branches (ten by chapter 7) every tab must fit its own column: the font shrinks for
+    // all tabs together until the widest fits, and the icons go if even the smallest size won't.
+    const room = W / this.branches.length - 4;
+    const pad = (sz, withIcon) => (withIcon ? (many ? 34 : 42) : 20) + (sz < 15 ? -4 : 0);
+    const widest = (sz, withIcon) => Math.max(...this.branches.map((br) => textWidth(ctx, br.name, sz) + pad(sz, withIcon)));
+    let size = many ? 17 : 20;
+    while (size > 12 && widest(size, true) > room) size--;
+    const showIcon = widest(size, true) <= room;
     this.branches.forEach((branch, b) => {
       const cx = this.columnX(b);
       const selected = b === this.branch;
       const label = branch.name;
-      const width = textWidth(ctx, label, size) + (many ? 34 : 42);
+      const width = Math.min(room, textWidth(ctx, label, size) + pad(size, showIcon));
       const x = cx - width / 2;
       roundRect(ctx, x, TABS_Y, width, TAB_H, 14);
       ctx.fillStyle = selected ? `${branch.color}33` : 'rgba(14, 9, 32, 0.6)';
@@ -401,8 +410,9 @@ export class SkillsMenu {
       ctx.lineWidth = selected ? 2 : 1;
       ctx.stroke();
       const iconSize = many ? 12 : 16;
-      ctx.drawImage(icon(branch.icon, selected ? branch.color : COLORS.dim), Math.round(x + 10), TABS_Y + (TAB_H - iconSize) / 2, iconSize, iconSize);
-      drawText(ctx, label, x + 14 + iconSize, TABS_Y + (many ? 5 : 3), { size, color: selected ? COLORS.text : COLORS.dim });
+      if (showIcon) ctx.drawImage(icon(branch.icon, selected ? branch.color : COLORS.dim), Math.round(x + 10), TABS_Y + (TAB_H - iconSize) / 2, iconSize, iconSize);
+      const textX = showIcon ? x + 14 + iconSize : cx - textWidth(ctx, label, size) / 2;
+      drawText(ctx, label, textX, TABS_Y + (many ? 5 + (17 - size) / 2 : 3), { size, color: selected ? COLORS.text : COLORS.dim });
       if (selected) {
         ctx.save();
         ctx.shadowColor = branch.color;
@@ -603,13 +613,31 @@ export class SkillsMenu {
     const color = learnedNow || !blocker ? COLORS.gold : COLORS.dim;
     if (hasSkill(skill.id) && !this.message) status = 'Learned.';
     // (draft, 6 Dec 2026) A team-up half can say whether its partner has learnt theirs (src/ui/graftStars.js).
+    const plainStatus = status;
     if (branch.graft && !this.message) status = graftStatus({ branch, skill, learned: hasSkill(skill.id), blocker, status }) ?? status;
-    // The status sits on the right unless the name is long; then on the next line's right.
-    const statusWidth = textWidth(ctx, status, 20);
-    const statusY = x + 48 + nameWidth + chipW + statusWidth > x + w - 18 ? y + 62 : y + 14;
-    drawText(ctx, status, x + w - 18, statusY, { size: 20, color, align: 'right' });
+    // (7 Dec 2026) The status sits on the title row, right. Too long there: a smaller size, then (a team-up's longer
+    // words) the plain status. Only if nothing fits does it drop to the description's second line.
+    const fits = (s, size) => x + 48 + nameWidth + chipW + textWidth(ctx, s, size) <= x + w - 18;
+    let statusSize = 20;
+    if (!fits(status, 20)) {
+      if (fits(status, 16)) statusSize = 16;
+      else if (status !== plainStatus && fits(plainStatus, 20)) status = plainStatus;
+      else if (status !== plainStatus && fits(plainStatus, 16)) { status = plainStatus; statusSize = 16; }
+    }
+    const statusWidth = textWidth(ctx, status, statusSize);
+    const statusY = fits(status, statusSize) ? y + 14 + (20 - statusSize) / 2 : y + 62;
+    drawText(ctx, status, x + w - 18, statusY, { size: statusSize, color, align: 'right' });
 
-    const lines = wrapLines(ctx, describe(skill.id), statusY === y + 62 ? w - 44 - statusWidth - 12 : w - 44, 21).slice(0, 2);
+    // The first line always runs the full width; only the second shares its row with a dropped-down status.
+    const text = describe(skill.id);
+    const full = wrapLines(ctx, text, w - 44, 21);
+    let lines = full.slice(0, 2);
+    if (statusY === y + 62 && full.length > 1) {
+      // (Rare now: a long blocker beside a long name.)
+      const rest = full.slice(1).join(' ');
+      const second = wrapLines(ctx, rest, w - 44 - statusWidth - 16, 21);
+      lines = [full[0], second.length > 1 ? `${second[0].replace(/[.,;:]?$/, '')}...` : second[0]];
+    }
     drawText(ctx, lines.join('\n'), x + 22, y + 44, { size: 21, lineHeight: 21, color: COLORS.description });
   }
 }

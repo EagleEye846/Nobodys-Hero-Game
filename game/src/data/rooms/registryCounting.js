@@ -75,7 +75,7 @@ export const REGISTRY_COUNTING = {
     { sprite: 'bookshelf', x: 25, y: 9, text: 'counting_desks' },
     { sprite: 'inscription', x: 11, y: 9, text: 'counting_inscription' },
     { sprite: 'sign', x: 16, y: 9, text: 'counting_sign' },
-    { sprite: 'gold_pouch', x: 28, y: 2, text: 'counting_purse', gold: 240, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 2, text: 'counting_purse', gold: 190, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['registry_counting'] ?? []),
   ],

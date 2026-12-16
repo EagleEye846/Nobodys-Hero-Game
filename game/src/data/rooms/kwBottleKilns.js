@@ -73,7 +73,7 @@ export const KW_BOTTLE_KILNS = {
     { sprite: 'kw_blaze', x: 31, y: 10, blaze: 'blaze_b', animation: 'kw_blaze', speed: 0.13, text: 'blaze' },
     // A heap by the south wall, and a purse under it.
     { sprite: 'ar_drift', x: 14, y: 15, heap: 1, text: 'heap' },
-    { sprite: 'gold_pouch', x: 14, y: 15, buried: true, text: 'kilns_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 15, buried: true, text: 'kilns_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'kw_saggars', x: 8, y: 15 },
     { sprite: 'kw_saggars_low', x: 27, y: 16 },
     { sprite: 'kw_shards', x: 18, y: 16, decor: true },

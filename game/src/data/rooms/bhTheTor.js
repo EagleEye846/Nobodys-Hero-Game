@@ -82,7 +82,7 @@ export const BH_THE_TOR = {
     // Up on the top.
     { sprite: 'el_scale_standing', x: 12, y: 7, text: 'scale_standing' },
     { sprite: 'el_scale_b', x: 18, y: 15, text: 'scale_lying' },
-    { sprite: 'gold_pouch', x: 20, y: 6, text: 'tor_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 20, y: 6, text: 'tor_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 6 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'el_skin', x: 6, y: 8, decor: true },
     { sprite: 'sr_stump', x: 27, y: 8, decor: true },

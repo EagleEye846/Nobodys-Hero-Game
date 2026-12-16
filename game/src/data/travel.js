@@ -69,6 +69,25 @@ export const TRAVEL_DRAFTS = [
   { id: 'looking_glass', name: 'The Quiet Bulb', room: 'gh_quiet_bulb', x: 7, y: 9, chapter: 6 },
   // (draft, 24 Nov 2026) Slagside, the potters' village past the Slag Rivers: in the Glaze House, by its save point.
   { id: 'slagside', name: 'Slagside', room: 'ss_glaze_house', x: 4, y: 11, chapter: 6 },
+  // (draft, 6 Dec 2026) Chapter 7: the Petal Road's tea house, Petalford's square, the Paddy Steps' mill.
+  { id: 'tea_house', name: 'The Tea House', room: 'pr_4', x: 13, y: 11, chapter: 7 },
+  { id: 'petalford', name: 'Petalford Square', room: 'pf_3', x: 23, y: 8, chapter: 7 },
+  { id: 'the_mill', name: 'The Mill', room: 'ps_mill', x: 7, y: 7, chapter: 7 },
+  // (draft, 6 Dec 2026) The foot of the temple steps, by the save, before the Gate Twins.
+  // (draft, 6 Dec 2026) The tea house on stilts on the river, by the save at the gangway's foot.
+  { id: 'stilt_tea_house', name: 'The Tea House on Stilts', room: 'rf_3', x: 15, y: 14, chapter: 7 },
+  { id: 'temple_steps', name: 'The Temple Steps', room: 'tg_1', x: 11, y: 20, chapter: 7 },
+  // (draft, 8 Dec 2026) The Temple Woods: the knocker court, the pagoda's foot, the moss garden, the upper gate (each by its save).
+  { id: 'knocker_court', name: 'The Knocker Court', room: 'tw_3', x: 20, y: 25, chapter: 7 },
+  { id: 'pagoda_foot', name: "The Pagoda's Foot", room: 'tw_6', x: 11, y: 12, chapter: 7 },
+  { id: 'moss_garden', name: 'The Moss Garden', room: 'tw_11', x: 22, y: 6, chapter: 7 },
+  { id: 'upper_gate', name: 'The Upper Gate', room: 'tw_14', x: 17, y: 8, chapter: 7 },
+  // (draft, 11 Dec 2026) The Screen Hall: the temple courtyard, by the save across from the wish board.
+  { id: 'screen_courtyard', name: 'The Temple Courtyard', room: 'sh_1', x: 27, y: 12, chapter: 7 },
+  // (draft, 11 Dec 2026) The River Road: the roadside tea stall (rr_5), by the save beside the stall.
+  { id: 'roadside_tea', name: 'The Roadside Tea Stall', room: 'rr_5', x: 13, y: 9, chapter: 7 },
+  // (draft, 13 Dec 2026) Cherrywick: the gate square (ww_1), by the save beside the trough.
+  { id: 'whitewall_gate', name: 'Cherrywick Gate Square', room: 'ww_1', x: 15, y: 16, chapter: 7 },
 ];
 
 // Each chapter's rooms in the order you come through them, for working out

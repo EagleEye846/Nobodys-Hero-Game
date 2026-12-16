@@ -77,7 +77,7 @@ export const SUNNY_ORCHARD = {
     { sprite: 'sy_apple_crate', x: 14, y: 7, text: 'orch_crate' },
     { sprite: 'sy_apple_crate', x: 15, y: 7, text: 'orch_crate' },
     { sprite: 'sy_apple_crate', x: 27, y: 14, text: 'orch_crate' },
-    { sprite: 'gold_pouch', x: 2, y: 16, text: 'orch_pouch', gold: 55, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 16, text: 'orch_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'bench', x: 25, y: 7, text: 'orch_bench' },
     { sprite: 'sy_wheelbarrow', x: 37, y: 14, text: 'orch_barrow' },
     { sprite: 'daisy_patch', x: 14, y: 8, walkable: true, decor: true },

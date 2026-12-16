@@ -1,0 +1,71 @@
+# THE ROADSIDE TEA STALL (draft, 11 December 2026): a stall by the River Road (rr_5), where the road dips and the mud
+# is. The stall-keeper, a brisk field mouse in a blue apron, has been feeding carters for thirty years and has heard
+# every reason a cart can stop. Quick, dry, not unkind. This week the festival carts are stuck outside her stall,
+# which is good for trade and bad for her nerves. Each section is one line of hers, shown in the shop's text box.
+# Sections starting with "talk:" become topics under TALK.
+
+[greeting]
+Walkers! On foot! Thank goodness. Everyone else today has come with a cart and an opinion.
+
+[greeting 2]
+Back again. Sit where it's dry, if you can find it.
+
+[greeting 3]
+The kettle's been on since the carts got stuck. It hasn't been off since.
+
+[menu_prompt]
+What'll it be?
+
+[buy_prompt]
+Food for the road and tea for the wait. It's dearer than up the valley. Everything's come further.
+
+[sell_prompt]
+Selling? Go on. I've bought stranger off carters.
+
+[talk_prompt]
+Talk? Gladly. I've had nothing but shouting since breakfast.
+
+[bought]
+There you go. Mind, it's hot.
+
+[bought_item]
+There you go. Eat it here, out of the mud's way.
+
+[sold]
+That'll do. I'll find a use for it.
+
+[nothing_to_sell]
+Nothing? Then you're the only ones on this road travelling light.
+
+[cant_sell]
+You're wearing that. Take it off first, with C.
+
+[owned]
+You've got one already.
+
+[wont_fit]
+That's not for you, love.
+
+[too_poor]
+Not quite enough. I'd let you off, but then I'd have to let the carters off.
+
+[bought_stored]
+No room in your bag, so it's gone to your chest, the next one you come to.
+
+[bag_full]
+Your bag's full and your chest's full. Have something now, then, and sit down a minute.
+
+[farewell]
+Mind the mud. And don't stand behind the ox.
+
+[talk: The carts]
+Three carts for the festival at the castle town, poles and drums and the cloth fish. Stuck since breakfast. They've tried pushing, pulling, and shouting. The shouting's the one they keep coming back to.
+
+[talk: The ox]
+That ox has pulled a cart down this road every spring for nine years and never stopped once. If he's lying down, it's because the road's no good. They won't hear it.
+
+[talk: The castle town]
+Cherrywick, over the hill, on the sea. White walls, white keep, and the mountain right behind it. Go up the rise past the stall and you'll see it all at once.
+
+[talk: The cold]
+Frost on the orchards, this late in the spring. Never known it. Not once in thirty years.

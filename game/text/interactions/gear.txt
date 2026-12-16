@@ -1323,6 +1323,13 @@ You got SHELLBACK'S CLAW TIP.
 # (draft)
 The tip of a claw the old crab moulted, red and crusted with clinker, still warm from its pool. It pinches, a bit, if you hold it wrong.
 
+# (draft, 6 Dec 2026) The Gate Twins', given after their fight (tg_twins_beaten, tg_twins_spared).
+[got_twins_stone_ball]
+You got THE TWINS' STONE BALL.
+
+# (draft)
+The pierced stone ball from under the loud one's paw, heavier than it looks. Tip it, and the little ball inside rattles from hole to hole, as if it's looking for a way out.
+
 [got_dew_pond_water]
 You got a CAN OF DEW-POND WATER.
 
@@ -1380,3 +1387,139 @@ Everyone in the party can carry one more spell into a fight. Choose them from SP
 
 [about_notch_hettie]
 A twist of black iron off Hettie's anvil, still warm from a fire that never went out, with one notch filed in it. One more spell each in a fight (SPELLS).
+
+# (draft, 11 Dec 2026) The Screen Tiger's, given after its fight (sh_tiger_beaten, sh_tiger_spared).
+[got_painters_seal]
+You got the PAINTER'S SEAL.
+
+# (draft)
+The small red stamp from the corner of the gold screen, worn smooth by a hundred years of thumbs. It says: LOOK.
+
+# (draft, 12 Dec 2026) The Moat: the washer twins' flyaways (mt_2, mt_6, mt_9).
+[got_twins_tablecloth]
+You got the FESTIVAL TABLECLOTH.
+
+# (draft)
+A tablecloth with a blue check, blown off a line in the night. It has a peg still on one corner. The washer twins will want it back.
+
+# (draft, 12 Dec 2026) The Moat, mt_6: the twins' second flyaway.
+[got_twins_festival_sheet]
+You got the FESTIVAL SHEET.
+
+# (draft)
+A big white sheet with the town crest on it, a lion, probably. It spent the night round a chimney and looks it. The washer twins will want it back.
+
+# (draft, 12 Dec 2026) The Moat, mt_7 to mt_9: the twins' third flyaway, Tolly's spectacles and key, the ledge bait.
+[got_twins_long_underwear]
+You got THE STEWARD'S LONG UNDERWEAR.
+
+# (draft)
+One whole suit of long underwear, white, starched, monogrammed on the seat. The castle steward wears it for the rite. The washer twins will want it back. Bramble wants to wear it as a scarf.
+
+[got_tollys_glasses]
+You got TOLLY'S SPECTACLES.
+
+# (draft)
+Round wire spectacles, nine years on the bed of the second lock. A small crab has been wearing them. They're a bit bent where its eyes were.
+
+[got_grate_key]
+You got the GRATE KEY.
+
+# (draft)
+A heavy iron key, green at the bow and wet even when it isn't. Tolly says it opens somewhere wet.
+
+[got_ink_stone]
+You got the INK STONE.
+
+# (draft)
+An old ink stone, worn into a hollow in the middle from years of grinding. A ring of black is still dried in the dip.
+
+[got_silver_sprat]
+You got a SILVER SPRAT.
+
+# (draft)
+A little fish of real silver wire, with a hook hidden in its tail. Bait for something that only bites on the very best.
+
+# (draft, 12 Dec 2026) The Moat's crab racing (Odo, mt_3).
+[got_betting_slip]
+You got a BETTING SLIP.
+
+# (draft)
+[about_betting_slip]
+Odo's slip for your first bet, in chalk pencil. Across the bottom: A DAY OUT. Keep it for the nerves.
+
+[got_paddock_pass]
+You got the PADDOCK PASS.
+
+# (draft)
+[about_paddock_pass]
+A brass tag on a string: it lets you into Odo's paddock any day you like. Odo says you've an eye. Fights pay a little more gold.
+
+# (draft, 13 Dec 2026) Cherrywick's mask-makers' lane (ww_4, ww_5).
+[got_ww_worried_mask]
+You got a WORRIED MASK.
+
+# (draft)
+[about_ww_worried_mask]
+A plain white mask with its brows turned up in the middle, as if it has just remembered something. A crack runs over one eye. Somebody, somewhere, has lost this face.
+
+[got_ww_plum_crock]
+You got a CROCK OF PLUMS.
+
+# (draft)
+[about_ww_plum_crock]
+A brown clay crock with a paper lid tied on, still cold from the ground. Somebody wrote on the lid a long time ago: NOT YET.
+
+# (draft, 13 Dec 2026) Cherrywick's castle approach (ww_6).
+[got_ww_fish_kite]
+You got a PAPER FISH KITE.
+
+# (draft)
+[about_ww_fish_kite]
+A red paper fish on a diamond of sticks, with an eye that looks pleased with itself. It flew here from the Moat on its own. The tail is a bit chewed.
+
+# (draft, 13 Dec 2026) Cherrywick's harbour steps (ww_9).
+[got_ww_anchor_charm]
+You got an ANCHOR CHARM.
+
+# (draft)
+[about_ww_anchor_charm]
+A little brass anchor on a loop of string, worn smooth with handling. It smells faintly of gull.
+
+# (draft, 14 Dec 2026) The Grand Prize's plate (its fight).
+[got_fn_hundred_first_plate]
+You got the HUNDRED-AND-FIRST PLATE.
+
+# (draft)
+[about_fn_hundred_first_plate]
+A brass plate off the cup's plinth, the first one in a hundred years without its name on. It has three names on instead. One is spelt wrong. Bramble says it's his and he likes it better that way.
+
+# (draft, 14 Dec 2026) The festival night's figures, batch C (each stall's first "good"; painted by the doll-painter).
+[about_fn_fig_one_eyed]
+A little painted figure of a mask, from the mask match. One eye painted in, the other left blank. The doll-painter does that on purpose. You think.
+
+[about_fn_fig_widow]
+A tiny painted top, black with a red band: the Widow, from the top duel. It doesn't spin. It doesn't need to.
+
+[about_fn_fig_hat]
+A little painted hat with a cork stuck in the brim, from the cork-gun gallery. For a sharpshooter. The cork is glued on slightly crooked.
+
+[about_fn_fig_drummer]
+A little painted drummer with both sticks up, from the drum-along. Somebody has painted its mouth open. It's shouting HUP.
+
+# (draft, 14 Dec 2026, batch D) Lighting the fuses' figure (fn_13).
+[about_fn_fig_brown_shell]
+A little painted firework shell, painted brown, from the firework-maker's barge. The doll-painter says it's a likeness. Nobody's sure of what.
+
+# (draft, 15 Dec 2026, batch G) The prize-giving (fn_24).
+[got_fn_fig_contest]
+You got the CONTEST FIGURE.
+
+[about_fn_fig_contest]
+A little painted figure holding up a gold cup, from the blossom contest. They make one every year. Until this year the cup kept it.
+
+[got_fn_first_ribbon]
+You got the FIRST-PLACE RIBBON. Nobody has ever been given one before.
+
+[about_fn_first_ribbon]
+A red first-place ribbon from the blossom contest, pressed flat for a hundred years. The name sewn on the back has been unpicked, and nobody has sewn in a new one yet.

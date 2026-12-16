@@ -1082,13 +1082,32 @@ function cabbages() {
 }
 
 function beanPoles() {
+  // (draft, 13 Dec 2026, polish A) Drawn again: a wigwam of four pale canes, two of them thick in front and
+  // lit on one side, tied at the top with twine, standing in a low ridge of earth with two bare shoots at the
+  // foot. (It was three dark lines that read as a black spike.) Same size and footing.
   const g = new Grid(16, 30);
-  for (const x of [3, 8, 13]) g.line(x, 29, 8, 2, BARK[2]);
-  g.line(3, 29, 8, 2, BARK[3]); g.line(13, 29, 8, 2, BARK[1]);
-  for (let y = 6; y < 26; y += 3) { g.set(8 - (26 - y) * 0.2 + ((y % 2) ? 1 : -1), y, STRAW[0]); g.set(8 + ((y % 2) ? -1 : 1), y + 1, WEATHER[3]); }
-  g.rect(4, 28, 9, 2, EARTH[1]);
-  g.rect(6, 12, 1, 3, STRAW[1]); g.rect(10, 16, 1, 3, STRAW[1]);
-  return g.outline().rows();
+  const CANE = ['#8a7a4a', '#b8a468', '#d8c690', '#ece0b4'];
+  // The two at the back, thin and in shade.
+  g.line(5, 28, 8, 3, CANE[0]);
+  g.line(11, 28, 8, 3, CANE[0]);
+  // The two in front, two pixels thick, lit on the left.
+  for (const [x0, x1] of [[1, 7], [15, 9]]) {
+    g.line(x0, 28, x1, 3, CANE[1]);
+    g.line(x0 + (x0 < 8 ? 1 : -1), 28, x1 + (x0 < 8 ? 1 : -1), 3, x0 < 8 ? CANE[2] : CANE[1]);
+    for (let y = 8; y < 28; y += 6) {
+      const t = (y - 3) / 25;
+      g.set(Math.round(x1 + (x0 - x1) * t), y, CANE[0]);
+    }
+  }
+  // The tie at the top and the cane ends sticking up past it.
+  g.rect(7, 4, 3, 2, '#c8b080'); g.set(7, 5, '#8a6a40'); g.set(9, 4, '#e8d8a8');
+  g.set(6, 1, CANE[2]); g.set(6, 2, CANE[2]); g.set(10, 1, CANE[1]); g.set(10, 2, CANE[1]); g.set(8, 2, CANE[1]);
+  g.outline('#2a1e22');
+  // The earth ridge they stand in, and two bare shoots.
+  g.rect(0, 27, 16, 3, '#6e4a30'); g.rect(1, 27, 14, 1, '#8a6040'); g.rect(0, 29, 16, 1, '#563a26');
+  for (const [x, y] of [[3, 26], [4, 25], [12, 26], [12, 25], [13, 24]]) g.set(x, y, '#6a8a44');
+  g.set(5, 28, '#e8eef4'); g.set(10, 27, '#e8eef4');
+  return g.rows();
 }
 
 function trough() {

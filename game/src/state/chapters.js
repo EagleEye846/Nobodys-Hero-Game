@@ -187,6 +187,17 @@ const AREA_CHAPTER = {
   // (draft, 7 Dec 2026) Chapter 7's second, Petalford.
   petalford: 7,
   paddysteps: 7,
+  ferryriver: 7,
+  templegate: 7,
+  templewoods: 7,
+  screenhall: 7,
+  riverroad: 7,
+  // (draft, 12 Dec 2026) Chapter 7's area 10, the Moat (mt_).
+  moat: 7,
+  // (draft, 12 Dec 2026) The moat cellars (mc_), the Moat's secret.
+  moatcellars: 7,
+  // (draft, 13 Dec 2026) Chapter 7's area 11, Whitewall (ww_).
+  whitewall: 7,
 };
 export const roomChapter = (id) => AREA_CHAPTER[ROOMS[id]?.area] ?? null;
 
@@ -391,7 +402,7 @@ function startOf(chapter) {
   delete world.carrying;
   const before = (number) => number !== null && number !== undefined && number < n;
   world.seenScenes = (world.seenScenes ?? []).filter((id) => before(sceneChapter(id)));
-  for (const list of ['defeated', 'taken', 'read', 'levers']) world[list] = (world[list] ?? []).filter((key) => before(keyChapter(key)));
+  for (const list of ['defeated', 'spared', 'taken', 'read', 'levers']) world[list] = (world[list] ?? []).filter((key) => before(keyChapter(key)));
   delete world.quests;
   world.talked = (world.talked ?? []).filter((entry) => before(sceneChapter(String(entry).split(':')[1])));
   return { hero, world };

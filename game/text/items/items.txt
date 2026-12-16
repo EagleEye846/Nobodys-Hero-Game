@@ -738,6 +738,10 @@ A length of a Knocker's bamboo, cut at the joint so it holds water. It's full of
 [bitter_leaf_tea]
 A twist of tea leaves out of a Kettle Badger's kettle, stewed for about a hundred years. It's so bitter your whole face folds up. Then it does you a lot of good. Heals a good deal.
 
+# (draft, 6 Dec 2026) Chapter 7, the River and the Ferry.
+[koi_scale]
+A big round scale off a River Koi, white with a rim of orange, cold and a bit slimy. Hold it up to the light and everyone stops to look. Not the gold one. MERCY +49% for everyone. Not on bosses.
+
 # (draft, 7 Dec 2026) From Mr Kip's coat pocket, in the mill.
 [millers_rice_candy]
 A soft rice sweet in a twist of paper, dusted with flour, a bit warm from the pocket. There's a ginger hair on it. Heals a good deal.
@@ -876,3 +880,281 @@ Paper on bamboo slats. Snap it open in front of something nasty. It takes the ed
 # (draft, 7 Dec 2026) The Petalford inn's secret, behind the stove.
 [stove_warm_mochi]
 A rice cake somebody tucked behind the inn's stove and forgot. It has been warm for a very long time. It's perfect. Heals everything.
+
+# (draft, 6 Dec 2026) The stall at the foot of the temple steps. The stall-keeper's words.
+[bamboo_rice_ball]
+Rice pressed round a pickled plum, wrapped in a bamboo leaf to keep it. For the climb. Heals a fair bit.
+
+[warm_sweet_rice]
+A cup of warm, sweet rice drink, thick as porridge. It warms you right down to the knees. Heals a good deal.
+
+[hill_lunch_box]
+Rice, egg, pickles and a bit of grilled fish in a lacquered box. It's dear because it's a whole lunch. Heals a great deal.
+
+[roasted_barley_tea]
+Barley roasted dark and steeped. It tastes of toast and clears the head.
+
+[lion_dog_charm]
+A little cloth charm with a lion-dog stitched on it, open-mouthed. Hold it up and tempers come down.
+
+[safe_steps_charm]
+A small cloth charm for a safe road. It takes the worst of one knock for you, then it has done its job.
+
+# (draft, 6 Dec 2026) Chapter 7, the River and the Ferry: Mrs Osier's tea house on stilts (rf_3).
+
+[river_rice_cracker]
+A round rice cracker, toasted over the tea-house stove and brushed with soy. It goes off like a twig when you bite it. Heals a fair bit.
+
+[grilled_sweetfish]
+A little river fish grilled on a bamboo skewer, salted along its back so it looks like it's still swimming. Heals a good deal.
+
+[stilt_green_tea]
+Green tea, in a cup with a heron painted on it. You can't keep the cup. It steams much too fast in the cold. Restores some SP.
+
+[grilled_mochi]
+A rice cake toasted on the tea-house brazier till it puffs and splits. Blow on it first. Heals a fair bit.
+
+[cold_soba]
+Buckwheat noodles served cold on a bamboo mat, with a little cup of sauce to dip them in. Cold on purpose. Heals a good deal.
+
+[cold_cup_tea]
+A cup of the tea-house tea. It was hot when she poured it. Restores some SP.
+
+[sweet_bean_jelly]
+A little slab of red bean jelly on a leaf, off the tea-house tray. Nobody saw you take it. Nobody was looking very hard. Heals a good deal.
+
+# (draft, 8 Dec 2026) Chapter 7, the Temple Woods' own monsters.
+[chime_shard]
+A chip of green bronze off a Chimeling, cold and faintly humming. Hold it and you can't help speaking more quietly. MERCY +52% for everyone. Not on bosses.
+
+[mossy_rice_cake]
+A cake of pressed rice the Moss Monk has been sitting beside for a hundred years. It's gone green at the edges and tastes of cedar, damp and something older. It does you a lot of good. Heals a good deal.
+
+[foxfire_wick]
+A wick off a Lantern Fox's lantern, still burning with a flame that gives off no warmth at all. Hold it and your head clears. SP +180%.
+
+# (draft, 11 Dec 2026) Chapter 7, the River Road's monsters.
+[bright_cloth]
+A strip of a Streamer Carp, a hundred years in the sun and still bright. Tie it round whatever hurts. It flaps proudly the whole time. Heals a good deal.
+
+[lucky_coin]
+An old coin with a square hole, warm from a cat's paw. It isn't worth anything. Everybody nearby feels luckier anyway. MERCY +54% for everyone. Not on bosses.
+
+[chipped_tile]
+A corner off a Ridge Tile, still scowling. Hold it up in a fight and the next attack only does half its damage, mostly out of embarrassment. Then it falls off.
+
+# (draft, 13 Dec 2026) The Well Bucket's drop.
+[bucket_hoop]
+An iron hoop off a Well Bucket, still cold from the well. Hold it up in a fight and the next attack only does half its damage, ringing it like a gong. Then it rolls away.
+
+# (draft, 12 Dec 2026) The Moat's monsters' drops.
+[paper_scoop]
+A goldfish scoop made of paper on a wire hoop, from a Bowl Goldfish that thought it was a crown. Holds water for about a second. Heals a good deal.
+
+# (draft, 13 Dec 2026) The Drawbridge Toad's drop.
+[moat_lily]
+A water lily off a Drawbridge Toad's back, where it had been growing in the moss for years. Smells of the moat in summer. Heals a good deal.
+
+[shiny_spoon]
+A teaspoon a Gull Bandit was very attached to. Hold it up and everyone nearby stops to look at it. MERCY +56% for everyone. Not on bosses. Shops pay well for it.
+
+[net_cork]
+A cork float off a Tangled Net Ghost, warm and a bit damp. It bobs you back up. Heals a good deal.
+
+# (draft, 13 Dec 2026) The Sluice Heron's.
+[heron_plume]
+A long grey plume off a Sluice Heron's head, still smelling faintly of fish. Tuck it behind your ear and you stand up straighter. Heals a good deal.
+
+[ink_tassel]
+A red paper tassel off a Lantern Squid, still dripping ink. Chew the end and your head clears. Fills a good share of SP.
+
+# (draft, 13 Dec 2026) The Portcullis Spider's drop.
+[rusty_silk]
+A hank of silk off a Portcullis Spider's web, gone orange with rust and strong as rope. Wind it round a finger and your head clears. Fills a good share of SP.
+
+[barnacle_chip]
+A flake of barnacle off a crab's back, with the barnacle still in it, opening and shutting. Hold it up in a fight and the next attack only does half its damage. Then it shuts for good.
+
+# (draft, 13 Dec 2026) The Bollard Bulldog's.
+[chewed_rope_end]
+The end of a Bollard Bulldog's mooring rope, chewed soft and still a bit warm. Bite down on it and brace: the next attack only does half its damage.
+
+# (draft, 15 Dec 2026) The shake's monsters' drops.
+[painted_cord]
+A red cord off a Grin Mask, with a tassel on the end that has been swung about all night. Twirl it and everybody nearby stops to watch. MERCY +58% for everyone. Not on bosses.
+
+[damp_powder]
+A twist of paper full of firework powder off a Dud Shell, still damp after a hundred years. Hold it up in a fight and the next attack only does half its damage. It fizzles.
+
+[top_string]
+The string off a Spinning Top, still wound tight. Wind it round your finger and your head clears. Fills a good share of SP.
+
+# (draft, 15 Dec 2026) The castle walls' Rimed Ridge Tile.
+[rime_shard]
+A sliver of frost off a Rimed Ridge Tile's eyebrow, still scowling slightly. Hold it up and everybody cools down at once. MERCY +60% for everyone. Not on bosses.
+
+# (draft, 11 Dec 2026) Chapter 7, the roadside tea stall on the River Road (rr_5).
+[steamed_road_bun]
+A steamed bun the size of a fist, with pork and ginger inside and a thumbprint on top so you know which way up. Heals a good bit.
+
+[carters_noodles]
+A deep bowl of thick noodles in broth, the way the carters have it: hot enough to argue with. Heals a good deal.
+
+[festival_bento]
+A lacquered box packed for the festival: rice in a fan, egg, pickles, a fish, and a sweet in the corner for after. Heals a great deal.
+
+[smoky_road_tea]
+Tea roasted over the stall's fire till it tastes like a long walk. It clears your head and keeps it clear. Restores SP.
+
+[patient_ox_charm]
+A little wooden charm of an ox, lying down, looking at nothing. Hold it up and nobody can stay cross for long. MERCY +56% for everyone. Not on bosses.
+
+# (draft, 12 Dec 2026) Chapter 7, Hake's tackle stall on the Moat's quay (mt_3).
+[fried_sprats]
+A twist of newspaper full of little fried fish, salt and vinegar, eaten with your fingers on the quay. Heals a good bit.
+
+[quayside_chowder]
+A tin mug of chowder, thick with fish and potato, with a crust to wipe it out. Heals a good deal.
+
+[fishermans_supper]
+What the boats come home to: a whole fish, bread, butter, and a boiled egg somebody insists on. Heals a great deal.
+
+[seaweed_tea]
+Green tea with a strip of seaweed in it. It tastes of the sea and wakes you up like a wave would. Restores SP.
+
+[net_weight_charm]
+A lead weight off a fishing net, with a hole for the string. Hold it up and the next hit lands lighter, the way a net sinks slow.
+
+# (draft, 12 Dec 2026) Mother Sprat's, for buying all five of her rumours (mt_3).
+[twist_of_gossip]
+A twist of paper with nothing written in it, from Mother Sprat's scales. Hold it up and lean in like you're about to say something: everyone stops to listen. MERCY +62% for everyone. Not on bosses.
+
+# (draft, 12 Dec 2026) The Moat (mt_6).
+[sill_pie]
+A fish-and-pepper pie, still warm from somebody else's windowsill. Heals a good bit, and a little guilt.
+
+# (draft, 12 Dec 2026) The Moat (mt_9): the "mermaid" under the second lock.
+[bottled_tune]
+An old green bottle from the lock bed, still humming to itself. Blow across the top: one long flat note, and everyone stops to wonder who's singing. MERCY +64% for everyone. Not on bosses.
+
+# (draft, 12 Dec 2026) The Moat (mt_10, mt_11).
+[breeders_scoop]
+Fenwick's second-best scoop, the net soft as a sock. Hold it out gently and everyone calms down, the way a fish does in a kind net. MERCY +66% for everyone. Not on bosses.
+
+[tangerine_rosette]
+A faded orange rosette: FIRST, BEST IN SHOW. Lord Tangerine's, from the year he won by the most. Pin it on someone and they're too pleased to fight. MERCY +58% for everyone. Not on bosses. Worth something to the right buyer.
+
+[society_rosette]
+A rosette from the Old Brolly Appreciation Society, with a little one-legged umbrella stitched in the middle. Ves won't wear it. Hold it up and the room goes soft. MERCY +60% for everyone. Not on bosses.
+
+[fans_painting]
+The Society's best painting of Old Brolly. In the bottom corner, very small, a proper umbrella with a girl under it. Ves looks at it and stands a bit taller. Restores SP.
+
+# (draft, 12 Dec 2026) The Moat's minigames: Hake's book, Dibs's first heat, the gull catch.
+[peg_bell_charm]
+A little brass bell off a fishing peg, on a loop of line. Ring it before a blow lands and it lands lighter. Hake says it never rings for him.
+
+[tub_rosette]
+A rosette of paper ribbon, hand-lettered: FASTEST TUB ON THE CUT (RUNNER-UP). Somebody crossed out the RUNNER-UP. Somebody else wrote it back in. MERCY +40% for everyone. Not on bosses.
+
+[gull_quill]
+A long grey quill from a gull who got a crust it was very pleased with. Tickles. Restores a little SP.
+
+# (draft, 12 Dec 2026) The Temple Woods' hidden hollows: Old Dimble's gift (tw_s2) and Pudge's stall (tw_s3).
+[forty_year_biscuit]
+A hard biscuit from the bottom of a hider's pocket, kept for an emergency that never came. Still crunchy. Somehow.
+
+[very_old_rice_cracker]
+A rice cracker from the back of Pudge's shelf. It has seen things. It still crunches. Heals a fair bit.
+
+[moss_cake]
+A green tea sponge cake, soft and springy, with a dusting of sugar like frost on moss. No actual moss. Pudge swears.
+
+[hollow_root_tea]
+Tea brewed from the roots of the hollow, from leaves Pudge won't name. Earthy, and it wakes you right up. Restores SP.
+
+[shop_bell_charm]
+The little brass bell off Pudge's counter (he has a spare). Ring it in a fight and everybody stops to see who's come in.
+
+# (draft, 14 Dec 2026) The Grand Prize's ribbon.
+[champions_ribbon]
+First place, a hundred years old, and never worn by anyone but a cup. Hold it up in a fight and whoever it is stops to see who won. Smells of metal polish.
+
+[come_back_frog]
+A tiny clay frog for your pocket. Frogs always come home, Pudge says, so the next hit only clips you. Guard.
+
+# (draft, 12 Dec 2026) Cherrywick's market store (ww_general), act two.
+[roast_sweet_potato]
+Roasted in the ashes till the skin cracks and the inside goes like honey. Heals a fair bit.
+
+[hot_udon]
+Thick noodles in a hot broth, with a spring onion on top for show. Heals a good deal.
+
+[smiths_breakfast]
+Rice, fish, pickles, an egg and soup, the way the smiths eat it before they light the forge. Heals a great deal.
+
+[twig_tea]
+Tea made from the twigs, not the leaves. Roasted, nutty, and stronger than it has any right to be. Fills SP.
+
+[paper_daruma]
+A little round paper doll with one eye painted in. Hold it up in a fight and everybody wants to see it get the other one.
+
+# (draft, 13 Dec 2026) The doll-painter's (ww_5_dolls), for the crock out of her yard.
+[buried_plums]
+Salt plums out of a crock that spent years under a blossom tree. Sour enough to make your ears move. Heals a good deal.
+
+# (draft, 14 Dec 2026) The festival night's stall charms, batch C (each stall's first "great").
+[fn_two_faced]
+A little paper mask with a smile on one side and a scowl on the other, off the mask-maker's table. Turn it round in a fight and nobody's sure what you meant. Calms everyone a little.
+
+[fn_widows_peg]
+The peg off the bottom of a top, worn smooth, thirty years of winning in it. The stallholder said the Widow had a spare. The next hit only nudges you. Guard.
+
+[fn_dented_cork]
+A cork with a dent in it the shape of a tin cup. It has been on a shelf, off a shelf, and off a stallholder. Hold on to it and the next hit glances off. Guard.
+
+[fn_drummers_callus]
+A drummer's leather thumb guard, worn to the shape of somebody else's thumb. Put it on and you can't stop keeping time. Restores SP.
+
+# (draft, 14 Dec 2026, batch D) Lighting the fuses' charm (fn_13), and the sweet-makers' corner (fn_11).
+[fn_singed_taper]
+The firework-maker's old taper, singed at both ends and still faintly warm. Nobody knows why. Hold it up in a fight and you feel like lighting something. Restores SP.
+
+# (draft, 15 Dec 2026, batch F) The contest's charm (four greats in the four rounds).
+[fn_crowd_pleaser]
+A little painted charm on a string: a crowd of tiny faces, all clapping. The judges haven't given one out in forty years. Hold it up in a fight and everyone wants to see what you'll do next.
+
+[honey_twist]
+A long twist of pulled honey sugar on a stick, gone glassy in the cold. Wave it about in a fight and everybody stops to watch it catch the light. Calms everyone a little.
+
+[whistle_pop]
+A boiled sweet with a hole through it: blow and it whistles. Blow at the right moment and the next hit flinches. Guard.
+
+[sugar_blossom]
+A sugar flower in five pink petals, made by Petalford's sweet-maker one petal at a time. Too pretty to eat, until you're hungry. Heals a good deal.
+
+# (draft, 14 Dec 2026, batch B) The festival's food row (fn_5).
+[grilled_corn]
+A whole cob grilled black in stripes, brushed with soy and butter, too hot to hold and held anyway. Heals a fair bit.
+
+[fire_noodles]
+Noodles in a red broth that the noodle woman swears is only a little bit hot. It is a lot hot. Heals a good deal.
+
+[moon_bun]
+A round white steamed bun with a sweet bean middle, stamped with a moon so you know which way up. Heals a great deal.
+
+[syrup_ice]
+Shaved ice heaped in a paper cup, with blue syrup on it that tastes of nothing blue. Eat it slowly. Restores SP.
+
+# (draft, 16 Dec 2026) The festival ground's stalls by day (ww_dango, ww_ringo).
+[tri_dango]
+Pink, white and green on a stick, always in that order. Heals a fair bit.
+
+[honey_dango]
+Dumplings dipped in honey till they shine. Heals a good deal.
+
+[candy_apple]
+A small apple in a shell of red candy. Sticks to everything. Heals a fair bit.
+
+[cherry_mochi]
+Soft rice cake wrapped in a pickled cherry leaf. Fills SP.

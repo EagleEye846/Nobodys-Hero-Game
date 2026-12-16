@@ -3,6 +3,8 @@ import { drawKingdomVista } from './kingdomVista.js';
 import { drawSeaVista, drawLowTideVista } from './seaVista.js';
 // (draft, 5 Dec 2026) Chapter 7: Mount Tsuki over the blossom valley.
 import { drawTsukiVista } from './tsukiVista.js';
+// (draft, 11 Dec 2026) Chapter 7's River Road: the sea, Whitewall and the mountain behind it.
+import { drawCoastVista } from './coastVista.js';
 
 // The view off Mount Vigil, drawn behind any room with open sky (`_` tiles).
 // A room asks for it with `vista: { altitude, heading }`: `altitude` (0 at the
@@ -178,6 +180,8 @@ export function drawVista(ctx, view, time) {
   if (view.kind === 'low_tide_dawn') return drawLowTideVista(ctx, view, time);
   // (draft, 5 Dec 2026) Chapter 7's valley, and the white mountain behind it (tsukiVista.js).
   if (view.kind === 'tsuki') return drawTsukiVista(ctx, view, time);
+  // (draft, 11 Dec 2026) The River Road: the coast, Whitewall on its rise, Mount Tsuki behind (coastVista.js).
+  if (view.kind === 'coast') return drawCoastVista(ctx, view, time);
   const altitude = Math.max(0, Math.min(1, view.altitude ?? 0));
   const yaw = view.yaw ?? 0;
   const rise = view.rise ?? 0;

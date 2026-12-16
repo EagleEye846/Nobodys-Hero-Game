@@ -1,0 +1,93 @@
+# THE FESTIVAL STALLS, batch D (chapter 7, area 12, the festival night): lighting the fuses on the firework-maker's
+# barge (fn_13). Code: src/minigames/fuseLight.js (on stallKit.js). A page that starts `ves:`, `bramble:` or `words:`
+# is said by them (or is plain words); the rest are the firework-maker's. Bramble's turn's shared lines (turn_a ...)
+# are in festival_games.txt. Scene 2.32 is the first hello.
+# Everything here is (draft), 14 December 2026. The hero never speaks.
+
+[fuses_hello]
+{shout}Helpers! I need helpers! Seven tubes, one taper, and me down this end with no eyebrows!
+
+{proud}It's the test for the real one. You light them in the order I call. Three! One! Four! ...Like that.
+
+ves:{thinking}What happened to the eyebrows?
+
+{proud}A test. A very successful test. They'll grow.
+
+[fuses_again]
+{glee}Back on the barge! The tubes are loaded. Mostly. Stand where you like, but not THERE.
+
+[fuses_rules]
+{shout}First go's free! Walk the row, light the one I call! Then the next! The numbers stay up, I'm not a monster!
+
+{proud}Every tube's got a little heap of sand at its foot. Light it before the sand's run off and that's a point more.
+
+{thinking}Four volleys. Three tubes, then four, then five, then six. I shout. Sometimes I shout right.
+
+[fuses_go]
+{shout}Fifteen, and you get the taper! Mind the sleeves!
+
+[fuses_bye]
+{proud}Off you go! If anything goes up while you're walking away, it was meant to!
+
+[fuses_skint]
+{surprised}No fifteen? Then stand at the back and say "ooh". That's a job too. An important one.
+
+[fuses_walk_away]
+{surprised}You can't put a taper DOWN halfway through! ...Oh, you can. You have. I'll hold it.
+
+[fuses_mark_go]
+{proud}Some went up! Some went up the right colour! That's a show, that is, technically!
+
+[fuses_mark_good]
+{glee}Good! Pink! Gold! Flowers! The town'll think I meant it!
+
+[fuses_mark_great]
+{shout}GREAT! Not one brown! I've never had a volley with not one brown! Who ARE you?
+
+[fuses_mark_perfect]
+{surprised}...Perfect. Every one, in order, on the sand. I have to sit down on a crate marked TEST.
+
+[fuses_figure]
+{proud}First good go! Here. The painter made me one of these. A shell, painted brown. She said it was a likeness.
+
+ves:{smile}Of the shell, or of you?
+
+{thinking}...She didn't say.
+
+[fuses_charm]
+{proud}A great one! Have my old taper. It's singed at both ends. That's how you know it's seen things.
+
+bramble:{awed}It's still WARM.
+
+{proud}It's always warm. I don't know why. Don't keep it in a pocket.
+
+[fuses_perfect]
+{glee}Ten tokens more for a perfect! And when they ask who did the test, I'm saying it was me. Professional reasons.
+
+[fuses_bramble_up]
+bramble:{pumped}My go! Give me the taper! I've got a PLAN!
+
+ves:{bored}It's lighting things. The plan is lighting things.
+
+bramble:{proud}FASTER.
+
+[fuses_bramble_end]
+words:Bramble lights every tube on the barge, one after the other, at a run, "to save time". They all go up at once.
+
+words:Up in the sky they come apart and settle into a shape. It is, quite clearly, a plus and a one.
+
+{surprised}...What did you call that one?
+
+bramble:{proud}ONE MORE.
+
+ves:{bored}I'm putting it on the tally. I'm not drawing it.
+
+[fuses_green]
+words:Four went up. It was green. It should not have been green.
+
+{proud}A test! That was a test. I meant that. Carry on!
+
+ves:{smile}I'm beginning to see about the eyebrows.
+
+[fuses_heard]
+{glee}You heard me say two! Nobody hears me say two. I don't hear me say two.

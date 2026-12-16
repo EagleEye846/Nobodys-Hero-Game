@@ -84,7 +84,7 @@ export const SUNNY_GATE_FIELD = {
     { sprite: 'sun_shrub', x: 7, y: 2, text: 'shrub_after', after: 'chapter_four_opens' },
     { sprite: 'sign', x: 16, y: 8, text: 'field_sign' },
     { sprite: 'bench', x: 21, y: 6, text: 'field_bench' },
-    { sprite: 'gold_pouch', x: 2, y: 3, text: 'field_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 3, text: 'field_pouch', gold: 45, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'daisy_patch', x: 9, y: 4, walkable: true, decor: true },
     { sprite: 'daisy_patch', x: 10, y: 9, walkable: true, decor: true },
     { sprite: 'daisy_patch', x: 23, y: 9, walkable: true, decor: true },

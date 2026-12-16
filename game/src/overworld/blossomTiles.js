@@ -1,8 +1,14 @@
 import { TILE_SIZE as T } from '../config.js';
 // (draft, 7 Dec 2026) Petalford's grounds for the soft edges (petalfordTiles.js).
-import { PETALFORD_KINDS, PETALFORD_PATCHES } from './petalfordTiles.js';
+import { PETALFORD_KINDS, PETALFORD_PATCHES, railUnder } from './petalfordTiles.js';
+// (draft, 15 Dec 2026) Cherrywick's festival path blends like trodden earth (cherrywickTiles.js).
+import { CHERRYWICK_KINDS } from './cherrywickTiles.js';
 // (draft, 7 Dec 2026) The Paddy Steps: their own edges, the terraces' shadows and ice in the corners (paddyTiles.js).
 import { PADDY_KINDS, paddyShade, paddyIce } from './paddyTiles.js';
+// (draft, 6 Dec 2026) The River: its own banks, the water under the reeds, ice at the reeds' roots (riverTiles.js).
+import { RIVER_KINDS, riverAfterTiles, riverIce, isRiverWet } from './riverTiles.js';
+// (draft, 8 Dec 2026) The Temple Woods: their own edges, needle hedges, the woods' shade, ice on the spring (templeWoodsTiles.js).
+import { TEMPLE_KINDS, PAGODA_KINDS, TEMPLE_HEDGE, templeShade, templeIce, templeCanopyMask } from './templeWoodsTiles.js';
 
 // How Chapter 7's BLOSSOM VALLEY looks (the Petal Road and the valley rooms after it): rooms with
 // `tileLook: 'blossom'`. The usual letters keep their solidity and height; this file only draws
@@ -152,32 +158,82 @@ function earth(ctx, x, y, tx, ty) {
 // The old stone road: setts in a running bond, worn round, petals caught in the joints and
 // moss in the shade. Each sett is drawn as its own rounded stone, so the road never reads as a grid.
 function road(ctx, x, y, tx, ty) {
+  // (draft, 13 Dec 2026, polish A) Laid out over the whole road, not tile by tile: each course of setts is
+  // cut at joints that wander a pixel or two (worked out from the joint's own place along the road), now and
+  // then two setts are one long stone, so no joint lines up with a tile edge and the courses never read as a
+  // brick wall. Stones differ in tone, a few have sunk (darker, worn) or cracked, now and then one is gone and
+  // grass and petals grow in the hole, and moss creeps along the joints.
   px(ctx, JOINT, x, y, T, T);
   for (let row = 0; row < 3; row++) {
+    const R = ty * 3 + row;
     const ry = y + row * 5 + (row === 2 ? 1 : 0);
     const h = row === 2 ? 5 : 4;
-    const shift = ((ty * 3 + row) % 2) * 4 + rnd(tx, ty * 3 + row, 200, 2);
-    for (let sx = -shift; sx < T; sx += 7) {
-      const w = 6;
-      const left = Math.max(0, sx);
-      const right = Math.min(T, sx + w);
-      if (right - left < 2) continue;
-      const c = pick(SETT, hash(tx * 3 + Math.floor((sx + 8) / 7), ty * 3 + row, 201));
-      px(ctx, c, x + left, ry + 1, right - left, h - 1);
-      px(ctx, c, x + left + 1, ry, Math.max(0, right - left - 2), 1);
-      px(ctx, SETT_HI, x + left + 1, ry, Math.max(0, right - left - 2), 1);
-      px(ctx, SETT_LO, x + left, ry + h - 1, right - left, 1);
+    // Joint k sits near k * 7 along the course, shifted by half a stone on every other course.
+    const off = (R % 2) * 3 + rnd(R, 0, 250, 3);
+    const jointAt = (k) => k * 7 + off + rnd(k, R, 251, 4) - 1;
+    const kept = (k) => hash(k, R, 252) > 0.18;
+    const X0 = x;
+    const X1 = x + T;
+    let k = Math.floor((X0 - off) / 7) - 2;
+    // Walk back to a kept joint so the first stone starts where it really starts.
+    while (!kept(k)) k--;
+    let a = jointAt(k);
+    while (a < X1) {
+      let k2 = k + 1;
+      while (!kept(k2)) k2++;
+      const b = jointAt(k2);
+      const left = Math.max(X0, a + 1);
+      const right = Math.min(X1, b);
+      if (right > left) {
+        const roll = hash(k, R, 253);
+        const full = b - (a + 1);
+        const sx = left - x;
+        const w = right - left;
+        if (roll < 0.05 && full < 10) {
+          // A stone gone: earth and grass in the hole, a petal.
+          px(ctx, '#9a8a62', left, ry, w, h);
+          px(ctx, GRASS_LO, left, ry + 1, w, h - 2);
+          if (a + 3 >= left && a + 3 < right) px(ctx, BLADE[1], a + 3, ry + 1, 1, 2);
+          if (a + 5 >= left && a + 5 < right) px(ctx, PETAL[1], a + 5, ry + 2, 1, 1);
+        } else {
+          let c = pick(SETT, hash(k, R, 254));
+          const sunk = roll > 0.9;
+          if (sunk) c = SETT_LO;
+          px(ctx, c, left, ry, w, h);
+          // Lit top, shaded foot; the corners worn round (left as joint).
+          const topLit = sunk ? SETT[2] : SETT_HI;
+          px(ctx, topLit, Math.max(left, a + 2), ry, Math.max(0, Math.min(right, b - 1) - Math.max(left, a + 2)), 1);
+          px(ctx, sunk ? '#8e8473' : SETT_LO, left, ry + h - 1, w, 1);
+          if (a + 1 >= left) { px(ctx, JOINT, a + 1, ry, 1, 1); px(ctx, JOINT, a + 1, ry + h - 1, 1, 1); }
+          if (b - 1 < right && b - 1 >= left) { px(ctx, JOINT, b - 1, ry, 1, 1); px(ctx, SETT_LO, b - 1, ry + 1, 1, h - 2); px(ctx, JOINT, b - 1, ry + h - 1, 1, 1); }
+          // A crack across a few of them.
+          if (hash(k, R, 255) < 0.1 && full > 5) {
+            const cx = a + 2 + rnd(k, R, 256, Math.max(1, full - 3));
+            if (cx >= left && cx < right) px(ctx, SETT_LO, cx, ry + 1, 1, h - 2);
+          }
+          // A worn dip in the middle of an old stone.
+          if (hash(k, R, 257) < 0.2 && full > 6) {
+            const dx = a + 3 + rnd(k, R, 258, Math.max(1, full - 5));
+            if (dx >= left && dx + 2 <= right) px(ctx, SETT[2], dx, ry + 2, 2, 1);
+          }
+        }
+        // Moss in the joint now and then, a petal caught in it.
+        if (a >= X0 && a < X1) {
+          const m = hash(k, R, 259);
+          if (m < 0.2) px(ctx, MOSS[0], a, ry + 1 + rnd(k, R, 260, h - 1), 1, 1);
+          else if (m < 0.32) px(ctx, pick(PETAL, hash(k, R, 261)), a, ry + 1, 1, 2);
+        }
+      }
+      k = k2;
+      a = b;
     }
   }
-  // Petals in the joints, a crumb of moss, now and then a sett cracked across.
-  for (let i = 0; i < 3; i++) {
-    if (hash(tx, ty, 210 + i) > 0.6) continue;
-    const jx = x + rnd(tx, ty, 220 + i, 15);
-    const jy = y + [4, 9, 14][i];
-    px(ctx, pick(PETAL, hash(tx, ty, 230 + i)), jx, jy, 2, 1);
+  // Petals lying on the stones, a crumb of moss under the courses now and then.
+  for (let i = 0; i < 2; i++) {
+    if (hash(tx, ty, 210 + i) > 0.55) continue;
+    px(ctx, pick(PETAL, hash(tx, ty, 230 + i)), x + rnd(tx, ty, 220 + i, 15), y + 1 + rnd(tx, ty, 225 + i, 14), 2, 1);
   }
-  if (hash(tx, ty, 240) < 0.25) px(ctx, MOSS[0], x + rnd(tx, ty, 241, 14), y + 9, 2, 1);
-  if (hash(tx, ty, 242) < 0.12) px(ctx, SETT_LO, x + 3 + rnd(tx, ty, 243, 9), y + 2 + rnd(tx, ty, 244, 10), 1, 2);
+  if (hash(tx, ty, 240) < 0.3) px(ctx, MOSS[1], x + rnd(tx, ty, 241, 14), y + 15, 2, 1);
 }
 
 // A petal drift: grass under a heap of fallen blossom, thickest in the middle.
@@ -509,28 +565,88 @@ const bank = {
   },
   top(ctx, x, y, tx, ty) {
     grass(ctx, x, y, tx, ty);
-    px(ctx, GRASS_HI, x, y + T - 3, T, 2);
   },
 };
+// (draft, 13 Dec 2026) A bank's outside edges are a ragged lip of grass, not a ruled line: the dark edge wanders
+// one or two pixels in, tufts of grass hang out over it, and the outside corners are rounded off (the ground
+// that's really there is painted back in the cut corner), so a knoll reads as a mound and not a pasted box.
+const CORNER = [3, 2, 1];
 function blockOf(raise) {
   return (ctx, x, y, tx, ty, room, floor) => {
     floor(ctx, x, y, tx, ty, room);
     const top = y - raise;
     const raiseAt = (dx, dy) => ({ b: 12, B: 24 }[at(room, tx + dx, ty + dy)] ?? 0);
+    const open = { n: raiseAt(0, -1) < raise, s: raiseAt(0, 1) < raise, w: raiseAt(-1, 0) < raise, e: raiseAt(1, 0) < raise };
     bank.face(ctx, x, top + T, tx, ty, raise);
-    px(ctx, bank.edge, x, y + T - 1, T, 1);
     bank.top(ctx, x, top, tx, ty);
-    if (raiseAt(0, 1) < raise) px(ctx, bank.lit, x, top + T - 1, T, 1);
-    if (raiseAt(0, -1) < raise) px(ctx, bank.edge, x, top, T, 1);
-    if (raiseAt(-1, 0) < raise) px(ctx, bank.edge, x, top, 1, T + raise);
-    if (raiseAt(1, 0) < raise) px(ctx, bank.edge, x + T - 1, top, 1, T + raise);
+    const h = (i, salt) => hash(tx * 17 + i, ty * 13, salt);
+    // Back edge: a broken dark line with tufts poking up past it.
+    if (open.n) {
+      for (let i = 0; i < T; i++) {
+        const deep = h(i, 81) < 0.3 ? 2 : 1;
+        if (h(i, 82) > 0.15) px(ctx, bank.edge, x + i, top, 1, deep);
+        if (h(i, 83) < 0.22) px(ctx, h(i, 84) < 0.5 ? GRASS : GRASS_LO, x + i, top - 1 - (h(i, 85) < 0.4 ? 1 : 0), 1, 1 + (h(i, 85) < 0.4 ? 1 : 0));
+      }
+    }
+    // Sides: the same ragged edge down the top and the earth face, with tufts leaning out at the top.
+    for (const [side, ex, out] of [['w', x, -1], ['e', x + T - 1, 1]]) {
+      if (!open[side]) continue;
+      for (let j = 0; j < T + raise; j++) {
+        const deep = h(j + (out > 0 ? 40 : 0), 86) < 0.3 ? 2 : 1;
+        const onFace = j >= T;
+        const col = onFace ? '#6a4a30' : bank.edge;
+        if (h(j + (out > 0 ? 40 : 0), 87) > 0.12) px(ctx, col, out < 0 ? ex : ex - deep + 1, top + j, deep, 1);
+        if (!onFace && h(j + (out > 0 ? 40 : 0), 88) < 0.2) px(ctx, GRASS_LO, ex + out, top + j, 1, 2);
+      }
+    }
+    // Front lip: a lit, uneven rim of grass where the top turns down into the face.
+    if (open.s) {
+      // (the sunlit band only along the front, uneven, where the top really turns down)
+      for (let i = 0; i < T; i++) {
+        px(ctx, GRASS_HI, x + i, top + T - 2 - (h(i, 90) < 0.3 ? 1 : 0), 1, 1 + (h(i, 90) < 0.3 ? 1 : 0));
+        if (h(i, 89) > 0.3) px(ctx, bank.lit, x + i, top + T - 1, 1, 1);
+      }
+      // The foot settles into the ground: a soft dark band instead of a hard line.
+      ctx.fillStyle = 'rgba(40, 30, 20, 0.22)';
+      ctx.fillRect(x, y + T - 2, T, 2);
+    }
+    // Round the outside corners off, painting back the ground that's really there.
+    const cut = (cx, cy, fx, fy, gx, gy, flipX, flipY) => {
+      ctx.save();
+      ctx.beginPath();
+      CORNER.forEach((w, r) => ctx.rect(flipX ? cx + T - w : cx, flipY ? cy + T - 1 - r : cy + r, w, 1));
+      ctx.clip();
+      floor(ctx, fx, fy, gx, gy, room);
+      ctx.restore();
+    };
+    const up = Math.ceil(raise / T);
+    if (open.n && open.w && raiseAt(-1, -1) < raise) cut(x, top, x, y - up * T, tx, ty - up, false, false);
+    if (open.n && open.e && raiseAt(1, -1) < raise) cut(x, top, x, y - up * T, tx, ty - up, true, false);
+    if (open.s && open.w) cut(x, y, x, y, tx, ty, false, true);
+    if (open.s && open.e) cut(x, y, x, y, tx, ty, true, true);
   };
 }
 
 // --- Standing trees (drawn upward from the foot of their tile) ---
-function groundShadow(ctx, x, y, w) {
+function groundShadow(ctx, x, y, w, room) {
+  if (softShadows(room)) { softShadow(ctx, x + 8, y + 14, w / 2 + 1, 0.25); return; }
   ctx.fillStyle = 'rgba(40, 20, 40, 0.25)';
   ctx.fillRect(x + 8 - Math.floor(w / 2), y + 12, w, 4);
+}
+// (draft, 13 Dec 2026) On the River Road (riverRoadDepth.js) the shadow at a tree's or a bush's foot is a soft
+// oval, darker in the middle, not a box. (To have it everywhere in the valley, drop the area test.)
+const softShadows = (room) => room?.area === 'riverroad' && !globalThis.riverRoadDepthOff;
+function softShadow(ctx, cx, cy, rx, alpha) {
+  for (let dy = -2; dy <= 2; dy++) {
+    const half = Math.round(rx * Math.sqrt(1 - (dy / 2.6) ** 2));
+    ctx.fillStyle = `rgba(40, 20, 40, ${(alpha * 0.6).toFixed(3)})`;
+    ctx.fillRect(Math.round(cx - half), cy + dy, half * 2, 1);
+    if (Math.abs(dy) <= 1) {
+      const inner = Math.round(half * 0.7);
+      ctx.fillStyle = `rgba(40, 20, 40, ${(alpha * 0.55).toFixed(3)})`;
+      ctx.fillRect(Math.round(cx - inner), cy + dy, inner * 2, 1);
+    }
+  }
 }
 function trunk(ctx, x, y, h, w = 4) {
   const left = x + 8 - Math.floor(w / 2);
@@ -542,29 +658,53 @@ function trunk(ctx, x, y, h, w = 4) {
   px(ctx, BARK[0], left + w - 1, y + 13, 3, 2);
 }
 // A crown of blossom: lumps in the four pinks over a darker underside, petals at the rim.
-function blossomCrown(ctx, cx, cy, size, seed) {
-  const lumps = [[0, 0, size], [-size + 3, 3, size - 3], [size - 3, 3, size - 3], [-4, -5, size - 4], [5, -5, size - 5], [0, 6, size - 4]];
+// (6 Dec 2026) Each tree is its own: `v` leans the crown (flip it, shove a side lump out, leave a top lump off)
+// and picks a paler or a deeper pink, so a row of cherries isn't a row of stamps (see treeLook).
+const CROWN_PALE = ['#f9c8da', '#fbd6e4', '#f4b6cf', '#fde4ee'];
+const CROWN_RICH = ['#ea92b8', '#f2a6c4', '#e27fa8', '#f6b8d0'];
+function treeLook(tx, ty, k) {
+  const h = hash(tx, ty, 900 + k);
+  return {
+    flip: hash(tx, ty, 910 + k) < 0.5,
+    shove: Math.floor(hash(tx, ty, 920 + k) * 4) - 1,
+    drop: hash(tx, ty, 930 + k) < 0.3 ? 4 : -1,
+    pal: h < 0.22 ? CROWN_PALE : h < 0.42 ? CROWN_RICH : CROWN,
+    grow: Math.floor(hash(tx, ty, 940 + k) * 3) - 1,
+    tall: Math.floor(hash(tx, ty, 950 + k) * 5) - 2,
+    thick: hash(tx, ty, 960 + k) < 0.3 ? 1 : 0,
+  };
+}
+function blossomCrown(ctx, cx, cy, size, seed, v = null) {
+  const pal = v?.pal ?? CROWN;
+  let lumps = [[0, 0, size], [-size + 3, 3, size - 3], [size - 3, 3, size - 3], [-4, -5, size - 4], [5, -5, size - 5], [0, 6, size - 4]];
+  if (v) {
+    lumps[2] = [lumps[2][0] + v.shove, lumps[2][1], lumps[2][2]];
+    if (v.flip) lumps = lumps.map(([dx, dy, r]) => [-dx, dy, r]);
+    if (v.drop >= 0) lumps = lumps.filter((_, i) => i !== v.drop);
+  }
   for (const [dx, dy, r] of lumps) disc(ctx, CROWN_DEEP, cx + dx, cy + dy + 1, r + 1);
   for (const [dx, dy, r] of lumps) disc(ctx, CROWN_DARK, cx + dx, cy + dy, r);
-  lumps.forEach(([dx, dy, r], i) => disc(ctx, CROWN[(i + seed) % 4], cx + dx - 1, cy + dy - 2, Math.max(2, r - 2)));
-  for (const [dx, dy, r] of lumps.slice(0, 5)) disc(ctx, CROWN[3], cx + dx - 2, cy + dy - 4, Math.max(1, r - 6));
+  lumps.forEach(([dx, dy, r], i) => disc(ctx, pal[(i + seed) % 4], cx + dx - 1, cy + dy - 2, Math.max(2, r - 2)));
+  for (const [dx, dy, r] of lumps.slice(0, 5)) disc(ctx, pal[3], cx + dx - 2, cy + dy - 4, Math.max(1, r - 6));
   for (const [dx, dy] of [[-6, -8], [2, -10], [7, -4], [-9, 0], [-1, -4], [4, 2]]) px(ctx, CROWN_HI, cx + dx, cy + dy, 2, 1);
 }
-function bigCherry(ctx, x, y, tx, ty) {
-  groundShadow(ctx, x, y, 22);
-  trunk(ctx, x, y, 24, 5);
-  blossomCrown(ctx, x + 8, y - 22, 13, rnd(tx, ty, 700, 4));
+function bigCherry(ctx, x, y, tx, ty, room) {
+  groundShadow(ctx, x, y, 22, room);
+  const v = treeLook(tx, ty, 0);
+  trunk(ctx, x, y, 24 + v.tall, 5 + v.thick);
+  blossomCrown(ctx, x + 8, y - 22 - Math.round(v.tall * 0.5), 13 + v.grow, rnd(tx, ty, 700, 4), v);
   // Petals fallen round the foot.
   for (let i = 0; i < 7; i++) px(ctx, pick(PETAL, hash(tx, ty, 710 + i)), x - 4 + rnd(tx, ty, 720 + i, 24), y + 11 + rnd(tx, ty, 730 + i, 5), 2, 1);
 }
-function youngCherry(ctx, x, y, tx, ty) {
-  groundShadow(ctx, x, y, 14);
-  trunk(ctx, x, y, 14, 3);
-  blossomCrown(ctx, x + 8, y - 10, 8, rnd(tx, ty, 740, 4));
+function youngCherry(ctx, x, y, tx, ty, room) {
+  groundShadow(ctx, x, y, 14, room);
+  const v = treeLook(tx, ty, 1);
+  trunk(ctx, x, y, 14 + Math.min(1, v.tall), 3 + v.thick);
+  blossomCrown(ctx, x + 8, y - 10 - Math.min(1, v.tall), 8 + Math.min(1, v.grow), rnd(tx, ty, 740, 4), v);
 }
 // A weeping cherry: a dome of blossom with strands of it hanging nearly to the ground.
-function weepingCherry(ctx, x, y, tx, ty) {
-  groundShadow(ctx, x, y, 24);
+function weepingCherry(ctx, x, y, tx, ty, room) {
+  groundShadow(ctx, x, y, 24, room);
   trunk(ctx, x, y, 22, 5);
   blossomCrown(ctx, x + 8, y - 24, 11, rnd(tx, ty, 750, 4));
   for (let i = 0; i < 9; i++) {
@@ -582,8 +722,11 @@ function weepingCherry(ctx, x, y, tx, ty) {
 // --- Things that sit on the floor ---
 function boulder(ctx, x, y, tx, ty, room, floor) {
   floor(ctx, x, y, tx, ty, room);
-  ctx.fillStyle = 'rgba(40, 20, 40, 0.25)';
-  ctx.fillRect(x + 1, y + 12, 14, 3);
+  if (softShadows(room)) softShadow(ctx, x + 8, y + 13, 8, 0.3);
+  else {
+    ctx.fillStyle = 'rgba(40, 20, 40, 0.25)';
+    ctx.fillRect(x + 1, y + 12, 14, 3);
+  }
   oval(ctx, ROCK_LO, x + 8, y + 9, 7, 6);
   oval(ctx, ROCK[0], x + 8, y + 8, 6, 5);
   oval(ctx, ROCK_HI, x + 6, y + 6, 3, 2);
@@ -610,8 +753,11 @@ function bamboo(ctx, x, y, tx, ty, room, floor) {
 }
 function azalea(ctx, x, y, tx, ty, room, floor) {
   floor(ctx, x, y, tx, ty, room);
-  ctx.fillStyle = 'rgba(30, 40, 20, 0.25)';
-  ctx.fillRect(x + 1, y + 12, 14, 3);
+  if (softShadows(room)) softShadow(ctx, x + 8, y + 13, 8, 0.3);
+  else {
+    ctx.fillStyle = 'rgba(30, 40, 20, 0.25)';
+    ctx.fillRect(x + 1, y + 12, 14, 3);
+  }
   disc(ctx, '#2e6a30', x + 8, y + 8, 7);
   disc(ctx, '#3f8a3a', x + 8, y + 7, 6);
   for (let i = 0; i < 12; i++) {
@@ -685,14 +831,21 @@ const BLEND_P = {
 export function blossomBlendLook(room) {
   if (!isBlossomRoom(room) || room.softEdges === false || room.indoors) return null;
   // (draft, 7 Dec 2026) Petalford's rooms (`town: 'petalford'`) add their flagstones (petalfordTiles.js).
-  const town = room.town === 'petalford' ? PETALFORD_KINDS : room.town === 'paddy' ? PADDY_KINDS : {};
+  // (draft, 15 Dec 2026) Cherrywick (`town: 'cherrywick'`) is Petalford's letters plus its festival path, X, blended like the valley's earth (cherrywickTiles.js).
+  const town = room.town === 'cherrywick' ? { ...PETALFORD_KINDS, ...CHERRYWICK_KINDS } : room.town === 'petalford' ? PETALFORD_KINDS : room.town === 'paddy' ? PADDY_KINDS : room.town === 'river' ? RIVER_KINDS : room.town === 'temple' ? TEMPLE_KINDS : room.town === 'pagoda' ? PAGODA_KINDS : {};
   return {
     p: BLEND_P,
     kind: (c) => (c in town ? town[c] : KINDS[c] ?? null),
     naturalWall: () => false,
     isLand: (k) => k === 'turf' || k === 'path' || k === 'road' || k === 'drift' || k === 'ash' || k === 'thinash' || k === 'ashroad' || k === 'flag',
     isWater: (k) => k === 'water',
-    floorOf: { j: '~', g: '~' },
+    floorOf: (r, tx, ty) => {
+      const c = r.tiles[ty][tx];
+      if (c === 'j' || c === 'g') return '~';
+      // A Petalford bridge rail over the river: its water gets the river's patches.
+      if (c === 'Q' && (r.town === 'petalford' || r.town === 'cherrywick') && railUnder(r, tx, ty) === '~') return '~';
+      return undefined;
+    },
     brook: { fringe: GRASS_LO, fringeHi: GRASS, earth: '#8a6040', shade: WATER_LO, edge: '#3e94c0' },
     // Big soft patches: lighter and darker grass, worn and weathered road, deeper and paler drifts.
     patches: {
@@ -704,7 +857,7 @@ export function blossomBlendLook(room) {
     },
     amplitude: (a, b) => ([a, b].includes('drift') || [a, b].includes('ash') ? 5 : [a, b].includes('road') && [a, b].includes('turf') ? 4 : 0),
     // The trees' blossom bulging past the straight edges of the wall, a shadow under it.
-    hedge: { dark: CROWN_DEEP, mid: CROWN[0], light: CROWN[3], top: CROWN[1], topHi: CROWN_HI, topLo: CROWN_DARK },
+    hedge: room.town === 'temple' ? TEMPLE_HEDGE : { dark: CROWN_DEEP, mid: CROWN[0], light: CROWN[3], top: CROWN[1], topHi: CROWN_HI, topLo: CROWN_DARK },
     lists: { turf: ['petals', 'tuft', 'petals', 'clover', 'flowers', 'petals'], drift: ['petals'], road: ['petals', 'tuft', 'crack'], path: ['petals', 'pebble', 'tuft'], thinash: ['tuft', 'pebble'], ash: ['pebble'] },
     chance: { turf: 0.4, drift: 0.5, road: 0.16, path: 0.24, thinash: 0.2, ash: 0.06 },
     stamps: () => ({
@@ -758,6 +911,7 @@ function smoothNoise(x, y, scale, salt) {
 
 // How frosty a pixel is, 0 to 1.
 function frostField(room, frost, edge) {
+  const rr = room.area === 'riverroad' && !globalThis.riverRoadDepthOff;
   const PW = room.width * T;
   const PH = room.height * T;
   const field = new Float32Array(PW * PH);
@@ -775,7 +929,9 @@ function frostField(room, frost, edge) {
         // A rounded box (a superellipse), its rim pushed in and out by noise.
         const dx = Math.abs(X - cx) / rx;
         const dy = Math.abs(Y - cy) / ry;
-        const r = (dx ** 4 + dy ** 4) ** 0.25;
+        // (polish A, 13 Dec 2026) On the River Road a rounder patch (a power of 2.4, not 4), so a box at a room's
+        // edge or by a house never shows a straight side.
+        const r = rr ? (dx ** 2.4 + dy ** 2.4) ** (1 / 2.4) : (dx ** 4 + dy ** 4) ** 0.25;
         const wob = (smoothNoise(X, Y, 14, 41) - 0.5) * 0.5 + (smoothNoise(X, Y, 5, 43) - 0.5) * 0.18;
         const v = Math.max(0, Math.min(1, (1.08 - r + wob) / 0.3));
         const i = Y * PW + X;
@@ -804,30 +960,69 @@ function frostField(room, frost, edge) {
   return field;
 }
 
+// A box blur, three times over (near enough a Gaussian), in place.
+function blurField(field, PW, PH, r) {
+  const tmp = new Float32Array(field.length);
+  const n = 2 * r + 1;
+  for (let pass = 0; pass < 3; pass++) {
+    for (let Y = 0; Y < PH; Y++) {
+      const row = Y * PW;
+      let s = 0;
+      for (let k = -r; k <= r; k++) s += field[row + Math.max(0, Math.min(PW - 1, k))];
+      for (let X = 0; X < PW; X++) {
+        tmp[row + X] = s / n;
+        s += field[row + Math.min(PW - 1, X + r + 1)] - field[row + Math.max(0, X - r)];
+      }
+    }
+    for (let X = 0; X < PW; X++) {
+      let s = 0;
+      for (let k = -r; k <= r; k++) s += tmp[Math.max(0, Math.min(PH - 1, k)) * PW + X];
+      for (let Y = 0; Y < PH; Y++) {
+        field[Y * PW + X] = s / n;
+        s += tmp[Math.min(PH - 1, Y + r + 1) * PW + X] - tmp[Math.max(0, Y - r) * PW + X];
+      }
+    }
+  }
+}
+
+const RR_BUILT = new Set(['a', 'w', '8', '6', 'D', 'e', '7']);
 export function paintBlossomExtras(ctx, room) {
   if (!isBlossomRoom(room)) return;
   raggedDrops(ctx, room);
   paddyShade(ctx, room);
+  riverAfterTiles(ctx, room);
+  templeShade(ctx, room);
   const frost = room.frost ?? [];
   if (!frost.length && !room.frostEdge) return;
   const PW = room.width * T;
   const PH = room.height * T;
   const field = frostField(room, frost, room.frostEdge);
+  // (draft, 13 Dec 2026) On the River Road the frost's field is blurred, so the creep from a wall's foot has no
+  // straight top or side (it read as a pale box beside each step of trees), and it keeps off the trunks (W).
+  const rrFrost = room.area === 'riverroad' && !globalThis.riverRoadDepthOff;
+  if (rrFrost) blurField(field, PW, PH, 5);
   const img = ctx.getImageData(0, 0, PW, PH);
   const d = img.data;
+  // (draft, 12 Dec 2026) In the Temple Woods the frost keeps off the canopy pixel by pixel, not tile by tile.
+  const canopy = room.town === 'temple' ? templeCanopyMask(room) : null;
+  const skipTree = (c, i) => (canopy ? canopy[i] === 1 : c === '#' || (rrFrost && (c === 'W' || c === 'V')));
   for (let Y = 0; Y < PH; Y++) {
     for (let X = 0; X < PW; X++) {
       const i = Y * PW + X;
       let v = field[i];
       if (v <= 0.02) continue;
       const c = room.tileAt(Math.floor(X / T), Math.floor(Y / T));
-      if (c === '_' || c === '#') continue;
+      if (c === '_' || skipTree(c, i)) continue;
+      // (draft, 6 Dec 2026) The river's water gets its ice from riverIce (riverTiles.js).
+      if (isRiverWet(room, c)) continue;
       // (draft, 7 Dec 2026) A paddy's water gets its ice from paddyIce (paddyTiles.js), in the corners only.
       const q = i * 4;
       const r = d[q];
       const g = d[q + 1];
       const b = d[q + 2];
       if (c === '$' && room.town === 'paddy' && b > r + 25) continue;
+      // (draft, 8 Dec 2026) The Temple Woods' spring gets its ice from templeIce (templeWoodsTiles.js).
+      if ((c === '~' || c === 'u') && room.town === 'temple') continue;
       const blueish = b > r + 20 && b > g;
       const pinkish = r > 220 && g < 210 && b > 150;
       // On water: only thin ice near the bank (where it's frostiest); on stones and land: rime.
@@ -838,7 +1033,10 @@ export function paintBlossomExtras(ctx, room) {
       // Mottled in soft little blobs (never pixel noise), so it reads as rime lying on the ground;
       // on the water it's a smooth skin of ice.
       const speck = c === '~' || c === '$' ? 0.6 : smoothNoise(X, Y, 3, 49) * 0.7 + smoothNoise(X, Y, 9, 50) * 0.3;
-      const amount = Math.min(1, v * (0.45 + speck * 0.55)) * (blueish ? 0.75 : 0.82);
+      // (polish A, 13 Dec 2026) On the River Road a roof or a house front only takes a light rime, so the frost
+      // creeping from the trees doesn't lie over the houses like a pale sheet.
+      const onHouse = rrFrost && RR_BUILT.has(c) ? 0.35 : 1;
+      const amount = Math.min(1, v * (0.45 + speck * 0.55)) * (blueish ? 0.75 : 0.82) * (canopy && canopy[i] === 2 ? 0.3 : 1) * onHouse;
       const target = pinkish ? [238, 220, 232] : speck < 0.3 ? FROST_DEEP : FROST;
       d[q] = r + (target[0] - r) * amount;
       d[q + 1] = g + (target[1] - g) * amount;
@@ -853,13 +1051,15 @@ export function paintBlossomExtras(ctx, room) {
       const v = field[Y * PW + X];
       if (v < 0.5 || n2(X, Y, 53) > v * 0.07) continue;
       const c = room.tileAt(Math.floor(X / T), Math.floor(Y / T));
-      if (c === '_' || c === '#' || c === '~' || c === '$') continue;
+      if (c === '_' || skipTree(c, Y * PW + X) || c === '~' || c === '$' || isRiverWet(room, c)) continue;
       ctx.fillRect(X, Y, 1, 1);
       if (n2(X, Y, 54) < 0.3) { ctx.fillRect(X - 1, Y, 3, 1); ctx.fillRect(X, Y - 1, 1, 3); }
     }
   }
   // (draft, 7 Dec 2026) The Paddy Steps: ice in the corners of the paddies and channels, petals frozen in it.
   paddyIce(ctx, room, field);
+  riverIce(ctx, room, field);
+  templeIce(ctx, room, field);
 }
 
 // Where the land ends at open air (a ravine, the overlook), its edge isn't ruled straight: the
@@ -870,6 +1070,8 @@ const isAir = (c) => c === '_';
 const LIP = '#5e8a44';
 const LIP_EARTH = '#8a6040';
 function raggedDrops(ctx, room) {
+  // (draft, 8 Dec 2026) Not on the pagoda's top floor: its roofs end in eaves (templeWoodsTiles.js).
+  if (room.town === 'pagoda') return;
   const bit = (X, Y, w, h) => ctx.clearRect(X, Y, w, h);
   for (let ty = 0; ty < room.height; ty++) {
     for (let tx = 0; tx < room.width; tx++) {
@@ -890,10 +1092,27 @@ function raggedDrops(ctx, room) {
       }
       // The far edge (open air above it on the screen): a ragged crest of grass, lit along the top.
       if (isAir(at(room, tx, ty - 1))) {
+        // (polish A, 13 Dec 2026) On the River Road the brow is rounded: the grass a shade darker for a few pixels
+        // under the crest (it curves away), and blades and tufts stand up against the sky along it, so the land
+        // doesn't just stop in a thin lit line.
+        const brow = room.area === 'riverroad';
         for (let i = 0; i < T; i++) {
           const X = x + i;
           const dip = Math.round(smoothNoise(X, ty, 5, 73) * 2.6);
           if (dip > 0) bit(X, y, 1, dip);
+          if (brow) {
+            const deep = 2 + Math.round(smoothNoise(X, ty, 4, 74) * 3);
+            ctx.fillStyle = 'rgba(40, 80, 30, 0.22)';
+            ctx.fillRect(X, y + dip + 1, 1, deep);
+            ctx.fillStyle = 'rgba(40, 80, 30, 0.14)';
+            ctx.fillRect(X, y + dip + 1 + deep, 1, 2);
+            const tuft = n2(X, ty, 75);
+            if (tuft < 0.22) {
+              const h = 1 + Math.floor(n2(X, ty, 76) * 3);
+              px(ctx, tuft < 0.08 ? BLADE[0] : GRASS_LO, X, y + dip - h, 1, h);
+              px(ctx, BLADE[1], X, y + dip - h, 1, 1);
+            }
+          }
           px(ctx, GRASS_HI, X, y + dip, 1, 1);
         }
       }

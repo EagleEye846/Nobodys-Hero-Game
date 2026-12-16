@@ -93,7 +93,7 @@ export const ASH_DRIFT_CUT = {
     { sprite: 'ar_cairn', x: 8, y: 4, text: 'cairn', marker: true },
     { sprite: 'ar_cairn', x: 30, y: 10, text: 'cairn', marker: true },
     { sprite: 'ar_windpost', x: 3, y: 10, text: 'windpost', ashReset: true, animation: 'ar_windpost', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 35, y: 3, text: 'ash_pouch', gold: 225, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 35, y: 3, text: 'ash_pouch', gold: 200, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass (14 November 2026): signs of old life, things to look at, depth.
     { sprite: 'ar_signpost', x: 5, y: 6, text: 'cut_toll' },
     { sprite: 'al_chair', x: 3, y: 13, text: 'cut_chair' },

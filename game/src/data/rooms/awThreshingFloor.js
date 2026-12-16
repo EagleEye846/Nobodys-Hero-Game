@@ -77,7 +77,7 @@ export const AW_THRESHING_FLOOR = {
     { sprite: "aw_rick", x: 15, y: 13, text: "rick" },
     { sprite: "aw_flail", x: 7, y: 9, text: "flail" },
     { sprite: "aw_bench_stone", x: 5, y: 16, text: "bench_stone" },
-    { sprite: "gold_pouch", x: 26, y: 3, text: "floor_pouch", gold: 165, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 26, y: 3, text: "floor_pouch", gold: 150, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch6Life.js, cl6_*):
     // a fungus stump in the north-west corner and a fallen trunk along the south, both off the way from the
     // stump to the kiln, the crack and the brambles; a crow picking at old grain on the floor, green about.

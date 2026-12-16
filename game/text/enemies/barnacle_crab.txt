@@ -1,0 +1,105 @@
+# BARNACLE CRAB (draft, 12 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/barnacle_crab.js. The locks at low water (mt_4, mt_9),
+# the net yard (mt_5), the sea wall (mt_7).
+
+[intro]
+A piece of the sea wall gets up and walks sideways at you. It isn't the wall. It's a crab, so crusted with barnacles it was the wall. You stood on it. This is about that. BARNACLE CRAB!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+BARNACLE CRAB looks at you with one eye and at the sea with the other. It is managing both.
+
+The barnacles on BARNACLE CRAB's back open and shut, one after another, like a row of little mouths all saying the same thing.
+
+BARNACLE CRAB steps sideways. Then sideways back. That was a threat.
+
+BARNACLE CRAB holds up its big claw. Its small claw does the same, neatly, a bit behind.
+
+Smells of low tide, wet stone and a grudge.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+BARNACLE CRAB has shut every barnacle at once. It is trying very hard to look like a rock.
+
+[flavor: spareable]
+BARNACLE CRAB has settled down on its legs like a stone that's decided to stay where it is.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Clack.
+
+CLACK.
+
+My
+wall.
+
+You
+STOOD.
+
+Sideways!
+
+# Before a particular attack (sometimes).
+[taunts: crabScuttle]
+Coming
+through.
+
+[taunts: crabBarnacles]
+Open
+up!
+
+[taunts: crabPinch]
+Pinch.
+
+[taunts: crabTide]
+Tide's
+in.
+
+[hurt]
+CLACK!
+
+[mercy_high]
+...Mind
+where you
+step.
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/barnacle_crab.js.
+[talk: Inspect]
+BARNACLE CRAB - HP 79200
+A shore crab grown into the sea wall. It runs sideways along the floor with its big claw up as a wall over it (there's a gap under the elbow), spits barnacle feet at you in fans, pinches in from both sides along the two lanes its eyes are looking at, and brings the tide up the box. Over the barnacle ledge the water can't reach.
+
+[talk: Walk sideways with it]
+You walk sideways next to BARNACLE CRAB, as fast as you can. It's faster. But it slows down, a bit, so you can keep up.
+
+[talk: Compliment the big claw]
+You tell BARNACLE CRAB its big claw is very big. It already knew. It holds the claw up anyway, so the light catches it.
+
+[talk: Compliment the small claw]
+You tell BARNACLE CRAB its small claw is lovely, very neat. Nobody ever mentions the small one. It looks at the small claw. It looks at you. Every barnacle on its back opens at once.
+
+[talk: Stand on it]
+You stand on BARNACLE CRAB. That was the whole problem in the first place. It clamps onto your boot and does not let go for a while.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+BARNACLE CRAB settles down flat and stays very still, and after a moment you can't tell it from the wall. A flake of barnacle has come off on your boot.
+
+[pacified]
+BARNACLE CRAB walks sideways back to its bit of the wall, climbs into the gap it came out of and fits itself in. It keeps one eye out.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves taps {foe}'s shell with the tip of her umbrella. Knock knock. A barnacle opens and shuts at her. Ves says fair enough.
+
+Ves tells {foe} she's sorry about the wall. She means it about a quarter. {foe} takes the quarter.
+
+Ves walks sideways with {foe}, very dignified, umbrella up. {foe} looks at her like she's finally doing it right.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble counts the barnacles on {foe}'s back. He gets to nineteen and they all shut and he has to start again.
+
+Bramble holds up one big fist and one small one at {foe}. {foe} holds up its claws. It's the start of something.
+
+Bramble lies down flat to look {foe} in the eye. Both eyes. They go different ways. Bramble's try to.

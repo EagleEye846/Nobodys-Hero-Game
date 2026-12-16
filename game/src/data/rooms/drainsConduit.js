@@ -79,7 +79,7 @@ export const DRAINS_CONDUIT = {
     { sprite: 'valve_wheel', x: 4, y: 10, text: 'conduit_weir', lever: 'weir' },
     { sprite: 'lever', x: 2, y: 14, text: 'conduit_service_lever', lever: 'service' },
     { sprite: 'gate_narrow', x: 1, y: 12, text: 'conduit_service_gate', opensWith: ['service'], openText: 'conduit_service_open' },
-    { sprite: 'gold_pouch', x: 28, y: 2, text: 'conduit_purse', gold: 210, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 2, text: 'conduit_purse', gold: 170, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 9, y: 15, text: 'conduit_chest', gives: 'honey_oatcake', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'rubble_heap', x: 25, y: 2, text: 'conduit_breach_rubble' },
     // The three channels, current or still with the weir.

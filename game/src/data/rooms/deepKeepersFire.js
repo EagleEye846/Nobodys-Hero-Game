@@ -79,7 +79,7 @@ export const DEEP_KEEPERS_FIRE = {
     { sprite: 'little_cairn', x: 33, y: 6, text: 'kf_cairn', seenInLight: true },
     { sprite: 'smooth_stone_a', x: 14, y: 8, text: 'fd_stone', seenInLight: true },
     { sprite: 'smooth_stone_c', x: 27, y: 6, text: 'fd_stone', seenInLight: true },
-    { sprite: 'gold_pouch', x: 9, y: 11, text: 'kf_purse', gold: 70, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 9, y: 11, text: 'kf_purse', gold: 50, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     // --- end life pass ---
   ],

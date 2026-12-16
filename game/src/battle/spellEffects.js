@@ -12,6 +12,8 @@
 // covers the whole screen. See BattleScene.spellFx and allyFx.
 
 import { flashScale } from '../state/settings.js';
+// (draft, 6 Dec 2026) Chapter 7 wave 2's spells have their looks in a file of their own.
+import { DRAW7, LIFE7, IMPACT7 } from './spellEffects7.js';
 
 // The stage, in stage pixels (UI_WIDTH / UI_SCALE wide, hud.STAGE_HEIGHT tall).
 const STAGE_W = 320;
@@ -729,7 +731,7 @@ export class SpellEffects {
   // A new effect: `kind` (a key of DRAW), `at` (x, y in stage pixels; and
   // `h` for a person, `to` for Siphon, `points` for the ones on several).
   add(kind, at = {}) {
-    this.effects.push({ kind, x: 0, y: 0, h: 0, ...at, t: 0, life: LIFE[kind] ?? 1, seed: Math.floor(Math.random() * 1e6) });
+    this.effects.push({ kind, x: 0, y: 0, h: 0, ...at, t: 0, life: LIFE[kind] ?? LIFE7[kind] ?? 1, seed: Math.floor(Math.random() * 1e6) });
   }
 
   // Moves them on. True when one has just landed hard enough to shake the stage.
@@ -737,7 +739,7 @@ export class SpellEffects {
     let impact = false;
     for (let i = this.effects.length - 1; i >= 0; i--) {
       const e = this.effects[i];
-      const at = IMPACT[e.style === 'log' ? 'comet' : e.kind];
+      const at = IMPACT[e.style === 'log' ? 'comet' : e.kind] ?? IMPACT7[e.kind];
       if (at !== undefined && e.t < at && e.t + dt >= at) impact = true;
       e.t += dt;
       if (e.t >= e.life) this.effects.splice(i, 1);
@@ -752,7 +754,7 @@ export class SpellEffects {
   // Over the stage (in stage pixels, shaking with it).
   drawStage(ctx) {
     ctx.save();
-    for (const e of this.effects) DRAW[e.kind]?.(ctx, e);
+    for (const e of this.effects) (DRAW[e.kind] ?? DRAW7[e.kind])?.(ctx, e);
     ctx.restore();
   }
 

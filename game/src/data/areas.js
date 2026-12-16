@@ -115,11 +115,33 @@ export const AREA_NAMES = {
   // it (blossom valley rooms with `town: 'petalford'`, src/overworld/petalfordTiles.js).
   // (draft, 7 Dec 2026) Chapter 7, area 3: rice paddies stepping up the valley side, channels, knockers, mills
   // (blossom valley rooms with `town: 'paddy'`, src/overworld/paddyTiles.js).
+  // (draft, 6 Dec 2026) Chapter 7, area 4: the river at the top of the valley, the tea house on stilts, the ferry
+  // (blossom valley rooms with `town: 'river'`, src/overworld/riverTiles.js).
+  // (draft, 6 Dec 2026) Chapter 7, area 5: the foot of the temple steps and the old temple gate, the Gate Twins'
+  // (blossom valley rooms with `town: 'petalford'` for the stone steps and flagstones).
+  // (draft, 8 Dec 2026) Chapter 7, area 6: stone steps up through old cedars and blossom, the pagoda, the moss garden,
+  // the bell house on the ridge (blossom valley rooms with `town: 'temple'`; the pagoda inside `town: 'pagoda'`:
+  // src/overworld/templeWoodsTiles.js).
+  // (draft, 11 Dec 2026) Chapter 7, area 7: the temple courtyard and its wish board, the painted hall and the Screen
+  // Tiger, the bell house at evening (sh_1..sh_3; outdoors `town: 'temple'`, the hall `town: 'pagoda'` indoors).
+  // (draft, 11 Dec 2026) Chapter 7, area 9 (act two): the River Road out of the valley to the coast (rr_). The name is
+  // here for its monsters' journal page. (11 Dec 2026) rr_1 the first ride and rr_2 the orchards are built.
+  // (draft, 12 Dec 2026) Chapter 7, area 10: Cherrywick's moat, canals, quay and sea wall (mt_). Area song 'moat',
+  // fight song 'moatBattle'.
+  // (draft, 12 Dec 2026) The Moat's secret: the flooded cellars under the town wall, in through mt_11's grate (mc_).
+  // Area song 'cellars', fight song 'cellarsBattle' (battleScene.js AREA_SONGS).
+  // (draft, 13 Dec 2026) Chapter 7, area 11: Cherrywick, the castle town inside the white walls (ww_). Area song
+  // 'whitewall'; no monsters, so no fight song.
+  // (draft, 15 Dec 2026) Festival Night, for the shake's monsters' journal page (the rooms themselves are Cherrywick's).
+  festival: 'FESTIVAL NIGHT',
+  // (draft, 15 Dec 2026) Chapter 7, area 13: the castle's walls and grounds after the shake (cw_), the small hours of
+  // the festival night, frozen. Area song for now the festival garden's ("Rime on the Slates", `castleWalls`, planned).
+  castlewalls: 'THE CASTLE WALLS',
 };
 
 // Regions out under the open sky: no dark vignette around the screen's edges
 // (a room can ask for one back with `indoors: true`).
-export const OUTDOOR_AREAS = new Set(['stair', 'vigil', 'rest', 'pinefall', 'hushwood', 'hollin', 'marsh', 'valley', 'sunnyside', 'gullrest', 'petalroad', 'petalford', 'paddysteps']);
+export const OUTDOOR_AREAS = new Set(['stair', 'vigil', 'rest', 'pinefall', 'hushwood', 'hollin', 'marsh', 'valley', 'sunnyside', 'gullrest', 'petalroad', 'petalford', 'paddysteps', 'ferryriver', 'templegate', 'templewoods', 'screenhall', 'riverroad', 'moat', 'whitewall', 'castlewalls']);
 
 // Chapter 5's storm coast, lightest storm first. The green storm is worked out
 // per area in lamplight.js (AREA_AMBIENT) and atmosphere.js (rain, lightning).

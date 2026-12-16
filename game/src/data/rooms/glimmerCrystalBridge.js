@@ -126,7 +126,7 @@ export const GLIMMER_CRYSTAL_BRIDGE = {
     { sprite: 'gate_narrow', x: 9, y: 4, text: 'bridge_gate', opensWith: ['bridge_wake', 'hold'], openText: 'bridge_gate_open' },
     { sprite: 'crystal_eye', x: 15, y: 7, eye: 'bridge_e1', latch: false, text: 'crystal_eye_hold' },
     // The island: a purse, and the plate in the floor that holds the gate open.
-    { sprite: 'gold_pouch', x: 16, y: 7, text: 'bridge_island_purse', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 16, y: 7, text: 'bridge_island_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'treadle', x: 16, y: 9, text: 'bridge_plate', treadle: 'hold' },
     { sprite: 'crystal_eye', x: 22, y: 4, eye: 'bridge_e2', text: 'crystal_eye_wake' },
     // The ledges.
@@ -144,7 +144,7 @@ export const GLIMMER_CRYSTAL_BRIDGE = {
     { sprite: 'glow_moss', x: 6, y: 11, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
     { sprite: 'sign', x: 8, y: 9, text: 'bridge_sign' },
     // A purse on a high block on the far ledge (b, then B, then B).
-    { sprite: 'gold_pouch', x: 29, y: 4, text: 'bridge_purse_high', gold: 105, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 4, text: 'bridge_purse_high', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     { sprite: 'crystal_pink_s', x: 10, y: 6, text: 'gp_gem' },
     // --- end life pass ---

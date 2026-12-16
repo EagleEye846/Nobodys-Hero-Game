@@ -1,3 +1,271 @@
 # Chapter 7 skill descriptions, wave 2 (draft, 6 Dec 2026): GRAFT team-up halves and twists (chunk A): src/data/skills7/graft.js.
 # One [skill_id] section per skill, two lines at most on the skills screen, the same as text/skills/skills.txt.
 # The skills screen looks in skills.txt first, then ch7_tricks.txt, ch7_spells.txt, ch7_field.txt and ch7_graft.txt.
+# A team-up works once everyone in it has learnt their half. Each half's line starts with who it's with.
+
+[gr_vault]
+With Ves. She plants the umbrella, he runs up it: one enemy, through its guard. Its next attack is shorter.
+
+[ves_gr_vault]
+With the hero. She plants the umbrella, he runs up it: one enemy, through its guard. Its next attack is shorter.
+
+[gr_pinned]
+With Ves. Ves pins a petal, the hero cuts through it: his FIGHT lands double, and a fresh petal sticks.
+
+[ves_gr_pinned]
+With the hero. Ves pins a petal, the hero cuts through it: his FIGHT lands double, and a fresh petal sticks.
+
+[gr_on_three]
+With Ves. Ves counts to three; press Z on three. Perfect, and both strike at once for a big hit.
+
+[ves_gr_on_three]
+With the hero. Ves counts to three; press Z on three. Perfect, and both strike at once for a big hit.
+
+[gr_carousel]
+With Ves. Ves spins with the hero on the shaft: one FIGHT bar lands on every enemy, and so does she.
+
+[ves_gr_carousel]
+With the hero. Ves spins with the hero on the shaft: one FIGHT bar lands on every enemy, and so does she.
+
+[gr_parasol_parry]
+With Ves. The umbrella circles your shadow next enemy turn. The first 3 bullets it touches bounce back.
+
+[ves_gr_parasol_parry]
+With the hero. The umbrella circles your shadow next enemy turn. The first 3 bullets it touches bounce back.
+
+[gr_there_back]
+With Ves. The hero throws his sword, Ves hooks it and flings it back: two hits, the second on the weakest.
+
+[ves_gr_there_back]
+With the hero. The hero throws his sword, Ves hooks it and flings it back: two hits, the second on the weakest.
+
+[gr_sunshower]
+With Ves. Sun through rain for 3 enemy turns: Ves's spells and the hero's both hit harder. Every enemy is hit.
+
+[ves_gr_sunshower]
+With the hero. Sun through rain for 3 enemy turns: Ves's spells and the hero's both hit harder. Every enemy is hit.
+
+[gr_star_canopy]
+With Ves. Stars drop from under the umbrella on every enemy. Next attack, each of you shrugs off one hit.
+
+[ves_gr_star_canopy]
+With the hero. Stars drop from under the umbrella on every enemy. Next attack, each of you shrugs off one hit.
+
+[gr_saw]
+With Bramble. A crosscut saw: tap Z on each stroke, his side then yours. Up to 8 strokes, each harder. A miss ends it.
+
+[bram_gr_saw]
+With the hero. A crosscut saw: tap Z on each stroke, his side then yours. Up to 8 strokes, each harder. A miss ends it.
+
+[gr_piggyback]
+With Bramble. Bramble rides on the hero's shoulders: three of Bramble's own slashes join the hero's FIGHT bar.
+
+[bram_gr_piggyback]
+With the hero. Bramble rides on the hero's shoulders: three of Bramble's own slashes join the hero's FIGHT bar.
+
+[gr_leg_up]
+With Bramble. A boost from the hero sends Bramble flying at one enemy. Knock it out and he bounces on to the next.
+
+[bram_gr_leg_up]
+With the hero. A boost from the hero sends Bramble flying at one enemy. Knock it out and he bounces on to the next.
+
+[gr_slingshot_star]
+With Bramble. A cheap one: a pinch of the sword's light from the slingshot. Hits on it from them both land harder.
+
+[bram_gr_slingshot_star]
+With the hero. A cheap one: a pinch of the sword's light from the slingshot. Hits on it from them both land harder.
+
+[gr_topple]
+With Bramble. Bramble notches it, the hero fells it: one big hit, and it topples onto the others.
+
+[bram_gr_topple]
+With the hero. Bramble notches it, the hero fells it: one big hit, and it topples onto the others.
+
+[gr_hide_seek]
+With Bramble. Both hide: next enemy turn nothing aims at them (Ves takes it), and both their next hits are sneak attacks.
+
+[bram_gr_hide_seek]
+With the hero. Both hide: next enemy turn nothing aims at them (Ves takes it), and both their next hits are sneak attacks.
+
+[gr_barrel_through]
+With Bramble. Shoulder to shoulder through the whole line: every enemy is hit, and their next attacks are shorter.
+
+[bram_gr_barrel_through]
+With the hero. Shoulder to shoulder through the whole line: every enemy is hit, and their next attacks are shorter.
+
+[gr_back_on_feet]
+With Bramble. On Bramble's turn, with the hero down: up he gets at 40% HP, and swings at once, harder.
+
+[bram_gr_back_on_feet]
+With the hero. On Bramble's turn, with the hero down: up he gets at 40% HP, and swings at once, harder.
+
+[ves_gr_fling]
+With Bramble. Bramble on the folded umbrella, flung at one enemy. He lands out of reach, ready for a sneak attack.
+
+[bram_gr_fling]
+With Ves. Bramble on the folded umbrella, flung at one enemy. He lands out of reach, ready for a sneak attack.
+
+[ves_gr_parcel]
+With Bramble. A parcel passed round: next enemy turn, all the damage taken is shared out evenly.
+
+[bram_gr_parcel]
+With Ves. A parcel passed round: next enemy turn, all the damage taken is shared out evenly.
+
+[ves_gr_surprised_bird]
+With Bramble. The bird from SHAKE THE TREE is back, and furious: it pecks an enemy after each of 3 enemy turns.
+
+[bram_gr_surprised_bird]
+With Ves. The bird from SHAKE THE TREE is back, and furious: it pecks an enemy after each of 3 enemy turns.
+
+[ves_gr_puddle_jump]
+With Bramble. Ves makes a puddle, Bramble cannonballs in: every enemy is hit and soaked for Ves's next spell.
+
+[bram_gr_puddle_jump]
+With Ves. Ves makes a puddle, Bramble cannonballs in: every enemy is hit and soaked for Ves's next spell.
+
+[ves_gr_lightning_hatchet]
+With Bramble. Ves charges the hatchet: one big hit that jumps on to every other enemy. Soaked ones take more.
+
+[bram_gr_lightning_hatchet]
+With Ves. Ves charges the hatchet: one big hit that jumps on to every other enemy. Soaked ones take more.
+
+[ves_gr_snowball]
+With Bramble. Rolled bigger and bigger down the line: one hit on each enemy, the weakest first, each harder.
+
+[bram_gr_snowball]
+With Ves. Rolled bigger and bigger down the line: one hit on each enemy, the weakest first, each harder.
+
+[ves_gr_acorn_hail]
+With Bramble. Bramble empties his pockets into the spinning umbrella: acorns on every enemy, more if he saved some.
+
+[bram_gr_acorn_hail]
+With Ves. Bramble empties his pockets into the spinning umbrella: acorns on every enemy, more if he saved some.
+
+[gr_relay]
+All three. Three FIGHT bars back to back, the hero, then Ves, then Bramble, each landing harder than the last.
+
+[ves_gr_relay]
+All three. Three FIGHT bars back to back, the hero, then Ves, then Bramble, each landing harder than the last.
+
+[bram_gr_relay]
+All three. Three FIGHT bars back to back, the hero, then Ves, then Bramble, each landing harder than the last.
+
+[gr_ring_out]
+All three. One deep note off a swung log: every enemy is hit, and their next attacks are much shorter.
+
+[ves_gr_ring_out]
+All three. One deep note off a swung log: every enemy is hit, and their next attacks are much shorter.
+
+[bram_gr_ring_out]
+All three. One deep note off a swung log: every enemy is hit, and their next attacks are much shorter.
+
+[gr_three_as_one]
+All three. All three charge from three sides: every enemy takes a heavy hit, and their next attacks are shorter.
+
+[ves_gr_three_as_one]
+All three. All three charge from three sides: every enemy takes a heavy hit, and their next attacks are shorter.
+
+[bram_gr_three_as_one]
+All three. All three charge from three sides: every enemy takes a heavy hit, and their next attacks are shorter.
+
+[gr_pyramid]
+All three. Bramble on the hero's shoulders on Ves's umbrella, and down they all come: the party's biggest hit.
+
+[ves_gr_pyramid]
+All three. Bramble on the hero's shoulders on Ves's umbrella, and down they all come: the party's biggest hit.
+
+[bram_gr_pyramid]
+All three. Bramble on the hero's shoulders on Ves's umbrella, and down they all come: the party's biggest hit.
+
+[gr_huddle]
+All three. All three under the umbrella: for the next 2 enemy turns, every hit on anyone does half.
+
+[ves_gr_huddle]
+All three. All three under the umbrella: for the next 2 enemy turns, every hit on anyone does half.
+
+[bram_gr_huddle]
+All three. All three under the umbrella: for the next 2 enemy turns, every hit on anyone does half.
+
+# Team-ups without the hero in them (Ves and Bramble): the shared star is on the hero's page, so it needs its own line.
+
+[gr_fling]
+Ves and Bramble. Bramble on the folded umbrella, flung at one enemy. He lands out of reach, ready for a sneak attack.
+
+[gr_parcel]
+Ves and Bramble. A parcel passed round: next enemy turn, all the damage taken is shared out evenly.
+
+[gr_surprised_bird]
+Ves and Bramble. The bird from SHAKE THE TREE is back, and furious: it pecks an enemy after each of 3 enemy turns.
+
+[gr_puddle_jump]
+Ves and Bramble. Ves makes a puddle, Bramble cannonballs in: every enemy is hit and soaked for Ves's next spell.
+
+[gr_lightning_hatchet]
+Ves and Bramble. Ves charges the hatchet: one big hit that jumps on to every other enemy. Soaked ones take more.
+
+[gr_snowball]
+Ves and Bramble. Rolled bigger and bigger down the line: one hit on each enemy, the weakest first, each harder.
+
+[gr_acorn_hail]
+Ves and Bramble. Bramble empties his pockets into the spinning umbrella: acorns on every enemy, more if he saved some.
+
+# Ves's own (draft, 8 Dec 2026): stars on her page.
+
+[ves_gr_blown_away]
+With the hero. Ves fans up a gust; press Z at full gale and he flies sword-first into one enemy, and on into the next.
+
+[gr_blown_away]
+With Ves. Ves fans up a gust; press Z at full gale and he flies sword-first into one enemy, and on into the next.
+
+[ves_gr_dropping_in]
+With Bramble. He rides her umbrella up a wind geyser and drops on one enemy. Knock it out and half the SP comes back.
+
+[gr_dropping_in]
+Ves and Bramble. He rides her umbrella up a wind geyser and drops on one enemy. Knock it out and half the SP comes back.
+
+[ves_gr_good_airing]
+All three. A gust through every enemy, then a cool breeze back: everyone standing gets 20% of their HP back.
+
+[gr_good_airing]
+All three. A gust through every enemy, then a cool breeze back: everyone standing gets 20% of their HP back.
+
+# Twists: side stars off one half.
+
+[gr_second_lap]
+Carousel: a bar with every slash PERFECT goes round a second time, at half.
+
+[gr_and_four]
+On Three: a perfect press earns "...and four": a second strike, at half.
+
+[gr_long_saw]
+Two-Man Saw: up to 12 strokes.
+
+[gr_top_pile]
+Pyramid: if it knocks the enemy out, what's left over hits every other enemy.
+
+[gr_vault_over]
+Umbrella Vault: the hero bounces off onto a second enemy, for half.
+
+[ves_gr_earth_it]
+Lightning Hatchet: it jumps round the other enemies twice.
+
+[ves_gr_downhill]
+Snowball: each roll grows faster, 1.6 times the last.
+
+[ves_gr_hurry]
+Pass the Parcel: the attack it shares out is also a little shorter.
+
+[ves_gr_friends]
+Very Surprised Bird: it brings a friend. Two birds peck.
+
+[bram_gr_over_top]
+Fling: Bramble clips a second enemy on the way down, for half.
+
+[bram_gr_pockets]
+Acorn Hail: his pockets somehow don't empty.
+
+[bram_gr_up_at_em]
+Back on Your Feet: the hero's swing is harder still.
+
+[bram_gr_anchor]
+Relay: Bramble's bar has 2 more slashes.

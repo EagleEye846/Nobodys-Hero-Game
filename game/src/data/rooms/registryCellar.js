@@ -78,7 +78,7 @@ export const REGISTRY_CELLAR = {
     { sprite: 'pot_pile', x: 17, y: 12, text: 'baths_pots' },
     { sprite: 'book_heap', x: 8, y: 12, text: 'stacks_heap' },
     { sprite: 'water_mark', x: 21, y: 8, text: 'water_mark', walkable: true },
-    { sprite: 'gold_pouch', x: 3, y: 12, text: 'cellar_purse', gold: 260, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 12, text: 'cellar_purse', gold: 210, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['registry_cellar'] ?? []),
   ],

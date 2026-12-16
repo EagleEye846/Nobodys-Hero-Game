@@ -85,7 +85,7 @@ export const SR_CRUST_FLOES = {
     { sprite: 'lc_glow', x: 12, y: 4, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 21, y: 13, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 12, y: 15, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
-    { sprite: 'gold_pouch', x: 17, y: 11, text: 'island_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 11, text: 'island_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 3, y: 11, walkable: true, decor: true },
     { sprite: 'cl6_obsidian', x: 34, y: 5, decor: true },
     { sprite: 'cl6_fireweed_b', x: 31, y: 14, walkable: true, decor: true },

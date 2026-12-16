@@ -98,7 +98,7 @@ export const SR_THIN_CRUST = {
     { sprite: 'sr_chain_post', x: 21, y: 9, text: 'chain_post', after: 'the_thin_crust' },
     { sprite: 'sr_chain_post', x: 21, y: 9, text: 'chain_post', notice: true, playScene: 'the_thin_crust', until: 'the_thin_crust' },
     { sprite: 'sr_chain_post', x: 30, y: 9, text: 'chain_post' },
-    { sprite: 'gold_pouch', x: 16, y: 17, text: 'islet_pouch', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 16, y: 17, text: 'islet_pouch', gold: 145, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lc_glow', x: 10, y: 4, walkable: true, flat: true, glow: [{ dy: -4, pool: 140, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 25, y: 4, walkable: true, flat: true, glow: [{ dy: -4, pool: 140, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 11, y: 16, walkable: true, flat: true, glow: [{ dy: -4, pool: 140, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },

@@ -15,7 +15,7 @@ import { AREA_NAMES } from '../data/areas.js';
 
 const EVERY_MS = 3000;
 const TITLE_SCENES = new Set(['PressStartScene', 'TitleScene', 'ChapterSelectScene']);
-const SCENE_SCENES = new Set(['CutsceneScene', 'ChapterEndScene', 'CreditsScene']);
+const SCENE_SCENES = new Set(['CutsceneScene', 'ChapterEndScene', 'CreditsScene', 'ChapterOpeningScene']);
 
 // 'MOUNT VIGIL' -> 'Mount Vigil', "HERALDS' REST" -> "Heralds' Rest".
 const titleCase = (name) => name.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (all, gap, letter) => gap + letter.toUpperCase());

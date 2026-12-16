@@ -63,8 +63,8 @@ export const SUNNY_MILL_POND = {
   props: [
     { sprite: 'sign', x: 8, y: 8, text: 'pond_sign' },
     { sprite: 'sign', x: 31, y: 8, text: 'pond_sign_east' },
-    { sprite: 'gold_pouch', x: 19, y: 6, text: 'pond_pouch_island', gold: 75, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
-    { sprite: 'gold_pouch', x: 15, y: 14, text: 'pond_pouch_south', gold: 45, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 19, y: 6, text: 'pond_pouch_island', gold: 55, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 15, y: 14, text: 'pond_pouch_south', gold: 35, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 36, y: 3, text: 'pond_chest', gives: 'lemonade', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'bench', x: 6, y: 14, text: 'pond_bench' },
     { sprite: 'haystack', x: 37, y: 17, text: 'pond_haystack' },

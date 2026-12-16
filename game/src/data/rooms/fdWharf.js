@@ -57,7 +57,7 @@ export const FD_WHARF = {
   props: [
     { sprite: 'fd_crane', x: 18, y: 15, text: 'crane' },
     { sprite: 'ar_drift', x: 10, y: 7, heap: 1, text: 'heap' },
-    { sprite: 'gold_pouch', x: 9, y: 3, text: 'warehouse_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 9, y: 3, text: 'warehouse_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'ar_drift', x: 24, y: 12, heap: 1, text: 'heap' },
     { sprite: 'ar_drift', x: 24, y: 13, heap: 2, text: 'heap' },
     { sprite: 'ar_windpost', x: 2, y: 13, ashReset: true, text: 'windpost', animation: 'ar_windpost', speed: 0.3 },

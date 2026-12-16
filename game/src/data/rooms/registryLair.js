@@ -89,7 +89,7 @@ export const REGISTRY_LAIR = {
     { sprite: 'book_heap', x: 25, y: 15, text: 'stacks_heap' },
     { sprite: 'scorch_mark', x: 15, y: 8, text: 'cleft_scorch', walkable: true, light: 18 },
     { sprite: 'inscription', x: 14, y: 4, text: 'registry_inscription' },
-    { sprite: 'gold_pouch', x: 27, y: 6, text: 'registry_purse', gold: 420, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 27, y: 6, text: 'registry_purse', gold: 335, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['registry_lair'] ?? []),
   ],

@@ -80,7 +80,7 @@ export const BH_SHELTER_RUN = {
     { sprite: 'el_scale_standing_b', x: 27, y: 8, text: 'scale_marker', marker: true },
     { sprite: 'el_scale_standing', x: 33, y: 6, text: 'scale_marker', marker: true },
     { sprite: 'el_scale_standing_b', x: 36, y: 4, text: 'scale_marker', marker: true },
-    { sprite: 'gold_pouch', x: 30, y: 13, text: 'run_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 30, y: 13, text: 'run_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'el_skin', x: 4, y: 18, text: 'shed_skin_small' },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 8 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'cl6_fumarole', x: 17, y: 3, decor: true },

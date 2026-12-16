@@ -69,7 +69,7 @@ export const DN_CHALK_TRACK = {
     { sprite: 'dn_harebells', x: 12, y: 15, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true, text: 'harebells' },
     { sprite: 'dn_harebells', x: 27, y: 4, animation: 'dn_harebells', speed: 0.45, walkable: true, decor: true },
     { sprite: 'dn_skull', x: 25, y: 13, walkable: true, flat: true, text: 'sheep_skull' },
-    { sprite: 'gold_pouch', x: 29, y: 4, text: 'track_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 4, text: 'track_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 8 pieces (3 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'al_snag', x: 10, y: 4, decor: true },
     { sprite: 'al_bucket', x: 16, y: 3, decor: true },

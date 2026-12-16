@@ -82,7 +82,7 @@ export const DRAINS_WEIR = {
     { sprite: 'gate_narrow', x: 22, y: 12, text: 'weir_side_gate', opensWith: ['basin'] },
     { sprite: 'gate_narrow', x: 28, y: 14, text: 'weir_gate', opensWith: ['house'] },
     { sprite: 'rock_stump', x: 1, y: 8, text: 'rock_stump', rockReset: true },
-    { sprite: 'gold_pouch', x: 21, y: 9, text: 'weir_purse', gold: 240, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 21, y: 9, text: 'weir_purse', gold: 190, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 28, y: 16, text: 'weir_chest', gives: 'penny_bun', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // The top channel and the shaft, running with the weir.
     { sprite: 'current_right', x: 7, y: 3, text: 'current', flow: 'right', animation: 'current_right', speed: 0.1, wet: ['weir'] },

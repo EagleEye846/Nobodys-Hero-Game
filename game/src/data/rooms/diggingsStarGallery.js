@@ -83,7 +83,7 @@ export const DIGGINGS_STAR_GALLERY = {
     { sprite: 'rock_stump', x: 3, y: 10, text: 'ga_stump', rockReset: true },
     { sprite: 'sign', x: 3, y: 6, text: 'ga_sign' },
     { sprite: 'sign', x: 30, y: 7, text: 'ga_sign_far' },
-    { sprite: 'gold_pouch', x: 29, y: 6, text: 'ga_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 6, text: 'ga_pouch', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing.
     { sprite: 'mine_lamp_hung', x: 8, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },
     { sprite: 'mine_lamp_hung', x: 18, y: 2, text: 'sc_lamp', animation: 'mine_lamp_hung', speed: 0.35 },

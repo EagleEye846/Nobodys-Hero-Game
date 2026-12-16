@@ -1,0 +1,294 @@
+# THE FESTIVAL STALLS, batch C (chapter 7, area 12, the festival night): mask match and top duel in fn_7, the
+# cork-gun gallery in fn_8, drum-along in fn_9. Code: src/minigames/ (stallKit.js, maskMatch.js, topDuel.js,
+# corkGallery.js, drumAlong.js). A page that starts `ves:`, `bramble:` or `words:` is said by them (or is plain
+# words); the rest are the stallholder's. Bramble's turn's shared lines (turn_a ...) are in festival_games.txt.
+# Everything here is (draft), 14 December 2026. The hero never speaks.
+
+# --- Mask match (the mask-maker's second table; scene 2.27 on the first go) ---
+
+[masks_hello]
+{smile}Mask match! Sixteen masks, face down. Find the pairs before the sand runs out. Don't ask me where they are.
+
+bramble:{thinking}Don't you know?
+
+{thinking}I put them down myself. That's the last I saw of it.
+
+ves:{smile}They're moving. Look. That one's breathing.
+
+{smile}They do that. A mask face down can't keep still. Each sort fidgets its own way.
+
+ves:{proud}So you don't need a memory. You need eyes. I've got those.
+
+[masks_again]
+{smile}Back for the masks? They've been fidgeting about you.
+
+[masks_rules]
+{smile}First go's free, it's the festival. Turn two. A pair stays up, a miss goes back down.
+
+{smile}Halfway through I'll tidy. I always tidy. I can't help it. Watch my hands.
+
+[masks_go]
+{smile}Fifteen, and the sand's turned. Watch them breathe.
+
+[masks_bye]
+{smile}Off you go. I'll be here, putting faces on people.
+
+[masks_skint]
+{worried}Fifteen a go, and you've not got fifteen. The masks can wait. They're good at waiting. They're face down.
+
+[masks_walk_away]
+{surprised}Leaving them face down? They'll be offended. I would be.
+
+[masks_mark_go]
+{smile}That's a go. Most people find two and then argue with the sand.
+
+[masks_mark_good]
+{smile}Good! Half the board. That's better than I'd do, and I made it.
+
+[masks_mark_great]
+{surprised}Great! You were watching them, weren't you. Not many people watch.
+
+ves:{proud}I said. Eyes.
+
+[masks_mark_perfect]
+{awed}...Every pair, and sand to spare. I'm going to have to make them fidget less.
+
+[masks_figure]
+{smile}First good board of the night! Here, the painter does one for every stall. This one only has the one eye.
+
+ves:{thinking}She ran out of paint?
+
+{smile}She never runs out of paint. Ask her about it. She won't tell you.
+
+[masks_charm]
+{surprised}Great, on my board! Here. A spare from the rack: a face on each side. For when you can't decide.
+
+[masks_perfect]
+{awed}Ten more tokens, off the top. Don't tell the masks. They think they're hard.
+
+[masks_bramble_up]
+bramble:{pumped}My go! I'm going to WATCH them! Like Ves said!
+
+[masks_bramble_end]
+words:Bramble reaches out with both arms and turns every mask on the board over at once, to have a look. Then he puts them back and finds the pairs.
+
+{surprised}...Was that not allowed? Nobody's ever done it. I'll have to think about it.
+
+bramble:{glee}ONE MORE!
+
+# --- Top duel (the old akita's barrel; scene 2.28 on the first go) ---
+
+[tops_hello]
+{proud}Top duel. Mine's called the Widow. Thirty years unbeaten. Name yours.
+
+bramble:{shout}BRAMBLE TWO!
+
+ves:{smile}Modest.
+
+{proud}Bramble Two it is. If the Widow leaves the ring, you take a prize. She doesn't leave the ring.
+
+[tops_again]
+{smile}Back for the Widow. She remembers you.
+
+[tops_rules]
+{proud}First go's free. Lean it with your weight. Pull the string for a burst, three pulls a bout.
+
+{proud}Out of the ring and you lose the bout. A slow top slides to the edge. Hit her side-on when you're spinning faster and she goes with it.
+
+{smile}And watch her wobble. She always wobbles before she comes at you. Thirty years and she's never learnt not to.
+
+[tops_go]
+{proud}Fifteen, three bouts. Wind it tight.
+
+[tops_bye]
+{smile}The Widow will be here. She's always here.
+
+[tops_skint]
+{worried}Fifteen a go, and you're short. The Widow doesn't do credit.
+
+[tops_walk_away]
+{surprised}Leaving mid-spin? The top doesn't know you've gone. It'll keep trying.
+
+[tops_mark_go]
+{smile}That's a go. Bramble Two had a good evening. The Widow had a better one.
+
+[tops_mark_good]
+{surprised}Good! She went over the edge! ...Don't tell anybody I said "went over". She "stepped out".
+
+[tops_mark_great]
+{awed}Great. Twice out of the ring. In thirty years. I'm going to sit down.
+
+[tops_mark_perfect]
+{awed}...Three bouts. Three times. I'll need a new sign.
+
+bramble:{glee}BRAMBLE TWO IS UNBEATEN!
+
+[tops_figure]
+{smile}First good of the night. Here, the painter's little Widow. She didn't want to do it. I made her.
+
+[tops_charm]
+{proud}Great, against the Widow. Take her old peg. She's got a new one. It took her a year to wear it in.
+
+[tops_perfect]
+{awed}Ten more off the top. For the perfect. She's never paid that before. Neither have I.
+
+[tops_bramble_up]
+bramble:{pumped}My go! Bramble Two is MY top! I named it! I know its secrets!
+
+[tops_bramble_end]
+words:He winds it so tight his ears go back. It leaves the barrel, crosses the row, knocks a hat off and comes back in the far side, still spinning.
+
+{surprised}...It's back in the ring. That counts. I hate that that counts.
+
+bramble:{glee}ONE MORE!
+
+# --- The cork-gun gallery (the shooting alley; scene 2.31 on the first go) ---
+
+[gallery_hello]
+{smile}Cork guns! Knock one off the shelf, it's yours. Who's first?
+
+bramble:{shout}ME!
+
+words:A cork gun rises over the edge of the counter. Nothing else of Bramble does.
+
+bramble:{thinking}...What am I aiming at?
+
+ves:{grin}Left. More left. Up. That's the stallholder.
+
+{worried}I'll fetch the box.
+
+words:There is no box. He comes back with a sigh, and hands the gun to you instead.
+
+[gallery_again]
+{smile}Back again! The cups have been put back up. Mostly.
+
+[gallery_again_specs]
+{smile}You again! I can see you this time. I can see everything. The far shelf won't move for you this go. I'm too happy.
+
+[gallery_rules]
+{smile}First go's free, festival rules. Ten corks. Corks drop, so aim a touch high for the back.
+
+{smile}Cups one. The little fox three, if you can catch him. The doll three, but she gets back up: two quick ones. The bell's two and a cork back.
+
+{worried}And I'll be behind the shelves, tidying. Try not to. I'm saying try not to.
+
+[gallery_go]
+{smile}Fifteen, ten corks. Aim high. Not at me.
+
+[gallery_bye]
+{smile}Come back! The doll will still be standing. She always is.
+
+[gallery_skint]
+{worried}Fifteen a go and you've not got it. I'd let you, but I'd get shot at for nothing.
+
+[gallery_walk_away]
+{surprised}Corks left and you're going? Fine. I'll stand somewhere safer.
+
+[gallery_mark_go]
+{smile}That's a go! The shelf is still mostly standing. I'm mostly standing.
+
+[gallery_mark_good]
+{smile}Good! A proper row of cups down. That's what they're for.
+
+[gallery_mark_great]
+{surprised}Great! The doll! Twice! She hates that!
+
+[gallery_mark_perfect]
+{awed}...Perfect. The fox, the doll, the bell. I'm going to need more shelf.
+
+[gallery_figure]
+{smile}First good go of the night! Here, the painter's sharpshooter's hat. There's a cork in the brim. That's not an accident. Probably.
+
+[gallery_charm]
+{surprised}Great, off my shelves! Here, the cork that knocked my good cup off. It's earned a rest.
+
+[gallery_perfect]
+{awed}Ten more off the top, for a perfect. I'm keeping a cork as a reminder. A reminder to duck.
+
+[gallery_bramble_up]
+bramble:{pumped}My go! I can aim! I've been watching where it goes!
+
+ves:{smile}I'll call it. Somebody has to.
+
+[gallery_bramble_end]
+words:His last cork goes off the bell, off the lamp bracket, off the stallholder, and takes down one more than you did.
+
+{worried}...That counts. Everything counts, apparently. I'm going to sit behind the counter for a bit.
+
+bramble:{glee}ONE MORE!
+
+# --- Drum-along (the drum tower's free drum; scene 2.29 on the first go) ---
+
+[drums_hello]
+{shout}On the beat! Not near it! ON it! Three songs, and the third one's cruel!
+
+bramble:{glee}Can I do the shouting bit?
+
+{grin}You can do the shouting bit. HUP!
+
+bramble:{shout}HUP!
+
+ves:{smile}He's found his calling. It was always going to be that.
+
+[drums_again]
+{grin}Back on the drum! The tower's been keeping your place.
+
+[drums_rules]
+{shout}First go's free! We play a bar, you play it back! The middle's DON, the rim's KA!
+
+{grin}End of each song, everybody shouts. You shout too. HUP!
+
+{shout}And the third one comes in off the beat! That's the cruel one! Don't say I didn't say!
+
+[drums_go]
+{shout}Fifteen, three songs! Sticks up!
+
+[drums_bye]
+{grin}The drums'll be going all night. You'll hear us. Everybody hears us.
+
+[drums_skint]
+{worried}Fifteen a go and you've not got it! You can clap along for free! Badly, like everyone!
+
+[drums_walk_away]
+{surprised}Stopped in the MIDDLE? Nobody stops in the middle! The tower's still going!
+
+[drums_mark_go]
+{grin}That's a go! You were near it! Near is a start!
+
+[drums_mark_good]
+{grin}Good! You were ON it, some of it! The tower noticed!
+
+[drums_mark_great]
+{shout}GREAT! Even the cruel one! Come back next year and play the top drum!
+
+[drums_mark_perfect]
+{awed}...PERFECT. On every beat. Off every off-beat. I'm going to stand here quietly for a moment.
+
+[drums_figure]
+{grin}First good of the night! Here, the painter's little drummer! Mouth open! Shouting!
+
+bramble:{glee}It's ME!
+
+ves:{smile}It's a drummer, Bramble.
+
+bramble:{glee}It's me as a DRUMMER!
+
+[drums_charm]
+{grin}Great, on our drums! Here, an old thumb guard. Somebody wore it for twenty years. Don't ask who. Me. It was me.
+
+[drums_perfect]
+{awed}Ten tokens more, off the top, for a perfect! The tower salutes you! ...Lightly. We're busy.
+
+[drums_bramble_up]
+bramble:{pumped}My go! I'm doing the SHOUTING BIT!
+
+{grin}There's only a shouting bit at the end.
+
+bramble:{shout}NOT ANY MORE!
+
+[drums_bramble_end]
+words:He shouts HUP through all three songs, including where there isn't one. After the first song the drummers start following him.
+
+{surprised}...That scores. I don't know how it scores. It scores.
+
+bramble:{glee}ONE MORE! HUP!

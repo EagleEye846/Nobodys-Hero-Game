@@ -95,7 +95,7 @@ export const SR_FLOE_MAZE = {
     // The short seam north of the rock to the knob with the purse.
     { sprite: 'sr_seam', x: 15, y: 4, flat: true, walkable: true, cool: { id: 'knob', hold: 3.5 }, text: 'seam' },
     { sprite: 'sr_seam', x: 15, y: 5, flat: true, walkable: true, cool: { id: 'knob', hold: 3.5 }, text: 'seam' },
-    { sprite: 'gold_pouch', x: 15, y: 3, text: 'maze_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 15, y: 3, text: 'maze_pouch', gold: 125, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'cl6_fireweed', x: 3, y: 12, walkable: true, decor: true },
     // (29 Nov 2026) The middle rock: a few things on it so it reads as rock, not a slab.
     { sprite: 'cl6_fireweed_b', x: 14, y: 10, walkable: true, decor: true },

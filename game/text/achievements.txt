@@ -1,0 +1,376 @@
+# ACHIEVEMENTS: the line that shows with each one in the C menu's ACHIEVEMENTS page once it's earned,
+# under [<id>] (the ids, names and what each is for are in src/data/achievements.js). One short line each.
+# Patrick writes these. Left empty, the page shows the date it was earned instead.
+
+# Somebody Came: Finish chapter 1.
+[somebody_came]
+Better late than never.
+
+# Long Live Nobody: Finish chapter 2.
+[long_live_nobody]
+The crown never fit him anyway.
+
+# Search Party: Finish chapter 3.
+[search_party]
+Found her. She says she was doing fine by herself.
+
+# First Come, First Served: Finish chapter 4.
+[first_come_first_served]
+Somebody was here first.
+
+# Turn of the Tide: Finish chapter 5.
+[turn_of_the_tide]
+The sea gave a little back.
+
+# Out of the Ashes: Finish chapter 6.
+[out_of_the_ashes]
+Still smells of smoke. Worth it.
+
+
+
+# Hollow Beginnings: Reach Candlehollow.
+[hollow_beginnings]
+Candles everywhere. Somebody really likes candles.
+
+# Peak Season: Reach Mount Vigil.
+[peak_season]
+Cold up here. Nobody said it would be this cold.
+
+# Put Your Feet Up: Reach Heralds' Rest.
+[put_your_feet_up]
+Somebody built a rest stop on a mountain. Respect.
+
+# Seeing Red: Reach the Pinefall.
+[seeing_red]
+Every leaf is red. Every single one.
+
+# Well, Well, Well: Reach Hollin.
+[well_well_well]
+A whole town built round one well.
+
+# Bog Standard: Reach the Lantern Marsh.
+[bog_standard]
+Wet feet guaranteed.
+
+# Home Stretch: Reach Lasthome.
+[home_stretch]
+The last house before the edge of the map. Probably.
+
+# Look on the Bright Side: Reach Sunnyside.
+[bright_side]
+Sunny by name. Sunny by nature.
+
+# Down and Out: Reach Belowtown.
+[down_and_out]
+A whole town under the ground. Mind your head.
+
+# All That Glitters: Reach the Glimmering.
+[all_that_glitters]
+Shiny. Do not lick it.
+
+# Something Fishy: Reach Gullrest.
+[something_fishy]
+Smells like fish. Smells like the sea. Same thing.
+
+# Worth Your Salt: Reach Saltcombe.
+[worth_your_salt]
+Everything here tastes of salt. Even the air.
+
+# In Too Deep: Reach Merrow.
+[in_too_deep]
+Further down than anyone sensible goes.
+
+# Keep the Light On: Reach Haddock's Light.
+[keep_the_light_on]
+Somebody has to keep the light on.
+
+# Playing With Fire: Reach Cinderford.
+[playing_with_fire]
+Hot. Everything here is hot.
+
+# Hearth and Home: Reach Hearth.
+[hearth_and_home]
+Warm at last.
+
+
+
+
+
+
+
+# No Strings Attached: Save a little girl's kite.
+[no_strings_attached]
+It flew home. Well, it was carried.
+
+# Gone with the Wind: Ride a wind geyser with Ves.
+[gone_with_the_wind]
+Don't think too hard about how an umbrella holds you both.
+
+# Hung Out to Dry: Ride a washing line with Ves.
+[hung_out_to_dry]
+Not appreciated.
+
+# Saved by the Bell: Save 50 times at the same save point.
+[saved_by_the_bell]
+You REALLY don't have much confidence in yourself, do you?
+
+
+# Beginner's Luck: Win your first fight.
+[beginners_luck]
+Yippee. 1000 more.
+
+# Not Today: Spare a monster.
+[not_today]
+How lovely.
+
+# All Talk: Spare 100 monsters.
+[all_talk]
+A hundred chats. Not one word from you.
+
+# Better Together: Pull off a team-up.
+[better_together]
+Bramble wants it named after him.
+
+# Full Turkey: Finish the game without being hit once.
+[full_turkey]
+Go outside.
+
+# Not a Scratch: Win a boss fight without being hit.
+[not_a_scratch]
+Sweat.
+
+# By a Thread: Win a fight with almost no HP left.
+[by_a_thread]
+That was the plan. Obviously.
+
+# Keep the Flame: Spare Taper.
+[keep_the_flame]
+She's still tending the garden.
+
+# Snuffed Out: Beat Taper.
+[snuffed_out]
+The garden went dark. Chilling.
+
+# Empty Nest: Beat the Roost Mother.
+[empty_nest]
+They brought you a plum.
+
+# Heavy Is the Head: Beat the Usurper.
+[heavy_is_the_head]
+He wanted to be the hero too.
+
+# Off Duty: Beat the Warden.
+[off_duty]
+Art thou worthy?
+
+# Hush Now: Spare the Hush.
+[hush_now]
+It went off into the dark, quieter.
+
+# Silenced: Beat the Hush.
+[silenced]
+It went down on the paving and stayed there.
+
+# Patched Up: Spare the Tatterwight.
+[patched_up]
+A few stitches and it was nearly whole.
+
+# Torn to Shreds: Beat the Tatterwight.
+[torn_to_shreds]
+Unironically, this boss took a playtester 30 tries. Imagine.
+
+# Cut Strings: Beat King Peptup.
+[cut_strings]
+Curtain down.
+
+# Grand Dame: Spare the Dowager Crab.
+[grand_dame]
+She accepted your apology. Eventually.
+
+# Shell Shocked: Beat the Dowager Crab.
+[shell_shocked]
+No manners, but you won.
+
+# Catch and Release: Spare Old Gulper.
+[catch_and_release]
+He sank back down, full of himself.
+
+# Gone Fishing: Beat Old Gulper.
+[gone_fishing]
+The one that didn't get away.
+
+# Lights Out: Beat Corrie.
+[lights_out]
+The storm broke.
+
+# Fair Return: Spare Captain Tarry.
+[fair_return]
+His letters got delivered after all.
+
+# Down with the Ship: Beat Captain Tarry.
+[down_with_the_ship]
+A captain stays with his ship.
+
+# Dragon Slayer: Beat the Cinderwyrm.
+[dragon_slayer]
+BOOOMMMMM!
+
+# End of the Line: Spare Old No. 2.
+[end_of_the_line]
+It pulled in and let off steam.
+
+# Derailed: Beat Old No. 2.
+[derailed]
+The last run, done.
+
+# Spoke Too Soon: Spare Ferris.
+[spoke_too_soon]
+He's still talking about it.
+
+# Wheel of Fortune: Beat Ferris.
+[wheel_of_fortune]
+Subtle foreshadowing.
+
+# Dear Heart: Spare the Heath Hart.
+[dear_heart]
+It lay back down in the heather.
+
+# Hart Stopped: Beat the Heath Hart.
+[hart_stopped]
+The hills went still.
+
+# Steady On: Spare the Long Mare.
+[steady_on]
+She let you ride a little way.
+
+# Put Out to Pasture: Beat the Long Mare.
+[put_out_to_pasture]
+A long rest for a long mare.
+
+# Come Out of Your Shell: Spare Shellback.
+[come_out_of_your_shell]
+It poked its head out to say goodbye.
+
+# Tough Customer: Beat Shellback.
+[tough_customer]
+All that armour, and it still had to sit down.
+
+# Slow and Steady: Spare the Barrow Tortoise.
+[slow_and_steady]
+It'll get there. Give it a century.
+
+# Shell Game: Beat the Barrow Tortoise.
+[shell_game]
+The barrow stopped moving.
+
+
+
+
+
+
+
+# Nobody Got Hurt: Spare every boss.
+[nobody_got_hurt]
+Well. Nearly nobody.
+
+# No Holding Back: Beat every boss.
+[no_holding_back]
+Did you even try?
+
+
+# Soft Touch: Spare every kind of monster in chapter 1.
+[kind_one]
+Even the dummy got a second chance.
+
+# Cold Feet, Warm Heart: Spare every kind of monster in chapter 2.
+[kind_two]
+Nobody froze to death. Nearly.
+
+# Lost and Found: Spare every kind of monster in chapter 3.
+[kind_three]
+Bramble made friends with all of them.
+
+# Down to Earth: Spare every kind of monster in chapter 4.
+[kind_four]
+Live and let dig.
+
+# Plenty of Fish: Spare every kind of monster in chapter 5.
+[kind_five]
+Every one thrown back.
+
+# Where There's Smoke: Spare every kind of monster in chapter 6.
+[kind_six]
+There's somebody who didn't want to fight.
+
+
+# Nature Study: Meet every monster in the journal.
+[nature_study]
+Every page filled. Bramble drew in the margins.
+
+# Getting Somewhere: Reach LV 10.
+[getting_somewhere]
+Double digits. Whoop-de-doo.
+
+# Halfway There: Reach LV 50.
+[seasoned]
+Halfway to what, nobody knows.
+
+# Triple Digits: Reach LV 100.
+[triple_digits]
+Somebody's been busy.
+
+# Rainy Day Fund: Hold 10,000 G at once.
+[rainy_day_fund]
+Ves suggests an umbrella. A nice one.
+
+# Wish Upon a Star: Get past a star guardian.
+[wish_upon_a_star]
+A piece of the sky, back in your hands. Make a wish, or hopefully don't.
+
+# Constellation: Get past every star guardian, with the Fallen Star in hand.
+[constellation]
+Every piece. The sword's never shone like this.
+
+# Off the Record: Spare Quire.
+[off_the_record]
+It left one line blank, on purpose.
+
+# Struck Off: Beat Quire.
+[struck_off]
+The register closed with a slap.
+
+# Tea for Two: Spare the Pale Olm.
+[tea_for_two]
+You stayed for a cup. It was cold. You drank it.
+
+# Lights Out Below: Beat the Pale Olm.
+[lights_out_below]
+It never liked being looked at anyway.
+
+# Fair Weather Friend: Spare Madam Fairweather.
+[fair_weather_friend]
+The forecast: sunny, for once.
+
+# Under the Weather: Beat Madam Fairweather.
+[under_the_weather]
+The party ended.
+
+# Flying Colours: Spare Highflyer.
+[flying_colours]
+It flew off higher than ever.
+
+# Clipped Wings: Beat Highflyer.
+[clipped_wings]
+What goes up.
+
+# Off the Beaten Path: Find every secret room.
+[off_the_beaten_path]
+Every hidden door. Every last cupboard.
+
+# Wormwood: ???
+[wormwood]
+
+
+
+
+

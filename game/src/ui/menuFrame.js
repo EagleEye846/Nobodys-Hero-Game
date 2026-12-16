@@ -260,7 +260,7 @@ function drawCompare(ctx, slot, id, compare, stats, x, y) {
 }
 // The stats one line of labels is about: two for a shared DEF and MAG line.
 function labelStats(label) {
-  return label.stat === 'defense' && label.text.includes('MAG') ? ['defense', 'magic'] : [label.stat];
+  return label.stats ?? (label.stat === 'defense' && label.text.includes('MAG') ? ['defense', 'magic'] : [label.stat]);
 }
 
 // Name, FIGHT power, SHIFT ability and description of one weapon. `area` is
@@ -280,6 +280,12 @@ export function drawWeaponDetails(ctx, id, area = DETAILS, compare = null) {
   drawText(ctx, `FIGHT x${weapon.fightPower}`, area.x, y, { size: 24, color: MENU_COLORS.fight });
   drawCompare(ctx, 'weapon', id, compare, ['fightPower'], area.x + textWidth(ctx, `FIGHT x${weapon.fightPower}`, 24) + 8, y);
   y += 26;
+  if (weapon.team) {
+    const teamText = `TEAM ${weapon.team > 0 ? '+' : ''}${Math.round(weapon.team * 100)}%`;
+    drawText(ctx, teamText, area.x, y, { size: 24, color: MENU_COLORS.ability });
+    drawCompare(ctx, 'weapon', id, compare, ['team'], area.x + textWidth(ctx, teamText, 24) + 8, y);
+    y += 26;
+  }
   const abilityLabel = ability ? `${ability.hold ? 'HOLD SHIFT' : 'SHIFT'}: ${ability.name}` : 'No shadow ability';
   drawText(ctx, abilityLabel, area.x, y, { size: 24, color: ability ? MENU_COLORS.ability : MENU_COLORS.dim });
   y += 34;
@@ -327,12 +333,30 @@ function drawMemberGearDetails(ctx, slot, id, name, textPath, area, compare = nu
   const size = Math.min(30, Math.floor((30 * area.w) / textWidth(ctx, name, 30)));
   drawText(ctx, name, area.x, y + (30 - size), { size });
   y += 34;
-  const labels = memberGearLabels(slot, id);
-  // Their name shrinks if the first stat line (DEF and MAG together) would run into it.
-  const firstWidth = labels.length ? textWidth(ctx, labels[0].text, 24) : 0;
-  const nameRoom = area.w - firstWidth - 8 - (compare && compare !== id ? COMPARE_ROOM : 0);
-  const nameSize = Math.max(16, Math.min(24, Math.floor((24 * nameRoom) / textWidth(ctx, member.name, 24))));
-  drawText(ctx, member.name, area.x + area.w, y + (24 - nameSize), { size: nameSize, color: member.color, align: 'right' });
+  // (8 Dec 2026) A joined line ("FIGHT x2.1  TEAM +8%") too wide for this panel (the EQUIP screen's is narrow) goes
+  // back to a line each.
+  const cmpRoom = compare && compare !== id ? COMPARE_ROOM : 0;
+  const labels = memberGearLabels(slot, id).flatMap((label) => {
+    if (!label.text.includes('  ') || textWidth(ctx, label.text, 24) + 8 + cmpRoom <= area.w) return [label];
+    const parts = label.text.split('  ');
+    const stats = labelStats(label);
+    return parts.map((text, i) => ({ ...label, text, stats: text.startsWith('TEAM') ? ['team'] : stats.filter((st) => st !== 'team' || i === 0 && !parts.some((t) => t.startsWith('TEAM'))) }));
+  });
+  // Whose it is, on the right of a stat line. (8 Dec 2026: the first line can be long now, "FIGHT x2.1  TEAM +8%", and
+  // the name ran into it. It goes on the first line with room, shrinking a little if need be; if none has room, a line
+  // of its own above the stats.)
+  const room = (label) => area.w - textWidth(ctx, label.text, 24) - 8 - (compare && compare !== id ? COMPARE_ROOM : 0);
+  const fits = (r) => textWidth(ctx, member.name, 18) <= r;
+  let row = labels.findIndex((label) => fits(room(label)));
+  if (!labels.length) row = 0;
+  if (row < 0) {
+    drawText(ctx, member.name, area.x + area.w, y + 4, { size: 20, color: member.color, align: 'right' });
+    y += 24;
+  } else {
+    const r = labels.length ? room(labels[row]) : area.w;
+    const nameSize = Math.max(18, Math.min(24, Math.floor((24 * r) / textWidth(ctx, member.name, 24))));
+    drawText(ctx, member.name, area.x + area.w, y + row * 26 + (24 - nameSize), { size: nameSize, color: member.color, align: 'right' });
+  }
   if (!labels.length) {
     drawText(ctx, 'No bonus', area.x, y, { size: 24, color: MENU_COLORS.dim });
     y += 26;
@@ -386,5 +410,8 @@ export function drawKeepsakeDetails(ctx, name, text, area = DETAILS) {
 }
 
 export function drawControls(ctx, text) {
-  drawText(ctx, text, MENU.x + MENU.w / 2, MENU.y + MENU.h - 34, { size: 22, color: MENU_COLORS.dim, align: 'center' });
+  // (13 Dec 2026) A long line shrinks to stay inside the frame.
+  const room = MENU.w - 40;
+  const size = Math.max(16, Math.min(22, Math.floor((22 * room) / Math.max(1, textWidth(ctx, text, 22)))));
+  drawText(ctx, text, MENU.x + MENU.w / 2, MENU.y + MENU.h - 34 + (22 - size) / 2, { size, color: MENU_COLORS.dim, align: 'center' });
 }

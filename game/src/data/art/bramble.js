@@ -1,3 +1,5 @@
+// (draft, 12 Dec 2026) Chapter 7's bigger feelings (moreFaces.js).
+import { BRAMBLE_MORE_FACES, MORE_FACE_COLOURS } from './moreFaces.js';
 // Bramble in the world: the woodcutters' kid, about ten. His frames are 16x21:
 // about the hero's size, with his hair sticking up and the hatchet over his
 // shoulder poking up higher still. He's drawn in the prop palette
@@ -596,6 +598,7 @@ const BRAMBLE_PORTRAIT_PALETTE = {
   g: '#8a5a32', // hatchet handle
   G: '#b8c0d0', // hatchet, steel
   M: '#7a7a8a', // hatchet, steel in shadow
+  ...MORE_FACE_COLOURS,
 };
 
 const BRAMBLE_EXPRESSIONS = {
@@ -639,6 +642,8 @@ const BRAMBLE_EXPRESSIONS = {
   thoughtful: { patches: [[15, 11, 'seEIs'], [15, 21, 'seEIs'], [16, 11, 'siiis'], [16, 21, 'siiis'], [17, 11, 'sssss'], [17, 21, 'sssss'], [20, 13, 'sssssssssss'], [21, 13, 'sssssmmmsss']] },
   // Brows sagging, eyes nearly shut, shadows under them, mouth hanging open.
   tired: { patches: [[12, 11, 'dsskh'], [12, 21, 'hksss'], [13, 11, 'skkss'], [13, 21, 'sskks'], [14, 11, 'sssss'], [14, 21, 'sssss'], [15, 11, 'sssss'], [15, 21, 'sssss'], [16, 11, 'skkks'], [16, 21, 'skkks'], [18, 11, 'SSSss'], [18, 21, 'ssSSS'], [20, 13, 'sssssssssss'], [21, 13, 'ssssmmmssss'], [22, 13, 'ssssmomssss'], [23, 13, 'kssssmssssk']] },
+  // (draft, 12 Dec 2026) The bigger feelings: ecstatic, starstruck, pumped, terrified, depressed, heartbroken, panicked and more.
+  ...BRAMBLE_MORE_FACES,
 };
 
 export const BRAMBLE_PORTRAIT = {

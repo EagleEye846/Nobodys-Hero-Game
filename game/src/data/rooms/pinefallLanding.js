@@ -75,7 +75,7 @@ export const PINEFALL_LANDING = {
     // (end of the bolder life pass)
     // (draft, 27 Nov 2026) A secret: the pine at (2,1) in the north-west corner is false (`&`): walk into it. Behind it, in
     // the roots (1,1), a woodcutter's savings. The hints: a line of boot prints into the corner, and no needles under that tree.
-    { sprite: 'st_tin_box', x: 1, y: 1, text: 'landing_stash', gold: 75, taken: { text: 'landing_stash_empty' } },
+    { sprite: 'st_tin_box', x: 1, y: 1, text: 'landing_stash', gold: 60, taken: { text: 'landing_stash_empty' } },
     { sprite: 'boot_print', x: 4, y: 2, flat: true, walkable: true, decor: true },
     { sprite: 'boot_print', x: 3, y: 1, flat: true, walkable: true, decor: true },
   ],

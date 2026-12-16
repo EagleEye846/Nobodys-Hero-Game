@@ -55,7 +55,7 @@ export const SECRET_SUNNY_BURROW = {
     { sprite: 'bookshelf', x: 9, y: 2, text: 'burrow_shelf' },
     { sprite: 'bed', x: 10, y: 4, text: 'burrow_bed' },
     { sprite: 'chest', x: 11, y: 7, text: 'burrow_chest', gives: 'jam_tart', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 2, y: 7, text: 'burrow_pouch', gold: 65, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 7, text: 'burrow_pouch', gold: 50, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lamp', x: 7, y: 2, text: 'burrow_lamp' },
     { sprite: 'sign', x: 8, y: 8, text: 'burrow_note' },
     // The pantry's round door in the back wall (shut).

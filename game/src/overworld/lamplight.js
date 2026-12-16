@@ -5,6 +5,23 @@ import { brightTileLights } from './brightTiles.js';
 import { coastTileLights } from './coastTiles.js';
 import { BRIGHT_GLOWS } from '../data/art/brightProps.js';
 import { COAST_GLOWS } from '../data/art/coastProps.js';
+// (draft, 15 Dec 2026) Cherrywick's lanterns, stalls and forges (cherrywickProps.js), in the lamplit festival-night rooms.
+import { CHW_GLOWS } from '../data/art/cherrywickProps.js';
+// (draft, 16 Dec 2026) ...and the rebuilt kit's stalls, lantern towers and pagoda (cherrywickConcept.js).
+import { CHWK_GLOWS } from '../data/art/cherrywickConcept.js';
+// (draft, 16 Dec 2026) ...and part E's castle, lodge, houses and boathouse (cherrywickPropsE.js).
+import { CHWE_GLOWS } from '../data/art/cherrywickPropsE.js';
+import { CHWA_GLOWS } from '../data/art/cherrywickPropsA.js';
+// (draft, 16 Dec 2026) ...and part B's shop fronts, gate and stalls (cherrywickPropsB.js).
+import { CHWB_GLOWS } from '../data/art/cherrywickPropsB.js';
+// (draft, 16 Dec 2026) ...part C: the canal bridge and the waterfront (cherrywickPropsC.js).
+import { CHWC_GLOWS } from '../data/art/cherrywickPropsC.js';
+import { CHWD_GLOWS } from '../data/art/cherrywickPropsD.js';
+// (draft, 16 Dec 2026) ...and part G's bon lines, poles, gallery and prize booth (cherrywickPropsG.js).
+import { CHWG_GLOWS } from '../data/art/cherrywickPropsG.js';
+import { CHWH_GLOWS } from '../data/art/cherrywickPropsH.js';
+// (draft, 16 Dec 2026) ...and part F's parade floats and storehouses (cherrywickPropsF.js).
+import { CHWF_GLOWS } from '../data/art/cherrywickPropsF.js';
 import { IN_GLOWS } from '../data/art/interiorProps.js';
 import { TH_GLOWS } from '../data/art/taperHouse.js';
 import { GS_GLOWS } from '../data/art/ghostShip.js';
@@ -150,6 +167,16 @@ Object.assign(PROP_GLOWS, {
 Object.assign(PROP_GLOWS, BRIGHT_GLOWS);
 // Chapter 5's coast lamps, forge and great lens (src/data/art/coastProps.js).
 Object.assign(PROP_GLOWS, COAST_GLOWS);
+Object.assign(PROP_GLOWS, CHW_GLOWS);
+Object.assign(PROP_GLOWS, CHWK_GLOWS);
+Object.assign(PROP_GLOWS, CHWE_GLOWS);
+Object.assign(PROP_GLOWS, CHWA_GLOWS);
+Object.assign(PROP_GLOWS, CHWB_GLOWS);
+Object.assign(PROP_GLOWS, CHWC_GLOWS);
+Object.assign(PROP_GLOWS, CHWD_GLOWS);
+Object.assign(PROP_GLOWS, CHWG_GLOWS);
+Object.assign(PROP_GLOWS, CHWH_GLOWS);
+Object.assign(PROP_GLOWS, CHWF_GLOWS);
 // Chapter 5's indoor wall lamps, kettle stoves and windows (src/data/art/interiorProps.js).
 Object.assign(PROP_GLOWS, IN_GLOWS);
 // Mother Taper's hearth, wax pots, candle sconces and glasshouse panes (src/data/art/taperHouse.js).
@@ -208,7 +235,9 @@ function lightsOfTiles(room, outdoors) {
         if (!TILES[room.tileAt(tx, ground)]?.solid) place([WINDOW_POOL], cx, ground * T + 5);
       }
       // A door in a cabin wall, with the firelight inside spilling out.
-      if (char === 'D' && (isCabinWall(room.tileAt(tx - 1, ty)) || isCabinWall(room.tileAt(tx + 1, ty)))) {
+      // (16 Dec 2026) Not a run of `D` going up the map, though: that's a lane through a sky band (ww_1), not a door.
+      const lane = room.tileAt(tx, ty - 1) === 'D' || room.tileAt(tx, ty + 1) === 'D';
+      if (char === 'D' && !lane && (isCabinWall(room.tileAt(tx - 1, ty)) || isCabinWall(room.tileAt(tx + 1, ty)))) {
         place(DOOR_GLOW, cx, ty * T);
       }
     }));
@@ -381,7 +410,7 @@ export function ambientFor(data, outdoors, night, veiled = false) {
   if (calm?.lamplight && (WORLD_STATE.seenScenes ?? []).includes(calm.scene)) Object.assign(own, calm.lamplight);
   if (outdoors) {
     const lit = DAY_GLOW + (1 - DAY_GLOW) * Math.min(1, night * 1.4);
-    return { shade: night * (own.night ?? OUTDOOR_NIGHT), tint: NIGHT_TINT, lit };
+    return { shade: night * (own.night ?? OUTDOOR_NIGHT), tint: own.nightTint ?? NIGHT_TINT, lit };
   }
   const shade = (own.shade ?? INDOOR_SHADE) + night * (own.nightShade ?? INDOOR_NIGHT);
   const tint = own.tint ?? HEARTH_TINT;

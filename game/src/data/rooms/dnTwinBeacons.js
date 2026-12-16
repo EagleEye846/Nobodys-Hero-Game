@@ -87,7 +87,7 @@ export const DN_TWIN_BEACONS = {
     { sprite: 'ar_drift', x: 24, y: 7, heap: 1, text: 'dune_heap' },
     { sprite: 'ar_windpost', x: 16, y: 4, ashReset: true, text: 'windpost' },
     { sprite: 'dn_harebells', x: 11, y: 6, animation: 'dn_harebells', speed: 0.5, walkable: true, decor: true },
-    { sprite: 'gold_pouch', x: 37, y: 8, text: 'twin_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 37, y: 8, text: 'twin_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 9 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'al_snag_tree_b', x: 6, y: 3, decor: true },
     { sprite: 'cl6_lean_snag', x: 1, y: 8, decor: true },

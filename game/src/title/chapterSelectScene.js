@@ -6,6 +6,8 @@ import { ROOMS } from '../data/rooms/index.js';
 import { soulSprite } from '../battle/soul.js';
 import { drawText } from '../ui/text.js';
 import { glide } from '../ui/uiMotion.js';
+import { textSection } from '../engine/textLoader.js';
+import { ChapterOpeningScene } from './chapterOpenings.js';
 
 // The chapter list, from the title screen. Chapters you've started can be
 // played again from their beginning; ones you haven't reached show as "???".
@@ -51,6 +53,8 @@ export class ChapterSelectScene {
     return [
       ...(kept ? [{ id: 'continue', label: 'CONTINUE', note: [where, level].filter(Boolean).join('   ') }] : []),
       { id: 'begin', label: 'START FROM BEGINNING', note: kept ? `Your Chapter ${row.chapter.number} save will be replaced.` : '' },
+      // (draft, 6 Dec 2026) The chapter's opening again, just to watch: back here after it.
+      { id: 'watch', label: textSection('chapter_openings.txt', 'watch_opening')[0], note: '' },
     ];
   }
 
@@ -67,7 +71,16 @@ export class ChapterSelectScene {
       if (input.wasPressed('up')) this.choice = (this.choice - 1 + this.choices.length) % this.choices.length;
       if (this.choice !== was) sfx('move');
       const picked = this.choices[this.choice];
-      if (input.wasPressed('confirm') && picked.id === 'continue') {
+      if (input.wasPressed('confirm') && picked.id === 'watch') {
+        sfx('select');
+        const again = () => {
+          const list = new ChapterSelectScene(this.back, this.play, this.resume);
+          list.cursor = this.cursor;
+          list.scroll = this.scroll;
+          return list;
+        };
+        this.game.changeScene(new ChapterOpeningScene(row.chapter.number, again));
+      } else if (input.wasPressed('confirm') && picked.id === 'continue') {
         if (!continueChapter(row.chapter.number)) return;
         sfx('select');
         this.game.changeScene(this.resume());
@@ -79,7 +92,8 @@ export class ChapterSelectScene {
         // A kit for whoever was short of gear (giveKit) is said as you arrive.
         const kit = kitLines(start.kit);
         if (kit.length) scene.textbox?.open(kit);
-        this.game.changeScene(scene);
+        // (draft, 6 Dec 2026) The chapter's opening first, in full.
+        this.game.changeScene(new ChapterOpeningScene(row.chapter.number, () => scene));
       } else if (input.wasPressed('cancel')) {
         sfx('back');
         this.confirming = false;
@@ -120,9 +134,9 @@ export class ChapterSelectScene {
       const shown = this.rows.slice(this.scroll, this.scroll + VISIBLE);
       // Arrows when there are chapters above or below the ones shown.
       const bob = Math.round(Math.sin(this.time * 4) * 3);
-      if (this.scroll > 0) drawText(ctx, '▲', cx, top - 36 - bob, { size: 22, color: '#8a82b0', align: 'center' });
-      if (this.scroll + VISIBLE < this.rows.length) drawText(ctx, '▼', cx, top + VISIBLE * gap - 22 + bob, { size: 22, color: '#8a82b0', align: 'center' });
-      shown.forEach((row, n) => {
+      if (!this.confirming && this.scroll > 0) drawText(ctx, '▲', cx, top - 36 - bob, { size: 22, color: '#8a82b0', align: 'center' });
+      if (!this.confirming && this.scroll + VISIBLE < this.rows.length) drawText(ctx, '▼', cx, top + VISIBLE * gap - 22 + bob, { size: 22, color: '#8a82b0', align: 'center' });
+      if (!this.confirming) shown.forEach((row, n) => {
         const i = this.scroll + n;
         const y = top + n * gap;
         const selected = i === this.cursor;
@@ -138,9 +152,10 @@ export class ChapterSelectScene {
       });
       if (this.confirming) {
         const row = this.rows[this.cursor];
-        drawText(ctx, `Chapter ${row.chapter.number}: ${row.chapter.name}`, cx, UI_HEIGHT - 196, { size: 28, align: 'center', color: '#ffcc66' });
+        // (draft, 6 Dec 2026) The list steps aside while choosing, so three choices fit.
+        drawText(ctx, `Chapter ${row.chapter.number}: ${row.chapter.name}`, cx, 160, { size: 32, align: 'center', color: '#ffcc66' });
         this.choices.forEach((choice, n) => {
-          const y = UI_HEIGHT - 156 + n * 40;
+          const y = 230 + n * 44;
           const on = n === this.choice;
           if (on) ctx.drawImage(soulSprite(), cx - 220, y + 6);
           drawText(ctx, choice.label, cx - 186, y, { size: 28, color: on ? '#ffe14d' : '#ffffff' });

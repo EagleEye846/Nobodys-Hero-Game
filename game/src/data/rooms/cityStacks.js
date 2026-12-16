@@ -59,7 +59,7 @@ export const CITY_STACKS = {
     { sprite: 'book_heap', x: 8, y: 6, text: 'stacks_heap' },
     { sprite: 'book_heap', x: 2, y: 7, text: 'stacks_heap' },
     { sprite: 'chest', x: 12, y: 7, text: 'stacks_chest', gives: 'heros_offering', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 10, y: 5, text: 'stacks_purse', gold: 320, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 10, y: 5, text: 'stacks_purse', gold: 255, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
   ],
   tileTexts: { W: 'stacks_wall', '#': 'stacks_wall', U: 'stacks_stair' },
 

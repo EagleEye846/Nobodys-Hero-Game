@@ -7,6 +7,8 @@
 // rows of the eyes: blinking shows the blink face there, unless the expression
 // is `closed` (its eyes are already shut). Dialogue picks one by starting a
 // page with its name in braces: "{sad}I miss them." (see src/ui/textbox.js).
+// (draft, 12 Dec 2026) Chapter 7's bigger feelings for Ves (and Bramble, in bramble.js): moreFaces.js.
+import { VES_MORE_FACES, MORE_FACE_COLOURS } from './moreFaces.js';
 import { BRAMBLE_PORTRAIT } from './bramble.js';
 import { CINDER_PORTRAIT } from './hushwood.js';
 import { LADLE_PORTRAIT } from './ladle.js';
@@ -20,6 +22,15 @@ import { HADDOCK_PORTRAIT, HADDOCK_HATLESS_PORTRAIT, ORLA_PORTRAIT, CORRIE_PORTR
 import { WY_COOK_PORTRAIT } from './wreckYard.js';
 // (draft, 28 Nov 2026) Chapter 7's people (src/data/art/ch7Faces.js), keyed c7_*.
 import { C7_PORTRAITS } from './ch7Faces.js';
+// (draft, 12 Dec 2026) The Moat's people, keyed c7_mt_* (src/data/art/ch7MoatFolk.js).
+import { C7MT_PORTRAITS } from './ch7MoatFolk.js';
+// (draft, 13 Dec 2026) Whitewall's castle steward, keyed c7_steward (src/data/art/whitewallCastleFolk.js).
+
+import { FNF_PORTRAITS } from './festivalFolk.js';
+
+
+// (draft, 15 Dec 2026) The castle walls' gardener, keyed c7_mossop (src/data/art/castleWallsFolk.js).
+import { CWF_PORTRAITS } from './castleWallsFolk.js';
 
 const KEEPER_PALETTE = {
   k: '#120c1c', // outline
@@ -166,6 +177,7 @@ const VES_PALETTE = {
   w: '#f4ecdc', // scarf, cream
   W: '#e0705a', // scarf stripe, coral
   n: '#ffffff', // snow
+  ...MORE_FACE_COLOURS,
 };
 
 // Ves's face: a girl of about sixteen under her umbrella. She feels things
@@ -231,6 +243,8 @@ const VES_EXPRESSIONS = {
   sheepish: { patches: [[12, 10, 'sskk'], [12, 18, 'kksh'], [13, 10, 'kkss'], [13, 18, 'sskk'], [14, 10, 'ssei'], [14, 18, 'seis'], [15, 10, 'ssiI'], [15, 18, 'siIs'], [16, 10, 'bbbs'], [16, 18, 'sbbb'], [19, 12, 'ssssssss'], [20, 12, 'smmmmmss'], [21, 12, 'sssssmss'], [13, 23, 't'], [14, 23, 't']] },
   // Eyes squeezed shut against the wind, teeth chattering, red nose.
   cold: { closed: true, patches: [[13, 10, 'kkss'], [13, 18, 'sskk'], [14, 10, 'sskk'], [14, 18, 'kkss'], [15, 10, 'kkss'], [15, 18, 'sskk'], [16, 10, 'bbbs'], [16, 18, 'sbbb'], [19, 12, 'ssssssss'], [20, 12, 'smEEEEms'], [21, 12, 'ssmmmmss'], [17, 16, 'b'], [18, 15, 'bb']] },
+  // (draft, 12 Dec 2026) The bigger feelings: ecstatic, starstruck, pumped, terrified, depressed, heartbroken, panicked and more.
+  ...VES_MORE_FACES,
 };
 
 const GRETA_PALETTE = {
@@ -686,6 +700,9 @@ export const PORTRAITS = {
   ghost_cook: WY_COOK_PORTRAIT,
   // (draft) Chapter 7's people: Billet, the tea-house sisters, the caretakers, the firework-maker ... (ch7Faces.js).
   ...C7_PORTRAITS,
+  ...C7MT_PORTRAITS,
+  ...FNF_PORTRAITS,
+  ...CWF_PORTRAITS,
 };
 
 // The names of every expression any portrait has, for the Studio's pickers.
@@ -700,9 +717,25 @@ export function expressionRows(art, name) {
     for (const [row, col, pixels] of patches) out[row] = out[row].slice(0, col) + pixels + out[row].slice(col + pixels.length);
     return out;
   };
-  const idle = apply(art.idle, expression.patches);
+  // (draft, 12 Dec 2026) `tint`: the face recoloured first ([row0, row1, col0, col1, from, to]: pale, green, flushed).
+  const tinted = (rows) => {
+    if (!expression.tint) return rows;
+    const out = [...rows];
+    for (const [r0, r1, c0, c1, from, to] of expression.tint) {
+      for (let r = r0; r <= r1 && r < out.length; r++) {
+        const row = out[r].split('');
+        for (let c = c0; c <= c1 && c < row.length; c++) if (row[c] === from) row[c] = to;
+        out[r] = row.join('');
+      }
+    }
+    return out;
+  };
+  const base = tinted(art.idle);
+  const idle = apply(base, expression.patches ?? []);
+  // (draft, 7 Dec 2026) An expression with `frames` (steam) cycles through them (the textbox shows one by the clock).
+  if (expression.frames) return { idle: expression.frames.length ? apply(base, expression.frames[0]) : idle, blink: idle, frames: expression.frames.map((patches) => apply(base, patches)) };
   if (expression.closed) return { idle, blink: idle };
   // Blinking: the expression everywhere but the eyes, which shut as usual.
   const eyes = new Set(art.eyes ?? []);
-  return { idle, blink: apply(art.blink, expression.patches.filter(([row]) => !eyes.has(row))) };
+  return { idle, blink: apply(tinted(art.blink), (expression.patches ?? []).filter(([row]) => !eyes.has(row))) };
 }

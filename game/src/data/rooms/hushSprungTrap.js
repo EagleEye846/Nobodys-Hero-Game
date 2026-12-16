@@ -98,7 +98,7 @@ export const HUSH_SPRUNG_TRAP = {
     { sprite: 'paw_print', x: 6, y: 17, text: 'paw_print' },
     { sprite: 'paw_print', x: 4, y: 9, text: 'paw_print' },
     { sprite: 'paw_print', x: 2, y: 13, text: 'paw_print' },
-    { sprite: 'gold_pouch', x: 28, y: 22, text: 'trap_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 22, text: 'trap_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_sprung_trap ?? []),
   ],

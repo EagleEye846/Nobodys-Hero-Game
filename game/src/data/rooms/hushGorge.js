@@ -96,7 +96,7 @@ export const HUSH_GORGE = {
     { sprite: 'lever', x: 32, y: 20, text: 'gorge_lever', lever: 'gorge_lever' },
     { sprite: 'hollow_trunk', x: 1, y: 13, text: 'gorge_trunk', chop: 'open', openText: 'gorge_trunk_open' },
     { sprite: 'chest', x: 33, y: 1, text: 'gorge_chest', gives: 'crock_of_honey', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 34, y: 21, text: 'gorge_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 34, y: 21, text: 'gorge_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chalk_rock_down', x: 24, y: 6, text: 'gorge_chalk' },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_gorge ?? []),

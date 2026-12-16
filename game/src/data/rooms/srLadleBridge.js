@@ -96,7 +96,7 @@ export const SR_LADLE_BRIDGE = {
     { sprite: 'sr_seam', x: 25, y: 4, flat: true, walkable: true, cool: { id: 'tip', hold: 6 }, text: 'seam' },
     { sprite: 'sr_windlass', x: 27, y: 2, brazier: 'ladles', text: 'windlass' },
     { sprite: 'sr_chain_post', x: 30, y: 2, text: 'ladle_post' },
-    { sprite: 'gold_pouch', x: 29, y: 19, text: 'pier_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 19, text: 'pier_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lc_glow', x: 10, y: 9, walkable: true, flat: true, glow: [{ dy: -4, pool: 160, strength: 0.45, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 26, y: 10, walkable: true, flat: true, glow: [{ dy: -4, pool: 160, strength: 0.45, flicker: 0.14, color: '255, 90, 30' }] },
     { sprite: 'lc_glow', x: 35, y: 4, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.4, flicker: 0.14, color: '255, 90, 30' }] },

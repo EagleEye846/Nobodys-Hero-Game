@@ -2127,6 +2127,8 @@ export const BACKDROPS = {
   valley: drawValley,
   // Under Hollin's well (rooms with `area: 'drains'`).
   drains: drawDrains,
+  // (draft, 12 Dec 2026) The moat cellars fight in the old drains' wet vault until they have a background of their own.
+  moatcellars: drawDrains,
   ruins: drawRuins,
   stair: drawStairSky,
   vigil: drawVigilHeights,

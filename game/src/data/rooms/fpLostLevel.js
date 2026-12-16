@@ -89,7 +89,7 @@ playerStart: { x: 1, y: 11 },
     { sprite: 'fp_antler_pick', x: 6, y: 14, flat: true, walkable: true, text: 'antler_pick' },
     { sprite: 'fp_flake_heap', x: 19, y: 16, flat: true, walkable: true, text: 'flake_heap' },
     { sprite: 'fp_prop', x: 26, y: 18, text: 'pit_prop' },
-    { sprite: 'gold_pouch', x: 33, y: 19, text: 'lost_pouch', gold: 140, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 33, y: 19, text: 'lost_pouch', gold: 125, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 8 pieces (2 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.
     { sprite: 'dg_rota_board', x: 12, y: 17, decor: true },
     { sprite: 'fp_bench', x: 19, y: 3, decor: true },

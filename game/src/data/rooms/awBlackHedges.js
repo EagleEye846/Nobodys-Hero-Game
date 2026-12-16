@@ -123,7 +123,7 @@ export const AW_BLACK_HEDGES = {
     { sprite: "aw_crown_b", x: 8, y: 1, decor: true },
     { sprite: "aw_crown", x: 29, y: 1, decor: true },
     { sprite: "aw_rick", x: 19, y: 15, text: "rick", lee: true },
-    { sprite: "gold_pouch", x: 33, y: 17, text: "hedge_pouch", gold: 180, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 33, y: 17, text: "hedge_pouch", gold: 160, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch6Life.js, cl6_*):
     // a great dead oak in the first field's far corner, a fallen trunk along the far field's south edge, green
     // in every field, a crow in the middle one. Nothing near a hedge, the brazier, the pen or the stump's way

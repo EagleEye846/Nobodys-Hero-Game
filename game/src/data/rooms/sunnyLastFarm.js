@@ -78,7 +78,7 @@ export const SUNNY_LAST_FARM = {
     { sprite: 'sy_wheelbarrow', x: 6, y: 12, text: 'farm_barrow' },
     { sprite: 'haystack', x: 33, y: 12, text: 'farm_haystack' },
     { sprite: 'haystack', x: 18, y: 5, text: 'farm_haystack' },
-    { sprite: 'gold_pouch', x: 2, y: 17, text: 'farm_pouch', gold: 55, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 17, text: 'farm_pouch', gold: 40, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 37, y: 17, text: 'farm_chest', gives: 'jam_tart', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'daisy_patch', x: 26, y: 7, walkable: true, decor: true },
     { sprite: 'daisy_patch', x: 10, y: 13, walkable: true, decor: true },

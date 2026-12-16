@@ -1,0 +1,306 @@
+# THE MOAT'S MINIGAMES (chapter 7, area 10): fishing at the peg (Hake keeps the book), Odo's crab racing, the lock
+# boat race against Dibs, and the gull catch on the sea wall. Code: src/minigames/. A section with `_ves` or
+# `_bramble` on the end is what they say after it. Everything here is (draft), 12 December 2026.
+
+# --- Fishing (Hake's book; the peg in mt_3, the bollard on the sea wall in mt_7) ---
+
+[fish_hello]
+{bored}Bait's ten. Advice is free and worth it. Keep your hook off the fish till the fish is tired.
+
+Float dips, you strike. Then the fish has a go at you. Three touches and your line's gone. Last it out and it's yours.
+
+Gold fleck goes through every fish once. Touch that and you've a prize catch. I write those in the book with a star.
+
+[fish_hello_ves]
+{smile}So the trick to fishing is not being caught by the fish. I'd always wondered.
+
+[fish_hello_bramble]
+{pumped}I'm going to catch a WHALE.
+
+[fish_again]
+{bored}Bait's ten. Book's open. Fish are where they were.
+
+[fish_wall_hello]
+{bored}Fishing off the wall? Same rules as the peg. Bait's ten, I'll know if you don't pay.
+
+Harbour side's fine.
+
+{thinking}...You can cast the other way. Castle side. Nobody does.
+
+[fish_wall_again]
+{bored}Harbour side, is it. Good.
+
+[fish_bye]
+{bored}Off you go. The fish won't miss you. They don't know you.
+
+[fish_skint]
+{bored}Ten for bait. You've not got ten. The fish can tell.
+
+[fish_too_soon]
+{bored}You struck at nothing. Nothing got away. Bait's gone, though.
+
+[fish_missed]
+{bored}It had the bait and went. You were thinking about something else. I could see you doing it.
+
+[fish_lost]
+{bored}Line's gone slack. Bait's gone. Nothing else is. Go again.
+
+[fish_lost_sprat]
+The sprat flicks off the hook and back into the shoal. It looks exactly like all the others now.
+
+[fish_lost_mackerel]
+The mackerel snaps the line clean and is gone in a stripe.
+
+[fish_lost_dab]
+The dab slaps the water once and lies flat on the bottom, pretending to be sand.
+
+[fish_lost_eel]
+The eel unties itself from your line, which you hadn't known an eel could do.
+
+[fish_lost_puffer]
+The pufferling lets all its air out at you and sinks, looking smug.
+
+[fish_lost_boot]
+The boot gets away. Somehow.
+
+[fish_lost_bream]
+The great pale fish turns once, slow, and goes down into the green like a moon setting.
+
+[fish_sold_sprat]
+{bored}Sprat. Bait for something better. I'll take it.
+
+[fish_sold_mackerel]
+{smile}Mackerel. That's a supper, that is.
+
+[fish_sold_dab]
+{bored}Dab. Flat as a promise. I'll have it.
+
+[fish_sold_eel]
+{thinking}Eel. You hold it while I write. No. Other end.
+
+[fish_sold_puffer]
+{worried}Pufferling. Don't squeeze it. Don't let your big friend squeeze it.
+
+[fish_sold_boot]
+{bored}Boot. I pay five for boots. Somebody has to clear the harbour.
+
+[fish_sold_bream]
+{surprised}...That's a moon bream. I've seen two. That's three.
+
+[fish_cap]
+{bored}I've bought ten off you today. I've no more ice. Throw it back or eat it, I don't mind which.
+
+[fish_three]
+{smile}Three in the book. You can have the bell off my old peg. It rings when something bites. Or when it feels like it.
+
+[fish_all_six]
+{surprised}Sprat, mackerel, dab, eel, puffer, boot. That's the whole harbour. Bait's on me from now on. Don't tell anyone.
+
+[fish_bream_prize]
+{surprised}A moon bream with the fleck on it. I've a cape sewn from the scales of the last one. It's yours. I'm not tall enough for it.
+
+[fish_prize_ves]
+{smile}That one's got a star. Write it down before it gets any bigger in the telling.
+
+[fish_whiskered]
+Something took the bait, the hook, and an interest. Then it let go.
+
+The float comes up bitten clean in half.
+
+[fish_whiskered_hake]
+{thinking}Castle side? Don't cast castle side. I don't know why. Nobody does it.
+
+# --- Crab racing (Odo's chalk ring, mt_3) ---
+
+[crab_hello]
+{smile}Book's open! Look at them in the paddock first. Every one's showing you something, if you look.
+
+Twenty, fifty or a hundred on any crab. Odds on the board. Winners paid from my tin, and when the tin's empty, it's empty.
+
+[crab_hello_ves]
+{thinking}Every tell's in plain sight, he says. That's either honest or a very good trick.
+
+[crab_hello_bramble]
+{glee}Look at Mussel! He's being a rock ON PURPOSE. That's tactics!
+
+[crab_again]
+{smile}Back for more? The crabs remember you. Not fondly. They're crabs.
+
+[crab_bye]
+{smile}Mind how you go. Mind the crabs. They'll mind you back.
+
+[crab_form]
+SIR PINCH, 2 to 1: CLASS ACT, TEMPER. KIPPER, 3 to 1: HONEST, DULL, FINISHES. DORY, 4 to 1: HAS BEEN SEEN IN OTHER LANES.
+
+TIBB, 6 to 1: TREMENDOUS PACE, DIRECTION PENDING. MUSSEL, 20 to 1: HAS NOT MOVED SINCE SPRING. COULD BE DUE.
+
+[crab_skint]
+{worried}That's not enough for the stake. I take a lot of things on trust. Not money.
+
+[crab_bet_mussel_bramble]
+{shout}HE'S DUE!
+
+[crab_off]
+{smile}Crabs to the line! And they're... going! Most of them!
+
+[crab_won_pinch]
+{smile}Sir Pinch! Class tells. So does a dry puddle.
+
+[crab_won_kipper]
+{bored}Kipper. Honest Kipper. Nobody else behaved, and he didn't notice.
+
+[crab_won_dory]
+{thinking}Dory, by a whisker. Rode in on somebody, I expect. Can't prove it. Nobody ever can.
+
+[crab_won_tibb]
+{surprised}Tibb! The right way and everything!
+
+[crab_won_mussel]
+{surprised}...Mussel.
+
+[crab_mussel_paid]
+Odo takes his hat off. He holds it to his chest for a moment. Then he pays.
+
+[crab_mussel_paid_ves]
+{shocked}He moved.
+
+[crab_mussel_paid_bramble]
+{smug_kid}I SAID HE WAS DUE!
+
+[crab_lost]
+{smile}Not your crab's day. It'll have others. So will you.
+
+[crab_first_bet]
+{smile}Your first bet. Here's your slip, keep it. And a bun, for the nerves. Everybody's first bet wants a bun.
+
+[crab_three]
+{surprised}Three on the trot. You've an eye. Here, have a pass for the paddock, and stop looking at my crabs like that.
+
+[crab_three_bramble]
+{starstruck}How are you DOING that?
+
+[crab_honour]
+{worried}That's the tin empty. I'll still run them, for honour: win and you get your stake back. Three on the trot and there's a pass in it.
+
+[crab_shut]
+{worried}Book's shut till the festival. You've had the tin.
+
+[crab_tin_empty]
+{worried}That's the tin. You've had the lot. Book's shut till the festival.
+
+[crab_tin_empty_ves]
+{smile}We've ruined a man with crabs.
+
+# --- The lock boat race (Dibs, mt_4) ---
+
+[dibs_hello]
+{proud}Fastest tub on the cut. Ask anyone. Don't ask Tolly, he's never seen me.
+
+{smile}Twenty to race. You take the raft. I take the tub. I've got one oar and I'm STILL going to win.
+
+Up the lock, round the buoy, back. Left, right, left, right, steady. And when the wash comes, nose into it or it'll have you.
+
+[dibs_hello_ves]
+{smile}He's told us how to beat him. Somebody should tell him.
+
+[dibs_again]
+{proud}Back for another hiding? Twenty a heat.
+
+[dibs_bye]
+{proud}Running away. Good. Wise.
+
+[dibs_skint]
+{surprised}You haven't got twenty? I've got twenty. I've got loads of twenty.
+
+[dibs_heat_1]
+{proud}Heat one. I'll go easy on you. I'll wave to people. I'm well known.
+
+[dibs_heat_2]
+{proud}Heat two. No waving. This is serious now.
+
+[dibs_heat_3]
+{smile}Heat three. Same as before. Nothing different. Nothing at all.
+
+[dibs_heat_3_ves]
+{thinking}Why has Tolly's wheel just moved on its own?
+
+[dibs_beat_you_1]
+{surprised}I won? I was waving! I wasn't even trying!
+
+[dibs_beat_you_2]
+{proud}Told you. One oar. ONE.
+
+[dibs_beat_you_3]
+{proud}Water went down, did it? Buoy moved, did it? That's locks. You have to KNOW locks.
+
+[dibs_lost_1]
+{surprised}I was waving! It doesn't count when I'm waving!
+
+[dibs_lost_2]
+{worried}...The tub's got a leak. That's all that is. It's a leak.
+
+[dibs_lost_3]
+{surprised}...The raft's faster. It's the raft. Swap.
+
+[dibs_lost_3_ves]
+{deadpan}No.
+
+[dibs_tolly]
+Tolly, from the wheel, back turned: Who won?
+
+[dibs_tolly_bramble]
+{shout}US!
+
+[dibs_tolly_end]
+Tolly: Thought it sounded like it.
+
+# --- The gull catch (the crust seller, mt_7) ---
+
+[gull_hello]
+{smile}Penny a crust. Throw it up, they take it. Throw it clever, they take it pretty.
+
+Fifteen a go: twelve crusts, forty seconds. Hold to throw higher. Catch one at the very top and it'll loop for you.
+
+{worried}And mind the one in the mask. Feed him and he'll have your tray. Bonk him and he drops what he's pinched.
+
+[gull_hello_bramble]
+{pumped}Can I have a go? Can I have a go after? Can I have ALL the goes?
+
+[gull_again]
+{smile}Back for the gulls? They're back for you.
+
+[gull_bye]
+{smile}They'll be here. They're always here.
+
+[gull_skint]
+{worried}Fifteen, love. The gulls don't do credit. They've been asked.
+
+[gull_rules]
+{smile}Walk with left and right. Hold, let go, up it goes. Top of the throw's where the points are.
+
+[gull_go]
+{smile}Crusts are cut. Off you go.
+
+[gull_bramble]
+{smile}Go on then, big lad. On the house.
+
+[gull_bramble_shout]
+{panicked}THEY'RE TAKING IT OFF ME BEFORE I THROW IT!
+
+[gull_bramble_score]
+{deadpan}He scored nothing. The gulls scored twelve.
+
+[gull_low]
+{smile}They ate well. That counts for something. Not money, mind.
+
+[gull_easy]
+{smile}There's a thrower! Have a feather from the bucket. They leave them about like they're paying.
+
+[gull_easy_again]
+{smile}Nicely thrown. Have your go back, that was worth watching.
+
+[gull_hard]
+{surprised}Loops all round and the bandit sent off twice! My old dad wore this cap on this wall. He'd want you to have it.
+
+[gull_hard_ves]
+{smile}You read the wind like it owed you money.

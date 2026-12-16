@@ -1,0 +1,100 @@
+# TANGLED NET GHOST (draft, 12 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/net_ghost.js. The net yard (mt_5).
+
+[intro]
+An old net that was left out on the drying poles gets up off them, all in a heap, and pulls itself into a hunched, hooded shape. Two glass floats light up green inside it. It was left out for a hundred years. It would like to keep something. TANGLED NET GHOST!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+TANGLED NET GHOST catches on a nail it hadn't seen. It spends a while getting off it. It doesn't look up.
+
+TANGLED NET GHOST drips. There is still a bit of the sea in it from a hundred years ago.
+
+TANGLED NET GHOST has a boot caught in its hem. It's been meaning to do something about that.
+
+TANGLED NET GHOST looks at you through its float eyes like it's measuring you for something.
+
+Smells of tar, old rope and the bottom of a boat.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+TANGLED NET GHOST has a hole in it you could put your arm through. It's trying to hold the hole shut.
+
+[flavor: spareable]
+TANGLED NET GHOST has gone quite still, hanging soft, like a net does when the work is done.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+...Stay.
+
+Mine
+now.
+
+Caught.
+
+...Sorry.
+
+Hold
+still.
+
+# Before a particular attack (sometimes).
+[taunts: ghostNetCast]
+Cast.
+
+[taunts: netFloats]
+Bob.
+
+[taunts: netDrag]
+Haul...
+
+[taunts: netSnag]
+Snag.
+
+[hurt]
+...Ow.
+
+[mercy_high]
+...You
+can go.
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/net_ghost.js.
+[talk: Inspect]
+TANGLED NET GHOST - HP 77000
+A drying net that got up by itself, glass floats for eyes, corks for buttons. It casts itself down the box with one place torn wide open, floats cork and glass across on strings you mustn't touch, hauls one wall in on you with fish wriggling out of it, and flings weighted lines that stay where they land. Find the tear.
+
+[talk: Untangle a corner]
+You pick a knot out of one corner of TANGLED NET GHOST. It holds very still while you do it. When you're done it looks at the corner for a long time.
+
+[talk: Fold it]
+You take TANGLED NET GHOST by the edges and fold it, corner to corner, the way nets get folded. It has never been folded. It goes quiet.
+
+[talk: Ask what it caught]
+You ask TANGLED NET GHOST what it caught, back then. It thinks. It shows you the boot.
+
+[talk: Cut it loose]
+You tug at the knot that ties it to the pole. TANGLED NET GHOST wraps round your arm and won't let go of it. It does not want to be loose. That's the whole trouble.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+TANGLED NET GHOST slumps down into an ordinary heap of net, and the green goes out of its floats. One cork rolls loose.
+
+[pacified]
+TANGLED NET GHOST hangs itself back on the drying poles, neatly for once, and stays there, looking pleased about it.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves shakes the rain off her umbrella over {foe} without thinking. {foe} looks up, wet and delighted. It hasn't been in the sea for a hundred years.
+
+Ves tells {foe} it's a terrible net, there's a hole in it. {foe} looks at the hole. Ves says she has one too, in her umbrella. Look.
+
+Ves holds out one end of her umbrella for {foe} to hang on. It hangs on. She doesn't shake it off.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble climbs inside {foe} to see what it's like. It's like being in a net. He says so, loudly, from inside.
+
+Bramble pulls the boot out of {foe}'s hem and puts it on. It fits. {foe} lets him keep it.
+
+Bramble asks {foe} if it caught any whales. {foe} says no. Bramble says it still might.

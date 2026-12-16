@@ -158,7 +158,7 @@ export const DIGGINGS_LIFT = {
     { sprite: 'mine_lamp_hung', x: 30, y: 5, text: 'd_lamp', animation: 'mine_lamp_hung', speed: 0.35 },
     { sprite: 'mine_lamp', x: 10, y: 11, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 23, y: 15, text: 'd_lamp', animation: 'mine_lamp', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 22, y: 3, text: 'lift_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 22, y: 3, text: 'lift_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Set dressing: shoring timbers on the walls, and loose stones, spilled
     // ore and a drip or two on the floor (walkable: in nobody's way).
     { sprite: 'wall_shoring', x: 2, y: 2, text: 'd_post' },

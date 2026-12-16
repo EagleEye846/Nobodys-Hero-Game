@@ -85,7 +85,7 @@ export const MARSH_WISP_HOLLOW = {
     { sprite: 'coat_strip', x: 20, y: 4, text: 'hollow_strip' },
     { sprite: 'coat_strip', x: 20, y: 11, text: 'hollow_strip' },
     { sprite: 'coat_strip', x: 27, y: 11, text: 'hollow_strip' },
-    { sprite: 'gold_pouch', x: 30, y: 4, text: 'hollow_purse', gold: 220, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 30, y: 4, text: 'hollow_purse', gold: 175, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The variety pass (23 November 2026, draft): this room's one thing of its own (notes/docs/ch3-variety-pass-2026-11-23.md).
     // (At the end of the short spur of boards in the east: the spur leads to it.)
     { sprite: 'vp_foxfire_tree', x: 31, y: 13, text: 'vp_hollow_tree', light: 40, glow: [{ dx: 0, dy: -30, bloom: 22, strength: 0.5, flicker: 0.05, color: '120, 230, 160' }, { dx: 0, dy: -4, pool: 40, strength: 0.3, flicker: 0.05, color: '120, 230, 160' }] },

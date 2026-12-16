@@ -23,8 +23,22 @@ import { WORLD_STATE, saveGame, loadGame, snapshotState, restoreState } from '..
 import { BattleScene } from '../battle/battleScene.js';
 import { ShopScene } from '../shop/shopScene.js';
 import { FishingScene } from '../ui/fishingScene.js';
+import { startMoatGame } from '../minigames/index.js';
+import { nightTwin } from '../data/festivalNight.js';
 import { GameOverScene, bossGameOverWords } from '../gameOver/gameOverScene.js';
 import { ROOMS } from '../data/rooms/index.js';
+import { achievementEvent, achievementChapter, setBenchList, savedAt } from '../state/achievements.js';
+import { makeExitMarks } from './exitMarks.js';
+
+// (draft, 15 Dec 2026) Every bench you can sit on (a prop with `breather`), for the Bench Warmer achievement.
+// (draft, 15 Dec 2026) Chapters already finished before achievements came in count too (once, on the first room).
+let chaptersBackfilled = false;
+function backfillChapterAchievements() {
+  if (chaptersBackfilled) return;
+  chaptersBackfilled = true;
+  try { for (const n of chapterProgress().beaten) achievementChapter(n); } catch { /* no record yet */ }
+}
+setBenchList(Object.values(ROOMS).flatMap((room) => (room?.props ?? []).filter((prop) => prop?.breather).map((prop) => `${room.id}:${prop.x},${prop.y}`)));
 // Every enemy by id (its file name in src/data/enemies/); rooms' `enemy` refers to these.
 import { ENEMIES } from '../data/enemies/index.js';
 import { enemyInRoom } from '../data/foeTiers.js';
@@ -34,6 +48,9 @@ import { ScenePlayer } from './scenePlayer.js';
 import { Climb, findClimb, ringNear } from './climbing.js';
 import { RopeClimb, atRopeFoot, atRopeTop, drawHangingRope, drawDaylightFromAbove } from './ropeClimb.js';
 import { drawVista } from './vista.js';
+import { makeFireworkShow } from './fireworkShow.js';
+// (draft, 16 Dec 2026) Cherrywick's dusk or night sky over the roofs, and its fireworks (`cherrySky`: cherrySky.js).
+import { makeCherrySky } from './cherrySky.js';
 import { LampWreck } from './lampWreck.js';
 import { drawSnow, drawCirclingBirds, drawWisps, drawFog } from './weather.js';
 import { drawVision } from './visions.js';
@@ -70,6 +87,7 @@ import { WEAPONS } from '../data/weapons.js';
 import { GEAR, GEAR_SETS, hasGear, giveGear } from '../data/gear.js';
 import { questRuleHolds, applyQuestRule } from '../data/quests.js';
 import { ChapterEndScene } from '../title/chapterEndScene.js';
+import { ChapterOpeningScene } from '../title/chapterOpenings.js';
 import { burnCandle, lightRadius } from '../data/candles.js';
 import { HERO_STATE } from '../characters/heroState.js';
 import { forgeReady } from '../data/fallenStar.js';
@@ -109,16 +127,32 @@ import { makeGlides } from './petalGlide.js';
 import { makeTreeClimbs } from './treeClimb.js';
 // (draft, 7 Dec 2026) The Paddy Steps' water-knockers and the water they send about (paddySteps.js).
 import { makePaddySteps } from './paddySteps.js';
+// (draft, 8 Dec 2026) The Temple Woods' shutters, the stone ball and the bell rope (templeWoods.js).
+import { makeTempleWoods } from './templeWoods.js';
+// (draft, 6 Dec 2026) Night in the blossom valley: moonlight, the blossom glowing, stars in the water, fireflies; no lanterns.
+import { makeBlossomNight } from './blossomNight.js';
 // (draft, 7 Dec 2026) The Petalford dojo's practice dummies and the dummy course (dojoPractice.js).
 import { startPractice } from './dojoPractice.js';
+import { takeBreather } from './breather.js';
 // (draft, 6 Dec 2026) Petal surfing across the big gaps (petalFlight.js).
 import { makePetalFlight } from './petalFlight.js';
+// (draft, 11 Dec 2026) The River Road's orchards: petals frozen in the air that tinkle as you walk through.
+import { makeFrozenPetals } from './frozenPetals.js';
 // (draft, 24 Nov 2026) Chapter 6's Breathing Hills: the land breathing out, now and then (breathingHills.js).
 import { makeBreathingHills } from './breathingHills.js';
 // (draft, 4 Dec 2026) Chapter 6's burning getting worse: the green in the sky, the Flint Pits' dust (burning.js).
 import { makeBurning } from './burning.js';
 // (draft, 24 Nov 2026) The Ashwater: the sail raft, the surge, the cross-wind, the fallen willow (ashwater.js).
 import { makeAshwater } from './ashwater.js';
+// (draft, 6 Dec 2026) The River and the Ferry: the ferry, its currents, weir boards and Ves's umbrella sail (riverFerry.js).
+import { makeRiverFerry } from './riverFerry.js';
+// (draft, 11 Dec 2026) Chapter 7 act two (the Moat): Ves's hook lines, things on a climb face, floating narration.
+import { makeHookLines } from './hookLines.js';
+import { makeParade } from './parade.js';
+import { makeClimbFace } from './climbFace.js';
+import { Narration } from './narration.js';
+// (draft, 6 Dec 2026) Petals drifting on the river, along its currents, fish rings (riverLife.js).
+import { makeRiverLife } from './riverLife.js';
 // (draft, 24 Nov 2026) Chapter 6's Kilnworks: flues Ves gusts into, hot air over a lit kiln (kilnworks.js).
 import { makeKilnworks } from './kilnworks.js';
 // (draft, 24 Nov 2026) Chapter 6's High Downs: dune steps, the wind, the beacon line, the whiteout, the chalk horse (downs.js).
@@ -283,6 +317,45 @@ const SINGING_AREAS = new Set(['deep', 'glimmer', 'stillwater', 'belowtown']);
 const onScreen = ({ x, y, r }) => x + r > 0 && x - r < SCREEN_WIDTH && y + r > 0 && y - r < SCREEN_HEIGHT;
 
 // A soft darkening toward the screen's edges, so the Ruins feel close and old.
+// (7 Dec 2026) Depth for chapter 7's blossom valley: the far end of the screen a little hazy and
+// pale, the near end a little deeper, so the ground seems to run away from you.
+let depthCanvas = null;
+let depthCanvasRR = null;
+// (13 Dec 2026) River Road rooms (rr_*) get a much lighter top haze: at full strength it read as a pale band over the roofs.
+// (draft, 16 Dec 2026) ...and so do rooms with Cherrywick's painted sky (`light`), so the sky isn't washed pale.
+function blossomDepth(room, light = false) {
+  if (light || (room && /^rr_/.test(room.id || ''))) {
+    if (!depthCanvasRR) {
+      depthCanvasRR = document.createElement('canvas');
+      depthCanvasRR.width = SCREEN_WIDTH;
+      depthCanvasRR.height = SCREEN_HEIGHT;
+      const c = depthCanvasRR.getContext('2d');
+      const g = c.createLinearGradient(0, 0, 0, SCREEN_HEIGHT);
+      g.addColorStop(0, 'rgba(255, 226, 238, 0.04)');
+      g.addColorStop(0.35, 'rgba(255, 226, 238, 0)');
+      g.addColorStop(0.75, 'rgba(40, 20, 50, 0)');
+      g.addColorStop(1, 'rgba(40, 20, 50, 0.14)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    }
+    return depthCanvasRR;
+  }
+  if (!depthCanvas) {
+    depthCanvas = document.createElement('canvas');
+    depthCanvas.width = SCREEN_WIDTH;
+    depthCanvas.height = SCREEN_HEIGHT;
+    const ctx = depthCanvas.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 0, SCREEN_HEIGHT);
+    g.addColorStop(0, 'rgba(255, 226, 238, 0.13)');
+    g.addColorStop(0.45, 'rgba(255, 226, 238, 0)');
+    g.addColorStop(0.75, 'rgba(40, 20, 50, 0)');
+    g.addColorStop(1, 'rgba(40, 20, 50, 0.14)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+  }
+  return depthCanvas;
+}
+
 let vignetteCanvas = null;
 function vignette() {
   if (!vignetteCanvas) {
@@ -339,6 +412,7 @@ export class OverworldScene {
   // `arrival` says how you came in: through a door marked `climb`, the rope
   // hooks the next ring straight away, with the `swing` you had (see tryClimb).
   constructor(roomData, spawn = roomData.playerStart, fromArea = null, arrival = {}) {
+    backfillChapterAchievements();
     // Sunnyside's first rooms read differently in Chapter 5 (chapterRooms.js).
     roomData = roomForChapter(roomData);
     this.roomData = roomData;
@@ -391,6 +465,10 @@ export class OverworldScene {
     this.followers = partyIds().filter((id) => id !== this.player.carrying).map((id) => new Follower(id, this.player.x, this.player.y));
     // Except someone who ran on ahead in a cutscene, until you catch them up.
     for (const follower of this.followers) if (wentAhead(follower.id, roomData.id)) follower.hidden = true;
+    // (draft, 9 Dec 2026) `followersFromDoor` (the pagoda's floors and its foot): come up a stair or in at a doorway
+    // and your friends come in after you off that door's tiles, walking up behind you, rather than stepping out of
+    // your heels.
+    if (roomData.followersFromDoor && arrival.from) this.followersInFromDoor(arrival.from, spawn);
     // Wind geysers (windGeyser.js). Carried up one into this room, you drift
     // down onto your spawn, hanging off Ves's boot.
     this.geysers = (roomData.geysers ?? []).map((data) => new WindGeyser(data));
@@ -500,12 +578,34 @@ export class OverworldScene {
     // (draft, 5 Dec 2026) The blossom valley's falling petals and gusts, and the glides across its gaps: null anywhere else.
     this.petalWeather = makePetalWeather(this);
     this.glides = makeGlides(this);
+    // (15 Dec 2026) Soft arrows at ways out that are hard to see (exitMarks.js).
+    this.exitMarks = makeExitMarks(this);
     // (draft, 7 Dec 2026) Trees Bramble climbs and shakes (`climbTrees`): null anywhere else.
     this.trees = makeTreeClimbs(this);
     // (draft, 7 Dec 2026) The Paddy Steps' knockers, and water that comes and goes with a lever (`knockers`, `waterSwaps`).
     this.paddy = makePaddySteps(this);
+    // (draft, 8 Dec 2026) The Temple Woods' shutters, stone ball and bell rope: null anywhere else.
+    this.temple = makeTempleWoods(this);
+    // (draft, 6 Dec 2026) The ferry on the river (`ferry`, riverFerry.js): null anywhere else.
+    this.ferry = makeRiverFerry(this);
+    // (draft, 11 Dec 2026) Hook lines (`hookLines`, hookLines.js), the climb face's hazards and life (climbFace.js),
+    // and words floating over the view (narration.js; every room has one, it costs nothing idle).
+    this.hookLines = makeHookLines(this);
+    this.climbFace = makeClimbFace(this);
+    this.narration = new Narration(this);
+    // (draft, 6 Dec 2026) The river's drifting petals (riverLife.js): null anywhere else.
+    this.riverLife = makeRiverLife(this);
+    // (draft, 6 Dec 2026) The valley's own dusk, night and dawn (blossomNight.js): null anywhere else.
+    this.blossomNight = makeBlossomNight(this);
     // (draft, 6 Dec 2026) Petal surfing: null in rooms without a `petalSky`.
     this.flight = makePetalFlight(this);
+    this.frozenPetals = makeFrozenPetals(this);
+    // (draft, 15 Dec 2026) The festival's parade and the float job (`parade`, `floatJob`: parade.js): null anywhere else.
+    this.parade = makeParade(this);
+    // (draft, 15 Dec 2026) The festival's night view and its fireworks (`fireworkSky`: fireworkShow.js): null anywhere else.
+    this.fireworkShow = makeFireworkShow(this);
+    // (draft, 16 Dec 2026) Cherrywick's sky over the roofs and its fireworks (`cherrySky`: cherrySky.js): null anywhere else.
+    this.cherrySky = makeCherrySky(this);
     // (draft, 24 Nov 2026) The Ashwater (ashwater.js): null anywhere else.
     this.ashwater = makeAshwater(this);
     // (draft, 28 Nov 2026) The gale up the Ashwater's gorge and its white water (gorgeWind.js): null anywhere else.
@@ -615,7 +715,8 @@ export class OverworldScene {
   // met the Keeper at the woodcutters' fire, and waltzes after).
   get song() {
     const after = this.roomData.musicAfter;
-    if (after && (WORLD_STATE.seenScenes ?? []).includes(after.scene)) return after.song;
+    // (draft, 15 Dec 2026) `until`: only until that scene has played (the parade's song, until the masks come off).
+    if (after && (WORLD_STATE.seenScenes ?? []).includes(after.scene) && !(after.until && (WORLD_STATE.seenScenes ?? []).includes(after.until))) return after.song;
     return this.roomData.music ?? null;
   }
 
@@ -655,6 +756,10 @@ export class OverworldScene {
     const menuOpen = this.pauseMenu.isOpen || this.storageMenu.isOpen || this.travelMenu.isOpen;
     if (!menuOpen) this.haunt?.update(dt, input);
     this.porch?.update(dt);
+    if (!menuOpen) {
+      this.narration.update(dt);
+      this.climbFace?.update(dt);
+    }
     this.ash?.update(dt);
     this.embers?.update(dt);
     this.emberLands?.update(dt);
@@ -671,6 +776,7 @@ export class OverworldScene {
     this.dig?.update(dt);
     this.trees?.update(dt, input);
     this.paddy?.update(dt, input);
+    this.temple?.update(dt, input);
     this.springs?.update(dt);
     if (!menuOpen) this.reef?.update(dt);
     this.trays?.update(dt);
@@ -727,7 +833,7 @@ export class OverworldScene {
       return;
     }
     // Bramble digging: everyone waits the moment it takes (digging.js). (draft)
-    if (this.dig?.busy || this.trays?.busy || this.trees?.busy || this.paddy?.busy) return;
+    if (this.dig?.busy || this.trays?.busy || this.trees?.busy || this.paddy?.busy || this.temple?.busy) return;
 
     // Bramble on his own, in a gap only a kid fits (a hole in a hedge, a cat
     // flap, a gap in the reeds, a grating): he crawls through it. Not over
@@ -755,10 +861,17 @@ export class OverworldScene {
     }
 
     // (draft, 6 Dec 2026) Riding the petals takes over completely (petalFlight.js); stepping on a geyser starts it.
+    this.frozenPetals?.update(dt);
     if (this.flight?.update(dt, input)) return;
 
     // (draft, 24 Nov 2026) On the Ashwater's sail raft, the raft takes over completely (ashwater.js).
     if (this.ashwater?.update(dt, input)) return;
+    // (draft, 6 Dec 2026) Aboard the river ferry, the ferry takes over completely (riverFerry.js).
+    if (this.ferry?.update(dt, input)) return;
+    // (draft, 11 Dec 2026) On a hook line, the ride takes over completely (hookLines.js).
+    if (this.hookLines?.update(dt, input)) return;
+    // (draft, 15 Dec 2026) The parade moves on; the float job's climb and ride take over (parade.js).
+    if (!this.cutscene && !this.pauseMenu?.isOpen && !this.travelMenu?.isOpen && !this.storageMenu?.isOpen && this.parade?.update(dt, input)) return;
 
     // Mine carts: rolling ones move on, and a ride takes over completely (carts.js).
     if (this.carts.update(dt, input)) return;
@@ -851,9 +964,19 @@ export class OverworldScene {
     if (this.cutscene) {
       this.cutscene.update(dt, input);
       if (this.cutscene.done) {
-        const { battle, endChapter, goto, goOn, practice } = this.cutscene;
+        const { battle, endChapter, goto, goOn, practice, sleep, minigame } = this.cutscene;
         this.cutscene = null;
         this.room.refreshShowsUp();
+        // (draft, 12 Dec 2026) A scene's `sleep` step: into the bed at that tile, its dream and its wake scene. The
+        // party is put to bed too (out of sight till the wake scene, or getting up, brings them back).
+        if (sleep) {
+          const bed = this.room.props.find((p) => p.rest && Math.floor(p.x / T) === sleep.bed.x && Math.floor(p.y / T) === sleep.bed.y);
+          for (const f of this.followers ?? []) f.hidden = true;
+          sfx('rest');
+          music.play(null);
+          this.resting = { phase: 'fade', t: 0, dream: sleep.dream ?? bed?.dream ?? DEFAULT_DREAM, bed, hidFollowers: true };
+          return;
+        }
         // A scene that changed the song drops the place's sounds; once the room's
         // own song is back, so are they (or the calm's, if the scene ended the storm).
         if (!battle && !goto && !endChapter && music.songName === this.song) music.setAmbience(this.ambience);
@@ -870,12 +993,21 @@ export class OverworldScene {
           startPractice(this, practice.kind ?? 'dummy');
           return;
         }
+        // (draft, 15 Dec 2026) A scene's `minigame` step: on to that game; back in the room, its `next` scene plays
+        // (the arrival scene that led here is spent, so coming back doesn't start it again).
+        if (minigame) {
+          this.opening = null;
+          startMoatGame(this, { moatGame: minigame.game }, () => { if (SCENES[minigame.next]) this.playCutscene(SCENES[minigame.next]); });
+          return;
+        }
         if (goto) {
           const next = ROOMS[goto.room];
           if (!next) throw new Error(`A cutscene in ${this.roomData.id} goes to unknown room '${goto.room}'`);
           // With `save`, it saves by itself there (no going back up a well).
           if (goto.save) saveGame(next.id, goto.spawn ?? next.playerStart);
-          this.game.changeScene(new OverworldScene(next, goto.spawn ?? next.playerStart, (this.roomData.titleArea ?? this.roomData.area), { from: this.roomData.id }));
+          // (draft, 12 Dec 2026) `scene`: played as soon as you arrive there (the way down on the wind lands in Petalford's
+          // square as the landing scene; the party waits out of sight until it's over, as with any opening scene).
+          this.game.changeScene(new OverworldScene(next, goto.spawn ?? next.playerStart, (this.roomData.titleArea ?? this.roomData.area), { from: this.roomData.id, ...(goto.scene ? { scene: goto.scene } : {}) }));
           return;
         }
         // A stinger played on its own ends with `go_on`: on to what was waiting behind it.
@@ -888,6 +1020,8 @@ export class OverworldScene {
           // The credits can only be skipped by someone who has finished this
           // chapter before (asked now, before this ending records it as beaten).
           const seenBefore = chapterProgress().beaten.has(endChapter.chapter ?? WORLD_STATE.chapter ?? 1);
+          // (draft, 15 Dec 2026) The chapter's achievement.
+          achievementChapter(endChapter.chapter ?? WORLD_STATE.chapter ?? 1);
           // On to the next chapter (the skill tree grows with it), and the
           // end of a chapter saves by itself, ready to start the next one.
           // With no next room yet (the next chapter isn't built), you stay in
@@ -917,6 +1051,13 @@ export class OverworldScene {
           let goOn = next
             ? () => new OverworldScene(next, endChapter.spawn ?? next.playerStart, (this.roomData.titleArea ?? this.roomData.area))
             : this.game.home;
+          // (draft, 6 Dec 2026) Into a new chapter: its opening plays first, last of all before you're in
+          // it (src/title/chapterOpenings.js).
+          if (next && !playOn) {
+            const into = goOn;
+            const starting = endChapter.chapter ? Math.min(LAST_CHAPTER, endChapter.chapter + 1) : reached;
+            goOn = () => new ChapterOpeningScene(starting, into);
+          }
           // With `postCredits: '<scene id>'`, that scene plays last, after the
           // card and the credits, alone in its own room (the scene names its
           // `room`, and ends with `go_on`), before the game goes on as above.
@@ -942,6 +1083,7 @@ export class OverworldScene {
           return;
         }
       }
+      this.parade?.sceneTick(dt);
       this.updateFollowers(dt);
       const focus = this.cutscene?.cameraPoint ?? this.player;
       this.followCamera(focus);
@@ -962,6 +1104,10 @@ export class OverworldScene {
         this.afterText = null;
         next();
       }
+    } else if (this.wrathfulEnd && this.gameOverWords) {
+      // (draft, 7 Dec 2026) A scene's own game over (`game_over`: the tea-house heron), with its own words.
+      sfx('hurt');
+      this.game.changeScene(new GameOverScene(() => continueGame(this.roomData, { whole: true }), this.gameOverWords));
     } else if (this.wrathfulEnd) {
       sfx('hurt');
       // Kept outside the save (dying reloads it), so a second time is remembered.
@@ -978,10 +1124,18 @@ export class OverworldScene {
       sfx('menuOpen');
       // Where you stand, in tiles, for the MAP's marker (draft).
       this.pauseMenu.open(this.roomData, { x: this.player.x / T, y: this.player.y / T - 0.5 });
+    } else if (this.temple?.tryZ(input)) {
+      // (draft, 8 Dec 2026) Z on a shutter, or at the stone ball's spot (templeWoods.js).
+    } else if (this.temple?.tryE(input)) {
+      // (draft, 8 Dec 2026) E at the bell rope's foot: Bramble climbs it (templeWoods.js).
     } else if (this.paddy?.tryKnock(input)) {
       // (draft, 7 Dec 2026) Z at a water-knocker: tap for a short knock, hold for a long one (paddySteps.js).
     } else if (this.trees?.tryStart(input)) {
       // (draft, 7 Dec 2026) E at the foot of an old tree: Bramble climbs it and shakes it (treeClimb.js).
+    } else if (this.parade?.tryKey(input)) {
+      // (draft, 15 Dec 2026) Z waves in the parade; E, Q and a held Z at the stuck float (parade.js).
+    } else if (this.hookLines?.tryStart(input)) {
+      // (draft, 11 Dec 2026) Q by a hook line's first post: Ves hooks on and you ride it (hookLines.js).
     } else if (this.glides?.tryStart(input)) {
       // (draft, 5 Dec 2026) Q at the edge of a glide: Ves opens her umbrella for the petal wind (petalGlide.js).
     } else if (input.wasPressed('swap') && !this.player.isAirborne && this.canSwap(this.qTarget())) {
@@ -1281,6 +1435,16 @@ export class OverworldScene {
   }
 
   followCamera(focus) {
+    // (draft, 11 Dec 2026) After a ride hands back to walking (petalFlight.js, riverFerry.js) the camera glides from
+    // where it was looking to the hero over a moment instead of snapping there (easeCamera below).
+    if (this.camEase) {
+      const k = (this.time - this.camEase.t0) / this.camEase.seconds;
+      if (k >= 1 || k < 0) this.camEase = null;
+      else {
+        const left = 1 - k * k * (3 - 2 * k);
+        focus = { x: focus.x + this.camEase.dx * left, y: focus.y + this.camEase.dy * left };
+      }
+    }
     this.camera.follow(focus.x, focus.y + CAMERA_OFFSET_Y, this.room.pixelWidth, this.room.pixelHeight);
     // Round a spire there's no left or right edge to stop at: whoever we're
     // following is always in the middle.
@@ -1326,6 +1490,12 @@ export class OverworldScene {
         ctx.globalAlpha = 1;
       });
     });
+  }
+
+  // The camera was looking (dx, dy) away from whoever it follows next: start there and glide over `seconds`.
+  easeCamera(dx, dy, seconds = 0.45) {
+    if (!Number.isFinite(dx) || !Number.isFinite(dy) || Math.hypot(dx, dy) < 1) { this.camEase = null; return; }
+    this.camEase = { dx, dy, seconds, t0: this.time };
   }
 
   shakeCamera(amount, seconds) {
@@ -1407,7 +1577,19 @@ export class OverworldScene {
     const yaw = (vista.heading ?? 0) + (this.spire ? ((this.camera.x + SCREEN_WIDTH / 2) % w) / w : 0);
     const rise = Math.max(0, this.room.pixelHeight - SCREEN_HEIGHT - this.camera.y);
     const { night, dusk } = daylight();
-    return { kind: vista.kind, calm: this.calm, yaw, rise, altitude: vista.altitude ?? 0, driftX: this.spire ? 0 : this.camera.x, night, dusk, big: vista.big ?? 0 };
+    return { kind: vista.kind, calm: this.calm, yaw, rise, altitude: vista.altitude ?? 0, driftX: this.spire ? 0 : this.camera.x, night, dusk, big: vista.big ?? 0, sea: vista.sea, snow: this.vistaSnow(vista), horizon: vista.horizon };
+  }
+
+  // (draft, 11 Dec 2026) How far the white has crept down Mount Tsuki (0 to 1, tsukiVista.js): a scene's `vista`
+  // step slides it (`{ do: 'vista', snow: 1, seconds: 5 }`); the room's `vista.snowAfter` (a seen scene) keeps it
+  // crept down from then on.
+  vistaSnow(vista) {
+    const slide = this.vistaSnowSlide;
+    if (slide && slide.room === this.roomData.id) {
+      const k = slide.seconds ? Math.min(1, (this.time - slide.start) / slide.seconds) : 1;
+      return slide.from + (slide.to - slide.from) * k * k * (3 - 2 * k);
+    }
+    return vista.snowAfter && (WORLD_STATE.seenScenes ?? []).includes(vista.snowAfter) ? 1 : (vista.snow ?? 0);
   }
 
   // The part of the screen where the view shows through (the room's open sky,
@@ -1504,6 +1686,9 @@ export class OverworldScene {
       // `afterAll`: every one of these scenes has played (the Fair Return sails only once her captain
       // and her figurehead have both been talked down).
       && (!c.afterAll || [c.afterAll].flat().every((id) => seen.includes(id)))
+      // (draft, 6 Dec 2026) `afterBeaten`: only once every one of these room monsters is beaten ('room_id:index', as
+      // a prop's `afterBeaten`): the River landing's fish settled (rf_1).
+      && (!c.afterBeaten || [c.afterBeaten].flat().every((key) => (WORLD_STATE.defeated ?? []).includes(key)))
       // (draft, 28 Nov 2026) `afterSome: [n, [ids]]`: at least n of these have been seen (the kite's trail: three of
       // its four clues before Bramble feels the draught in Pim's hollow).
       && (!c.afterSome || c.afterSome[1].filter((id) => seen.includes(id)).length >= c.afterSome[0])
@@ -1523,6 +1708,9 @@ export class OverworldScene {
       && (!c.someGear || (c.someGear.some((id) => hasGear(id)) && !hasGear(c.someGear)))
       // `weapon`: a weapon you have to own (the Fallen Star, held to the Old Street's sealed cleft).
       && (!c.weapon || HERO_STATE.weapons.includes(c.weapon))
+      // (draft, 13 Dec 2026) `notThisVisit`: its `after` scene must have played on an EARLIER visit, not this one (a
+      // running gag, one line each time you come back: the firework-maker's eyebrows in ww_9_shed).
+      && (!c.notThisVisit || ![c.after].flat().some((id) => this.playedThisVisit?.has(id)))
       // A scene already watched (once) doesn't hide the next one on the same tiles (an `after` chain).
       && (SCENES[c.scene]?.once === false || !seen.includes(c.scene)));
   }
@@ -1571,10 +1759,13 @@ export class OverworldScene {
     const ids = step.enemies ?? [step.enemy];
     const list = ids.map((id) => {
       if (!ENEMIES[id]) throw new Error(`A cutscene starts a battle with unknown enemy '${id}'`);
-      return ENEMIES[id];
+      // (draft, 6 Dec 2026) `hpScale` makes a scripted meeting tougher than the same monster met roaming
+      // (the first Kettle Badger, on the scarecrow's rope).
+      return step.hpScale ? { ...ENEMIES[id], maxHp: Math.round(ENEMIES[id].maxHp * step.hpScale) } : ENEMIES[id];
     });
     const game = this.game;
-    const noRun = step.noRun ? (textSection(this.roomData.textFile, step.noRunText ?? '')[0] ?? true) : null;
+    // (11 Dec 2026) No `noRunText`: running is just refused (looking up an unnamed section used to crash the fight).
+    const noRun = step.noRun ? ((step.noRunText ? textSection(this.roomData.textFile, step.noRunText)[0] : null) ?? true) : null;
     game.changeScene(new BattleScene(list, (result, outcomes, gameOver) => {
       if (result === 'death') {
         const retry = () => {
@@ -1594,6 +1785,22 @@ export class OverworldScene {
       if (!WORLD_STATE.seenScenes.includes(next)) WORLD_STATE.seenScenes.push(next);
       if (SCENES[next]) this.playCutscene(SCENES[next]);
     }, this.battleArea, { noRun, stormOver: this.calm, songs: this.roomData.battleSongs }));
+  }
+
+  // (draft, 9 Dec 2026) Friends arriving after you through the door you came by (the one here that leads back to
+  // `from`, the nearest to where you stand): each starts on its tiles and walks up the path from it to you.
+  followersInFromDoor(from, spawn) {
+    const back = (this.roomData.doors ?? []).filter((d) => d.to === from);
+    if (!back.length) return;
+    const mid = (d) => ({ x: (d.x + (d.w ?? 1) / 2) * T, y: (d.y + (d.h ?? 1)) * T });
+    const here = { x: this.player.x, y: this.player.y };
+    const door = back.map(mid).sort((a, b) => Math.hypot(a.x - here.x, a.y - here.y) - Math.hypot(b.x - here.x, b.y - here.y))[0];
+    if (Math.hypot(door.x - here.x, door.y - here.y) < 4) return;
+    for (const follower of this.followers) {
+      if (follower.hidden) continue;
+      follower.warpTo(door.x, door.y);
+      follower.trail = [{ x: door.x, y: door.y, ground: 0 }, { x: here.x, y: here.y, ground: this.player.ground ?? 0 }];
+    }
   }
 
   // Never leave the player stuck where they arrive (say, a door that opens onto
@@ -1889,7 +2096,8 @@ export class OverworldScene {
     const arrival = door.climb ? { climb: true, swing: this.climbMomentum ?? null } : {};
     arrival.from = this.roomData.id;
     if (this.carts.rideInfo) arrival.cart = this.carts.rideInfo;
-    return new OverworldScene(ROOMS[door.to], door.spawn, (this.roomData.titleArea ?? this.roomData.area), arrival);
+    // (draft, 14 Dec 2026) On the festival night Whitewall's streets lead to their night twins (src/data/festivalNight.js).
+    return new OverworldScene(ROOMS[nightTwin(door.to)] ?? ROOMS[door.to], door.spawn, (this.roomData.titleArea ?? this.roomData.area), arrival);
   }
 
   // (draft) Made early, under the fade. Building a room sets two shared looks (the mirror painter and
@@ -1963,6 +2171,7 @@ export class OverworldScene {
 
   startBattle(group) {
     const game = this.game;
+    let battle = null;
     const onEnd = (result) => {
       if (result === 'death') {
         game.changeScene(new GameOverScene(() => continueGame(this.roomData, { whole: true }), 'Your light flickered out.'));
@@ -1978,6 +2187,8 @@ export class OverworldScene {
         } else {
           this.npcs = this.npcs.filter((other) => other !== npc);
           WORLD_STATE.defeated.push(npc.key);
+          // (draft, 12 Dec 2026) Which ones went home spared, by key (Fenwick's round-up in mt_10 asks).
+          if (battle?.foes?.[group.indexOf(npc)]?.state === 'pacified') (WORLD_STATE.spared ??= []).push(npc.key);
         }
       }
       // (draft, 29 Nov 2026) Props that come or go once a room's monsters are beaten (`untilBeaten`, room.js).
@@ -1986,7 +2197,8 @@ export class OverworldScene {
       game.changeScene(this);
     };
     // (A monster met again further on is as strong as the place: foeTiers.js.)
-    game.changeScene(new BattleScene(group.map((npc) => enemyInRoom(ENEMIES[npc.enemy], npc.enemy, this.roomData.id)), onEnd, this.battleArea, { stormOver: this.calm, songs: this.roomData.battleSongs }));
+    battle = new BattleScene(group.map((npc) => enemyInRoom(ENEMIES[npc.enemy], npc.enemy, this.roomData.id)), onEnd, this.battleArea, { stormOver: this.calm, songs: this.roomData.battleSongs });
+    game.changeScene(battle);
   }
 
   interact() {
@@ -2017,7 +2229,7 @@ export class OverworldScene {
     // A floor drawing with no words of its own (a puddle, a weed line) never
     // takes the press: the tile under it keeps its own look line.
     const wordless = (p) => (p.flat || p.decor) && p.walkable && !p.text && !p.nightText && !p.npc && !p.shop && !p.gives
-      && !p.lever && !p.button && !p.treadle && !p.chime && !p.save && !p.quest && !p.fishing && !p.sound && !p.cast;
+      && !p.lever && !p.button && !p.treadle && !p.chime && !p.save && !p.quest && !p.fishing && !p.sound && !p.cast && !p.playScene && !p.moatGame;
     let prop = this.player.interactionPoints().map(([x, y]) => this.room.propAt(x, y, (q) => !wordless(q) && !q.grapple && !q.swing)).find((p) => p && this.inLight(p));
     // (draft, 27 Nov 2026) A shut door or gate (`opensWith`) answers Z from anywhere on the step in front of it,
     // not only with your nose against the planks (Thimble's cellar door stands back on its step).
@@ -2084,6 +2296,8 @@ export class OverworldScene {
       this.storageMenu.open();
     }
     else if (prop.rest) this.useBed(prop);
+    // (draft, 6 Dec 2026) A bench: sit down for a breather, and get your HP back (breather.js).
+    else if (prop.breather && takeBreather(this, prop)) { /* sat down */ }
     else if (prop.travel) this.useTravelDraft(prop);
     else if (prop.join && MEMBERS[prop.join]) this.recruit(prop);
     else if (prop.fishing && (WORLD_STATE.seenScenes ?? []).includes(prop.fishing)) this.offerFishing(prop);
@@ -2091,6 +2305,8 @@ export class OverworldScene {
     else if (prop.playScene && SCENES[prop.playScene]) this.playCutscene(SCENES[prop.playScene]);
     // (draft, 7 Dec 2026) A dojo dummy, after the lesson: a practice bout or the course (before it, its words).
     else if (prop.practice && startPractice(this, prop.practice)) { /* off to practise */ }
+    // (draft, 12 Dec 2026) The Moat's minigames: fishing, crab racing, the lock race, the gull catch (src/minigames/).
+    else if (prop.moatGame && startMoatGame(this, prop)) { /* off to play */ }
     else if (prop.npc) {
       this.textbox.open(this.npcPages(prop), prop.npc);
       // Ves and Bramble can have their say on it too ([first_ves], [repeat_bramble 2]...).
@@ -3102,6 +3318,7 @@ export class OverworldScene {
         return;
       }
       this.getUp();
+      if (rest.hidFollowers) for (const f of this.followers ?? []) f.hidden = false;
       sfx('heal');
       this.textbox.open([textFile(this.roomData.textFile).rested?.[0] ?? 'You slept like a stone. Your HP is fully restored.']);
     }
@@ -3236,7 +3453,24 @@ export class OverworldScene {
   // for that one spot (`looks`), or for every tile of its kind in the room (`tileTexts`).
   inspectTile(tx, ty) {
     const spot = (this.roomData.looks ?? []).find((look) => look.x === tx && look.y === ty);
-    let section = spot?.text ?? this.roomData.tileTexts?.[this.room.tileAt(tx, ty)];
+    // (draft, 12 Dec 2026) A spot can play a scene the first time (`playScene`), and say other words while you hold
+    // a piece of gear (`withGear` + `gearText`): mt_11's grate, set in the wall behind the channel, out of arm's reach.
+    if (spot?.playScene && SCENES[spot.playScene] && !(WORLD_STATE.seenScenes ?? []).includes(spot.playScene)) {
+      this.playCutscene(SCENES[spot.playScene]);
+      return;
+    }
+    // (draft, 12 Dec 2026) While you hold its gear, a spot can play scenes instead (`gearScene`: one id, or a list:
+    // the first not yet seen, else the last). mt_11's grate with the Grate Key: open it, then down into the cellars.
+    if (spot?.gearScene && spot.withGear && hasGear(spot.withGear)) {
+      const list = [spot.gearScene].flat().filter((id) => SCENES[id]);
+      const seen = WORLD_STATE.seenScenes ?? [];
+      const id = list.find((s) => !seen.includes(s)) ?? list[list.length - 1];
+      if (id) {
+        this.playCutscene(SCENES[id]);
+        return;
+      }
+    }
+    let section = (spot?.withGear && hasGear(spot.withGear) ? spot.gearText : null) ?? spot?.text ?? this.roomData.tileTexts?.[this.room.tileAt(tx, ty)];
     // (4 Dec 2026) Up on a block you can stand on, it's just the ground under you: its words are for
     // looking at it from below ("You could get up with a jump"). A `<section>_top` says something from up there.
     const raise = this.room.raiseAt(tx, ty);
@@ -3296,6 +3530,7 @@ export class OverworldScene {
     // (draft, 29 Nov 2026) Saving here is what finds this room's updraft (src/data/travel.js, draftSavedAt).
     draftSavedAt(this.roomData.id);
     const saved = saveGame(this.roomData.id, { x, y });
+    if (saved) savedAt(this.roomData.id);
     sfx(hurt ? 'heal' : 'save');
     // The room's own words for it, or the Ruins' if its text file hasn't any.
     const section = saved ? 'save_point' : 'save_failed';
@@ -3348,7 +3583,7 @@ export class OverworldScene {
     this.travelMenu.open(here, (draft) => {
       sfx('travel');
       const from = { x: this.player.x, y: this.player.y };
-      const wind = { x: this.player.x, y: this.player.y, to: draft.room, spawn: { x: draft.x, y: draft.y } };
+      const wind = { x: this.player.x, y: this.player.y, to: nightTwin(draft.room), spawn: { x: draft.x, y: draft.y } };
       this.ride = new GeyserRide({ geyser: wind, from });
     });
   }
@@ -3401,6 +3636,29 @@ export class OverworldScene {
     this.drawWorld(ctx);
   }
 
+  // (15 Dec 2026, Patrick) Whitewall's small rooms (shorter or narrower than the screen) showed film-style black
+  // bands round them. The space round such a room is filled with the room's own edge colour instead, so the
+  // wall simply carries on to the screen's edge.
+  drawRoomSurround(ctx) {
+    const room = this.roomData;
+    const bg = this.room.background;
+    if (!bg || (bg.width >= SCREEN_WIDTH && bg.height >= SCREEN_HEIGHT)) return;
+    if (!(room.area === 'whitewall' || /^(ww|fn)_/.test(room.id ?? ''))) return;
+    if (this.room.surroundColour === undefined) {
+      let colour = null;
+      try {
+        const d = bg.getContext('2d').getImageData(0, 0, Math.min(bg.width, 64), 4).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) continue; r += d[i]; g += d[i + 1]; b += d[i + 2]; n += 1; }
+        if (n) colour = `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+      } catch { colour = null; }
+      this.room.surroundColour = colour;
+    }
+    if (!this.room.surroundColour) return;
+    ctx.fillStyle = this.room.surroundColour;
+    ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+  }
+
   drawWorld(out) {
     // The ship leaning (shipList.js): the world is drawn to a canvas of its own, which is then laid on the screen tipped (smooth, so thin lines don't shimmer).
     const ship = this.tides instanceof ShipList;
@@ -3419,6 +3677,7 @@ export class OverworldScene {
         ctx.restore();
       }
     } else if (this.spire) { ctx.fillStyle = '#07040f'; ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT); }
+    else this.fireworkShow?.drawBack(ctx);
 
     // Draw lower things last so the player can stand in front of or behind
     // others (footprints lowest of all).
@@ -3430,15 +3689,20 @@ export class OverworldScene {
       : this.hop && this.hopTrio ? [this.hopTrio]
       : this.rope ? [this.rope]
       : this.flight?.riding ? []
+      // (On a hook line the ride draws the hero and Ves; Bramble runs along below as himself.)
+      : this.hookLines?.riding ? [...this.followers]
         : [...this.followers, this.player, ...this.others];
     this.skyOpenings?.update();
-    const entities = [...this.prints, ...props, ...this.room.standing, ...this.npcs, ...this.geysers, ...this.updrafts, ...this.whirls, ...(this.touches?.things ?? []), ...(this.trees?.things ?? []), ...(this.paddy?.things ?? []), ...(this.life?.things ?? []), ...(this.cutscene?.drawables ?? []), ...people].sort((a, b) => a.sortY - b.sortY);
+    const entities = [...this.prints, ...props, ...this.room.standing, ...this.npcs, ...this.geysers, ...this.updrafts, ...this.whirls, ...(this.touches?.things ?? []), ...(this.trees?.things ?? []), ...(this.paddy?.things ?? []), ...(this.temple?.things ?? []), ...(this.ferry?.things ?? []), ...(this.hookLines?.things ?? []), ...(this.climbFace?.things ?? []), ...(this.life?.things ?? []), ...(this.cutscene?.drawables ?? []), ...people].sort((a, b) => a.sortY - b.sortY);
     if (this.spire) {
       this.drawSpire(ctx);
       for (const entity of entities) this.drawOnSpire(ctx, entity);
     } else {
       this.flight?.drawBack(ctx);
+      this.drawRoomSurround(ctx);
       ctx.drawImage(this.room.background, -this.camera.x, -this.camera.y);
+      // (draft, 16 Dec 2026) Cherrywick's sky and fireworks, behind the roofs (cherrySky.js).
+      this.cherrySky?.drawBack(ctx);
       this.wreck?.drawBack(ctx, this.camera, this.time, this.calm);
       if (this.roomData.rope) drawHangingRope(ctx, this.camera, this.roomData.rope, this.time);
       this.bridges.draw(ctx, this.camera, this.room.background, SCREEN_WIDTH);
@@ -3450,6 +3714,7 @@ export class OverworldScene {
       // (draft, 5 Dec 2026) The swirl of petals at every glide's edge (petalGlide.js).
       this.glides?.drawFloor(ctx);
       this.trees?.drawFloor(ctx);
+      this.temple?.drawFloor(ctx);
       this.paddy?.drawFloor(ctx);
       this.ashwater?.drawFloor(ctx);
       this.downs?.drawFloor(ctx);
@@ -3457,18 +3722,32 @@ export class OverworldScene {
       this.woods?.drawFloor(ctx);
       this.lake?.drawUnder(ctx);
       this.reflections?.drawFloor(ctx);
+      this.riverLife?.drawFloor(ctx);
       this.lake?.drawFloor(ctx);
       this.atmosphere?.drawFloor(ctx);
       this.touches?.drawFloor(ctx);
       this.life?.drawFloor(ctx);
+      // (draft, 15 Dec 2026) The Castle Walls' cracks and the shadow under the ice (castleWalls.js via parade.js).
+      this.parade?.drawFloor?.(ctx);
+      // (draft, 6 Dec 2026) The river ferry's currents and decks, over the water's reflections (riverFerry.js).
+      this.ferry?.drawFloor(ctx);
+      this.exitMarks?.drawFloor(ctx);
       this.crumble?.drawFloor(ctx, this.camera);
       this.carts.drawFloor(ctx, this.camera);
       this.beams.drawFloor(ctx, this.camera);
       // Outdoors by day, everything standing casts a shadow (see shadows.js).
+      // (13 Dec 2026) The blossom valley's depth haze is laid again over each raised block's redrawn top strip
+      // (room.js findStandingTiles), so bank tops don't show tile-wide bands; null in every other room.
+      this.room.stripTint = this.underSky && this.room.tileLook === 'blossom' ? blossomDepth(this.room, Boolean(this.cherrySky)) : null;
       if (this.underSky) {
         const sun = sunShadows(WORLD_STATE.playSeconds);
         drawBlockShadows(ctx, this.camera, this.room, sun);
         drawShadows(ctx, this.camera, entities, sun);
+        // Blossom valley: standing things also sit in a small pool of shade at their feet, sun or no sun.
+        if (this.room.tileLook === 'blossom') {
+          drawPropFootShadows(ctx, this.camera, props);
+          ctx.drawImage(blossomDepth(this.room, Boolean(this.cherrySky)), 0, 0);
+        }
       } else {
         drawPropFootShadows(ctx, this.camera, props);
       }
@@ -3493,10 +3772,14 @@ export class OverworldScene {
     this.climb?.drawRope(ctx, this.camera, project);
     this.climb?.drawTarget(ctx, this.camera, project);
     this.climb?.drawDrips?.(ctx, this.camera, project);
+    this.climbFace?.drawOver(ctx);
     this.drawSnowCap(ctx);
     this.drawParticles(ctx);
     // (draft, 27 Nov 2026) The streams of petals, and whoever is riding them (petalSurf.js).
     this.petals?.drawOver(ctx);
+    // (draft, 11 Dec 2026) The hook lines strung high over everything, and whoever's riding one.
+    this.hookLines?.drawOver(ctx);
+    this.parade?.drawOver(ctx);
     this.life?.drawOver(ctx);
     this.lake?.drawOver(ctx);
     this.fogLeak?.drawOver(ctx);
@@ -3512,6 +3795,14 @@ export class OverworldScene {
       // Lamps and lit windows streaking the water below them (reflections.js).
       this.reflections?.drawStreaks(ctx, this.lampsShown, this.lampStrength);
     }
+    // (draft, 15 Dec 2026) The fireworks over the night's shade, their doubles in the moat, their light (fireworkShow.js).
+    this.fireworkShow?.drawOver(ctx);
+    // (draft, 16 Dec 2026) A fresh burst's colour, faintly, over Cherrywick's street (cherrySky.js).
+    this.cherrySky?.drawOver(ctx);
+    // (draft, 15 Dec 2026) The castle walls' petal stream, faint but readable over the night's shade (castleWalls.js).
+    this.parade?.drawGlow?.(ctx);
+    // (draft, 6 Dec 2026) What shines in the valley by night: the blossom, the water's stars, fireflies (blossomNight.js).
+    this.blossomNight?.drawGlow(ctx);
     // Up a long rope: the daylight coming down from the top.
     if (this.roomData.rope?.daylight) drawDaylightFromAbove(ctx, this.camera, this.roomData.rope);
     // The snow blows the way the weathervanes say, if there are any; on a
@@ -3524,6 +3815,7 @@ export class OverworldScene {
     this.embers?.drawGlow(ctx);
     this.emberLands?.drawGlow(ctx);
     this.ashwater?.drawGlow(ctx);
+    this.ferry?.drawGlow(ctx);
     this.kilns?.drawGlow(ctx);
     this.downs?.drawGlow(ctx);
     this.flint?.drawGlow(ctx);
@@ -3535,9 +3827,11 @@ export class OverworldScene {
     this.ashWeather?.drawAfter(ctx);
     // (draft, 5 Dec 2026) The valley's petals, and the stream of them across each glide while a gust blows.
     this.flight?.drawOver(ctx);
+    this.frozenPetals?.draw(ctx);
     this.petalWeather?.drawOver(ctx);
     this.glides?.drawOver(ctx);
     this.trees?.drawOver(ctx);
+    this.temple?.drawOver?.(ctx); // (draft, 9 Dec 2026) E at the bell rope, Z on the ball's notch (templeWoods.js)
     this.paddy?.drawOver(ctx);
     this.gorgeWind?.drawOver(ctx);
     // (draft) Night under a sky of its own also comes down over its weather (the ash haze, the rain).
@@ -3601,6 +3895,10 @@ export class OverworldScene {
     // A dream's vision, over the dark (see visions.js).
     if (this.vision) drawVision(ctx, this.vision, performance.now() / 1000);
 
+    // (draft, 13 Dec 2026) The climb face's window folk talking (climbFace.js), over the lighting.
+    this.climbFace?.drawWords(ctx);
+    // (draft, 11 Dec 2026) Words floating over the view, and townsfolk's one-liners (narration.js).
+    this.narration?.draw(ctx);
     this.drawHurt(ctx);
     // A vision that asks for it (`hideText`) keeps the text box hidden while it's up (the compass memories).
     if (!this.vision?.hideText) this.textbox.draw(ctx);
@@ -3785,6 +4083,8 @@ export class OverworldScene {
   // in a blue, and every lamp, window, fire and crystal keeps a pool of light.
   // A lamplit place (the village) does it its own way: see drawLamplight.
   drawTimeOfDay(ctx) {
+    // (draft, 6 Dec 2026) The blossom valley lights its own hours, with no lanterns (blossomNight.js).
+    if (this.blossomNight) { this.blossomNight.drawHour(ctx); return; }
     const { night, dusk } = daylight();
     if (dusk > 0.02) {
       ctx.fillStyle = `rgba(255, 168, 90, ${(dusk * 0.11).toFixed(3)})`;
@@ -3862,6 +4162,8 @@ export class OverworldScene {
     dark.fillStyle = `rgba(${tint}, ${alpha.toFixed(3)})`;
     dark.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
     dark.globalCompositeOperation = 'destination-out';
+    // (draft, 16 Dec 2026) Cherrywick's open sky keeps its own colour under the night (cherrySky.js).
+    this.cherrySky?.cutShade(dark);
     const hole = holeSprite();
     for (const { x, y, radius, cut = 1 } of [...lights, { ...this.lightPoint, radius: ownRadius }]) {
       const point = radius > 0 && this.toScreen(x, y, radius);
@@ -4125,6 +4427,40 @@ export class OverworldScene {
         follower.y = y;
       }
       if (!follower.hidden) place++;
+    }
+    this.spreadParty(dt);
+  }
+
+  // (7 Dec 2026) Stood still, the party shouldn't pile on top of each other: anyone closer than
+  // a sprite's width to you or to a friend is eased sideways, never onto thin air, never mid-hop.
+  spreadParty(dt) {
+    const hero = this.heroBody;
+    if (!hero || hero.moving || hero.isAirborne || hero.carrying) {
+      for (const f of this.followers) { f.spreadX = 0; f.spreadY = 0; }
+      return;
+    }
+    const bodies = [hero, ...this.followers.filter((f) => !f.hidden && !f.riding && !f.tucked && !f.act && !f.animation && !f.leaping)];
+    const MIN = 11;
+    for (const f of bodies) {
+      if (f === hero) continue;
+      let px = 0;
+      let py = 0;
+      for (const other of bodies) {
+        if (other === f) continue;
+        const dx = f.x - other.x;
+        const dy = f.y - other.y;
+        const d = Math.hypot(dx, dy);
+        if (d >= MIN) continue;
+        // Exactly on top: step to the side, a different side for each friend.
+        if (d < 0.5) px += this.followers.indexOf(f) % 2 ? MIN : -MIN;
+        else { px += (dx / d) * (MIN - d); py += (dy / d) * (MIN - d) * 0.4; }
+      }
+      if (!px && !py) continue;
+      // The offset is kept on them (follower.js adds it to where the path says to stand).
+      const k = Math.min(1, 6 * dt);
+      const ox = Math.max(-MIN, Math.min(MIN, (f.spreadX ?? 0) + px * k));
+      const oy = Math.max(-MIN / 2, Math.min(MIN / 2, (f.spreadY ?? 0) + py * k));
+      if (!this.onThinAir({ x: f.x + ox, y: f.y + oy })) { f.spreadX = ox; f.spreadY = oy; }
     }
   }
 

@@ -137,7 +137,7 @@ export const DEEP_CRAWL = {
     { sprite: 'scree_heap', x: 35, y: 10, text: 'cr_scree_e', lure: { to: 4, stay: true }, light: 22 },
     { sprite: 'chest', x: 22, y: 7, text: 'cr_chest', gives: 'glowcap_canopy', seenInLight: true, taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'big_bones', x: 20, y: 9, text: 'cr_bones', seenInLight: true },
-    { sprite: 'gold_pouch', x: 8, y: 8, text: 'cr_purse', gold: 70, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 8, y: 8, text: 'cr_purse', gold: 50, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'little_cairn', x: 5, y: 12, text: 'cr_cairn', seenInLight: true },
     { sprite: 'little_cairn', x: 10, y: 15, text: 'cr_cairn_blind', seenInLight: true },
     { sprite: 'smooth_stone_c', x: 10, y: 14, text: 'cr_stone', seenInLight: true },

@@ -90,7 +90,7 @@ export const DEEP_HEROS_CAMP = {
     { sprite: 'smooth_stone_c', x: 14, y: 9, text: 'cp_stay' },
     { sprite: 'little_cairn', x: 18, y: 11, text: 'cp_cairn', seenInLight: true },
     { sprite: 'old_bedroll', x: 25, y: 7, text: 'cp_bedroll' },
-    { sprite: 'gold_pouch', x: 3, y: 11, text: 'cp_purse', gold: 50, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 3, y: 11, text: 'cp_purse', gold: 40, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'savepoint', x: 21, y: 6, save: true },
     // A green updraft: find it, and you can travel here from save points (src/data/travel.js).
     { sprite: 'travel_draft', x: 20, y: 6, travel: 'heros_camp', animation: 'travel_draft', speed: 0.14, notice: true, walkable: true, light: 30 },

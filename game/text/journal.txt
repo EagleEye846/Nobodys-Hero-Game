@@ -425,3 +425,82 @@ A bamboo water-knocker: it fills, tips and clacks on its stone, LONG, short, sho
 # (draft, 7 Dec 2026) The Paddy Steps.
 [kettle_badger]
 An iron tea kettle that's half a badger. Walks the scarecrows' ropes with its eyes shut, whistling. Extremely pleased with itself.
+
+# (draft, 6 Dec 2026) The Temple Gate.
+[gate_twin_loud]
+The temple gate's stone guardian with its mouth open. It has kept the gate's five manners for a hundred years, and it says so. It cares about feet.
+
+[gate_twin_quiet]
+The temple gate's other guardian, mouth shut. It has never said a word. A sparrow nests in its mane, and it moves very carefully.
+
+# (draft, 11 Dec 2026) The Screen Hall.
+[screen_tiger]
+An ink tiger off the temple's gold screen, painted by someone who had never seen one. It guards the way to the bell, and says it has eaten lords. Don't call it a cat.
+
+# (draft, 6 Dec 2026) The River and the Ferry.
+[river_koi]
+A fat old carp with one gold scale it's very vain about. It owns the river. Nobody has ever argued.
+
+# (draft, 8 Dec 2026) The Temple Woods.
+[chimeling]
+A small bell of green bronze off the bell house, still hung from a stub of its beam. It rings itself whenever anyone comes near and takes it very seriously.
+
+[moss_monk]
+A stone monk that sat down under the cedars so long ago the moss took it for a hill. It lifts its staff only to say you are doing it wrong.
+
+[lantern_fox]
+The shrine fox that carried the lantern for the pilgrims, and still does, for nobody. The flame is cold. It would like very much to be asked who it's for.
+
+# (draft, 11 Dec 2026) The River Road.
+[streamer_carp]
+A cloth carp that flew off its pole a hundred years ago and has been flying ever since, mouth open, thinking about nothing. Its family is never far behind.
+
+[lucky_cat]
+A beckoning cat out of a shop window. It waves you in. It has always waved you in. It has never once waved anyone out.
+
+[ridge_tile]
+The scowling tile off the end of a roof, put up to glare bad luck away. It came down in a storm, and it would like a word with the storm.
+
+# (draft, 13 Dec 2026) In the Ridge Tile's place.
+[well_bucket]
+An old well bucket that came off its rope in the frost, with something grinning in its water. It lives to drop on people and shout BOO. Please act surprised.
+
+# (draft, 12 Dec 2026) The Moat.
+# (draft, 13 Dec 2026) In the Bowl Goldfish's place.
+[drawbridge_toad]
+A moat toad that sat under the castle wall so long its jaw turned into a drawbridge. It decides who comes in. So far, nobody has.
+
+[gull_bandit]
+A herring gull in a mask of old net. Nobody knows who it is. It knows exactly what's in your bag.
+
+[net_ghost]
+A drying net left out on the poles for a hundred years, until it got up by itself. It keeps catching on things. It would like to keep something.
+
+# (draft, 13 Dec 2026) In the Tangled Net Ghost's place.
+[sluice_heron]
+A grey heron that has stood on the Moat's lock gates so long they grew into its legs. The lock-keepers put it on the rota. It has never once opened a lock for anybody.
+
+[lantern_squid]
+A paper festival lantern that never got lit, with a squid living in it. It hangs itself in the rows of real lanterns and hopes nobody notices the arms.
+
+# (draft, 13 Dec 2026) In the Paper Lantern Squid's place.
+[portcullis_spider]
+A spider that lived in the Moat's water gate so long it rusted into the grating. It has held the gate shut for a hundred years. It thinks it is the gate.
+
+[barnacle_crab]
+A shore crab so crusted with barnacles it was part of the sea wall. Then somebody stood on it.
+
+# (draft, 13 Dec 2026) In the Barnacle Crab's place.
+[bollard_bulldog]
+An iron mooring post on the quay that turned out to be a dog. It has held boats still through a hundred storms. It would very much like a pat.
+
+# (draft, 15 Dec 2026) Festival Night: the shake's three.
+[grin_mask]
+A festival mask on a stick that nobody ever bought. It has been worn all night by the festival, and now it would like a turn at wearing somebody.
+
+[dud_shell]
+A firework that never went off, a hundred years in its box. It was promised a sky. It is still waiting, and it is not taking it well.
+
+[spinning_top]
+A painted wooden top that somebody set going and then went in for supper. A hundred years ago. It is very dizzy and very sorry.
+

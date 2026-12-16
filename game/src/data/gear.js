@@ -223,6 +223,12 @@ export const GEAR = {
   // (draft, 24 Nov 2026) Shellback's, given by the scene after its fight, beaten or spared: the tip of a claw
   // it moulted, red and crusted with clinker, still warm from the pool.
   shellback_claw: { name: "Shellback's Claw Tip" },
+  // (draft, 6 Dec 2026) The Gate Twins', given after their fight, beaten or spared (tg_twins_beaten, tg_twins_spared):
+  // the loud one's pierced stone ball, the little one still rattling inside. For the Temple Woods (to design with area 6).
+  twins_stone_ball: { name: "The Twins' Stone Ball" },
+  // (draft, 11 Dec 2026) The Screen Tiger's, given after its fight, beaten or spared (sh_tiger_beaten, sh_tiger_spared):
+  // the painter's small red stamp off the corner of the gold screen. A keepsake.
+  painters_seal: { name: "Painter's Seal" },
   // (draft, 24 Nov 2026) Nettle's errand at the Watch: the Watch's can, filled at the dew pond for the cloches.
   dew_pond_water: { name: 'Can of Dew-Pond Water' },
   // (draft, 23 Nov 2026) The cave mouth (dragon_wakes): Ferris's shield, round and much too big, with somebody
@@ -315,6 +321,58 @@ export const GEAR = {
   notch_fairweather: { name: 'Dance-Card Notch Charm' },
   notch_highflyer: { name: 'Kite-Stick Notch Charm' },
 
+  // (draft, 12 Dec 2026) The Moat: the washer twins' festival wash, blown off their lines in the night (Starch and
+  // Mangle's quest, "The Big Wash"). One piece in mt_2 (the tablecloth, on the flat roof between the hook lines);
+  // the other two in mt_6 and mt_9, for the builders of those rooms.
+  twins_tablecloth: { name: 'Festival Tablecloth' },
+  // (draft, 12 Dec 2026) mt_6: the second flyaway, wrapped round the chimney island's stack.
+  twins_festival_sheet: { name: 'Festival Sheet' },
+  // (draft, 12 Dec 2026) The Moat, mt_7 to mt_9: the twins' third flyaway (on the pontoon off mt_9's hook run), Tolly's
+  // spectacles (on the bed of the second lock, on a crab), the key he gives for them (opens the mt_11 grate: the
+  // moat cellars), and the rare bait from the sea wall's ledge chest (for the fishing peg, the minigames job).
+  twins_long_underwear: { name: "The Steward's Long Underwear" },
+  tollys_glasses: { name: "Tolly's Spectacles" },
+  grate_key: { name: 'Grate Key' },
+  // (draft, 12 Dec 2026) The moat cellars (mc_4): in the tally-man's niche. An odd find, nothing more, when you find it.
+  ink_stone: { name: 'Ink Stone' },
+  silver_sprat: { name: 'Silver Sprat' },
+  // (draft, 12 Dec 2026) The Moat's crab racing (Odo, mt_3): the keepsake from your first bet, and the pass for three
+  // winners in a row (a little more gold from every fight: battleScene.js, the gold at the end).
+  betting_slip: { name: 'Betting Slip' },
+  paddock_pass: { name: 'Paddock Pass' },
+  // (draft, 13 Dec 2026) Cherrywick's mask-makers' lane: the mask-maker's own face (caught on the balcony over the
+  // canal in ww_4, only the hook line reaches it) and the crock of plums under the doll-painter's yard (ww_5, Bramble digs).
+  ww_worried_mask: { name: 'Worried Mask' },
+  ww_plum_crock: { name: 'Crock of Plums' },
+  // (draft, 13 Dec 2026) Cherrywick's castle approach (ww_6): the kite girl's kite, off the old flag spike on the watchtower stump.
+  ww_fish_kite: { name: 'Paper Fish Kite' },
+  // (draft, 13 Dec 2026) Cherrywick's harbour steps (ww_9): the net-mender's lucky charm, off the moored boat (hook lines).
+  ww_anchor_charm: { name: 'Anchor Charm' },
+  // (draft, 14 Dec 2026) The festival night (src/minigames/, notes/docs/chapter-7-area12-festival.md). The token purse
+  // (its KEEPSAKES words are worked out each time: tokens and Ves's tally, festivalState.js); the stall figures (each
+  // stall's first "good"); the prize tray's four joke prizes (bought with Blossom Tokens).
+  // (draft, 14 Dec 2026) The Grand Prize's next brass plate, with your three names on it (a keepsake; given at the
+  // end of its fight, src/battle/grandPrize.js).
+  fn_hundred_first_plate: { name: 'Hundred-and-First Plate' },
+  fn_token_purse: { name: 'Blossom Tokens' }, // its `about` is set by src/minigames/festivalState.js
+  fn_fig_scooper: { name: 'Scooper Figure' },
+  fn_fig_ringer: { name: "Ringer's Umbrella Figure" },
+  fn_fig_catcher: { name: 'Catcher Figure' },
+  fn_radish: { name: 'The Very Large Radish' },
+  fn_second_ribbon: { name: 'Second-Place Ribbon' },
+  fn_confetti: { name: 'Bag of Confetti' },
+  fn_empty_bowl: { name: 'Goldfish Bowl' },
+  // (draft, 14 Dec 2026, batch C) The figures of fn_7, fn_8 and fn_9's stalls (each stall's first "good").
+  fn_fig_one_eyed: { name: 'One-Eyed Figure' },
+  fn_fig_widow: { name: 'Widow Figure' },
+  fn_fig_hat: { name: "Sharpshooter's Hat Figure" },
+  fn_fig_drummer: { name: 'Little Drummer Figure' },
+  // (draft, 14 Dec 2026, batch D) Lighting the fuses' figure (fn_13).
+  fn_fig_brown_shell: { name: 'Brown Shell Figure' },
+  // (draft, 15 Dec 2026, batch G) The prize-giving (fn_24, scene 2.49): the contest's own figure and the first-place ribbon.
+  fn_fig_contest: { name: 'Contest Figure' },
+  fn_first_ribbon: { name: 'First-Place Ribbon' },
+
   // The collectible sets (src/data/collections.js): each piece (hidden) and each set's keepsake.
   ...COLLECTION_GEAR,
 };
@@ -355,6 +413,8 @@ export function giveGear(id) {
 // text/interactions/gear.txt if it has one, or else the words you got it with,
 // less the first line ("You got the ...").
 export function keepsakeText(id) {
+  // (draft, 14 Dec 2026) A keepsake whose words change (`about`: a function), the festival's token purse.
+  if (typeof GEAR[id]?.about === 'function') return GEAR[id].about();
   const file = textFile(GEAR_TEXT);
   const about = file[`about_${id}`];
   if (about?.length) return about.join(' ');

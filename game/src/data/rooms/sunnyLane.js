@@ -83,7 +83,7 @@ export const SUNNY_LANE = {
     { sprite: 'haystack', x: 34, y: 7, text: 'lane_haystack' },
     { sprite: 'bench', x: 18, y: 12, text: 'lane_bench' },
     { sprite: 'sign', x: 29, y: 8, text: 'lane_sign_east' },
-    { sprite: 'gold_pouch', x: 35, y: 3, text: 'lane_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 35, y: 3, text: 'lane_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'daisy_patch', x: 7, y: 4, walkable: true, decor: true },
     { sprite: 'daisy_patch', x: 15, y: 13, walkable: true, decor: true },
     { sprite: 'daisy_patch', x: 31, y: 5, walkable: true, decor: true },

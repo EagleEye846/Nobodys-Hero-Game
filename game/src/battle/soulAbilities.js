@@ -49,7 +49,7 @@ const RECALL_HP = 12;
 const STAR_SPEED = 260;
 const STAR_PATH = 7;
 const STAR_BURST = 13;
-const STAR_SP = 2;
+const STAR_SP = 0.6;
 const STAR_SPREAD = 20;
 // Cut the String: how far the scissors reach, and the SP for every string cut.
 const SNIP_RADIUS = 15;
@@ -382,7 +382,7 @@ export const SOUL_ABILITIES = {
       const box = battle.box;
       const burn = (x, y, radius) => {
         const { count } = destroyWithin(battle, x, y, radius);
-        if (count) battle.gainSp(count * STAR_SP * (1 + 0.25 * (starForging().stars - 1))); // (draft) each reforging: +25% SP a bullet
+        if (count) battle.gainSp(count * STAR_SP * (1 + 0.1 * (starForging().stars - 1))); // (draft) each reforging: +10% SP a bullet (was 2 + 25%: one attack filled the bar)
       };
       battle.abilityState.stars = (battle.abilityState.stars ?? []).filter((star) => {
         if (star.landed) {

@@ -70,7 +70,7 @@ export const AW_MARKED_OAK = {
     { sprite: "savepoint", x: 17, y: 8, save: true },
     // (draft, 29 Nov 2026) A green updraft by the save, for Highflyer's trail (the Grey Meadow's bow is next door).
     { sprite: 'travel_draft', x: 17, y: 9, travel: 'marked_oak', animation: 'travel_draft', speed: 0.14, notice: true, walkable: true },
-    { sprite: "gold_pouch", x: 6, y: 4, text: "roots_pouch", gold: 180, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 6, y: 4, text: "roots_pouch", gold: 160, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     { sprite: "aw_crown_b", x: 20, y: 4, text: "crown" },
     { sprite: "aw_crown", x: 4, y: 14, text: "crown" },
     { sprite: "aw_crown", x: 19, y: 14, text: "crown" },

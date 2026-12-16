@@ -69,7 +69,7 @@ export const KW_DRYING_SHEDS = {
     { sprite: 'kw_pot_rack', x: 22, y: 13, text: 'pot_rack' },
     { sprite: 'kw_pot_rack', x: 27, y: 13, text: 'pot_rack' },
     // At the back of the north shed.
-    { sprite: 'gold_pouch', x: 31, y: 4, text: 'sheds_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 31, y: 4, text: 'sheds_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'kw_brick_stack', x: 2, y: 5 },
     { sprite: 'kw_shards_b', x: 32, y: 15, decor: true },
     // (draft, 26 Nov 2026) The life pass, chapter 6 (existing art): 9 pieces (4 standing, with bodies); kept clear of doors, spawns, scene walks, monster ranges, lanes and everything already here.

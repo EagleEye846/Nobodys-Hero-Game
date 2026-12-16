@@ -109,7 +109,7 @@ export const EL_CLAW_STAIR = {
     { sprite: 'el_vent', x: 12, y: 9, walkable: true, flat: true, animation: 'el_vent', speed: 0.3, vent: { id: 'pair_b', cycle: [2.2, 2.2] }, text: 'vent' },
     { sprite: 'el_vent', x: 12, y: 10, walkable: true, flat: true, animation: 'el_vent', speed: 0.3, vent: { id: 'pair_b', cycle: [2.2, 2.2] }, text: 'vent' },
     // A purse at the dead end of tier 2.
-    { sprite: 'gold_pouch', x: 27, y: 8, text: 'stair_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 27, y: 8, text: 'stair_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The top: an old shed skin caught across the gap, dry as paper. It would burn.
     { sprite: 'el_skin', x: 14, y: 5, burns: true, text: 'shed_skin', scorch: 'el_skin_ash' },
     { sprite: 'el_skin_b', x: 15, y: 5, burns: true, text: 'shed_skin', scorch: 'el_skin_ash' },

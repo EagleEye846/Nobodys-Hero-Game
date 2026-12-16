@@ -1,6 +1,7 @@
 import { SCREEN_WIDTH as W, SCREEN_HEIGHT as H, TILE_SIZE as T } from '../config.js';
 import { STORM_AREAS } from '../data/areas.js';
 import { fract, hash } from '../engine/noise.js';
+import { MUD_KINDS } from './mudTouches.js';
 
 // TOWN LIFE: the life pass's small living things for Saltcombe and Gullrest, as kinds for
 // touches.js (the same table, rooms' own list in src/data/townTouches.js, the same rules: drawn
@@ -272,5 +273,5 @@ function hang(s) {
   };
 }
 
-export const TOWN_KINDS = { gullThief, ripples, skyGulls, lap, hang };
+export const TOWN_KINDS = { gullThief, ripples, skyGulls, lap, hang, ...MUD_KINDS };
 export { stormy };

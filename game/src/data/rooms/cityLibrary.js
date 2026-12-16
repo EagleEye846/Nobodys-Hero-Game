@@ -81,7 +81,7 @@ export const CITY_LIBRARY = {
     // The shelf that moves (it's a rock you can push), hiding the Reading Room's
     // door.
     { sprite: 'bookshelf', x: 26, y: 14, text: 'library_loose_shelf', rock: true },
-    { sprite: 'gold_pouch', x: 2, y: 16, text: 'library_purse', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 16, text: 'library_purse', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 19, y: 16, text: 'library_chest', gives: 'vellum_canopy', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['city_library'] ?? []),

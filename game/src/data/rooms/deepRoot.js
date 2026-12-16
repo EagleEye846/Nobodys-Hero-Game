@@ -167,7 +167,7 @@ export const DEEP_ROOT = {
     { sprite: 'root_vein_lit', x: 16, y: 3, text: 'rt_vein_lit', animation: 'root_vein_lit', speed: 0.3, after: 'the_light_goes_up' },
     { sprite: 'root_vein_lit', x: 16, y: 1, text: 'rt_vein_lit', animation: 'root_vein_lit', speed: 0.3, after: 'the_light_goes_up' },
     { sprite: 'gate_narrow', x: 31, y: 22, opensWith: ['root_lit'], text: 'rt_gate' },
-    { sprite: 'gold_pouch', x: 29, y: 18, text: 'rt_purse', gold: 90, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 18, text: 'rt_purse', gold: 70, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'little_cairn', x: 5, y: 23, text: 'rt_cairn', seenInLight: true },
     { sprite: 'smooth_stone_b', x: 26, y: 24, text: 'rt_stone', seenInLight: true },
     // --- life pass: things to see and poke (all bodiless) ---

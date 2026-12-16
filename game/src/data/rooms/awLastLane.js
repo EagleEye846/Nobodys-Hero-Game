@@ -74,7 +74,7 @@ export const AW_LAST_LANE = {
     { sprite: "aw_crown", x: 14, y: 2, text: "crown", notice: true, playScene: "banter_top_of_a_wood", until: "banter_top_of_a_wood" },
     { sprite: "aw_crown", x: 14, y: 2, text: "crown", after: "banter_top_of_a_wood" },
     { sprite: "al_shoe", x: 11, y: 15, text: "lane_shoe", walkable: true, flat: true },
-    { sprite: "gold_pouch", x: 4, y: 8, text: "woods_pouch", gold: 105, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 4, y: 8, text: "woods_pouch", gold: 95, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch6Life.js, cl6_*):
     // a great dead oak on the lane's east bank, a crow on a snag on the west, ferns and green down the sunk
     // lane.

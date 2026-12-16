@@ -378,6 +378,46 @@ export const ITEMS = {
   // (draft, 7 Dec 2026) The Paddy Steps' Kettle Badger's: a heal, graded, a notch over chapter 6's drops (365-375) and
   // under Petalford's dearer food (the Bean-Jam Bun, 450). Never a full one.
   bitter_leaf_tea: { name: 'Bitter Leaf Tea', heal: 380 },
+  // (draft, 6 Dec 2026) The River's River Koi's: a CALM a notch over Petalford's Little Wind Bell (48) and chapter 6's
+  // drops (47). The valley's three regulars drop a guard, SP and a heal; this is the CALM.
+  koi_scale: { name: 'Koi Scale', use: 'calm', amount: 49 },
+  // (draft, 8 Dec 2026) The Temple Woods' three new monsters' own (the Chimeling's, the Moss Monk's, the Lantern Fox's): a
+  // CALM a notch over the Koi Scale (49) and the Lion-Dog Charm (50), a heal a notch over the Bitter Leaf Tea (380) and
+  // under the Miller's Rice Candy (400), and SP a notch over Roasted Barley Tea (175). Never a full heal.
+  chime_shard: { name: 'Chime Shard', use: 'calm', amount: 52 },
+  mossy_rice_cake: { name: 'Mossy Rice Cake', heal: 410 },
+  foxfire_wick: { name: 'Foxfire Wick', use: 'sp', amount: 180 },
+  // (draft, 11 Dec 2026) The River Road's three (act two): the Streamer Carp's a heal a notch over the Mossy Rice Cake
+  // (410), the Lucky Cat's a CALM a notch over the Chime Shard (52), the Ridge Tile's a guard (half the next attack).
+  bright_cloth: { name: 'Bright Cloth', heal: 420 },
+  lucky_coin: { name: 'Lucky Coin', use: 'calm', amount: 54 },
+  chipped_tile: { name: 'Chipped Tile', use: 'guard' },
+  // (draft, 13 Dec 2026) The Well Bucket's, in the Chipped Tile's place (the bucket took the Ridge Tile's): a guard.
+  bucket_hoop: { name: 'Bucket Hoop', use: 'guard' },
+  // (draft, 12 Dec 2026) The Moat's five (act two): heals a notch over the Bright Cloth (420), a CALM a notch over the
+  // Lucky Coin (54), SP a notch over the Foxfire Wick (180), a guard. The Shiny Spoon has a price so shops pay 60 G for
+  // it (85%); nobody sells it. ("Net Cork", not "Cork Float": that name is Bramble's armour from Haddock's shed.)
+  paper_scoop: { name: 'Paper Scoop', heal: 430 },
+  // (draft, 13 Dec 2026) The Drawbridge Toad's, in the Paper Scoop's place (the toad took the Bowl Goldfish's): the
+  // same heal.
+  moat_lily: { name: 'Moat Lily', heal: 430 },
+  shiny_spoon: { name: 'Shiny Spoon', use: 'calm', amount: 56, price: 71 },
+  net_cork: { name: 'Net Cork', heal: 440 },
+  // (draft, 13 Dec 2026) The Sluice Heron's, in the Net Cork's place (the heron took the Net Ghost's): the same heal.
+  heron_plume: { name: 'Grey Plume', heal: 440 },
+  ink_tassel: { name: 'Ink Tassel', use: 'sp', amount: 185 },
+  // (draft, 13 Dec 2026) The Portcullis Spider's, in the Ink Tassel's place (the spider took the squid's): the same SP.
+  rusty_silk: { name: 'Rusty Silk', use: 'sp', amount: 185 },
+  barnacle_chip: { name: 'Barnacle Chip', use: 'guard' },
+  // (draft, 13 Dec 2026) The Bollard Bulldog's, in the Barnacle Chip's place (the bulldog took the crab's): a guard.
+  chewed_rope_end: { name: 'Chewed Rope End', use: 'guard' },
+  // (draft, 15 Dec 2026) The shake's three (Festival Night's last room, then the castle walls): a CALM a notch over
+  // the Shiny Spoon (56), a guard, and SP a notch over the Rusty Silk (185).
+  painted_cord: { name: 'Painted Cord', use: 'calm', amount: 58 },
+  damp_powder: { name: 'Damp Powder', use: 'guard' },
+  top_string: { name: 'Top String', use: 'sp', amount: 190 },
+  // (draft, 15 Dec 2026) The castle walls' Rimed Ridge Tile (chapter 7, area 13): a CALM a notch over the Painted Cord.
+  rime_shard: { name: 'Rime Shard', use: 'calm', amount: 60 },
   // (draft, 7 Dec 2026) Out of Mr Kip's coat pocket in the middle mill (ps_mill, once): graded, between the tea and
   // the Bean-Jam Bun.
   millers_rice_candy: { name: "Miller's Rice Candy", heal: 400 },
@@ -392,6 +432,133 @@ export const ITEMS = {
   folding_fan: { name: 'Folding Fan', use: 'guard', price: 180 },
   // The Petalford inn's secret, behind the stove (pf_inn): one of the few full heals, found once.
   stove_warm_mochi: { name: 'Stove-Warm Mochi', heal: 999 },
+  // (draft, 6 Dec 2026) The stall at the foot of the temple steps (tg_1), before the Gate Twins. Graded, none of them full:
+  // a small one a notch over Petalford's dango (330), a middling one, a large dear one a rung over the Honey Castella
+  // (500). Tea a notch over Blossom Tea (170 SP). Two charms: a calm a notch over the Little Wind Bell (48), a guard.
+  bamboo_rice_ball: { name: 'Bamboo-Leaf Rice Ball', heal: 350, price: 185 },
+  warm_sweet_rice: { name: 'Warm Sweet Rice', heal: 460, price: 310 },
+  hill_lunch_box: { name: 'Hill Lunch Box', heal: 520, price: 400 },
+  roasted_barley_tea: { name: 'Roasted Barley Tea', use: 'sp', amount: 175, price: 225 },
+  lion_dog_charm: { name: 'Lion-Dog Charm', use: 'calm', amount: 50, price: 210 },
+  safe_steps_charm: { name: 'Safe-Steps Charm', use: 'guard', price: 190 },
+  // (draft, 6 Dec 2026) Mrs Osier's tea house on stilts (rf_3), on the river before the temple. Graded, none of them
+  // full: a small one between Petalford's dango (330) and the temple stall's rice ball (350), a middling one between
+  // the Bean-Jam Bun (450) and the stall's sweet rice (460); tea between Blossom Tea (170) and Roasted Barley (175).
+  // The sweet on her tray (once, a secret) is a touch over the Miller's Rice Candy (400), another sweet found once.
+  river_rice_cracker: { name: 'River Rice Cracker', heal: 340, price: 175 },
+  grilled_sweetfish: { name: 'Grilled Sweetfish', heal: 455, price: 305 },
+  stilt_green_tea: { name: 'Stilt-House Green Tea', use: 'sp', amount: 172, price: 220 },
+  sweet_bean_jelly: { name: 'Sweet Bean Jelly', heal: 420 },
+  // (draft, 7 Dec 2026) The lone tea house on the Petal Road (pr_4), the chapter's first shop: a notch under Petalford's.
+  // Graded, none of them full: a small one under the Petal Dango (330), a middling one under the Bean-Jam Bun (450);
+  // tea a notch over the Knocker Joint (165), under Blossom Tea (170).
+  grilled_mochi: { name: 'Grilled Mochi', heal: 320, price: 160 },
+  cold_soba: { name: 'Cold Soba', heal: 430, price: 285 },
+  cold_cup_tea: { name: 'Cold-Cup Tea', use: 'sp', amount: 167, price: 205 },
+  // (draft, 11 Dec 2026) The roadside tea stall on the River Road (rr_5), act two: a notch over the temple stall's
+  // (tg_1). Graded, none of them full: a small one over the Rice Ball (350), a middling one over the Sweet Rice (460),
+  // a large dear one over the Hill Lunch Box (520). Tea a notch over Roasted Barley (175). One charm: a calm a notch over
+  // the Lucky Coin the road's cats drop (54).
+  steamed_road_bun: { name: 'Steamed Road Bun', heal: 370, price: 200 },
+  carters_noodles: { name: "Carters' Noodles", heal: 480, price: 335 },
+  festival_bento: { name: 'Festival Bento', heal: 545, price: 435 },
+  smoky_road_tea: { name: 'Smoky Road Tea', use: 'sp', amount: 180, price: 240 },
+  patient_ox_charm: { name: 'Patient Ox Charm', use: 'calm', amount: 56, price: 230 },
+  // (draft, 12 Dec 2026) The Moat: the pie off the top window's sill in mt_6 (taken, not bought).
+  sill_pie: { name: 'Sill Pie', heal: 400, price: 240 },
+  // (draft, 12 Dec 2026) Hake's tackle stall on the Moat's quay (mt_3), act two: a notch over the roadside tea stall's
+  // (rr_5). Graded, none of them full: over the Steamed Road Bun (370), Carters' Noodles (480) and Festival Bento (545);
+  // tea over Smoky Road Tea (180). One charm: a guard a notch dearer than the Safe-Steps Charm (190).
+  fried_sprats: { name: 'Fried Sprats in Paper', heal: 385, price: 215 },
+  quayside_chowder: { name: 'Quayside Chowder', heal: 500, price: 350 },
+  fishermans_supper: { name: "Fisherman's Supper", heal: 565, price: 450 },
+  seaweed_tea: { name: 'Seaweed Tea', use: 'sp', amount: 186, price: 255 },
+  net_weight_charm: { name: 'Net-Weight Charm', use: 'guard', price: 245 },
+  // Mother Sprat's, for buying all five of her rumours (mt_3). The plan's charm (the first TALK in a fight calms a little
+  // more) waits for a battle hook; till then a calm a notch over the Patient Ox Charm (56).
+  twist_of_gossip: { name: 'Twist of Gossip', use: 'calm', amount: 62 },
+  // (draft, 12 Dec 2026) The "mermaid" under the second lock (mt_9, low water): an old bottle that whistles. The plan's
+  // "calms one enemy turn" waits for a battle hook; till then a calm a notch over the Twist of Gossip (62).
+  bottled_tune: { name: 'Bottled Tune', use: 'calm', amount: 64 },
+  // (draft, 12 Dec 2026) The Moat's minigames (src/minigames/): Hake's book (any three fish), Dibs's first heat, the gull
+  // catch's small prize, and Odo's bun for your first bet. The rosette and the quill are worth a little at a shop.
+  peg_bell_charm: { name: 'Peg-Bell Charm', use: 'guard' },
+  tub_rosette: { name: 'Tub Rosette', use: 'calm', amount: 40, price: 30 },
+  gull_quill: { name: 'Gull Quill', use: 'sp', amount: 90, price: 30 },
+  // (draft, 12 Dec 2026) The Moat's last rooms (mt_10, mt_11). The plan's charms (a little more MERCY from TALK on water
+  // creatures; Ves's team-ups a little cheaper) wait for battle hooks; till then calms and an SP lift on the ladder.
+  // Fenwick's, for the roll-call (all four goldfish home): a calm over the Bottled Tune (64).
+  breeders_scoop: { name: "Breeder's Scoop", use: 'calm', amount: 66 },
+  // Fenwick's, if all four were spared: Lord Tangerine's old rosette. Sells for 220 (259 x 0.85), or keep it.
+  tangerine_rosette: { name: 'Tangerine Rosette', use: 'calm', amount: 58, price: 259 },
+  // The Old Brolly Society's, for finishing the exhibition bout: a small calm (Bramble wears it).
+  society_rosette: { name: 'Society Rosette', use: 'calm', amount: 60 },
+  // The Society's best painting, for a perfect show with the sleeper awake: an SP lift over the Seaweed Tea (186).
+  fans_painting: { name: "Fan's Painting", use: 'sp', amount: 230 },
+  // (draft, 12 Dec 2026) The Temple Woods' hidden hollows (tw_s2, tw_s3), act one, between the temple stall (tg_1) and the
+  // roadside tea stall (rr_5). Old Dimble's, for finding him (once): between the Bean-Jam Bun (450) and the Sweet Rice (460).
+  forty_year_biscuit: { name: 'Forty-Year Biscuit', heal: 455 },
+  // Pudge's stall, the shop nobody found (tw_s3): graded, none full, priced like the temple stall's. A small one under
+  // the Rice Ball (350) and cheap for it (it's old); a middling one a notch over the Sweet Rice (460); tea a notch over
+  // Roasted Barley (175); a calm a notch over the Lion-Dog Charm (50); a guard a notch over the Safe-Steps Charm.
+  very_old_rice_cracker: { name: 'Very Old Rice Cracker', heal: 340, price: 150 },
+  moss_cake: { name: 'Moss Cake', heal: 470, price: 320 },
+  hollow_root_tea: { name: 'Hollow-Root Tea', use: 'sp', amount: 177, price: 230 },
+  shop_bell_charm: { name: 'Little Shop Bell', use: 'calm', amount: 52, price: 215 },
+  // (draft, 14 Dec 2026) The festival stalls' charms (each stall's first "great"; src/minigames/). The plan's charms (a little
+  // more MERCY from TALKs on water creatures; the first FIGHT lands harder; a few more coins from fights) wait for battle
+  // hooks; till then a calm over the Breeder's Scoop (66), a guard, and an SP lift a notch under the Fan's Painting (230).
+  fn_torn_scoop: { name: 'Torn Scoop', use: 'calm', amount: 68 },
+  fn_crook_ring: { name: 'Crook Ring', use: 'guard' },
+  fn_leaf_basket: { name: 'Leaf Basket', use: 'sp', amount: 205 },
+  // (draft, 14 Dec 2026, batch C) The charms of mask match, top duel, the cork-gun gallery and drum-along (each stall's
+  // first "great"). Their plan effects (a backfired TALK that doesn't, once a fight; a touch more DEF after a hit; graze
+  // range up a touch, no heal; a little SP at a fight's start) wait for battle hooks; till then stand-ins on the ladder:
+  // a calm a notch over the Torn Scoop, two guards, and an SP lift a notch over the Leaf Basket.
+  fn_two_faced: { name: 'Two-Faced Charm', use: 'calm', amount: 70 },
+  fn_widows_peg: { name: "Widow's Peg", use: 'guard' },
+  fn_dented_cork: { name: 'Dented Cork', use: 'guard' },
+  fn_drummers_callus: { name: "Drummer's Callus", use: 'sp', amount: 212 },
+  // (draft, 14 Dec 2026, batch D) Lighting the fuses' charm (fn_13). The plan's effect (Ves's team-ups cost a little less SP)
+  // waits for a battle hook; till then an SP lift a notch over the Drummer's Callus (212).
+  fn_singed_taper: { name: 'Singed Taper', use: 'sp', amount: 218 },
+  // (draft, 15 Dec 2026, batch F) The contest's charm (four "greats" in the four rounds; contestKit.js). The plan's effect
+  // (a little more from party TALKs) waits for a battle hook; till then a calm a notch over the Champion's Ribbon (72).
+  fn_crowd_pleaser: { name: 'Crowd-Pleaser', use: 'calm', amount: 75 },
+  // The sweet-makers' corner (fn_sweets, fn_11), a notch over Cherrywick's general store: a calm over the Paper Daruma
+  // (60), a guard dearer than the Net-Weight Charm (245). The Sugar Blossom heals 470 (between the Roast Sweet Potato,
+  // 400, and the Hot Udon, 515) and is never sold for coins: one free at the sweet corner, five at the prize booth for
+  // tokens (fn_prizes), and a few lying about the town.
+  honey_twist: { name: 'Honey Twist', use: 'calm', amount: 63, price: 270 },
+  whistle_pop: { name: 'Whistle Pop', use: 'guard', price: 260 },
+  sugar_blossom: { name: 'Sugar Blossom', heal: 470 },
+  // (draft, 14 Dec 2026) The Grand Prize's own first-place ribbon (it drops it, beaten or spared): a calm a notch over
+  // the Torn Scoop (68). Not sold.
+  champions_ribbon: { name: "Champion's Ribbon", use: 'calm', amount: 72 },
+  come_back_frog: { name: 'Come-Back Frog', use: 'guard', price: 200 },
+  // (draft, 12 Dec 2026) Cherrywick's general store on the market street (ww_general, ww_3), act two: a notch over Hake's
+  // tackle stall (mt_3). Graded, none of them full: over the Fried Sprats (385), the Quayside Chowder (500) and the
+  // Fisherman's Supper (565); tea over the Seaweed Tea (186); a calm a notch over the Patient Ox Charm (56).
+  roast_sweet_potato: { name: 'Roast Sweet Potato', heal: 400, price: 230 },
+  hot_udon: { name: 'Hot Udon', heal: 515, price: 370 },
+  smiths_breakfast: { name: "Smith's Breakfast", heal: 585, price: 470 },
+  twig_tea: { name: 'Twig Tea', use: 'sp', amount: 192, price: 265 },
+  paper_daruma: { name: 'Paper Daruma', use: 'calm', amount: 60, price: 255 },
+  // (draft, 13 Dec 2026) The doll-painter's, for the crock Bramble digs out of her yard (ww_5, ww_5_dolls): three of
+  // them, between the Roast Sweet Potato (400) and the Hot Udon (515). Not sold anywhere.
+  buried_plums: { name: 'Buried Plums', heal: 450 },
+  // (draft, 14 Dec 2026) The festival's food row (fn_5; shops fn_food_corn / _noodles / _buns / _ice): the act's heals, a
+  // notch over the market store's (400 / 515 / 585, tea 192). None heals full.
+  grilled_corn: { name: 'Grilled Corn', heal: 420, price: 245 },
+  fire_noodles: { name: 'Fire Noodles', heal: 530, price: 385 },
+  moon_bun: { name: 'Moon Bun', heal: 600, price: 485 },
+  syrup_ice: { name: 'Syrup Ice', use: 'sp', amount: 198, price: 275 },
+  // (draft, 16 Dec 2026) The festival ground's stalls by day (ww_8; shops ww_dango, ww_ringo): between the market store's
+  // heals (400 / 515) and the night's (420 / 530). None heals full.
+  tri_dango: { name: 'Tri-Colour Dango', heal: 430, price: 240 },
+  honey_dango: { name: 'Honey Dango', heal: 540, price: 350 },
+  candy_apple: { name: 'Candy Apple', heal: 470, price: 260 },
+  cherry_mochi: { name: 'Cherry Mochi', use: 'sp', amount: 195, price: 270 },
 };
 
 // Heal boosts from skills stack up (Warm Heart, Packed Lunch, Second Helping, Old Hand, Square Meal

@@ -67,7 +67,7 @@ export const ASH_BURIED_ROAD = {
     { sprite: 'ar_drift', x: 12, y: 7, heap: 1, text: 'heap' },
     { sprite: 'ar_drift', x: 18, y: 2, heap: 1, text: 'heap' },
     { sprite: 'ar_drift', x: 23, y: 7, heap: 1, text: 'heap' },
-    { sprite: 'gold_pouch', x: 18, y: 2, text: 'ash_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' }, buried: true },
+    { sprite: 'gold_pouch', x: 18, y: 2, text: 'ash_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' }, buried: true },
     { sprite: 'ar_windpost', x: 15, y: 11, text: 'windpost', ashReset: true, animation: 'ar_windpost', speed: 0.35 },
     { sprite: 'ar_milestone', x: 6, y: 4, text: 'milestone' },
     // Somebody's kettle, left on its stones at the road's edge (replaces the cow skull every room had).

@@ -66,7 +66,7 @@ export const DRAINS_STAIR = {
     { sprite: 'valve_wheel', x: 9, y: 9, text: 'stair_wheel_a', lever: 'a' },
     { sprite: 'valve_wheel', x: 3, y: 5, text: 'stair_wheel_a', lever: 'a' },
     { sprite: 'valve_wheel', x: 2, y: 2, text: 'stair_wheel_b', lever: 'b' },
-    { sprite: 'gold_pouch', x: 1, y: 3, text: 'stair_purse', gold: 230, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 1, y: 3, text: 'stair_purse', gold: 185, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 14, y: 2, text: 'stair_chest', gives: 'hob_porridge', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // The falls.
     { sprite: 'water_flow', x: 12, y: 7, text: 'stair_fall', wet: ['!a'], animation: 'water_flow', speed: 0.3 },

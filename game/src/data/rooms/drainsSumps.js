@@ -67,7 +67,7 @@ export const DRAINS_SUMPS = {
     { sprite: 'rock_stump', x: 1, y: 12, text: 'rock_stump', rockReset: true },
     { sprite: 'chalk_rock_right', x: 1, y: 9, text: 'sumps_chalk', seenInLight: true },
     { sprite: 'sign', x: 1, y: 3, text: 'sumps_sign', light: 16 },
-    { sprite: 'gold_pouch', x: 14, y: 12, text: 'sumps_purse', gold: 180, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 12, text: 'sumps_purse', gold: 145, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 22, y: 3, text: 'sumps_chest', gives: 'eel_pie', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     { sprite: 'silt_heap', x: 12, y: 12, text: 'silt_heap' },
     // The life pass (15 November 2026): see src/data/lifePass3m.js.

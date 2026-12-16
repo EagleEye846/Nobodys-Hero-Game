@@ -99,7 +99,7 @@ export const HOLLIN_LANE = {
     { sprite: 'cat_flap', x: 11, y: 15, text: 'lane_flap', gap: true },
     { sprite: 'lever', x: 31, y: 8, text: 'lane_lever', lever: 'lane_bar' },
     { sprite: 'chest', x: 1, y: 9, text: 'lane_chest', gives: 'charcoal_toffee', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 32, y: 15, text: 'lane_pouch', gold: 200, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 15, text: 'lane_pouch', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chalk_rock_up', x: 19, y: 25, text: 'lane_chalk' },
     { sprite: 'leaf_pile', x: 13, y: 23, text: 'leaf_pile', hide: true },
     { sprite: 'leaf_pile', x: 18, y: 19, text: 'leaf_pile', hide: true },

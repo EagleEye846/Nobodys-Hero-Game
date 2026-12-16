@@ -106,7 +106,7 @@ export const GLIMMER_PRISM_HALL = {
     { sprite: 'glow_moss', x: 27, y: 10, walkable: true, animation: 'glow_moss', speed: 0.7, decor: true },
     { sprite: 'crystal_pool', x: 20, y: 4, text: 'hall_pool', animation: 'crystal_pool', speed: 0.5 },
     { sprite: 'sign', x: 5, y: 7, text: 'hall_sign' },
-    { sprite: 'gold_pouch', x: 29, y: 4, text: 'hall_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 4, text: 'hall_purse', gold: 50, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     { sprite: 'gold_pouch', x: 21, y: 12, text: 'lp_hall_nook', gives: 'glow_pebble', taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- end life pass ---

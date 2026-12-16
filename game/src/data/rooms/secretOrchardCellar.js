@@ -71,7 +71,7 @@ export const SECRET_ORCHARD_CELLAR = {
     { sprite: 'hd_apple_rack', x: 1, y: 6, text: 'cellar_apples' },
     // The tool bay by the steps: the pruning rack, and the bench.
     { sprite: 'sx_hook_rack', x: 4, y: 9, text: 'cellar_hooks', gives: 'orchard_billhook', taken: { sprite: 'sx_hook_rack_bare', text: 'cellar_hooks_taken' } },
-    { sprite: 'gold_pouch', x: 8, y: 10, text: 'cellar_purse', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 8, y: 10, text: 'cellar_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'al_bucket', x: 7, y: 9, text: 'cellar_bucket' },
     { sprite: 'al_chair', x: 12, y: 7, text: 'cellar_stool' },
   ],

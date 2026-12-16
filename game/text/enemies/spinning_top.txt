@@ -1,0 +1,98 @@
+# SPINNING TOP (draft, 15 Dec 2026)
+# Numbers (HP, damage, how much each TALK option calms it) live in
+# src/data/enemies/spinning_top.js. The shake (fn_29), then the castle walls.
+
+[intro]
+A painted top comes spinning out of the dark and won't stop. Somebody set it going and went in for supper. A hundred years ago. SPINNING TOP!
+
+# Shown at the start of each of your turns, in order, then repeating.
+[flavor]
+SPINNING TOP says sorry to a lamp post it has just gone into. It goes into it again. Sorry.
+
+SPINNING TOP's eyes go round and round. So, after a while, do yours.
+
+SPINNING TOP tries to stop. It leans one way, then the other. It goes on spinning.
+
+SPINNING TOP hums. It has been humming the same note for a hundred years.
+
+Smells of paint, sawdust and a floor that has been worn smooth in one spot.
+
+# Nearly beaten (under 30% HP), then ready to be spared (MERCY full).
+[flavor: low]
+SPINNING TOP is wobbling badly. It looks hopeful about it.
+
+[flavor: spareable]
+SPINNING TOP has settled into a slow, steady spin. Its eyes are level for the first time all night.
+
+# Said in a speech bubble before each attack, picked at random.
+[taunts]
+Sorry!
+
+Sorry
+sorry!
+
+Mind
+out!
+
+Whee...
+sorry.
+
+Can't
+stop!
+
+# Before a particular attack (sometimes).
+[taunts: topBounce]
+Excuse
+me!
+
+[taunts: topString]
+Hold
+this!
+
+[taunts: topDance]
+Up we
+go...
+
+[hurt]
+Clack!
+
+[mercy_high]
+...slowing...
+
+# One section per TALK option. The names after "talk:" must match the
+# TALK options in src/data/enemies/spinning_top.js.
+[talk: Inspect]
+SPINNING TOP - HP 82800
+A painted top that has been spinning for a hundred years. Tops rebound off the walls, kicking splinters, and swap directions when they meet. Its string whips across, lies there and is yanked back, pulling you towards it: lean away. Wound round a top, it launches the top at you (its line is scratched in first). A big top drops where its shadow stops, throwing a ring: be at the gap.
+
+[talk: Hold it still]
+You put a finger on SPINNING TOP's stem and hold it still. It stops. It goes completely quiet. Then it says thank you, very faintly, and starts again.
+
+[talk: Spin round with it]
+You turn round and round with SPINNING TOP until you fall over. It's the first time anyone has kept up. It spins a little slower, to be polite.
+
+[talk: Wind it up]
+You wind SPINNING TOP's string back round it. It was nearly asleep. It is now very much awake, and very much faster, and very sorry about what happens next.
+
+# How the fight ends. The rewards line is added automatically.
+[victory]
+SPINNING TOP wobbles, leans, and topples over at last. It lies on its side with its eyes still going round. Its string unwinds across the cobbles to your feet.
+
+[pacified]
+SPINNING TOP spins slowly away down the street, saying sorry to everything it passes. You hear it say goodnight to a door.
+
+# Ves's own TALK lines for it ({foe} is its name).
+[vesper_talk]
+Ves holds out her umbrella by the tip and lets {foe} spin against the handle. It stays upright for the first time in a hundred years. Ves pretends this was the plan.
+
+Ves tells {foe} to fix its eyes on one point. It picks Ves. It goes round anyway, and so does she, slightly.
+
+Ves asks {foe} what it would do if it did stop. {foe} has never thought about it. It goes very wobbly.
+
+# Bramble's own TALK lines for it.
+[bramble_talk]
+Bramble spins on the spot to show {foe} how it's done. He falls over. {foe} says sorry, out of habit.
+
+Bramble challenges {foe} to a spinning contest. {foe} has been spinning for a hundred years. Bramble says best of three.
+
+Bramble lies flat on the ground so {foe} can spin on his tummy. It tickles. He laughs so hard it gets thrown across the street.

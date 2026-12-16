@@ -93,9 +93,9 @@ export const EL_GLOWING_FLATS = {
     { sprite: 'el_glass', x: 6, y: 4, flat: true, walkable: true, text: 'flats_lip', after: 'the_glowing_flats' },
     { sprite: 'el_glass', x: 6, y: 4, flat: true, walkable: true, text: 'flats_lip', notice: true, playScene: 'the_glowing_flats', until: 'the_glowing_flats' },
     { sprite: 'el_chimney', x: 19, y: 12, text: 'chimney', animation: 'el_chimney', speed: 0.45 },
-    { sprite: 'gold_pouch', x: 32, y: 4, text: 'flats_pouch', gold: 110, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 4, text: 'flats_pouch', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Bramble's stone.
-    { sprite: 'gold_pouch', x: 11, y: 15, text: 'bramble_pouch', gold: 150, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 11, y: 15, text: 'bramble_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'lc_glow', x: 19, y: 9, walkable: true, flat: true, glow: [{ dy: -4, pool: 150, strength: 0.32, flicker: 0.14, color: '255, 70, 24' }] },
     { sprite: 'lc_glow', x: 10, y: 14, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.3, flicker: 0.14, color: '255, 70, 24' }] },
     { sprite: 'lc_glow', x: 30, y: 6, walkable: true, flat: true, glow: [{ dy: -4, pool: 120, strength: 0.3, flicker: 0.14, color: '255, 70, 24' }] },

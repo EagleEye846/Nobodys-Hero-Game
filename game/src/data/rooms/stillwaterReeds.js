@@ -82,8 +82,8 @@ export const STILLWATER_REEDS = {
   props: [
     { sprite: 'jetty_post', x: 2, y: 9, text: 'reeds_post' },
     { sprite: 'chest', x: 30, y: 12, text: 'reeds_chest', gives: 'reedweave_coat', taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 14, y: 14, text: 'reeds_purse', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
-    { sprite: 'gold_pouch', x: 32, y: 8, text: 'reeds_far_purse', gold: 100, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 14, y: 14, text: 'reeds_purse', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 32, y: 8, text: 'reeds_far_purse', gold: 75, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The marks along the way: the child's cairns (their pebbles point the way on), a cairn the olm
     // knocked flat (its words say which way the stones lie), and Gubb's pot floats (a pot at the end
     // of the channel: not the way).

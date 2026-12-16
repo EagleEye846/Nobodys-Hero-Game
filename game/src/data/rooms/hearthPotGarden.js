@@ -87,7 +87,7 @@ export const HEARTH_POT_GARDEN = {
     { sprite: 'hd_pot_seedling', x: 15, y: 9, text: 'garden_seedling' },
     { sprite: 'al_bucket', x: 10, y: 9, text: 'garden_can' },
     // Hidden in the last pot on the top shelf: somebody's savings.
-    { sprite: 'gold_pouch', x: 20, y: 3, text: 'garden_pouch', gold: 75, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 20, y: 3, text: 'garden_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'al_trough', x: 6, y: 13, text: 'garden_trough' },
     // Mr Sallow, going round with his can.
     { sprite: 'hd_sallow', x: 9, y: 12, npc: 'hearth_gardener', animation: 'hd_sallow', speed: 0.45, quest: SOMETHING_STILL_ALIVE, stroll: { path: [[8, 12], [17, 12]], speed: 8, pause: [3, 6], greet: true, keepAnim: true } },

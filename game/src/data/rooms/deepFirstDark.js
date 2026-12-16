@@ -130,7 +130,7 @@ export const DEEP_FIRST_DARK = {
     { sprite: 'smooth_stone_b', x: 24, y: 12, text: 'fd_stone_wide', seenInLight: true },
     { sprite: 'smooth_stone_c', x: 31, y: 3, text: 'fd_stone', seenInLight: true },
     { sprite: 'big_bones', x: 9, y: 13, text: 'fd_bones', seenInLight: true },
-    { sprite: 'gold_pouch', x: 2, y: 14, text: 'fd_purse', gold: 60, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 2, y: 14, text: 'fd_purse', gold: 45, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // --- life pass: things to see and poke (all bodiless) ---
     { sprite: 'dp_worm_pile', x: 15, y: 13, text: 'dd_worms', animation: 'dp_worm_pile', speed: 0.7, walkable: true, seenInLight: true },
     // --- end life pass ---

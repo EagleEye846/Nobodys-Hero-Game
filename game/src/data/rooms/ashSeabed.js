@@ -80,7 +80,7 @@ export const ASH_SEABED = {
     // (draft, 27 Nov 2026) Optional: Z on the shells plays banter_a_shell (Bramble listens for the sea in one,
     // and gets an ear full of sand). He pockets it: they're gone after. The text is only a fallback.
     { sprite: 'shore_shells', x: 30, y: 8, flat: true, cast: 'seabed_shell', text: 'seabed_sand', notice: true, playScene: 'banter_a_shell', until: 'banter_a_shell', after: 'ash_road_opens' },
-    { sprite: 'gold_pouch', x: 37, y: 12, text: 'ash_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 37, y: 12, text: 'ash_pouch', gold: 80, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass (14 November 2026): signs of old life, things to look at, depth.
     // (draft, 23 Nov 2026) The bolder life pass (src/data/art/ch6Life.js, cl6_*):
     // the bare seabed: a whole trunk washed up and left on the north edge, crows picking over the sand, a

@@ -85,7 +85,7 @@ export const CITY_OLD_STREET = {
     { sprite: 'street_lamp', x: 14, y: 4, text: 'keeper_lamp', after: 'keeper_lights_a_lamp' },
     { sprite: 'keeper', x: 15, y: 5, npc: 'old_keeper', after: 'keeper_lights_a_lamp' },
     { sprite: 'street_lamp_dead', x: 27, y: 5, text: 'dead_lamp' },
-    { sprite: 'gold_pouch', x: 21, y: 4, text: 'old_purse', gold: 220, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 21, y: 4, text: 'old_purse', gold: 175, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Where a piece of the Fallen Star was struck into the old steps: a scorch, and a
     // trail of faint star-light along the street to the cleft (Teasel's favour now goes
     // through the Registry: see src/data/fallenStar.js).

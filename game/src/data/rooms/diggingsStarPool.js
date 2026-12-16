@@ -76,7 +76,7 @@ export const DIGGINGS_STAR_POOL = {
     // The tea shelf: kettle, seven tin mugs, the dish.
     { sprite: 'tea_shelf', x: 3, y: 3, text: 'p_shelf', light: 20 },
     { sprite: 'sign', x: 2, y: 6, text: 'p_sign' },
-    { sprite: 'gold_pouch', x: 28, y: 8, text: 'p_pouch', gold: 30, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 28, y: 8, text: 'p_pouch', gold: 20, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'mine_lamp', x: 8, y: 4, text: 'sc_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'mine_lamp', x: 9, y: 12, text: 'sc_lamp', animation: 'mine_lamp', speed: 0.35 },
     { sprite: 'floor_pebbles', x: 4, y: 8, walkable: true, flat: true },

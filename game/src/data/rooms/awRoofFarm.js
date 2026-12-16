@@ -81,7 +81,7 @@ export const AW_ROOF_FARM = {
     { sprite: "ar_cart", x: 3, y: 8, text: "farm_cart" },
     { sprite: "al_trough", x: 20, y: 16, text: "farm_trough" },
     { sprite: "aw_crown", x: 30, y: 5, text: "crown" },
-    { sprite: "gold_pouch", x: 33, y: 17, text: "farm_pouch", gold: 195, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
+    { sprite: "gold_pouch", x: 33, y: 17, text: "farm_pouch", gold: 175, taken: { sprite: "gold_pouch_empty", text: "gold_pouch_empty" } },
     { sprite: "aw_crown_b", x: 3, y: 5, decor: true },
     { sprite: "aw_crown", x: 18, y: 5, decor: true },
     { sprite: "aw_crown_b", x: 28, y: 2, decor: true },

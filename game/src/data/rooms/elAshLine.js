@@ -83,7 +83,7 @@ export const EL_ASH_LINE = {
     { sprite: 'savepoint', x: 4, y: 7, save: true },
     // The pointing tree, up on the rise, and the purse at its foot.
     { sprite: 'el_pointing_tree', x: 14, y: 3, text: 'pointing_tree' },
-    { sprite: 'gold_pouch', x: 17, y: 4, text: 'line_pouch', gold: 60, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 4, text: 'line_pouch', gold: 55, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // Where the ash stops: an ox's bones and a wheel, from a cart that didn't go on.
     // (draft, 27 Nov 2026) The edge of the grey, where the ash stops in a line (flat, on the ground). Z on it the first
     // time, once the line's been seen, plays `banter_on_the_line`; after that, its own words.

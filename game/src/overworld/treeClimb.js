@@ -8,6 +8,8 @@ import { promptName } from '../engine/input.js';
 import { TILES } from './tileset.js';
 import { drawFootShadow } from './shadows.js';
 import { glideRoute } from './petalGlide.js';
+import { skillBonus, memberSkillBonus } from '../characters/progress.js';
+import { drawGlint } from './treasureGlint.js';
 
 // CLIMB AND SHAKE (Chapter 7, Bramble's move, draft 7 December 2026). Old trees Bramble can shin up.
 // Stand at the foot of one with him and press E (his key, the one that steers him: here it sends him up
@@ -46,6 +48,26 @@ import { glideRoute } from './petalGlide.js';
 //   scene    (optional, draft 7 Dec 2026) a scene to play once he's down, the first time only (the Paddy Steps'
 //            orchard step: the first stones anyone's seen). Stones in the water wait for it before they count.
 //   petals   (optional) the petals' colours, for a tree that isn't a pink cherry.
+//   teaches  (optional, draft 8 Dec 2026) a scene id (the Temple Woods' `tw_crowns`). The first time he shakes this
+//            tree, he goes across the crowns to its pair in the room's `crowns` even without CROWN WALK, shakes
+//            that one too (its `knocks` bring a bough down over the gully), and once he's down the scene plays and
+//            is marked seen (which is what opens Crown Walk on his page). After that, only Crown Walk takes him
+//            across. The far tree's foot needn't be reachable: the route proof (templeWoods.js) goes across with him.
+//
+// (draft, 6 Dec 2026) Bramble's chapter 7 field moves, on his BARK branch (none needed on the way; each opt-in one
+// is a secret the route proof never counts):
+//   QUICK CLIMBER (`climbSpeed`)  up and down half again as fast. The timings of anything a shake shows don't change.
+//   WHOLE GROVE (`shakeSpread`)   a shake also brings down the `drops` of every other climb tree within that many
+//                                 tiles (never their knocks or reveals: a puzzle tree still wants its own climb).
+//   TREETOP WATCH (`treeSpot`)    at the top, for that many seconds, every unopened gift in the room glints (a chest
+//                                 or purse in plain sight where it stands; one still up in a tree, in its crown).
+//   CROWN WALK (`crownWalk`)      a room's `crowns: [['a', 'b']]` pairs trees whose crowns touch: shaking one, he
+//                                 goes across the tops to the other, shakes that too, and comes down there.
+//   SHIN UP POLES (`climbPoles`)  a climb tree with `pole: true` (bamboo, a festival pole, a post) can only be
+//                                 climbed with this. Leave its drops for secrets.
+//   SNOW HEAP (`snowStep`)        a tree with `snowStep: '<flag>'` drops its load of snow when shaken, if he knows
+//                                 this: the flag is set, and the room's tileSwaps/props `after` it change (a heap
+//                                 you can climb, a one-block step). Without the move the snow stays put.
 //
 // The first climb ever sets `first_tree_climb` (as a seen scene), so a scene can tell whether he's
 // learnt it yet (Petalford's dojo gate-keeper steering you to the oldest tree).
@@ -61,10 +83,17 @@ const CROWN = ['#f7c1d3', '#e8809f', '#ffe2ec', '#f9a9c6'];
 const UP_SECONDS = 1.05;
 const SHAKE_SECONDS = 1.5;
 const FIRE_AT = 0.5;        // how far into the shake things come loose
+// (draft, 6 Dec 2026) Stones in the water wait this long after the shake for the petals to fly over and land.
+const STONES_ARRIVE = 1.4;
 const DOWN_SECONDS = 0.7;
 const HOP_SECONDS = 0.3;
 const WALK_SPEED = 70;
 const REVEAL_SECONDS = 6;
+const CROSS_SECONDS = 0.7;   // Crown Walk: across the tops from one tree to the next
+const CROWN_REACH = 4;       // trees whose crowns touch stand at most this many tiles apart
+const SNOW = ['#ffffff', '#eef4fb', '#dbe7f3', '#c9d8ea'];
+// The climb is quicker with Quick Climber (it's his, so only his own learnt skills count).
+const climbPace = () => 1 + Math.max(0, memberSkillBonus('bramble', 'climbSpeed'));
 const clamp01 = (k) => Math.max(0, Math.min(1, k));
 const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k));
 const hash = (n) => {
@@ -97,6 +126,8 @@ export function treeProblems(data, room) {
   const ids = new Set();
   const { reached } = glideRoute(data, room);
   const showsAfter = (flag) => (data.props ?? []).filter((p) => [p.after].flat().includes(flag));
+  // (draft, 8 Dec 2026) The far one of a pair whose other tree `teaches` the crowns: he gets to it across the tops.
+  const taughtAcross = (tree) => (data.crowns ?? []).some((pair) => pair.includes(tree.id) && trees.some((t) => t.teaches && t.id !== tree.id && pair.includes(t.id)));
   for (const tree of trees) {
     const id = tree.id ?? '(no id)';
     if (!tree.id) problems.push('a climbing tree has no id');
@@ -105,8 +136,13 @@ export function treeProblems(data, room) {
     if (!(tree.x >= 0 && tree.y >= 0 && tree.x < room.width && tree.y < room.height)) { problems.push(`tree '${id}' is off the room at ${tree.x},${tree.y}`); continue; }
     const spots = STAND.map(([dx, dy]) => ({ x: tree.x + dx, y: tree.y + dy })).filter((s) => standable(room, s.x, s.y));
     if (!spots.length) problems.push(`tree '${id}': nowhere to stand at its foot (in front of ${tree.x},${tree.y}, or either side)`);
-    else if (!spots.some((s) => reached.has(`${s.x},${s.y}`))) problems.push(`tree '${id}': you can never get to its foot from where you start`);
-    if (!tree.drops && !tree.knocks && !tree.reveals) problems.push(`tree '${id}' has nothing in it: give it drops, knocks or reveals`);
+    else if (!spots.some((s) => reached.has(`${s.x},${s.y}`)) && !taughtAcross(tree)) problems.push(`tree '${id}': you can never get to its foot from where you start`);
+    if (!tree.drops && !tree.knocks && !tree.reveals && !tree.snowStep && !tree.teaches) problems.push(`tree '${id}' has nothing in it: give it drops, knocks or reveals`);
+    if (tree.snowStep) {
+      const swaps = (data.tileSwaps ?? []).filter((s) => [s.after].flat().includes(tree.snowStep));
+      const props = (data.props ?? []).filter((p) => [p.after, p.until].flat().includes(tree.snowStep));
+      if (!swaps.length && !props.length) problems.push(`tree '${id}' drops its snow ('${tree.snowStep}'), but no tileSwaps or props change with it`);
+    }
     if (tree.drops) {
       const items = showsAfter(tree.drops);
       if (!items.length) problems.push(`tree '${id}' drops '${tree.drops}', but nothing in the room shows up after it`);
@@ -121,6 +157,7 @@ export function treeProblems(data, room) {
       const props = (data.props ?? []).filter((p) => [p.after, p.until].flat().includes(tree.knocks));
       if (!swaps.length && !props.length) problems.push(`tree '${id}' knocks '${tree.knocks}' loose, but no tileSwaps or props change with it`);
     }
+    if (tree.pole && tree.reveals) problems.push(`tree '${id}' is a pole (Shin Up Poles only), so it can't hide a path`);
     if (tree.reveals?.onWater) {
       const r = tree.reveals;
       if (!r.tiles?.length) problems.push(`tree '${id}': reveals needs tiles`);
@@ -135,6 +172,12 @@ export function treeProblems(data, room) {
         for (const t of boxTiles(box)) if (!standable(room, t.x, t.y)) problems.push(`tree '${id}': its hidden path tile ${t.x},${t.y} isn't ground you can stand on`);
       }
     }
+  }
+  for (const pair of data.crowns ?? []) {
+    const [a, b] = (pair ?? []).map((id) => trees.find((t) => t.id === id));
+    if (!a || !b || a === b) { problems.push(`crowns [${pair}] should name two different climbing trees`); continue; }
+    const far = Math.hypot(a.x - b.x, a.y - b.y);
+    if (far > CROWN_REACH) problems.push(`crowns '${a.id}' and '${b.id}' are ${far.toFixed(1)} tiles apart; crowns that touch are ${CROWN_REACH} at most`);
   }
   return problems;
 }
@@ -212,10 +255,26 @@ export class TreeClimbs {
     }
   }
 
-  // The tree you're standing at the foot of, or null.
+  // The tree you're standing at the foot of, or null. (A pole only with Shin Up Poles.)
   treeAt(body) {
     const [tx, ty] = body.tilePosition();
-    return this.trees.find(({ spec }) => STAND.some(([dx, dy]) => spec.x + dx === tx && spec.y + dy === ty)) ?? null;
+    const poles = skillBonus('climbPoles') > 0;
+    return this.trees.find(({ spec }) => (!spec.pole || poles) && STAND.some(([dx, dy]) => spec.x + dx === tx && spec.y + dy === ty)) ?? null;
+  }
+
+  // Crown Walk: the next tree across the tops from this one (not one he's been up already this climb).
+  crownNext(r) {
+    // (draft, 8 Dec 2026) A tree that `teaches` the way across takes him over the first time, skill or none.
+    const teaching = r.spec.teaches && r.walked.length === 1 && !seen().includes(r.spec.teaches);
+    if (teaching) r.teach = r.spec.teaches;
+    if (!teaching && !(skillBonus('crownWalk') > 0)) return null;
+    for (const pair of this.data.crowns ?? []) {
+      if (!pair.includes(r.spec.id)) continue;
+      const other = pair.find((id) => id !== r.spec.id);
+      const tree = this.trees.find((t) => t.spec.id === other);
+      if (tree && !r.walked.includes(other) && (!tree.spec.pole || skillBonus('climbPoles') > 0)) return tree;
+    }
+    return null;
   }
 
   // Bramble, if he's here to climb: following you, or the one you steer.
@@ -254,7 +313,7 @@ export class TreeClimbs {
       from: { x: body.x, y: body.y }, x: body.x, y: body.y, z: 0,
       foot, top: Math.max(16, height - 24), height,
       fired: false, first: !seen().includes(FIRST_FLAG),
-      did: [],
+      did: [], walked: [spec.id],
     };
     body.hidden = true;
     body.moving = false;
@@ -319,13 +378,14 @@ export class TreeClimbs {
       r.facing = Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 'up' : 'down') : dx < 0 ? 'left' : 'right';
       if (k >= 1) { this.enter('up'); sfx('rustle'); }
     } else if (r.state === 'up') {
-      const k = clamp01(r.t / UP_SECONDS);
+      const k = clamp01(r.t / (UP_SECONDS / climbPace()));
       // Up in pulls: each one a scramble, then a breath.
       const pulls = 4;
       const step = Math.min(pulls, Math.floor(k * pulls));
       const within = k * pulls - step;
       r.z = r.top * ((step + ease(clamp01(within / 0.7))) / pulls);
-      if (Math.floor((r.t - dt) / (UP_SECONDS / pulls)) !== Math.floor(r.t / (UP_SECONDS / pulls))) sfx('creak');
+      const pull = UP_SECONDS / climbPace() / pulls;
+      if (Math.floor((r.t - dt) / pull) !== Math.floor(r.t / pull)) sfx('creak');
       if (k >= 1) {
         r.z = r.top;
         if (r.first) {
@@ -333,6 +393,22 @@ export class TreeClimbs {
           this.scene.textbox.open(textSection(TEXT, 'climb_first'), 'bramble');
           r.waitingText = true;
         }
+        this.enter('shake');
+        sfx('rustle');
+        this.startWatch();
+      }
+    } else if (r.state === 'cross') {
+      // Crown Walk: along the tops to the next tree, a hop between the crowns.
+      const k = clamp01(r.t / CROSS_SECONDS);
+      const to = r.crossTo;
+      r.foot = { x: r.crossFrom.x + (to.foot.x - r.crossFrom.x) * ease(k), y: r.crossFrom.y + (to.foot.y - r.crossFrom.y) * ease(k) };
+      r.x = r.foot.x;
+      r.y = r.foot.y;
+      r.z = r.crossFrom.top + (to.top - r.crossFrom.top) * k + Math.sin(Math.PI * k) * 6;
+      if (k >= 1) {
+        Object.assign(r, { tree: to.tree, spec: to.tree.spec, foot: to.foot, top: to.top, height: to.height, fired: false });
+        r.z = r.top;
+        r.walked.push(to.tree.spec.id);
         this.enter('shake');
         sfx('rustle');
       }
@@ -350,10 +426,19 @@ export class TreeClimbs {
       if (k >= 1) {
         r.tree.sway = 0;
         if (prop) prop.shake = 0;
-        this.enter('down');
+        const next = this.crownNext(r);
+        if (next) {
+          // Its crown touches the next one's: across he goes (and comes down over there).
+          const height = this.treeHeight(next.spec);
+          r.crossFrom = { x: r.foot.x, y: r.foot.y, top: r.top };
+          r.crossTo = { tree: next, foot: { x: (next.spec.x + 0.5) * T, y: (next.spec.y + 1) * T + 1 }, top: Math.max(16, height - 24), height };
+          this.remember(r.spec.id);
+          this.enter('cross');
+          sfx('flutter');
+        } else this.enter('down');
       }
     } else if (r.state === 'down') {
-      const k = clamp01(r.t / DOWN_SECONDS);
+      const k = clamp01(r.t / (DOWN_SECONDS / climbPace()));
       r.z = r.top * (1 - k * k);
       if (k >= 1) {
         r.z = 0;
@@ -400,8 +485,16 @@ export class TreeClimbs {
     this.run = null;
     this.remember(r.spec.id);
     // What he says, once he's down: the room's own words for this tree, or his, if it did something new.
-    const own = r.spec.text && textSection(this.data.textFile, r.spec.text);
+    // (6 Dec 2026, Patrick) Only when this shake did something new: shaken again with nothing left in it, he
+    // shouldn't say there was something in there.
+    const fresh = r.did.some((d) => d !== 'again');
+    const own = fresh && r.spec.text && textSection(this.data.textFile, r.spec.text);
     const section = r.did.includes('drop') ? 'climb_dropped' : r.did.includes('knock') ? 'climb_knocked' : r.did.includes('again') ? 'climb_nothing' : null;
+    // (draft, 8 Dec 2026) He's just found the crowns touch (a tree that `teaches`): its scene, once.
+    if (r.teach && !seen().includes(r.teach)) {
+      mark(r.teach);
+      if (SCENES[r.teach]) { scene.playCutscene?.(SCENES[r.teach]); return; }
+    }
     // A scene of its own, the first time (it's remembered as seen): instead of his words.
     const sceneData = r.spec.scene && SCENES[r.spec.scene];
     if (sceneData && !seen().includes(r.spec.scene)) {
@@ -420,7 +513,7 @@ export class TreeClimbs {
     if (!paths) return;
     for (const tree of this.trees) {
       if (!tree.stones) continue;
-      const up = tree.revealed > 0 && tree.since > 0.3;
+      const up = tree.revealed > 0 && tree.since > STONES_ARRIVE + 0.3;
       if (up === Boolean(tree.stonesUp)) continue;
       tree.stonesUp = up;
       for (const t of tree.stones) {
@@ -455,7 +548,7 @@ export class TreeClimbs {
     const { spec } = r;
     const shaken = this.saved.includes(spec.id);
     if (spec.reveals) {
-      r.tree.revealed = r.tree.revealFor;
+      r.tree.revealed = r.tree.revealFor + (r.tree.stones ? STONES_ARRIVE : 0);
       r.tree.since = 0;
       r.did.push('reveal');
       sfx('flutter');
@@ -481,7 +574,57 @@ export class TreeClimbs {
       sfx('creak');
       r.did.push('knock');
     }
+    // Snow Heap: a snowy tree's load comes down in a heap (only if he knows how to shake it loose).
+    if (spec.snowStep && !seen().includes(spec.snowStep) && skillBonus('snowStep') > 0) {
+      const swaps = (this.room.tileSwaps ?? []).filter((s) => [s.after].flat().includes(spec.snowStep));
+      const props = (this.room.allProps ?? []).filter((p) => [p.showsUp?.after, p.showsUp?.until].flat().includes(spec.snowStep));
+      const box = swaps[0] ?? (props[0] ? { x: props[0].x / T, y: props[0].y / T, w: props[0].width / T, h: 1 } : { x: spec.x, y: spec.y + 1, w: 1, h: 1 });
+      const to = { x: (box.x + (box.w ?? 1) / 2) * T, y: (box.y + (box.h ?? 1) / 2) * T + 4 };
+      this.falling.push({ bough: true, snow: true, from: { x: (spec.x + 0.5) * T, y: (spec.y + 1) * T, z: r.top + 10 }, to, t: 0, seconds: 0.5, flag: spec.snowStep, boxes: swaps.length ? swaps : [box] });
+      sfx('whoosh');
+      r.did.push('knock');
+    }
+    // Whole Grove: the shake runs through the roots into the trees round about, and their drops come down too.
+    const spread = skillBonus('shakeSpread');
+    if (spread > 0) {
+      for (const other of this.trees) {
+        const o = other.spec;
+        if (o === spec || !o.drops || seen().includes(o.drops)) continue;
+        if (Math.hypot(o.x - spec.x, o.y - spec.y) > spread) continue;
+        mark(o.drops);
+        this.room.refreshShowsUp?.();
+        for (const p of this.room.props.filter((q) => [q.showsUp?.after].flat().includes(o.drops))) {
+          p.lift = r.top + 6 + (p.y / T - o.y) * 4;
+          this.falling.push({ prop: p, v: 0, bounced: false });
+        }
+        other.sway = 2;
+        this.freeBodies();
+        r.did.push('drop');
+      }
+    }
     if (shaken && !spec.reveals && !r.did.includes('drop') && !r.did.includes('knock')) r.did.push('again');
+    // (A tree with its own words but nothing in it the first time still has them said: it did something new.)
+    if (!shaken && !r.did.length) r.did.push('first');
+  }
+
+  // (draft, 6 Dec 2026) Treetop Watch: from the top he can see every unopened gift in the room for a while.
+  startWatch() {
+    const seconds = skillBonus('treeSpot');
+    if (!(seconds > 0)) return;
+    this.watchUntil = this.time + seconds;
+  }
+
+  // Where the glints go: gifts in plain sight where they stand, and gifts still up in a tree in its crown.
+  watchSpots() {
+    const spots = [];
+    const taken = WORLD_STATE.taken ?? [];
+    for (const p of this.room.allProps ?? []) {
+      if (!(p.gives || p.gold) || p.storage || taken.includes(p.key) || p.isOpen) continue;
+      if (!p.hidden) { spots.push({ x: p.x + p.width / 2, y: p.y + 4 - (p.raise ?? 0), seed: p.x + p.y }); continue; }
+      const tree = this.trees.find((t) => t.spec.drops && [p.showsUp?.after].flat().includes(t.spec.drops));
+      if (tree) spots.push({ x: (tree.spec.x + 0.5) * T, y: (tree.spec.y + 1) * T - this.treeHeight(tree.spec) + 14, seed: p.x * 3 + p.y });
+    }
+    return spots;
   }
 
   // Whatever came down must never land round someone: anyone it landed on steps to open floor (as digging.js).
@@ -511,13 +654,30 @@ export class TreeClimbs {
       phase: hash(n + 9) * 6,
       color: colors[Math.floor(hash(n + 11) * colors.length) % colors.length],
     });
+    // (draft, 6 Dec 2026) A tree hiding a path: most of its petals ride the breeze out over the water and
+    // settle on the hidden stones, so you can see where they went (Patrick: "have the petals visibly fly over").
+    const boxes = r.spec.reveals?.tiles;
+    if (boxes?.length && hash(n + 17) < 0.7) {
+      const p = this.petals[this.petals.length - 1];
+      const box = boxes[Math.floor(hash(n + 19) * boxes.length) % boxes.length];
+      const toX = (box.x + 0.15 + hash(n + 21) * (box.w - 0.3)) * T;
+      const toY = (box.y + 0.3 + hash(n + 23) * (box.h - 0.4)) * T;
+      p.z = r.height + 4 + c * 16;
+      // Slower down, so the flight is seen: about 1.6 to 2.6 seconds over.
+      const flight = 1.6 + hash(n + 25) * 1.0;
+      p.vz = p.z / flight;
+      p.vx = (toX - p.x) / flight;
+      p.vy = (toY - p.y) / flight;
+      p.far = true;
+    }
   }
 
   updateBits(dt) {
     for (const p of this.petals) {
       p.z -= p.vz * dt;
-      p.x += (p.vx + Math.sin(this.time * 3 + p.phase) * 9) * dt;
-      if (p.z <= 0) { p.z = 0; p.done = true; this.lying.push({ x: p.x, y: p.y, color: p.color, life: 2.4 + hash(p.x) * 1.4 }); }
+      p.x += (p.vx + Math.sin(this.time * 3 + p.phase) * (p.far ? 5 : 9)) * dt;
+      if (p.vy) p.y += p.vy * dt;
+      if (p.z <= 0) { p.z = 0; p.done = true; this.lying.push({ x: p.x, y: p.y, color: p.color, life: (p.far ? 4.5 : 2.4) + hash(p.x) * 1.4 }); }
     }
     this.petals = this.petals.filter((p) => !p.done);
     for (const l of this.lying) l.life -= dt;
@@ -551,9 +711,9 @@ export class TreeClimbs {
     this.room.refreshShowsUp?.();
     this.freeBodies();
     sfx('thud');
-    sfx('crumble');
-    this.scene.shakeCamera?.(2, 0.3);
-    for (const box of f.boxes) for (const t of boxTiles(box)) this.puff((t.x + 0.5) * T, (t.y + 1) * T - 3, 6, '#c9b08a');
+    sfx(f.snow ? 'stepSnow' : 'crumble');
+    this.scene.shakeCamera?.(f.snow ? 1 : 2, 0.3);
+    for (const box of f.boxes) for (const t of boxTiles(box)) this.puff((t.x + 0.5) * T, (t.y + 1) * T - 3, 6, f.snow ? '#ffffff' : '#c9b08a');
   }
 
   puff(x, y, n, color) {
@@ -618,7 +778,7 @@ export class TreeClimbs {
   drawStones(ctx, tree, cam) {
     const left = tree.revealed;
     if (left <= 0) return;
-    const shown = Math.min(1, tree.since / 0.5, left / 1.4);
+    const shown = Math.max(0, Math.min(1, (tree.since - STONES_ARRIVE) / 0.6, left / 1.4));
     const flicker = left < 1.4 ? (Math.sin(left * 30) > 0 ? 0.35 : 0) : 0;
     const a = Math.max(0, shown - flicker);
     for (const [i, t] of tree.stones.entries()) {
@@ -699,6 +859,13 @@ export class TreeClimbs {
 
   // Over everyone: petals falling, dust, what's dropping out of the tree, the bough coming down.
   drawAir(ctx, camera) {
+    if (this.watchUntil && this.time < this.watchUntil) {
+      const fade = clamp01((this.watchUntil - this.time) / 1.5);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      for (const s of this.watchSpots()) drawGlint(ctx, s.x - camera.x, s.y - camera.y, this.time * 1.6, s.seed);
+      ctx.restore();
+    }
     for (const p of this.petals) {
       ctx.fillStyle = p.color;
       const flip = Math.sin(this.time * 7 + p.phase) > 0;
@@ -716,7 +883,19 @@ export class TreeClimbs {
       const x = f.from.x + (f.to.x - f.from.x) * k;
       const y = f.from.y + (f.to.y - f.from.y) * k;
       const z = f.from.z * (1 - k * k);
-      this.drawBough(ctx, x - camera.x, y - z - camera.y, k * 4.5);
+      if (f.snow) this.drawSnowLoad(ctx, x - camera.x, y - z - camera.y, k);
+      else this.drawBough(ctx, x - camera.x, y - z - camera.y, k * 4.5);
+    }
+  }
+
+  // A load of snow sliding off the boughs: a white clump that spreads as it falls.
+  drawSnowLoad(ctx, cx, cy, k) {
+    const w = 8 + Math.round(k * 8);
+    for (let i = 0; i < 12; i++) {
+      ctx.fillStyle = SNOW[i % SNOW.length];
+      const x = Math.round(cx - w / 2 + hash(i * 2.3) * w);
+      const y = Math.round(cy - 3 + hash(i * 4.1) * 6 - Math.sin(k * Math.PI) * 2);
+      ctx.fillRect(x, y, 3, 2);
     }
   }
 

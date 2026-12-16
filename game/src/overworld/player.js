@@ -8,6 +8,7 @@ import { actPose, poseOffset, drawPosed, startAct } from './acts.js';
 import { pickIdle, idleStep, idleLength } from './idles.js';
 import { gustFrame } from './gustFlutter.js';
 import { blinkFrame } from './blink.js';
+import { partyFace } from './partyMasks.js';
 
 const WALK_SPEED = 70; // pixels per second
 // How far off a corner you can be and still be eased round it (slipCorner).
@@ -206,6 +207,8 @@ export class Player {
       // Diagonals aren't normalised, matching Deltarune's movement feel.
       this.running = (input.isDown('run') || input.isDown('cancel')) && !this.carrying && !this.crutch;
       let speed = this.crutch ? CRUTCH_SPEED : this.carrying ? CARRY_SPEED : this.running ? RUN_SPEED * (1 + skillBonus('runSpeed')) : WALK_SPEED;
+      // (draft, 6 Dec 2026) GATE RUNNER (Bramble's field move, `steerSpeed`): quicker while you steer him.
+      if (this.skin === 'bramble') speed *= 1 + Math.max(0, skillBonus('steerSpeed'));
       // Wading (a room with `wadeSlow`, in its shallows): the water drags at your boots.
       if (room.wadeSlow && !(this.ground > 0) && !this.isAirborne && room.tileAt(Math.floor(this.x / T), Math.floor((this.y - 1) / T)) === ';') speed *= room.wadeSlow;
       const fromX = this.x;
@@ -258,7 +261,8 @@ export class Player {
   // Standing on ice (a `z` tile), at floor level.
   onIce(room) {
     const [tx, ty] = this.tilePosition();
-    return this.ground === 0 && room.tileAt(tx, ty) === 'z';
+    // (Petalford's `z` is its bridge planks, not ice.)
+    return this.ground === 0 && room.tileAt(tx, ty) === 'z' && room.tileLook !== 'blossom';
   }
 
   // The way the current runs where you're standing, at floor level, or null.
@@ -579,7 +583,7 @@ export class Player {
     }
     const [sx, sy] = this.squash(t, pose);
     // In a storm gust, his scarf streams out (gustFlutter.js); now and then he blinks (blink.js).
-    this.drawFrame(ctx, camera, blinkFrame(gustFrame(frame), this), feet, sx, sy, off.x);
+    this.drawFrame(ctx, camera, partyFace(gustFrame(frame), this, this.skin ?? 'hero'), feet, sx, sy, off.x);
   }
 
   // How squashed to draw them now: by an act, or just landed or jumping.

@@ -5,6 +5,8 @@ import { bob, STILL } from './uiMotion.js';
 import { sfx } from '../audio/music.js';
 import { voiceFor, speak } from '../audio/voices.js';
 import { splitFace, portraitSprites } from './textbox.js';
+// How long after the question has typed out before the options take a press (seconds).
+const CHOICE_SETTLE = 0.4;
 
 // A small CHOICE box, in the text box's style: a question line (typed out, in the
 // speaker's voice and face), then two to four options under it. Up and down move
@@ -54,6 +56,7 @@ export class ChoiceBox {
     this.openedAt = performance.now();
     this.isOpen = true;
     this.armed = false;
+    this.settle = CHOICE_SETTLE;
   }
 
   get typed() {
@@ -69,14 +72,17 @@ export class ChoiceBox {
   // Returns the picked index on the frame it is picked, else -1.
   update(dt, input) {
     if (!this.isOpen) return -1;
+    // (12 Dec 2026) A question can't be skipped: it always types out in full, and the options only take a press a
+    // moment after it has (CHOICE_SETTLE), so mashing Z through the talk before it never picks one unread.
     if (!this.typed) {
-      if (input.wasPressed('cancel') || input.wasPressed('confirm')) {
-        this.visible = this.question.length;
-        return -1;
-      }
       const from = Math.floor(this.visible);
       this.visible = Math.min(this.question.length, this.visible + CHARACTERS_PER_SECOND * SETTINGS.textSpeed * dt);
       if (this.voice) speak(this.voice, this.question, from, Math.floor(this.visible), this.spoken);
+      this.settle = CHOICE_SETTLE;
+      return -1;
+    }
+    if (this.settle > 0) {
+      this.settle -= dt;
       return -1;
     }
     // Keys held through from the text before don't count: wait for a fresh press.

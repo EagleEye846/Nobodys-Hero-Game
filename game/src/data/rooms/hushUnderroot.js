@@ -84,7 +84,7 @@ export const HUSH_UNDERROOT = {
     { sprite: 'chalk_rock_down', x: 3, y: 8, text: 'underroot_chalk', seenInLight: true },
     { sprite: 'sign', x: 29, y: 10, text: 'underroot_sign' },
     { sprite: 'chest', x: 13, y: 11, text: 'underroot_chest', gives: 'kiln_jerkin', seenInLight: true, taken: { sprite: 'chest_open', text: 'chest_empty' } },
-    { sprite: 'gold_pouch', x: 29, y: 1, text: 'underroot_pouch', gold: 140, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 1, text: 'underroot_pouch', gold: 110, seenInLight: true, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_underroot ?? []),
   ],

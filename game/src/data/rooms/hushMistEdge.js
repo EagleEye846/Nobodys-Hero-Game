@@ -83,7 +83,7 @@ export const HUSH_MIST_EDGE = {
     { sprite: 'paw_print', x: 13, y: 13, text: 'paw_print' },
     { sprite: 'sign', x: 25, y: 9, text: 'mist_sign' },
     // Tucked in behind the trees in the far corner, past the brook.
-    { sprite: 'gold_pouch', x: 1, y: 15, text: 'mist_pouch', gold: 90, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 1, y: 15, text: 'mist_pouch', gold: 70, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 26, y: 2, text: 'mist_chest', gives: 'moonbell_candle', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // The life pass, round 2 (15 November 2026): see src/data/hushLife.js.
     ...(HUSH_LIFE_PROPS.hush_mist_edge ?? []),

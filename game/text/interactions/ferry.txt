@@ -1,0 +1,70 @@
+# THE FERRY (Chapter 7, area 4, the River and the Ferry): the words for the ferry, the weir boards and Ves's
+# umbrella sail (src/overworld/riverFerry.js). A room's own text file is looked in first, so a room can give
+# any of these its own words. A section with `_ves` or `_bramble` on the end is what they say after it.
+# Everything here is (draft), 6 December 2026.
+
+[ferry_first]
+The ferry dips under the three of you and settles. Old planks, a low rail, a coil of wet rope. The ferryman leans on his pole at the back and looks at the sky.
+(The river takes the ferry where its currents run. Face away from the bank and press Z to push off. Press the way of a bank to step off.)
+
+[ferry_first_bramble]
+{glee}It's got a RAIL. That's a proper boat, that is.
+
+[ferry_first_ves]
+{smile}It's a door lying on the water. A very old door.
+
+[ferry_together]
+Better to get everyone together first. Nobody's being left on the bank.
+
+[ferry_moving]
+The ferryman is already poling. He gives you a look that says he doesn't need help with it.
+
+[pole_deep]
+The ferryman pushes his pole down into the river. It goes all the way in and finds nothing.
+(The pole only reaches the bottom near a bank.)
+
+[pole_home]
+The ferryman sighs, turns the ferry round with three hard pushes and takes you back where you started.
+(X on the ferry: back to the landing you set off from.)
+
+[pole_home_again]
+Back to the landing. The ferryman doesn't say a word about it, very loudly.
+
+[ferry_no_ves]
+There's nobody aboard with anything to catch the wind.
+
+[sail_no_wind]
+Ves opens her umbrella and holds it up. Nothing happens. There's no wind down here on the water.
+
+[sail_first]
+Ves plants her boots at the front and puts the umbrella up into the breeze. The ferry stops sliding with the current and sits there, tugging.
+(Q: umbrella up or down. Up, it holds the ferry where it is till a gust comes, then the gust takes it the way the wind blows till something stops it. Down, the current has you again.)
+
+[sail_first_ves]
+{grin}Right. Wind, please.
+
+[sail_runs]
+The gust fills the umbrella with a thump and the whole ferry goes, petals streaming past.
+
+[sail_runs_bramble]
+{glee}FASTER!
+
+[sail_runs_ves]
+{bored}Hold on to something, then.
+
+# (draft, 7 Dec 2026) The first gust aboard with the umbrella furled: it pulls, and Ves twigs it then and not before.
+[sail_tug]
+The gust gets under Ves's furled umbrella and nearly tears it out of her hand. The whole ferry leans after it.
+(Q: Ves puts her umbrella up.)
+
+[sail_tug_ves]
+{surprised}It pulled. It actually pulled.
+{sly}"Nobody's got a sail." Except me, apparently.
+
+# (draft, 7 Dec 2026) Umbrella up, and the wind only pins the ferry against a bank.
+[sail_pinned]
+The wind leans on the umbrella and pins the ferry against the bank. It isn't going anywhere like this.
+(Q puts the umbrella down, and the current takes you on.)
+
+[sail_pinned_ves]
+{bored}I'm sailing us into the bank. Very nautical.

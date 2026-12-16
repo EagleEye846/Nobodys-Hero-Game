@@ -7,6 +7,8 @@
 //   skyGulls   a few gulls wheeling high overhead (only once the storm is over, or in sunny Gullrest)
 //   lap        the sea's edge sliding up the sand and back
 export const TOWN_ROOM_TOUCHES = {
+  // (draft, 8 Dec 2026) Mrs Osier's clean floor: muddy boot prints (src/overworld/mudTouches.js).
+  rf_3_kitchen: [{ kind: 'mudprints' }],
   saltcombe_quay: [
     { kind: 'ripples', points: [[13.5, 18.2], [21.5, 17.2], [35.5, 16.2], [17, 16.3], [29, 18.3]], rate: 0.28 },
     { kind: 'laundry', x: 12, y: 10.4, x2: 20, y2: 10.4, items: 5, posts: false, when: 'calm' },

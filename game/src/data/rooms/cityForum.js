@@ -78,7 +78,7 @@ export const CITY_FORUM = {
     { sprite: 'street_lamp_dead', x: 6, y: 15, text: 'dead_lamp' },
     { sprite: 'street_lamp_dead', x: 24, y: 3, text: 'dead_lamp' },
     { sprite: 'hero_statue_broken', x: 19, y: 3, text: 'forum_statue' },
-    { sprite: 'gold_pouch', x: 29, y: 8, text: 'forum_purse', gold: 180, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 29, y: 8, text: 'forum_purse', gold: 145, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'chest', x: 1, y: 16, text: 'forum_chest', gives: 'forum_bronze_ferrule', taken: { sprite: 'chest_open', text: 'chest_empty' } },
     // The life pass, round 2 (15 November 2026).
     ...(LIFE3C_PROPS['city_forum'] ?? []),

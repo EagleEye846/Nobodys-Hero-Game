@@ -66,7 +66,7 @@ export const MARSH_WATERGATE = {
     { sprite: 'sign', x: 3, y: 5, text: 'watergate_sign' },
     { sprite: 'marsh_lantern', x: 2, y: 11, text: 'marsh_lantern', light: 60 },
     { sprite: 'marsh_lantern', x: 27, y: 6, text: 'marsh_lantern', light: 60 },
-    { sprite: 'gold_pouch', x: 12, y: 7, text: 'watergate_purse', gold: 200, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 12, y: 7, text: 'watergate_purse', gold: 160, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // The variety pass (23 November 2026, draft): this room's one thing of its own (notes/docs/ch3-variety-pass-2026-11-23.md).
     { sprite: 'vp_flood_gauge', x: 17, y: 1, text: 'vp_watergate_gauge', wall: true, walkable: true },
     // The life pass (15 November 2026): see src/data/lifePass3m.js.

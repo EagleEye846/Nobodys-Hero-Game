@@ -76,7 +76,7 @@ export const ASH_CINDER_FIELD = {
     // (draft, 29 Nov) Where the stone used to sit: a dent in the road's edge with the ash pushed up round it.
     { sprite: 'cl6_cinders', x: 12, y: 10, walkable: true, flat: true, decor: true },
     { sprite: 'ar_windpost', x: 5, y: 12, text: 'windpost', ashReset: true, animation: 'ar_windpost', speed: 0.35 },
-    { sprite: 'gold_pouch', x: 17, y: 13, text: 'ash_pouch', gold: 135, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 17, y: 13, text: 'ash_pouch', gold: 120, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     { sprite: 'ar_rubble', x: 7, y: 3, text: 'rubble' },
     { sprite: 'ar_old_fire', x: 26, y: 10, text: 'old_fire', flat: true, walkable: true },
     // One shoe, in the road: it walked this far. Flat, so it never blocks the heaps' route.
@@ -88,7 +88,7 @@ export const ASH_CINDER_FIELD = {
     { sprite: 'col_flower_poppy', x: 34, y: 13, walkable: true, flat: true, gives: 'flower_poppy', taken: { gone: true } },
     // The life pass (14 November 2026): signs of old life, things to look at, depth.
     { sprite: 'al_cairn_rag', x: 8, y: 13, text: 'rag_field', gives: 'ash_rag_3', react: true, taken: { sprite: 'al_cairn_bare', text: 'rag_cairn_bare' } },
-    { sprite: 'gold_pouch', x: 10, y: 15, text: 'ash_pouch', gold: 130, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
+    { sprite: 'gold_pouch', x: 10, y: 15, text: 'ash_pouch', gold: 115, taken: { sprite: 'gold_pouch_empty', text: 'gold_pouch_empty' } },
     // (draft, 23 Nov 2026) Chapter 6 life pass: small things for a bare patch of floor (cl6_*).
     { sprite: 'cl6_stump_shoot', x: 22, y: 4, decor: true },
     { sprite: 'cl6_post', x: 32, y: 2, decor: true },
